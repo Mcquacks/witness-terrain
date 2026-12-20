@@ -108,5 +108,34 @@
     "headroom_fraction": 0.05,
     "z_scale_rounding": "up to a whole number",
     "z_location_rule": "centre of the height range, snapped to a whole 16-bit step so the lake surface encodes exactly"
+  },
+
+  "stage6": {
+    "views": [
+      {"file": "stage6_capernaum_south.png", "title": "From Capernaum looking south down the lake",
+       "place": "Capernaum", "look_at": "Jordan outlet (south edge)", "eye_height_m": 1.7, "pitch_deg": 0},
+      {"file": "stage6_lake_to_arbel.png", "title": "From the lake looking west at Arbel",
+       "x": 800, "y": 1470, "look_at": "Arbel cliffs and caves", "eye_height_m": 1.5, "pitch_deg": 3},
+      {"file": "stage6_hippos_west.png", "title": "From Hippos looking west across the water",
+       "place": "Hippos", "yaw_deg": 180, "eye_height_m": 1.7, "pitch_deg": -4}
+    ],
+    "image_size": [1600, 800],
+    "fov_deg": 70,
+    "near_m": 0.5,
+    "far_m": 4500,
+    "step_base_m": 0.1,
+    "step_growth": 0.001,
+    "haze_m": 5000,
+    "sky_horizon": [0.84, 0.88, 0.92],
+    "sky_top": [0.45, 0.62, 0.85],
+    "sun_azimuth_deg": 250,
+    "sun_altitude_deg": 35,
+    "land_colours": [[0.55, 0.58, 0.36], [0.66, 0.62, 0.42], [0.72, 0.64, 0.50], [0.62, 0.55, 0.47], [0.80, 0.77, 0.72]],
+    "land_colour_top_m": 100,
+    "water_shallow": [0.36, 0.58, 0.62],
+    "water_deep": [0.16, 0.33, 0.50],
+    "arbel_search_m": 200,
+    "arbel_profile_half_m": 120,
+    "spike_threshold_m": 0.5
   }
 }

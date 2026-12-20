@@ -1,0 +1,69 @@
+{
+  "views": [
+    {
+      "file": "stage6_capernaum_south.png",
+      "eye_game_xyz": [
+        1125.7,
+        588.9,
+        3.34
+      ],
+      "heading": "S (178\u00b0)",
+      "heading_deg_from_north": 178.0
+    },
+    {
+      "file": "stage6_lake_to_arbel.png",
+      "eye_game_xyz": [
+        800,
+        1470,
+        1.5
+      ],
+      "heading": "W (272\u00b0)",
+      "heading_deg_from_north": 271.6
+    },
+    {
+      "file": "stage6_hippos_west.png",
+      "eye_game_xyz": [
+        2140.4,
+        1977.2,
+        56.93
+      ],
+      "heading": "W (270\u00b0)",
+      "heading_deg_from_north": 270
+    }
+  ],
+  "arbel_cliff": {
+    "steepest_cell_game_xy": [
+      261,
+      1378
+    ],
+    "downhill_direction_xy": [
+      -0.166,
+      -0.986
+    ],
+    "faces": "north",
+    "top_game_xy": [
+      262.7,
+      1388.1
+    ],
+    "top_m": 64.42,
+    "foot_game_xy": [
+      250.2,
+      1313.9
+    ],
+    "foot_m": 7.16,
+    "drop_m": 57.26,
+    "horizontal_m": 75.2,
+    "mean_slope_deg": 37.3,
+    "steepest_slope_deg": 63.8
+  },
+  "checks": {
+    "spike_threshold_m": 0.5,
+    "max_deviation_from_neighbours_m": 0.474,
+    "land_spike_cells": 0,
+    "height_histogram_peak_ratio": 2.779,
+    "shore_land_below_water_cells": 0,
+    "shore_land_min_m": 0.021,
+    "water_bodies": 1,
+    "max_land_slope_deg": 66.7
+  }
+}

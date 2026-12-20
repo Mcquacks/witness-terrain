@@ -149,3 +149,38 @@ Nothing else in the update changed. The table still lists the map-plan coordinat
 `renders/stage5_check.png` is decoded from `heightmap.png` and `lake_mask.png`, using only the values in `import_settings.json`, not the grid in memory.
 
 **D37. Git and the 20 MB rule.** The largest output is `heightmap.r16`, at 14.3 MB. Nothing passes 20 MB, so all of `output/` is in Git, as the spec says.
+
+## Stage 6: Look at it
+
+**D38. Everything is read from the exports.** Stage 6 decodes `output/heightmap.png` using only `import_settings.json` (Z scale 22, Z location 4517.734375 cm), and reads `lake_mask.png` and `locations.json`. It never touches the build's `.npy` grids, so the renders show what Unreal will get.
+
+**D39. The renderer.** It's a heightfield ray-caster in plain numpy, because matplotlib's 3D plots can't put a camera at eye height inside the scene. It works like this:
+- One ray per screen column. The ray steps out from the eye, 0.1 m apart near the camera and gradually further apart further out (`step_base_m`, `step_growth`), out to 4.5 km.
+- Heights and colours are sampled bilinearly at each step.
+- Each sample is projected using its depth along the view axis, so there's no fisheye.
+- Each pixel shows the nearest sample that rises above everything in front of it.
+
+Lake cells are drawn at height 0, as the spec asks: the lake is filled. The images are 1600 × 800 with a 70° horizontal field of view. Land is coloured by height and lit by a low afternoon sun (azimuth 250°, altitude 35°), with no vertical exaggeration, so slopes look as they will in the game. Water is shaded a little darker over deeper water, so the shelf shows. There's distance haze (5 km) and a sky gradient. There are no textures and no noise.
+
+**D40. Cameras.**
+- **From Capernaum:** standing on Capernaum, eye 1.7 m above the ground (3.3 m), aimed at the Jordan outlet at the lake's far end. That's "south down the lake", and comes out as a heading of 178°.
+- **From the lake looking at Arbel:** in a boat at game (800, 1470), about 300 m off the west shore, eye 1.5 m above the water, aimed at the Arbel place (heading 272°), pitched up 3°.
+- **From Hippos:** standing on Hippos, eye 1.7 m above the ground (56.9 m), due west (270°), pitched down 4° so the water fills the lower half.
+
+These are in `params.json` (`stage6.views`).
+
+**D41. Renderer banding fixed by finer steps (not a terrain change).** The first renders used coarser steps (0.25 m, growing 0.4% per metre). They showed faint ribbing on Arbel's slopes and a jagged far skyline from Hippos. A test with steps four times finer made the ribbing disappear and the skyline mostly smooth, so these were sampling artefacts in the renderer, not terraces in the terrain. The final renders use the finer steps (0.1 m, growing 0.1%). The terrain wasn't changed.
+
+**D42. Arbel's cliff drop is measured on a profile.** The code finds the steepest land cell within 200 m of the Arbel place: game (261, 1378), slope 63.8°. It runs a straight line through that cell along the slope's direction (±120 m). The top is the highest point on the uphill half, and the foot is the lowest on the downhill half. The cliff faces **north**, over the valley at its foot:
+- top 64.42 m, at game (262.7, 1388.1);
+- foot 7.16 m, at game (250.2, 1313.9);
+- **drop 57.3 m** over 75.2 m horizontally, which fits the spec's "roughly 60 m";
+- 37° on average, 64° at the steepest.
+
+The profile is in `renders/stage6_arbel_profile.png`. The real cliff has sheer faces. In the game it reads as a very steep slope rather than a vertical wall, because 30 m data and the Stage 2 smoothing round off anything sharper. This is reported, not tuned.
+
+**D43. Artefact checks.**
+- **Spikes:** no land cell differs from the median of its 3 × 3 neighbours by more than 0.5 m. The largest difference is 0.474 m, on the steepest slopes.
+- **Shoreline:** one water body, and no land beside it below the water (lowest +0.021 m). In all three views the waterline is continuous.
+- **Terraces:** the land height histogram, in 0.1 m bins, has one strong spike: 2.8 times the local average, at 89.3–89.4 m. Most of it is a single 3,328 m², perfectly flat patch in the far south-west corner, at game x 65–193, y 3108–3150. That's lat 32.698–32.701, lon 35.479–35.490, mostly just south of the region's edge (the margin). The original Copernicus tile has the same exact value there, 321.5 m, so this is real data and not this build's processing. It is most likely a small reservoir that Copernicus flattened, the way it flattened the lake. It isn't filled with water here, because only the lake is. It is reported, not changed. The other histogram bins stay under 1.7 times the average, and no 30 m stepping shows in the renders.
+- **Map edge:** at the far left of the Hippos view (bearing 235°), rays leave the grid at its south edge about 2 km out, so that stretch of skyline is the map's cut edge, not a hill.
