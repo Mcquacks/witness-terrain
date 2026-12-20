@@ -53,5 +53,23 @@
     "smooth_sigma_game_m": 1.5,
     "game_height_file": "game_height.npy",
     "detail_view": {"x0": 100, "y0": 1300, "size": 300, "label": "Arbel cliffs"}
+  },
+
+  "stage3": {
+    "mask_threshold": 0.5,
+    "min_speck_game_m2": 50,
+    "max_depth_real_m": 43,
+    "shelf_width_game_m": 40,
+    "shelf_depth_game_m": 2,
+    "bed_smooth_sigma_m": 25,
+    "bed_blend_start_m": 40,
+    "bed_blend_end_m": 100,
+    "shore_check_ring_m": 3,
+    "shoreline_blur_sigma_m": 1.0,
+    "shoreline_simplify_tol_m": 0.25,
+    "profile_from": {"name": "Capernaum", "lat": 32.8806, "lon": 35.5750},
+    "profile_back_m": 30,
+    "carved_height_file": "game_height_lake.npy",
+    "mask_file": "lake_mask.npy"
   }
 }

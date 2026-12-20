@@ -70,3 +70,29 @@ Together they're 1.13% of the region, all hillside. No place on the Stage 4 list
 **D16. Heights below zero.** The lowest game height in the region is −0.42 m, at game (1080, 3095): real ground about 2.5 m below the lake surface in the Jordan valley, about 100 m south of the lake's tip. The south margin goes down to −1.05 m at (1097, 3145), further down the same valley. These are real data, so they are kept. Because of the smoothing, the edge cells of Stage 1's lake area now read between −0.05 and +0.64 m. Stage 3's mask and carved bed will set the water cells properly.
 
 **D17. Stage 2 render.** The left panel is the whole grid, with the same lighting and land colours as Stage 1, Stage 1's lake area tinted blue, and the region box in red. The right panel is a 300 × 300 m detail at 1:1 around Arbel (`detail_view`), for checking that the 30 m stepping is gone. The 2× vertical exaggeration is for the render only.
+
+## Stage 3: The lake
+
+**D18. Where the mask comes from.** The mask is Stage 1's flat water area (the largest connected patch within 0.5 m of −214.5 m), carried onto the game grid. Each game vertex samples the 30 m water/land mask bilinearly, and counts as water at 0.5 or above (`mask_threshold`). Nearest-cell sampling would give a shoreline in 3.75 game-metre stair steps. Bilinear sampling follows the data's edge between cells instead. No water is drawn by hand.
+
+**D19. Cleaning.** The mask is one connected water body. Two holes were filled, which the spec asks for:
+- 9 m² at game (686, 869), on the north-west shore;
+- 253 m² at game (1470, 2907), near the south-east shore. That's about 1.6 ha real, and in Stage 1's render it shows as a small speck in the water.
+
+Neither looks like a real island. No water specks under 50 m² (`min_speck_game_m2`) were found, so none were dropped. The thin spur at about game (1700, 510) is the Jordan's inflow channel at the north-east, which the data marks as water. It is kept.
+
+**D20. Depth curve.** Depth is based on the distance from each water cell to the nearest land cell, in game metres. The curve has two parts:
+- **Shelf** (0–40 m from shore, `shelf_width_game_m`): linear from 0 to 2 m deep (`shelf_depth_game_m`). That's a 1 in 20 slope, so it can be waded and boats can be beached.
+- **Basin** (beyond 40 m): an ease-out curve, 2 + A(1 − (1 − t)^k), reaching 43 ÷ 6 = 7.167 m (`max_depth_real_m` ÷ vertical scale) at the point furthest from shore, 665 m out. A is 5.167 m. The exponent k = 6.05 is not a free choice: it's worked out so the basin starts at exactly the shelf's slope, so there's no kink at the shelf's edge. The bed then flattens into a broad deep middle, which is roughly how the real lake looks: sloping sides around a flat floor.
+
+The spec's "deepest in the middle" is taken as the point furthest from any shore, game (1242, 1298), north of the lake's centre. The real lake's deepest point is also in the northern half.
+
+**D21. Smoothing out creases.** A bed driven purely by distance from the shore folds into sharp creases wherever the nearest shore switches from one side to another, for example straight out from every bay. The first Stage 3 render showed this as streaks, and as a bend in the Capernaum profile at about 6 m deep. So beyond the shelf, the depth is blurred inside the lake only (a masked Gaussian, sigma 25 m, `bed_smooth_sigma_m`, so land heights never mix in). It's then blended back, using the exact curve within 40 m of shore, the blurred bed beyond 100 m, and a smoothstep between (`bed_blend_start_m`, `bed_blend_end_m`). The largest bend beyond the shelf dropped from 0.042 to 0.0008 per m. The shelf is unchanged (0.000 m difference) and the maximum depth is still 7.167 m. This is all within the carved bed, so no real data is altered.
+
+**D22. Land is untouched.** Only water cells are given new heights. The land within 3 m of the shore (`shore_check_ring_m`) is checked and never changed. Its lowest point is +0.021 m, so no land beside the lake dips below the water surface, and water can't appear outside the shoreline. The stage stops if this check ever fails.
+
+**D23. Shoreline export.** The clean mask is blurred lightly (sigma 1 m, `shoreline_blur_sigma_m`) and contoured at 0.5. That puts the line halfway between water and land cells without 1 m stair steps. There is exactly one contour. It is simplified (Douglas–Peucker, 0.25 m tolerance, `shoreline_simplify_tol_m`) from 8,974 to 1,673 points, a closed line 7.33 km long (58.6 km real). It is written as a GeoJSON LineString in game metres: x east, y south, origin at the NW corner, ×100 for Unreal centimetres, with the water surface at Z = 0. Because the line isn't in latitude and longitude, it isn't standard geographic GeoJSON. The file's `properties` say so.
+
+**D24. Profile direction.** "Straight out from Capernaum" is drawn as the straight line from Capernaum to the lake's deepest point (726 m long), starting 30 m inland (`profile_back_m`). Capernaum is 13 m from the water at game (1125.7, 588.9). The line runs almost straight out from the shore there: it is 2.006 m deep at 40 m out.
+
+**D25. Outputs for later stages.** `data/game_height_lake.npy` (the grid with the carved bed) and `data/lake_mask.npy`. Both are rebuilt by `--stage 3` from the Stage 2 grid.

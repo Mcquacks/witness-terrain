@@ -1,0 +1,64 @@
+{
+  "mask": {
+    "raw_area_m2": 2514432,
+    "clean_area_m2": 2514694,
+    "holes_filled": [
+      {
+        "area_m2": 9,
+        "centre_game_xy": [
+          685.9,
+          869.3
+        ]
+      },
+      {
+        "area_m2": 253,
+        "centre_game_xy": [
+          1470.3,
+          2907.4
+        ]
+      }
+    ],
+    "specks_dropped_m2": [],
+    "water_bodies_kept": 1
+  },
+  "bed": {
+    "max_depth_m": 7.167,
+    "target_max_depth_m": 7.167,
+    "deepest_point_game_xy": [
+      1247,
+      1305
+    ],
+    "furthest_from_shore_m": 665.5,
+    "shelf_width_m": 40,
+    "shelf_depth_m": 2,
+    "ease_out_exponent": 6.053,
+    "max_bend_beyond_shelf_raw": 0.0423,
+    "max_bend_beyond_shelf_smoothed": 0.0008,
+    "shelf_change_from_smoothing_m": 0.0
+  },
+  "shore_land_min_height_m": 0.021,
+  "shoreline": {
+    "contours_found": 1,
+    "perimeter_m": 7330.2,
+    "points_full": 8974,
+    "points_simplified": 1673
+  },
+  "capernaum_game_xy": [
+    1125.7,
+    588.9
+  ],
+  "profile": {
+    "length_m": 726.3,
+    "capernaum_to_shore_m": 13.0,
+    "capernaum_ground_m": 1.641,
+    "depth_at_20m_m": 1.02,
+    "depth_at_40m_m": 2.006,
+    "depth_at_100m_m": 4.282,
+    "depth_at_200m_m": 6.162,
+    "depth_at_end_m": 7.167
+  },
+  "carved_height_range_m": {
+    "min": -7.166666263005158,
+    "max": 97.51972198486328
+  }
+}
