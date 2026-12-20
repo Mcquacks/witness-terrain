@@ -127,6 +127,7 @@ Later regions (Samaria, Judea) will be built with copies of this spec and joined
    - Houses are packed wall to wall along narrow 2–3 m lanes; only the main streets are wide.
    - Each town gets its own plan, based on its historical site.
    - Capernaum: about 300 m along the shore (480 m in reality) and 140 m inland, about 55 house compounds. Plan: https://claude.ai/artifact/RLx7LWJLZeaVWY29EyEfw9
+     Its outline follows the real shoreline (game metres, x east, y south; the south side is the shore): `[[1004,653],[983,626],[974,587],[980,546],[1000,506],[1032,472],[1070,451],[1108,423],[1152,412],[1194,423],[1228,453],[1254,499],[1259,506],[1004,655]]`. Checked against the terrain in `DECISIONS.md` (D64).
 
 If Stage 1 or 2 already computed the origin and height zero, don't redo any terrain: just write the two values into `params.json` and note it in `DECISIONS.md`.
 

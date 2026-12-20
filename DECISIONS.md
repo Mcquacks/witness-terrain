@@ -283,14 +283,20 @@ Each has a suggested marker point 30 m in from the border. The walkable ground r
 
 **D64. Town size rule recorded, and Capernaum's footprint checked (read-only).** The decision is now rule 5 under World rules in TERRAIN.md. Buildings and streets are full size and only a town's footprint shrinks, most along the shore and less inland. Houses are packed wall to wall on 2–3 m lanes, with wide main streets only. Each town gets its own plan from its historical site. Capernaum is about 300 m along the shore (480 m real) by 140 m inland, about 55 house compounds, with a plan in the artifact linked in TERRAIN.md and README.md. Nothing was rebuilt and no output changed.
 
-The footprint was checked against the exported heightmap and lake mask as a box 300 m east–west, centred on Capernaum in `output/locations.json` (game 1125.7, 588.9), with its south edge on that point and reaching 140 m north (inland): game x 975.7–1275.7, y 448.9–588.9.
-- **Water: it doesn't fit.** About 6,000 m² of the box (14%) is lake, the whole east part from x 1157 eastward, up to 89 m into the box. The shore here doesn't run east–west: it rises about 29° north of east, so east of Capernaum the water reaches further north.
-- **Slope:** mean 7.9°, steepest 34.6°. Ground 0.1–30.7 m.
-- **Edge distances:** Tombs and olive groves 31 m (north of the box), Warm springs (Tabgha) 185 m, Lepers' camp 176 m, Chorazin 284 m. None is inside.
-- **Shifts tried (nothing moved):**
-  - Turning the box to follow the shore (29°) still leaves 200–1,300 m² of water, because the shore curves.
-  - Every water-free box tried needs to sit at least 100 m further west, which puts Capernaum's point near the town's east end.
-  - The simplest fit is the same east–west box 120 m west (x 855.7–1155.7, y 448.9–588.9): no water, slope mean 9.1°, steepest 25.3°, Capernaum's point 30 m from the east end. Tombs and olive groves are still 31 m away, Tabgha 112 m, Lepers' camp 296 m, Chorazin 284 m.
-  - Turned 10° and moved 110 m west works too (Tombs 35 m, Tabgha 77 m).
-  - Which to use, or whether the plan should follow the curving shore instead of a box, is left to the town plan.
+The footprint was first checked as a 300 × 140 m east–west box, which ran 14% into the lake because the shore here rises about 29° north of east. The plan was then redrawn to follow the real shoreline, and this result replaces the box one. Outline, game metres (x east, y south), south side = the shore:
+`[[1004,653],[983,626],[974,587],[980,546],[1000,506],[1032,472],[1070,451],[1108,423],[1152,412],[1194,423],[1228,453],[1254,499],[1259,506],[1004,655]]`
+Checked read-only against `output/heightmap.png` and `output/lake_mask.png`:
+- **Shape:** 37,500 m², no self-crossings. 299 m along the shore and up to 148 m inland, measured from its shore side. That side is one straight 295 m edge from (1259, 506) to (1004, 655), rising 30° north of east.
+- **Water:** 916 m² (2.4%), all along the shore side, as expected. It is in two stretches:
+  - near the west end, 830 m² where a small bay (around x 1030–1060, y 600–640) curves inside the straight shore edge;
+  - at the east tip, 87 m², under 3.2 m deep into the outline.
+  No water lies more than 19.4 m from land, so nothing reaches 20 m from the real shoreline. Measured from the outline's straight shore side instead, 9 m² of that bay is 20–21.6 m in (game x 1041–1048, y 606–610).
+- **Slope (land):** mean 8.3°, steepest 32.4°. Ground 0.1–20.3 m. 928 m² (2.5%) is steeper than 15°, in five small patches:
+  - 96 m² at the east tip, by the shore (x 1237–1256, y 498–508), which is where the 32.4° is;
+  - 223 m² up to 19.9° on the slope at x 1104–1113, y 437–470;
+  - 207 m² up to 17.8° at the west end (x 989–1018, y 611–635);
+  - 113 m² up to 18.3° at x 1023–1035, y 597–617;
+  - 61 m² up to 16.1° at x 1090–1108, y 543–554.
+- **Edge distances:** Tombs and olive groves 16.9 m, Warm springs (Tabgha) 172 m, Lepers' camp 204 m, Chorazin 287 m, all outside.
+- **Capernaum's own point** in `locations.json` (1125.7, 588.9) is 4.3 m outside the outline, on the lake side of the straight shore edge, at the water's edge. Nothing was moved.
 
