@@ -124,3 +124,28 @@ The moves are 602 m, 738 m and 567 m in real distance (75, 92 and 71 game m). Th
 - **Tel Kinrot:** game (720.2, 759.6), 10.9 m up, 31 m from the water, on the north-west shore between Tabgha and the wadi mouth.
 - **Tel Bet Yerah:** the map plan's point (lat 32.7186, lon 35.5728) lands at game (1154.7, 2835.3), only 0.8 m up and 7 m from the water. That's low for a ruin mound, and is probably the mound's lakeside edge. **Re-sited to the mound's top (decided at the Stage 4 check-in):** lat 32.7170, lon 35.5724, game (1150.5, 2857.6), 4.41 m up and 21 m from the water. The top was found as the highest land within 40–80 m of the given point. The answer is the same at every radius in that range, and the point is a true peak: the highest point within 15 m all round, about 6 m above the lowest ground within 40 m. At larger radii the highest ground is the western hills rising away, not the mound. The move is 23 m (about 184 m real) to the south. The exact peak is 4.46 m, and rounding to 4 decimals puts the point 0.05 m below it. The original is kept as `map_plan_lat` and `map_plan_lon`, as in D29.
 Nothing else in the update changed. The table still lists the map-plan coordinates for the three places re-sited in D29, and `params.json` keeps the approved new values. The Capernaum distances are unchanged.
+
+## Stage 5: Export for Unreal
+
+**D32. How Unreal reads the heights.** Unreal turns a 16-bit value v into a world height as Z location + (v − 32768) × Z scale ÷ 128 cm, so Z scale 100 spans 512 m. The export encodes each vertex as v = 32768 + (h × 100 − Z location) × 128 ÷ Z scale, rounded to the nearest whole value.
+
+**D33. Z scale = 22.** The grid's heights run from −7.167 m (the deepest lake bed) to +97.520 m, a range of 104.69 m. With 5% headroom (`headroom_fraction`) that's 109.92 m, and 109.92 ÷ 512 × 100 = 21.47, which rounds up to 22. That spans 112.64 m, so the free headroom is 7.1% rather than exactly 5%: rounding up to a whole number can only add room. One height step is 22 ÷ 128 = 0.171875 cm (1.7 mm).
+
+**D34. Z location = 4517.734375 cm.** "Lake surface at Z = 0" is taken to mean world Z, not the landscape's location. That way the Water Body can sit at Z = 0, and every height in `locations.json` (×100) is already a world Z. The Z location centres the height range in the 16-bit span: (−7.167 + 97.520) ÷ 2 = 45.18 m. It's then snapped to a whole number of steps (26,285 × 0.171875 cm), so game height 0 encodes as exactly value 6,483 with no rounding. If it weren't snapped, the shoreline would land up to half a step off Z = 0. The heights use values 2,312 to 63,220, well inside 0 to 65,535. X and Y location are 0, so vertex (i, j) is at world (i × 100, j × 100) cm, which matches `locations.json` and `shoreline.geojson`.
+
+**D35. File formats.**
+- `heightmap.png`: Pillow saves the uint16 grid as a 16-bit grayscale PNG. The check reads the PNG's IHDR chunk directly and confirms 2269 × 3151, bit depth 16, colour type 0 (grayscale).
+- `heightmap.r16`: the same values as raw little-endian uint16, no header, row 0 first.
+- `lake_mask.png`: 8-bit grayscale, 255 = water, 0 = land, the same size as the heightmap. It's Stage 3's clean mask, unchanged.
+- All three are written with no metadata, so the bytes are the same on every run.
+
+**D36. Checks.** Everything is read back from disk:
+- The PNG's values equal the values written.
+- The `.r16` equals the PNG.
+- Decoded back to metres, the PNG's largest error against the grid is 0.000859 m, exactly half a step. That's the most rounding can give, and it's under one unit, as the spec requires.
+- Value 6,483 decodes to exactly 0.000 m.
+- The lake mask reads back equal to Stage 3's mask.
+
+`renders/stage5_check.png` is decoded from `heightmap.png` and `lake_mask.png`, using only the values in `import_settings.json`, not the grid in memory.
+
+**D37. Git and the 20 MB rule.** The largest output is `heightmap.r16`, at 14.3 MB. Nothing passes 20 MB, so all of `output/` is in Git, as the spec says.

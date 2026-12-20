@@ -1,0 +1,49 @@
+{
+  "unreal_version": "5.9",
+  "heightmap": "heightmap.png (or heightmap.r16: the same values)",
+  "resolution": {
+    "x": 2269,
+    "y": 3151
+  },
+  "section_size_quads": 63,
+  "sections_per_component": "2 x 2",
+  "number_of_components": {
+    "x": 18,
+    "y": 25
+  },
+  "location_cm": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 4517.734375
+  },
+  "rotation_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+  },
+  "scale": {
+    "x": 100,
+    "y": 100,
+    "z": 22
+  },
+  "encoding": {
+    "formula": "world Z (cm) = location Z + (value - 32768) * Z scale / 128",
+    "cm_per_value": 0.171875,
+    "lake_surface_value": 6483,
+    "lake_surface_world_z_cm": 0.0,
+    "value_range": [
+      2313,
+      63222
+    ],
+    "game_height_range_m": [
+      -7.1667,
+      97.5197
+    ],
+    "covered_range_m": [
+      -11.143,
+      101.496
+    ]
+  },
+  "lake_mask": "lake_mask.png: 8-bit, same size, 255 = water. Water surface at world Z = 0.",
+  "coordinates": "Vertex (col i, row j) is at world X = i * 100 cm, Y = j * 100 cm. +Y is south. Game (0, 0) is the region's NW corner (lat 32.925, lon 35.480)."
+}

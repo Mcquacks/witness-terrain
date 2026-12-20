@@ -1,0 +1,35 @@
+{
+  "z_scale": 22,
+  "location_z_cm": 4517.734375,
+  "checks": {
+    "png_header": {
+      "width": 2269,
+      "height": 3151,
+      "bit_depth": 16,
+      "colour_type": 0,
+      "ok": true
+    },
+    "png_values_equal_written": true,
+    "r16_equals_png": true,
+    "r16_size_bytes": 14299238,
+    "height_unit_m": 0.00171875,
+    "max_error_m": 0.0008593750000045475,
+    "max_error_units": 0.5000000000026458,
+    "error_under_one_unit": true,
+    "lake_surface_decodes_to_m": 0.0,
+    "row0_is_north": "row 0 = game y 0 (north edge), unchanged from the grid",
+    "lake_mask_header": {
+      "width": 2269,
+      "height": 3151,
+      "bit_depth": 8,
+      "colour_type": 0
+    },
+    "lake_mask_matches": true,
+    "headroom_free_fraction": 0.0706
+  },
+  "file_sizes_bytes": {
+    "heightmap.png": 5987668,
+    "heightmap.r16": 14299238,
+    "lake_mask.png": 15102
+  }
+}
