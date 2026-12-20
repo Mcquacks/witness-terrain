@@ -122,6 +122,11 @@ Later regions (Samaria, Judea) will be built with copies of this spec and joined
 2. **One shared origin:** this region's NW corner (lat 32.925, lon 35.480) in UTM 36N is the origin for the whole country. Record its exact easting and northing in `params.json` as `world_origin`. Future regions use it too, even if their coordinates come out negative.
 3. **One fixed height zero:** record the lake surface height found in Stage 1 in `params.json` as `world_height_zero_m`, as a fixed number. Every future region uses that same number rather than measuring its own.
 4. **Temporary edges:** mark each edge in `params.json` as `permanent` (east) or `joins_later` (north, west, south). When a region joins on, that edge's boundary and message are removed and the land simply continues.
+5. **Towns:** buildings and streets are full size; only a town's footprint shrinks.
+   - Towns shrink most along the shore, where they sit close together, and less inland.
+   - Houses are packed wall to wall along narrow 2–3 m lanes; only the main streets are wide.
+   - Each town gets its own plan, based on its historical site.
+   - Capernaum: about 300 m along the shore (480 m in reality) and 140 m inland, about 55 house compounds. Plan: https://claude.ai/artifact/RLx7LWJLZeaVWY29EyEfw9
 
 If Stage 1 or 2 already computed the origin and height zero, don't redo any terrain: just write the two values into `params.json` and note it in `DECISIONS.md`.
 

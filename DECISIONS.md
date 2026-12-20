@@ -278,3 +278,19 @@ Each has a suggested marker point 30 m in from the border. The walkable ground r
 **D63. Lepers' camp: the table now gives the position the build moved it to.** The map plan's coordinates (lat 32.8880, lon 35.6030) land 42 m out in the lake, and Stage 4 has always moved the camp to the nearest land cell, game (1451, 436) (D28). TERRAIN.md's Stage 4 table and `params.json` now give that position directly: lat 32.89104, lon 35.60311, which converts to game (1450.98, 436.07). The originals are kept as `map_plan_lat` / `map_plan_lon`, like the other four re-sited places.
 - It needs 5 decimals. At 4 (32.8910, 35.6031) it converts to game (1450.88, 436.63), whose nearest cell is water, so the build would move it again.
 - Stage 4 was then re-run (nothing else). In `output/locations.json` only the camp's entry changed: the new lat/lon, the `map_plan_*` fields, no `moved` record (no place needs moving now), and game (1450.98, 436.07), ground 0.079 m (was (1451, 436), 0.092 m). The Capernaum distances are unchanged. Stage 7's outputs, built from the old entry, differ by under 0.1 m for this one place and were not rebuilt.
+
+## Towns (World rules)
+
+**D64. Town size rule recorded, and Capernaum's footprint checked (read-only).** The decision is now rule 5 under World rules in TERRAIN.md. Buildings and streets are full size and only a town's footprint shrinks, most along the shore and less inland. Houses are packed wall to wall on 2–3 m lanes, with wide main streets only. Each town gets its own plan from its historical site. Capernaum is about 300 m along the shore (480 m real) by 140 m inland, about 55 house compounds, with a plan in the artifact linked in TERRAIN.md and README.md. Nothing was rebuilt and no output changed.
+
+The footprint was checked against the exported heightmap and lake mask as a box 300 m east–west, centred on Capernaum in `output/locations.json` (game 1125.7, 588.9), with its south edge on that point and reaching 140 m north (inland): game x 975.7–1275.7, y 448.9–588.9.
+- **Water: it doesn't fit.** About 6,000 m² of the box (14%) is lake, the whole east part from x 1157 eastward, up to 89 m into the box. The shore here doesn't run east–west: it rises about 29° north of east, so east of Capernaum the water reaches further north.
+- **Slope:** mean 7.9°, steepest 34.6°. Ground 0.1–30.7 m.
+- **Edge distances:** Tombs and olive groves 31 m (north of the box), Warm springs (Tabgha) 185 m, Lepers' camp 176 m, Chorazin 284 m. None is inside.
+- **Shifts tried (nothing moved):**
+  - Turning the box to follow the shore (29°) still leaves 200–1,300 m² of water, because the shore curves.
+  - Every water-free box tried needs to sit at least 100 m further west, which puts Capernaum's point near the town's east end.
+  - The simplest fit is the same east–west box 120 m west (x 855.7–1155.7, y 448.9–588.9): no water, slope mean 9.1°, steepest 25.3°, Capernaum's point 30 m from the east end. Tombs and olive groves are still 31 m away, Tabgha 112 m, Lepers' camp 296 m, Chorazin 284 m.
+  - Turned 10° and moved 110 m west works too (Tombs 35 m, Tabgha 77 m).
+  - Which to use, or whether the plan should follow the curving shore instead of a box, is left to the town plan.
+

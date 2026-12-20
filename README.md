@@ -1,6 +1,6 @@
 # witness-terrain
 
-Terrain for The Witness's lake region (the Sea of Galilee and its shores), built from real elevation data at the game's scale and exported for Unreal Engine 5.9's Landscape tool. The full spec is in [TERRAIN.md](TERRAIN.md). Assumptions are in [DECISIONS.md](DECISIONS.md), and every value used is in [params.json](params.json).
+Terrain for The Witness's lake region (the Sea of Galilee and its shores), built from real elevation data at the game's scale and exported for Unreal Engine 5.9's Landscape tool. The full spec is in [TERRAIN.md](TERRAIN.md). Assumptions are in [DECISIONS.md](DECISIONS.md), and every value used is in [params.json](params.json). Capernaum's town plan: [Capernaum plan](https://claude.ai/artifact/RLx7LWJLZeaVWY29EyEfw9).
 
 This project only makes files. It never touches the Unreal project. The files to import, and how to import them, are in [output/](output/) and [output/README.md](output/README.md).
 
