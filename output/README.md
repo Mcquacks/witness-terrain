@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5`. Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 7`. Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -12,6 +12,9 @@ Built by `python build_terrain.py --stage 5`. Don't edit these files by hand: re
 | `shoreline.geojson` | The lake's shoreline as one closed line, in game metres (×100 for Unreal cm). Use it for the Water Body Lake spline. Water surface at Z = 0 |
 | `locations.json` | Every named place in game metres and Unreal cm (X, Y and ground Z) |
 | `import_settings.json` | The values below, in machine-readable form |
+| `edge_exits.json` | The three road gaps through the edge walls, with a suggested marker point for each |
+| `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
+| `far_terrain_import_settings.json` | Import values for the far terrain |
 
 ## Landscape import (New Landscape → Import from File)
 
@@ -34,6 +37,35 @@ Use these exact values. The Z location is the only one that isn't round: it puts
 - The lake surface is value 6483, which is world Z = 0. Put the Water Body Lake at Z = 0.
 - The file's heights run from -7.1667 m (deepest lake bed) to 97.5197 m, as values 2313–63222.
 - These settings could hold anything from -11.143 m to 101.496 m, which leaves room to sculpt.
+
+## The map's edges
+
+The playable area is closed by natural cliff walls a little inside the map's border, built in Stage 7. Everything beyond a wall is scenery: there is no walkable way to it. The only ways out are three road gaps, where the walkable land reaches the border:
+
+| Road | Edge | Gap width | Suggested marker (Unreal cm) |
+| --- | --- | --- | --- |
+| Imperial road north toward Damascus | north (joins_later) | 352 m | X 173600, Y 3000, Z 1308 |
+| Jordan valley road south | south (joins_later) | 1220 m | X 137800, Y 312000, Z 325 |
+| Road west toward Sepphoris | west (joins_later) | 144 m | X 3000, Y 123600, Z 3849 |
+
+The walkable ground in each gap runs right up to the landscape's edge, so something in Unreal has to meet the player there (the caravan stop and its travel prompt).
+
+## Far terrain (distant scenery)
+
+A second, separate Landscape (or a static mesh made from it), imported with these values:
+
+| Setting | Value |
+| --- | --- |
+| Heightmap file | `far_terrain.png` |
+| Section size | 63 × 63 quads |
+| Sections per component | 1 x 1 |
+| Number of components | 8 × 9 |
+| Overall resolution | 505 × 568 |
+| Location (cm) | X -289800, Y -296100, Z 9828.437500 |
+| Rotation | 0, 0, 0 |
+| Scale | X 1600, Y 1600, Z 56 |
+
+It is 16 m between vertices and reaches about 2898–2961 m beyond each border. Under the main map it is sunk 30 m out of sight, except a 16 m strip just inside the border, where it sits 0.5 m below the real height so the seam doesn't show a gap. Give it no collision.
 
 ## Coordinates
 

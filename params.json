@@ -1,38 +1,31 @@
 {
   "_comment": "Every fixed value from TERRAIN.md and every value chosen while building. See DECISIONS.md for the reasons behind the chosen ones.",
-
   "scale": {
     "horizontal_real_m_per_game_m": 8,
     "vertical_real_m_per_game_m": 6
   },
-
   "region": {
-    "lat_min": 32.700,
+    "lat_min": 32.7,
     "lat_max": 32.925,
-    "lon_min": 35.480,
-    "lon_max": 35.670,
+    "lon_min": 35.48,
+    "lon_max": 35.67,
     "origin": "NW corner (lat_max, lon_min)"
   },
-
   "height_zero": "lake surface",
-
   "landscape": {
     "vertex_spacing_game_m": 1,
     "unreal_xy_scale": 100
   },
-
   "world_origin": {
     "_comment": "World rule 2: the origin for every region of the country. This region's NW corner in UTM 36N. Same value Stage 2 computes.",
     "crs": "EPSG:32636",
     "lat": 32.925,
-    "lon": 35.480,
+    "lon": 35.48,
     "easting_m": 731896.9317899564,
     "northing_m": 3645701.408985734
   },
-
   "world_height_zero_m": -214.5,
   "_world_height_zero_comment": "World rule 3: the lake surface found in Stage 1 (Copernicus GLO-30, EGM2008 heights), fixed. Game height = (real height - world_height_zero_m) / 6 in every region.",
-
   "edges": {
     "_comment": "World rule 4. joins_later = a future region attaches here and Stage 7's steepening is rebuilt away; permanent = outer border for good. Real cliffs (e.g. Arbel) stay either way.",
     "north": "joins_later",
@@ -40,9 +33,7 @@
     "south": "joins_later",
     "west": "joins_later"
   },
-
   "random_seed": 42,
-
   "stage1": {
     "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E035_00_DEM/Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
     "dem_file": "Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
@@ -60,7 +51,6 @@
     "hillshade_altitude_deg": 45,
     "hillshade_vert_exag": 2
   },
-
   "stage2": {
     "lake_surface_real_m": -214.5,
     "grid_vertices_x": 2269,
@@ -72,9 +62,13 @@
     "resample_order": 3,
     "smooth_sigma_game_m": 1.5,
     "game_height_file": "game_height.npy",
-    "detail_view": {"x0": 100, "y0": 1300, "size": 300, "label": "Arbel cliffs"}
+    "detail_view": {
+      "x0": 100,
+      "y0": 1300,
+      "size": 300,
+      "label": "Arbel cliffs"
+    }
   },
-
   "stage3": {
     "mask_threshold": 0.5,
     "min_speck_game_m2": 50,
@@ -87,75 +81,484 @@
     "shore_check_ring_m": 3,
     "shoreline_blur_sigma_m": 1.0,
     "shoreline_simplify_tol_m": 0.25,
-    "profile_from": {"name": "Capernaum", "lat": 32.8806, "lon": 35.5750},
+    "profile_from": {
+      "name": "Capernaum",
+      "lat": 32.8806,
+      "lon": 35.575
+    },
     "profile_back_m": 30,
     "carved_height_file": "game_height_lake.npy",
     "mask_file": "lake_mask.npy"
   },
-
   "stage4": {
     "places": [
-      {"name": "Capernaum", "lat": 32.8806, "lon": 35.5750},
-      {"name": "Tombs and olive groves", "lat": 32.8930, "lon": 35.5720},
-      {"name": "Warm springs (Tabgha)", "lat": 32.8733, "lon": 35.5492},
-      {"name": "Chorazin", "lat": 32.9114, "lon": 35.5636},
-      {"name": "Shepherds' hills", "lat": 32.9000, "lon": 35.5350},
-      {"name": "Lepers' camp", "lat": 32.8880, "lon": 35.6030},
-      {"name": "Toll post at the Jordan", "lat": 32.9000, "lon": 35.6240},
-      {"name": "Bethsaida", "lat": 32.9100, "lon": 35.6309},
-      {"name": "Reeds of the inlet", "lat": 32.8930, "lon": 35.6360},
-      {"name": "Old Yeshua's wreck (lake bed)", "lat": 32.8620, "lon": 35.5850, "water": true},
-      {"name": "Gennesaret plain", "lat": 32.8500, "lon": 35.5270},
-      {"name": "Flooding wadi (mouth)", "lat": 32.8633, "lon": 35.5192, "map_plan_lat": 32.8660, "map_plan_lon": 35.5120},
-      {"name": "Farmsteads", "lat": 32.8800, "lon": 35.5000},
-      {"name": "Magdala", "lat": 32.8250, "lon": 35.5156},
-      {"name": "Arbel cliffs and caves", "lat": 32.8197, "lon": 35.4990},
-      {"name": "Inn on the Tiberias road", "lat": 32.8000, "lon": 35.5280},
-      {"name": "Hill of the crucified", "lat": 32.7890, "lon": 35.5330},
-      {"name": "Tiberias", "lat": 32.7760, "lon": 35.5450},
-      {"name": "Hot springs (Hammat)", "lat": 32.7596, "lon": 35.5586, "map_plan_lat": 32.7570, "map_plan_lon": 35.5530},
-      {"name": "Hippos", "lat": 32.7787, "lon": 35.6587},
-      {"name": "Jordan outlet (south edge)", "lat": 32.7108, "lon": 35.5770, "map_plan_lat": 32.7080, "map_plan_lon": 35.5720},
-      {"name": "Tel Kinrot (ruin mound)", "lat": 32.8690, "lon": 35.5400},
-      {"name": "Tel Bet Yerah (ruin mound)", "lat": 32.7170, "lon": 35.5724, "map_plan_lat": 32.7186, "map_plan_lon": 35.5728}
+      {
+        "name": "Capernaum",
+        "lat": 32.8806,
+        "lon": 35.575
+      },
+      {
+        "name": "Tombs and olive groves",
+        "lat": 32.893,
+        "lon": 35.572
+      },
+      {
+        "name": "Warm springs (Tabgha)",
+        "lat": 32.8733,
+        "lon": 35.5492
+      },
+      {
+        "name": "Chorazin",
+        "lat": 32.9114,
+        "lon": 35.5636
+      },
+      {
+        "name": "Shepherds' hills",
+        "lat": 32.9,
+        "lon": 35.535
+      },
+      {
+        "name": "Lepers' camp",
+        "lat": 32.888,
+        "lon": 35.603
+      },
+      {
+        "name": "Toll post at the Jordan",
+        "lat": 32.9,
+        "lon": 35.624
+      },
+      {
+        "name": "Bethsaida",
+        "lat": 32.91,
+        "lon": 35.6309
+      },
+      {
+        "name": "Reeds of the inlet",
+        "lat": 32.893,
+        "lon": 35.636
+      },
+      {
+        "name": "Old Yeshua's wreck (lake bed)",
+        "lat": 32.862,
+        "lon": 35.585,
+        "water": true
+      },
+      {
+        "name": "Gennesaret plain",
+        "lat": 32.85,
+        "lon": 35.527
+      },
+      {
+        "name": "Flooding wadi (mouth)",
+        "lat": 32.8633,
+        "lon": 35.5192,
+        "map_plan_lat": 32.866,
+        "map_plan_lon": 35.512
+      },
+      {
+        "name": "Farmsteads",
+        "lat": 32.88,
+        "lon": 35.5
+      },
+      {
+        "name": "Magdala",
+        "lat": 32.825,
+        "lon": 35.5156
+      },
+      {
+        "name": "Arbel cliffs and caves",
+        "lat": 32.8197,
+        "lon": 35.499
+      },
+      {
+        "name": "Inn on the Tiberias road",
+        "lat": 32.8,
+        "lon": 35.528
+      },
+      {
+        "name": "Hill of the crucified",
+        "lat": 32.789,
+        "lon": 35.533
+      },
+      {
+        "name": "Tiberias",
+        "lat": 32.776,
+        "lon": 35.545
+      },
+      {
+        "name": "Hot springs (Hammat)",
+        "lat": 32.7596,
+        "lon": 35.5586,
+        "map_plan_lat": 32.757,
+        "map_plan_lon": 35.553
+      },
+      {
+        "name": "Hippos",
+        "lat": 32.7787,
+        "lon": 35.6587
+      },
+      {
+        "name": "Jordan outlet (south edge)",
+        "lat": 32.7108,
+        "lon": 35.577,
+        "map_plan_lat": 32.708,
+        "map_plan_lon": 35.572
+      },
+      {
+        "name": "Tel Kinrot (ruin mound)",
+        "lat": 32.869,
+        "lon": 35.54
+      },
+      {
+        "name": "Tel Bet Yerah (ruin mound)",
+        "lat": 32.717,
+        "lon": 35.5724,
+        "map_plan_lat": 32.7186,
+        "map_plan_lon": 35.5728
+      }
     ],
     "distance_from": "Capernaum",
-    "distance_to": ["Tiberias", "Magdala", "Hippos"],
-    "label_offsets": {"Tombs and olive groves": [-6, 6]}
+    "distance_to": [
+      "Tiberias",
+      "Magdala",
+      "Hippos"
+    ],
+    "label_offsets": {
+      "Tombs and olive groves": [
+        -6,
+        6
+      ]
+    }
   },
-
   "stage5": {
     "headroom_fraction": 0.05,
     "z_scale_rounding": "up to a whole number",
     "z_location_rule": "centre of the height range, snapped to a whole 16-bit step so the lake surface encodes exactly"
   },
-
   "stage6": {
     "views": [
-      {"file": "stage6_capernaum_south.png", "title": "From Capernaum looking south down the lake",
-       "place": "Capernaum", "look_at": "Jordan outlet (south edge)", "eye_height_m": 1.7, "pitch_deg": 0},
-      {"file": "stage6_lake_to_arbel.png", "title": "From the lake looking west at Arbel",
-       "x": 800, "y": 1470, "look_at": "Arbel cliffs and caves", "eye_height_m": 1.5, "pitch_deg": 3},
-      {"file": "stage6_hippos_west.png", "title": "From Hippos looking west across the water",
-       "place": "Hippos", "yaw_deg": 180, "eye_height_m": 1.7, "pitch_deg": -4}
+      {
+        "file": "stage6_capernaum_south.png",
+        "title": "From Capernaum looking south down the lake",
+        "place": "Capernaum",
+        "look_at": "Jordan outlet (south edge)",
+        "eye_height_m": 1.7,
+        "pitch_deg": 0
+      },
+      {
+        "file": "stage6_lake_to_arbel.png",
+        "title": "From the lake looking west at Arbel",
+        "x": 800,
+        "y": 1470,
+        "look_at": "Arbel cliffs and caves",
+        "eye_height_m": 1.5,
+        "pitch_deg": 3
+      },
+      {
+        "file": "stage6_hippos_west.png",
+        "title": "From Hippos looking west across the water",
+        "place": "Hippos",
+        "yaw_deg": 180,
+        "eye_height_m": 1.7,
+        "pitch_deg": -4
+      }
     ],
-    "image_size": [1600, 800],
+    "image_size": [
+      1600,
+      800
+    ],
     "fov_deg": 70,
     "near_m": 0.5,
     "far_m": 4500,
     "step_base_m": 0.1,
     "step_growth": 0.001,
     "haze_m": 5000,
-    "sky_horizon": [0.84, 0.88, 0.92],
-    "sky_top": [0.45, 0.62, 0.85],
+    "sky_horizon": [
+      0.84,
+      0.88,
+      0.92
+    ],
+    "sky_top": [
+      0.45,
+      0.62,
+      0.85
+    ],
     "sun_azimuth_deg": 250,
     "sun_altitude_deg": 35,
-    "land_colours": [[0.55, 0.58, 0.36], [0.66, 0.62, 0.42], [0.72, 0.64, 0.50], [0.62, 0.55, 0.47], [0.80, 0.77, 0.72]],
+    "land_colours": [
+      [
+        0.55,
+        0.58,
+        0.36
+      ],
+      [
+        0.66,
+        0.62,
+        0.42
+      ],
+      [
+        0.72,
+        0.64,
+        0.5
+      ],
+      [
+        0.62,
+        0.55,
+        0.47
+      ],
+      [
+        0.8,
+        0.77,
+        0.72
+      ]
+    ],
     "land_colour_top_m": 100,
-    "water_shallow": [0.36, 0.58, 0.62],
-    "water_deep": [0.16, 0.33, 0.50],
+    "water_shallow": [
+      0.36,
+      0.58,
+      0.62
+    ],
+    "water_deep": [
+      0.16,
+      0.33,
+      0.5
+    ],
     "arbel_search_m": 200,
     "arbel_profile_half_m": 120,
     "spike_threshold_m": 0.5
+  },
+  "stage7": {
+    "_comment": "Stage 7: edge walls, road gaps, far terrain, and Arbel's sheer north face. See DECISIONS.md D47 onward.",
+    "arbel": {
+      "_comment": "Arbel's north face made a true sheer cliff (user request, Stage 7). See DECISIONS.md.",
+      "x_range_m": [
+        175,
+        335
+      ],
+      "search_y_m": [
+        1280,
+        1445
+      ],
+      "edge_slope_deg": 30,
+      "line_smooth_sigma_m": 4,
+      "foot_search_m": 110,
+      "foot_min_m": 15,
+      "sheer_fraction": 0.6667,
+      "bench_fall_m": 5.0,
+      "param_smooth_sigma_m": 3,
+      "face_angle_deg": 88,
+      "taper_m": 40,
+      "bench_smooth_from_face_m": 3,
+      "bench_smooth_sigma_m": 2.0,
+      "ledges": [
+        {
+          "depth_fraction": 0.33,
+          "width_m": 3.5,
+          "span_fraction": [
+            0.2,
+            0.7
+          ],
+          "depth_wobble": 0.03
+        },
+        {
+          "depth_fraction": 0.66,
+          "width_m": 3.5,
+          "span_fraction": [
+            0.35,
+            0.85
+          ],
+          "depth_wobble": 0.03
+        }
+      ],
+      "stage6_steepest_cell": [
+        261,
+        1378
+      ],
+      "supersample": 4,
+      "supersample_footprint_m": 0.5,
+      "required_slope_deg": 80,
+      "min_steep_fraction_median": 0.8
+    },
+    "route": {
+      "_comment": "Option B: the west wall follows the Arbel cliffs and the ridge above Tiberias.",
+      "route_grid_m": 4,
+      "route_slope_sigma_m": 8,
+      "min_from_water_m": 40,
+      "min_from_border_m": 30,
+      "place_buffer_m": 40,
+      "cost_flat": 0.03,
+      "cost_inward_penalty": 0.5,
+      "inward_penalty_scale_m": 400,
+      "zone_depth_m": {
+        "north": 400,
+        "east": 400,
+        "south": 400,
+        "west": 1000
+      },
+      "line_smooth_sigma_m": 20,
+      "gaps": [
+        {
+          "name": "north",
+          "edge": "north",
+          "ccw_end_range_m": [
+            1540,
+            1650
+          ],
+          "cw_end_range_m": [
+            1810,
+            1990
+          ],
+          "road": "Imperial road north toward Damascus"
+        },
+        {
+          "name": "south",
+          "edge": "south",
+          "ccw_end_range_m": [
+            1550,
+            1990
+          ],
+          "cw_end_range_m": [
+            650,
+            1000
+          ],
+          "road": "Jordan valley road south"
+        },
+        {
+          "name": "west",
+          "edge": "west",
+          "ccw_end_range_m": [
+            1285,
+            1420
+          ],
+          "cw_end_range_m": [
+            1150,
+            1265
+          ],
+          "road": "Road west toward Sepphoris"
+        }
+      ],
+      "segments": [
+        {
+          "from": "north",
+          "to": "south"
+        },
+        {
+          "from": "south",
+          "to": "west"
+        },
+        {
+          "from": "west",
+          "to": "north"
+        }
+      ]
+    },
+    "wall": {
+      "band_half_m": 25,
+      "face_fraction_of_rise": 0.8,
+      "min_face_m": 5.0,
+      "max_face_m": 30.0,
+      "face_angle_deg": 80,
+      "ramp_min_width_m": 1.5,
+      "rise_sample_sigma_m": 3,
+      "rise_smooth_sigma_m": 8,
+      "wiggle": [
+        {
+          "amplitude_m": 3.0,
+          "sigma_m": 15
+        },
+        {
+          "amplitude_m": 0.7,
+          "sigma_m": 3
+        }
+      ],
+      "end_taper_m": 30,
+      "skip_edges": [],
+      "walkable_limit_deg": 70
+    },
+    "exit_marker_inset_m": 30,
+    "far_terrain": {
+      "spacing_game_m": 16,
+      "section_quads": 63,
+      "components": {
+        "x": 8,
+        "y": 9
+      },
+      "prefilter_fraction": 0.5,
+      "seam_keep_m": 16,
+      "seam_sink_m": 0.5,
+      "sink_ramp_m": 32,
+      "sink_under_map_m": 30,
+      "extra_tiles": [
+        {
+          "dem_file": "Copernicus_DSM_COG_10_N33_00_E035_00_DEM.tif",
+          "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E035_00_DEM/Copernicus_DSM_COG_10_N33_00_E035_00_DEM.tif",
+          "dem_size_bytes": 29293414,
+          "dem_sha256": null
+        }
+      ]
+    },
+    "view_settings": {
+      "far_m": 6000,
+      "haze_m": 6000
+    },
+    "views": [
+      {
+        "file": "stage7_edge_north.png",
+        "title": "North edge: from Chorazin looking north",
+        "place": "Chorazin",
+        "yaw_deg": -90,
+        "eye_height_m": 1.7,
+        "pitch_deg": 2
+      },
+      {
+        "file": "stage7_gap_north.png",
+        "title": "North road gap: from Bethsaida looking north toward Damascus",
+        "place": "Bethsaida",
+        "yaw_deg": -95,
+        "eye_height_m": 1.7,
+        "pitch_deg": 0
+      },
+      {
+        "file": "stage7_edge_east.png",
+        "title": "East edge: from the lake looking east at the Golan wall",
+        "x": 1900,
+        "y": 1300,
+        "yaw_deg": 0,
+        "eye_height_m": 1.5,
+        "pitch_deg": 4
+      },
+      {
+        "file": "stage7_edge_south.png",
+        "title": "South edge: from Tel Bet Yerah looking south down the Jordan valley",
+        "place": "Tel Bet Yerah (ruin mound)",
+        "yaw_deg": 90,
+        "eye_height_m": 1.7,
+        "pitch_deg": 0
+      },
+      {
+        "file": "stage7_edge_west.png",
+        "title": "West edge: from Magdala looking west up Wadi Arbel",
+        "place": "Magdala",
+        "look_at": [
+          0,
+          1236
+        ],
+        "eye_height_m": 1.7,
+        "pitch_deg": 2
+      },
+      {
+        "file": "stage7_arbel_face.png",
+        "title": "Arbel's north face from the valley floor below it",
+        "x": 250,
+        "y": 1290,
+        "look_at": [
+          262,
+          1390
+        ],
+        "eye_height_m": 1.7,
+        "pitch_deg": 14,
+        "fov_deg": 75
+      }
+    ]
   }
 }

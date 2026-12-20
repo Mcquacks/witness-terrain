@@ -1,0 +1,69 @@
+{
+  "unreal_version": "5.9",
+  "heightmap": "far_terrain.png (or far_terrain.r16: the same values)",
+  "resolution": {
+    "x": 505,
+    "y": 568
+  },
+  "section_size_quads": 63,
+  "sections_per_component": "1 x 1",
+  "number_of_components": {
+    "x": 8,
+    "y": 9
+  },
+  "location_cm": {
+    "x": -289800.0,
+    "y": -296100.0,
+    "z": 9828.4375
+  },
+  "rotation_deg": {
+    "pitch": 0.0,
+    "yaw": 0.0,
+    "roll": 0.0
+  },
+  "scale": {
+    "x": 1600,
+    "y": 1600,
+    "z": 56
+  },
+  "spacing_game_m": 16,
+  "reach_beyond_border_m": {
+    "min": 2898.0,
+    "max": 2961.0
+  },
+  "sink_under_map_m": 30,
+  "seam_keep_m": 16,
+  "seam_sink_m": 0.5,
+  "collision": "none: scenery only, never walkable",
+  "source_tiles": [
+    {
+      "file": "Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+      "size_bytes": 44324196,
+      "sha256": "5b088dc8b6d9fab50873ea6daf7459141b4ee2e52cdd23b73297adf6bf602d22"
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N33_00_E035_00_DEM.tif",
+      "size_bytes": 29293414,
+      "sha256": "5c354a55aa89f068d837d5cdbae342702b35c2735866ff7f16873b2fe0e85b37"
+    }
+  ],
+  "coordinates": "Vertex (i, j) is at world X = location X + i * spacing * 100 cm, Y = location Y + j * spacing * 100 cm, in the same frame as the main landscape (game (0, 0) = its NW corner).",
+  "encoding": {
+    "formula": "world Z (cm) = location Z + (value - 32768) * Z scale / 128",
+    "cm_per_value": 0.4375,
+    "height_zero_value": 10303,
+    "height_zero_world_z_cm": 0.0,
+    "value_range": [
+      1808,
+      63729
+    ],
+    "game_height_range_m": [
+      -37.1672,
+      233.7396
+    ],
+    "covered_range_m": [
+      -45.076,
+      241.64
+    ]
+  }
+}

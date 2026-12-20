@@ -1,0 +1,423 @@
+{
+  "walls": [
+    {
+      "from": "north",
+      "to": "south",
+      "length_m": 3525,
+      "nearest_edge_m": {
+        "east": 2983,
+        "north": 268,
+        "south": 274
+      },
+      "face_m": {
+        "min": 5.0,
+        "median": 11.3,
+        "max": 30.0
+      },
+      "built_up_to_minimum_m": 582
+    },
+    {
+      "from": "south",
+      "to": "west",
+      "length_m": 2512,
+      "nearest_edge_m": {
+        "south": 927,
+        "west": 1585
+      },
+      "face_m": {
+        "min": 5.0,
+        "median": 12.3,
+        "max": 28.3
+      },
+      "built_up_to_minimum_m": 282
+    },
+    {
+      "from": "west",
+      "to": "north",
+      "length_m": 2488,
+      "nearest_edge_m": {
+        "north": 1328,
+        "west": 1160
+      },
+      "face_m": {
+        "min": 5.0,
+        "median": 6.4,
+        "max": 20.4
+      },
+      "built_up_to_minimum_m": 842
+    }
+  ],
+  "exits": [
+    {
+      "name": "north",
+      "road": "Imperial road north toward Damascus",
+      "edge": "north",
+      "mouth_width_m": 352.0,
+      "marker": {
+        "game_x_m": 1736.0,
+        "game_y_m": 30.0,
+        "ground_m": 13.081,
+        "unreal_x_cm": 173600.0,
+        "unreal_y_cm": 3000.0,
+        "unreal_z_cm": 1308.1,
+        "note": "suggested caravan stop / milestone, 30 m in from the border"
+      }
+    },
+    {
+      "name": "south",
+      "road": "Jordan valley road south",
+      "edge": "south",
+      "mouth_width_m": 1220.0,
+      "marker": {
+        "game_x_m": 1378.0,
+        "game_y_m": 3120.0,
+        "ground_m": 3.254,
+        "unreal_x_cm": 137800.0,
+        "unreal_y_cm": 312000.0,
+        "unreal_z_cm": 325.4,
+        "note": "suggested caravan stop / milestone, 30 m in from the border"
+      }
+    },
+    {
+      "name": "west",
+      "road": "Road west toward Sepphoris",
+      "edge": "west",
+      "mouth_width_m": 144.0,
+      "marker": {
+        "game_x_m": 30.0,
+        "game_y_m": 1236.0,
+        "ground_m": 38.493,
+        "unreal_x_cm": 3000.0,
+        "unreal_y_cm": 123600.0,
+        "unreal_z_cm": 3849.3,
+        "note": "suggested caravan stop / milestone, 30 m in from the border"
+      }
+    }
+  ],
+  "checks": {
+    "export": {
+      "png_header_ok": true,
+      "png_equals_written": true,
+      "r16_equals_png": true,
+      "max_error_m": 0.0008593750000045475,
+      "height_unit_m": 0.00171875,
+      "error_under_one_unit": true,
+      "kept_earlier_z_settings": true
+    },
+    "lake_mask_still_matches": true,
+    "water_cells_changed": 0,
+    "arbel_cells_touched_by_walls": 0,
+    "places": {
+      "largest_height_change_m": 0.001,
+      "all_inside_walls": true,
+      "list": [
+        {
+          "name": "Capernaum",
+          "height_change_m": 0.0003,
+          "inside_walls": true
+        },
+        {
+          "name": "Tombs and olive groves",
+          "height_change_m": -0.0007,
+          "inside_walls": true
+        },
+        {
+          "name": "Warm springs (Tabgha)",
+          "height_change_m": 0.0005,
+          "inside_walls": true
+        },
+        {
+          "name": "Chorazin",
+          "height_change_m": -0.0001,
+          "inside_walls": true
+        },
+        {
+          "name": "Shepherds' hills",
+          "height_change_m": -0.0009,
+          "inside_walls": true
+        },
+        {
+          "name": "Lepers' camp",
+          "height_change_m": -0.0009,
+          "inside_walls": true
+        },
+        {
+          "name": "Toll post at the Jordan",
+          "height_change_m": 0.0005,
+          "inside_walls": true
+        },
+        {
+          "name": "Bethsaida",
+          "height_change_m": 0.0005,
+          "inside_walls": true
+        },
+        {
+          "name": "Reeds of the inlet",
+          "height_change_m": 0.0003,
+          "inside_walls": true
+        },
+        {
+          "name": "Old Yeshua's wreck (lake bed)",
+          "height_change_m": -0.0003,
+          "inside_walls": true
+        },
+        {
+          "name": "Gennesaret plain",
+          "height_change_m": 0.0004,
+          "inside_walls": true
+        },
+        {
+          "name": "Flooding wadi (mouth)",
+          "height_change_m": -0.0006,
+          "inside_walls": true
+        },
+        {
+          "name": "Farmsteads",
+          "height_change_m": 0.001,
+          "inside_walls": true
+        },
+        {
+          "name": "Magdala",
+          "height_change_m": -0.0,
+          "inside_walls": true
+        },
+        {
+          "name": "Arbel cliffs and caves",
+          "height_change_m": 0.0005,
+          "inside_walls": true
+        },
+        {
+          "name": "Inn on the Tiberias road",
+          "height_change_m": 0.0009,
+          "inside_walls": true
+        },
+        {
+          "name": "Hill of the crucified",
+          "height_change_m": -0.0005,
+          "inside_walls": true
+        },
+        {
+          "name": "Tiberias",
+          "height_change_m": 0.0002,
+          "inside_walls": true
+        },
+        {
+          "name": "Hot springs (Hammat)",
+          "height_change_m": 0.0006,
+          "inside_walls": true
+        },
+        {
+          "name": "Hippos",
+          "height_change_m": 0.0001,
+          "inside_walls": true
+        },
+        {
+          "name": "Jordan outlet (south edge)",
+          "height_change_m": 0.0003,
+          "inside_walls": true
+        },
+        {
+          "name": "Tel Kinrot (ruin mound)",
+          "height_change_m": -0.0,
+          "inside_walls": true
+        },
+        {
+          "name": "Tel Bet Yerah (ruin mound)",
+          "height_change_m": 0.0001,
+          "inside_walls": true
+        }
+      ]
+    },
+    "playable_fraction": 0.7263,
+    "height_range_m": [
+      -7.167,
+      97.52
+    ],
+    "wall_slopes": [
+      {
+        "from": "north",
+        "to": "south",
+        "length_m": 3525,
+        "steepest_min_deg": 77.5,
+        "steepest_median_deg": 80.2,
+        "metres_not_steeper_than_limit": 0
+      },
+      {
+        "from": "south",
+        "to": "west",
+        "length_m": 2512,
+        "steepest_min_deg": 77.7,
+        "steepest_median_deg": 80.2,
+        "metres_not_steeper_than_limit": 0
+      },
+      {
+        "from": "west",
+        "to": "north",
+        "length_m": 2488,
+        "steepest_min_deg": 77.7,
+        "steepest_median_deg": 82.0,
+        "metres_not_steeper_than_limit": 0
+      }
+    ],
+    "walkable_connectivity": {
+      "ad": {
+        "groups_inside": 8,
+        "groups_outside": 4,
+        "shared": 0
+      },
+      "bc": {
+        "groups_inside": 6,
+        "groups_outside": 4,
+        "shared": 0
+      },
+      "ok": true
+    },
+    "arbel": {
+      "profile_through_game_xy": [
+        263.0,
+        1385.7
+      ],
+      "profile_direction_xy": [
+        -0.1927,
+        -0.9812
+      ],
+      "stage6_cell": [
+        261,
+        1378
+      ],
+      "top_m": 63.86,
+      "base_m": 26.1,
+      "foot_m": 7.22,
+      "drop_m": 56.64,
+      "sheer_part_m": 37.76,
+      "sheer_fraction_of_drop": 0.667,
+      "steep_drop_m": 35.88,
+      "steep_drop_fraction_of_sheer_part": 0.95,
+      "sheer_mean_slope_deg": 85.2,
+      "before_same_part_slope_deg": 43.9,
+      "before_same_part_run_m": 39.3,
+      "after_face_run_m": 8.32,
+      "ledges_on_profile": [
+        {
+          "u_m": 2.2,
+          "width_m": 3.0,
+          "height_m": 51.76
+        },
+        {
+          "u_m": 5.75,
+          "width_m": 2.05,
+          "height_m": 38.64
+        }
+      ],
+      "face_foot_to_join_m": [
+        8.3,
+        50.0
+      ],
+      "along_face": {
+        "face_length_full_strength_m": 81,
+        "face_length_total_m": 161,
+        "steep_fraction_of_sheer_min": 0.653,
+        "steep_fraction_of_sheer_median": 0.847,
+        "ledges_per_profile_counts": {
+          "0": 5,
+          "1": 42,
+          "2": 34
+        },
+        "steepest_triangle_deg_before": 64.2,
+        "steepest_triangle_deg_after": 87.8,
+        "quads_steeper_than_80_before": 0,
+        "quads_steeper_than_80_after": 514,
+        "cells_changed": 10089,
+        "deepest_cut_m": 32.56,
+        "largest_raise_m": 0.104,
+        "height_change_on_the_line_itself_max_m (sampled between vertices)": 5.846,
+        "behind_top_line_change_max_m (vertices over 0.5 m back from it)": 0.0009,
+        "changed_out_to_m_from_top": 67.9
+      },
+      "required_slope_deg": 80
+    },
+    "far_terrain": {
+      "png_header_ok": true,
+      "png_equals_written": true,
+      "r16_equals_png": true,
+      "max_error_m": 0.002187500000005116,
+      "height_unit_m": 0.004375,
+      "error_under_one_unit": true,
+      "kept_earlier_z_settings": false,
+      "size": [
+        505,
+        568
+      ],
+      "origin_game_m": [
+        -2898.0,
+        -2961.0
+      ],
+      "height_range_m": [
+        -37.17,
+        233.74
+      ],
+      "far_minus_main_m": {
+        "seam_strip_median": -3.2,
+        "seam_strip_max": -0.029,
+        "whole_map_max": -0.029,
+        "vertices_where_far_is_above_main": 0
+      }
+    }
+  },
+  "views": [
+    {
+      "file": "stage7_edge_north.png",
+      "eye_game_xyz": [
+        982.0,
+        165.1,
+        46.84
+      ],
+      "heading": "N (0\u00b0)"
+    },
+    {
+      "file": "stage7_gap_north.png",
+      "eye_game_xyz": [
+        1769.5,
+        165.2,
+        9.2
+      ],
+      "heading": "N (355\u00b0)"
+    },
+    {
+      "file": "stage7_edge_east.png",
+      "eye_game_xyz": [
+        1900,
+        1300,
+        1.5
+      ],
+      "heading": "E (90\u00b0)"
+    },
+    {
+      "file": "stage7_edge_south.png",
+      "eye_game_xyz": [
+        1150.5,
+        2857.6,
+        6.11
+      ],
+      "heading": "S (180\u00b0)"
+    },
+    {
+      "file": "stage7_edge_west.png",
+      "eye_game_xyz": [
+        449.3,
+        1376.4,
+        2.89
+      ],
+      "heading": "WNW (287\u00b0)"
+    },
+    {
+      "file": "stage7_arbel_face.png",
+      "eye_game_xyz": [
+        250,
+        1290,
+        19.04
+      ],
+      "heading": "S (173\u00b0)"
+    }
+  ]
+}

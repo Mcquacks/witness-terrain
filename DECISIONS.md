@@ -205,3 +205,44 @@ The existing code still works out the origin from lat/lon and checks the lake su
 | West | `joins_later` | Sepphoris and Lower Galilee, beyond Arbel |
 
 The spec names only Samaria and Judea, which both lie south. North and west were added as joining later, and east was kept as the permanent border. For Stage 7, the steepening on the north, south and west edges is temporary and will be rebuilt away when those regions join. Real cliffs such as Arbel stay either way.
+
+## Stage 7: The map's edges
+
+**D47. West wall: Option B, the ridge above Tiberias (assumed).** Two routes for the west wall were offered at this check-in (`renders/proposals/stage7_option_A_border.png`, `stage7_option_B_ridge.png`). The question went unanswered, so B was taken: it follows real high ground almost all the way (0.9 km of 9 km with under 4 m of real rise, against 1.9 km for A, plus 0.45 km in A where the land falls away outward). Cost: the south-west hill country beyond the ridge (about 13% of the grid) is scenery, not playable. All 23 places stay inside. Easy to revisit: it is the `route` settings in `params.json`.
+
+**D48. Arbel's north face made a true sheer cliff (user request).** Asked for at the start of Stage 7: shape the upper two-thirds of the face near-vertical (80° or more), with one or two narrow ledges for caves, keeping the cliff top's line and the land below.
+- The top line is found per column (where the ground starts falling faster than 30° north of the plateau), x 175–335, lightly smoothed. Nothing behind it changes (largest change 0.001 m, from encoding).
+- Along its normals the face drops two-thirds of the real top-to-foot height in three near-vertical steps (88° as drawn), split by two ledges at about one-third and two-thirds of the way down (3.5 m wide as drawn, about 2–3 m measured; each runs along part of the face, so profiles have one or two). The steps' depths wobble a little along the face.
+- Below the face a bench falls slowly, then faster, to rejoin the real slope where it has dropped 5 m below the face's foot, matching its height and slope there; past that (at most 68 m from the top) nothing changes. The valley floor is untouched. This is the one way the "land below" had to change: a vertical face at the old top line needs the slope under it cut back (deepest cut 32.6 m).
+- The cliff's height fades to nothing over 40 m at each end, so it blends into the hillside.
+- Measured from the exported heightmap: on the Stage 6 profile the face's two steps average 85.2° (before: 43.9° over the same height), and 95% of the sheer part's drop is on ground steeper than 80°. Along the whole full-height face the median is 85% (worst profile 65%: corners where a step meets a ledge fall on part of a 1 m cell). Steepest triangle 87.8° (before 64.2°).
+- On a 1 m grid a near-vertical face shows fine vertical ribbing in close renders (`renders/stage7_arbel_face.png`). The caves and any rock meshes will hide it.
+- Render: `renders/stage7_arbel_profile.png`, before and after.
+
+**D49. Walls: where they run.** A least-cost route on a 4 m grid between the road gaps, preferring ground that rises outward, staying at least 40 m from the water, 30 m from the border (except where it meets a gap) and 40 m from every place, inside a search zone 400 m deep (1000 m on the west). Each leg is limited to the angle between its two gaps as seen from the map's centre, so it can't wrap round the wrong way. The line is smoothed (20 m) and wobbled sideways at two scales (3 m and 0.7 m), so it is never straight.
+
+**D50. Walls: how they are shaped.** Across a 50 m band (25 m each side), the band's real rise is squeezed into one face at the line: the land inside is lowered and the land outside raised by up to half the face, the band's edges don't move, and the land keeps its own detail. Face height = 80% of the band's real rise, at least 5 m and at most 30 m. Faces up to about 9 m are one hard step between neighbouring vertices (any narrower slope would leave walkable vertices partway up on a 1 m grid); taller ones are drawn at 80°.
+- Where the real rise is under 5 m, the face is built up to 5 m: 582 m of the east and north-east leg, 282 m of the south-west leg and 842 m of the north-west leg (1.7 km of 8.5 km). These are the places where the land has no real cliff to use.
+- Arbel's reshaped face is left alone by the walls (0 cells touched).
+
+**D51. Wall checks.** All read from the exported heightmap.
+- Slope: along every metre of every wall, the steepest triangle within one cell is over 70° (lowest 77.5°). `renders/stage7_slope.png`.
+- Proof no one can walk out: every triangle of the map is grouped with its walkable neighbours (slope 70° or less), for both ways Unreal can split a quad. No group reaches both inside and outside the walls. (The first full-map run found one shared group; it was the test, not a leak: the polygon used to mark "inside" was a cell off from the wall's step. The mask now uses the same rule as the step.)
+- No water cell changed, no place's height changed (largest 0.001 m), all places are inside.
+
+**D52. Road gaps.** The walls end at the border on each side of a gap, so the gap is the stretch of border between them (`output/edge_exits.json`):
+- North, Imperial road toward Damascus: x 1560–1912 (352 m), east of the Jordan inlet's hills.
+- West, road toward Sepphoris: y 1164–1308 (144 m), the Wadi Arbel pass between Mt Nitai and Arbel.
+- South, Jordan valley: x 768–1988 (1220 m), the whole valley floor.
+Each has a suggested marker point 30 m in from the border. The walkable ground runs up to the landscape's edge in each gap, so whatever goes there in Unreal (the caravan stop) has to meet the player before it.
+
+**D53. Far terrain.** `output/far_terrain.png`, 505 × 568 vertices at 16 m (8 × 9 components of 63 quads), reaching 2.9–3.0 km beyond every border. It is the same Copernicus data at the same 1:8 / 1:6 scales and the same height zero, lightly blurred before the coarse sampling.
+- It needed the next tile north: `Copernicus_DSM_COG_10_N33_00_E035_00_DEM.tif` from the same AWS bucket (approved), 29,293,414 bytes, SHA-256 `5c354a55aa89f068d837d5cdbae342702b35c2735866ff7f16873b2fe0e85b37`. Both tiles are verified on every run.
+- Under the main map it is sunk 30 m out of sight. In a 16 m strip inside the border, and the first ring of vertices outside it, it is held under the main ground: each vertex takes the lowest main height within 16 m, minus 0.5 m. Checked at every main vertex: nowhere is the far terrain above the main ground (closest 0.03 m below).
+- Own import values (`output/far_terrain_import_settings.json`): location X −289800, Y −296100, Z 9828.4375 cm; scale 1600 × 1600 × 56. Heights −37.2 to 233.7 m (Mt Meron is inside it, to the north-west).
+
+**D54. Main heightmap re-exported.** Stage 7 overwrites `output/heightmap.png` / `.r16` with the walled terrain. The height range (−7.17 to 97.52 m) still fits Stage 5's import values, so they are kept: Z scale 22, Z location 4517.734375 cm. Nothing changes for Alex's import settings; `output/README.md` now also covers the walls, the gaps and the far terrain.
+
+**D55. Views.** Edge renders from inside the map, with the far terrain beyond the border: north from Chorazin, the north gap from Bethsaida, east from the lake at the Golan wall, south from Tel Bet Yerah, west from Magdala up Wadi Arbel, and Arbel's face from the valley below.
+
+**D56. The low walls look built.** Where the real rise is small (mostly the north and north-west hills, and short stretches on the east side where the wall crosses a gully), the 5–7 m wall is a fairly even band that follows the ground, which reads more like a built wall than a cliff (`renders/stage7_edge_north.png`). It does its job, but it doesn't fully meet "no flat walls". Options are left for review: more variation in face height along the line, or rock dressing in Unreal.

@@ -10,7 +10,7 @@ result every time. See TERRAIN.md for what each stage does.
 import argparse
 import sys
 
-from terrain import stage1, stage2, stage3, stage4, stage5, stage6
+from terrain import stage1, stage2, stage3, stage4, stage5, stage6, stage7
 
 STAGES = {
     1: stage1.run,
@@ -19,6 +19,7 @@ STAGES = {
     4: stage4.run,
     5: stage5.run,
     6: stage6.run,
+    7: stage7.run,
 }
 
 

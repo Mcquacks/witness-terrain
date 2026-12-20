@@ -26,11 +26,14 @@
     "y": 100,
     "z": 22
   },
+  "lake_mask": "lake_mask.png: 8-bit, same size, 255 = water. Water surface at world Z = 0.",
+  "coordinates": "Vertex (col i, row j) is at world X = i * 100 cm, Y = j * 100 cm. +Y is south. Game (0, 0) is the region's NW corner (lat 32.925, lon 35.480).",
+  "edges": "Closed by Stage 7 cliff walls; road gaps in edge_exits.json. Far scenery: far_terrain_import_settings.json.",
   "encoding": {
     "formula": "world Z (cm) = location Z + (value - 32768) * Z scale / 128",
     "cm_per_value": 0.171875,
-    "lake_surface_value": 6483,
-    "lake_surface_world_z_cm": 0.0,
+    "height_zero_value": 6483,
+    "height_zero_world_z_cm": 0.0,
     "value_range": [
       2313,
       63222
@@ -42,8 +45,7 @@
     "covered_range_m": [
       -11.143,
       101.496
-    ]
-  },
-  "lake_mask": "lake_mask.png: 8-bit, same size, 255 = water. Water surface at world Z = 0.",
-  "coordinates": "Vertex (col i, row j) is at world X = i * 100 cm, Y = j * 100 cm. +Y is south. Game (0, 0) is the region's NW corner (lat 32.925, lon 35.480)."
+    ],
+    "lake_surface_value": 6483
+  }
 }
