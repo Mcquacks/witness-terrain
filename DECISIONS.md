@@ -184,3 +184,24 @@ The profile is in `renders/stage6_arbel_profile.png`. The real cliff has sheer f
 - **Shoreline:** one water body, and no land beside it below the water (lowest +0.021 m). In all three views the waterline is continuous.
 - **Terraces:** the land height histogram, in 0.1 m bins, has one strong spike: 2.8 times the local average, at 89.3–89.4 m. Most of it is a single 3,328 m², perfectly flat patch in the far south-west corner, at game x 65–193, y 3108–3150. That's lat 32.698–32.701, lon 35.479–35.490, mostly just south of the region's edge (the margin). The original Copernicus tile has the same exact value there, 321.5 m, so this is real data and not this build's processing. It is most likely a small reservoir that Copernicus flattened, the way it flattened the lake. It isn't filled with water here, because only the lake is. It is reported, not changed. The other histogram bins stay under 1.7 times the average, and no 30 m stepping shows in the renders.
 - **Map edge:** at the far left of the Hippos view (bearing 235°), rays leave the grid at its south edge about 2 km out, so that stretch of skyline is the map's cut edge, not a hill.
+
+## World rules (TERRAIN.md updated on 19 Dec 2026)
+
+**D44. Spec update.** The new TERRAIN.md adds "Stage 7: The map's edges" and "World rules: joining future regions". It was moved from the Drive into this repo, like the last update. The Drive copy was based on the older text, so the four re-sited Stage 4 coordinates and the note about them (D29, D31) were re-applied. All 23 table rows were checked against `params.json` and match.
+
+**D45. World origin and height zero recorded, no terrain rebuilt.** Stages 1 and 2 already computed both, so following the spec's last World rules line, they were only written into `params.json`:
+- `world_origin`: lat 32.925, lon 35.480 in EPSG:32636, which is easting **731896.9317899564 m**, northing **3645701.408985734 m**, at full precision (pyproj 3.8.0, PROJ 9.8.1). It's the same point Stage 2 uses as its origin, and `renders/stage2_report.json` shows it rounded to 731896.93, 3645701.41.
+- `world_height_zero_m`: **−214.5 m**, the lake surface Stage 1 found. That's the median of the flat lake patch in Copernicus GLO-30 (EGM2008 heights). It's the same value as `stage2.lake_surface_real_m`. From now on it's a fixed number for every region, not something each region measures.
+
+The existing code still works out the origin from lat/lon and checks the lake surface against `stage2.lake_surface_real_m`. Both give exactly these values, so nothing in `output/` changes. A future region should read `world_origin` and `world_height_zero_m` directly rather than recomputing them.
+
+**D46. Edges.** As decided at this check-in:
+
+| Edge | Mark | Toward |
+| --- | --- | --- |
+| North | `joins_later` | Upper Galilee and the imperial road to Damascus |
+| East | `permanent` | The Golan escarpment above the east shore |
+| South | `joins_later` | The Jordan valley, toward Samaria and Judea |
+| West | `joins_later` | Sepphoris and Lower Galilee, beyond Arbel |
+
+The spec names only Samaria and Judea, which both lie south. North and west were added as joining later, and east was kept as the permanent border. For Stage 7, the steepening on the north, south and west edges is temporary and will be rebuilt away when those regions join. Real cliffs such as Arbel stay either way.

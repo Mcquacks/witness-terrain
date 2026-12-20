@@ -21,6 +21,26 @@
     "unreal_xy_scale": 100
   },
 
+  "world_origin": {
+    "_comment": "World rule 2: the origin for every region of the country. This region's NW corner in UTM 36N. Same value Stage 2 computes.",
+    "crs": "EPSG:32636",
+    "lat": 32.925,
+    "lon": 35.480,
+    "easting_m": 731896.9317899564,
+    "northing_m": 3645701.408985734
+  },
+
+  "world_height_zero_m": -214.5,
+  "_world_height_zero_comment": "World rule 3: the lake surface found in Stage 1 (Copernicus GLO-30, EGM2008 heights), fixed. Game height = (real height - world_height_zero_m) / 6 in every region.",
+
+  "edges": {
+    "_comment": "World rule 4. joins_later = a future region attaches here and Stage 7's steepening is rebuilt away; permanent = outer border for good. Real cliffs (e.g. Arbel) stay either way.",
+    "north": "joins_later",
+    "east": "permanent",
+    "south": "joins_later",
+    "west": "joins_later"
+  },
+
   "random_seed": 42,
 
   "stage1": {

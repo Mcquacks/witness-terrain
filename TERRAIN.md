@@ -100,6 +100,26 @@ Four places were re-sited at the Stage 4 check-in, so their names match the terr
 - Report Arbel's cliff drop in game metres (expect roughly 60 m) and whether anything looks wrong: spikes, terraces from the 30 m data, a broken shoreline.
 - Stop there. Don't tune anything further until I've seen the renders.
 
+## Stage 7: The map's edges (only after the Stage 6 renders are approved)
+
+The game has no invisible walls and never takes control to turn the player around. The edges must stop him naturally.
+
+- **Natural walls.** Along the map's edges, follow the real high ground: the Golan escarpment above the east shore, the Arbel cliffs and the Wadi Amud gorge to the west, the hills to the north. Where the slope at 1:6 is gentle enough to walk or climb, steepen a band about 30–60 m wide into sheer cliff faces (steeper than 70°) so they can't be climbed. Keep the cliff tops and the land below them believable: no straight lines, no flat walls.
+- **Road gaps.** Leave a walkable gap only where a road leaves the map: the imperial road north toward Damascus, the road west toward Sepphoris, and the Jordan valley at the south edge. Export each gap's position in game metres and Unreal centimetres to `output/edge_exits.json`. A caravan stop or milestone will be placed there in Unreal, with a travel prompt the player can decline.
+- **Land past the edge.** Export a separate, low-detail heightmap of the land 2–3 km (game scale) beyond each edge, from the same data at the same scales, for distant scenery only (`output/far_terrain.png`, with its own import settings). It is never walkable.
+- **Checks:** a render of each edge from inside the map, `renders/stage7_edges.png` showing where the cliffs and gaps are, and a slope map proving every edge cell outside the gaps is steeper than 70°.
+
+## World rules: joining future regions
+
+Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:
+
+1. **Same scales everywhere:** 1:8 horizontal, 1:6 vertical.
+2. **One shared origin:** this region's NW corner (lat 32.925, lon 35.480) in UTM 36N is the origin for the whole country. Record its exact easting and northing in `params.json` as `world_origin`. Future regions use it too, even if their coordinates come out negative.
+3. **One fixed height zero:** record the lake surface height found in Stage 1 in `params.json` as `world_height_zero_m`, as a fixed number. Every future region uses that same number rather than measuring its own.
+4. **Temporary edges:** Stage 7's steepened cliffs are for the current outer border only. Mark each edge in `params.json` as `permanent` or `joins_later`. When a region joins on, that edge is rebuilt without the steepening; real cliffs like Arbel stay.
+
+If Stage 1 or 2 already computed the origin and height zero, don't redo any terrain: just write the two values into `params.json` and note it in `DECISIONS.md`.
+
 ## Rules for every stage
 
 - Never write into the Unreal project or any repo but this one.
