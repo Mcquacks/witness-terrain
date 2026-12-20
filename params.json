@@ -39,5 +39,19 @@
     "hillshade_azimuth_deg": 315,
     "hillshade_altitude_deg": 45,
     "hillshade_vert_exag": 2
+  },
+
+  "stage2": {
+    "lake_surface_real_m": -214.5,
+    "grid_vertices_x": 2269,
+    "grid_vertices_y": 3151,
+    "components_x": 18,
+    "components_y": 25,
+    "component_sections": 2,
+    "section_quads": 63,
+    "resample_order": 3,
+    "smooth_sigma_game_m": 1.5,
+    "game_height_file": "game_height.npy",
+    "detail_view": {"x0": 100, "y0": 1300, "size": 300, "label": "Arbel cliffs"}
   }
 }

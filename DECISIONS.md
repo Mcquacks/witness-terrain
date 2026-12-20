@@ -41,3 +41,32 @@ The surface is the median height of that patch: **−214.5 m**.
 The spec says "around −210 m". −214.5 m is close, and plausible for the lake level when the elevation data was captured (2011–2015, a run of dry years). It's the data's own value, so it is used as it is. This is the same flat patch Stage 3's lake mask will start from.
 
 **D10. Hillshade render.** Light comes from the north-west (azimuth 315°, altitude 45°), with 2× vertical exaggeration so the low hills read. The land colours run green to white, from the lake surface up to the highest point. The lake is tinted blue and outlined. The red line is the map region, and everything outside it is the margin.
+
+## Stage 2: Game scale
+
+**D11. The grid doesn't cover the whole region (accepted).** The spec's grid is 2269 × 3151 vertices, starting at the NW-corner origin with +X east and +Y south, both along UTM axes. The spec expected that to cover a little more than the region. It doesn't. In UTM 36N the lat/lon region box is tilted about 1.4° (grid convergence), so it needs about 2301 × 3174 vertices to fit. In game metres the corners are:
+
+| Corner | Game X | Game Y |
+| --- | --- | --- |
+| NW (origin) | 0 | 0 |
+| NE | 2221.4 | −54.3 |
+| SW | 73.2 | 3119.1 |
+| SE | 2300.3 | 3065.0 |
+
+So two thin wedges of the region fall off the grid:
+- along the north edge, up to 54 m deep at the NE corner;
+- along the east edge, up to 32 m wide at the SE corner.
+
+Together they're 1.13% of the region, all hillside. No place on the Stage 4 list is in them: the closest, Bethsaida and Hippos, are more than 100 m inside. **Decision at the Stage 2 check-in: keep the spec's formulas and grid size as written and accept the loss**, over two alternatives: rotating the game axes to true north, or growing the grid to 2395 × 3277 (19 × 26 components). The red outline in `renders/stage2_game.png` shows the full region box, so the wedges are visible. The opposite corners (NW, the SW wedge and the south strip) are filled from the 1 km margin, as the spec asks.
+
+**D12. Lake surface carried from Stage 1.** Stage 2 recomputes the lake surface from the Stage 1 raster, and stops if it differs from `stage2.lake_surface_real_m` (−214.5 m) in `params.json`. That way the height zero can't drift quietly if Stage 1 changes.
+
+**D13. Resampling.** "Bicubic" is done as a cubic spline (`scipy.ndimage.map_coordinates`, order 3, `resample_order`), sampled at the exact UTM position of each game vertex (one every 8 real metres). A spline passes through every original data point. It can overshoot a little at sharp breaks, by well under a metre at this data's resolution. That's an artefact of the interpolation, not invented terrain, and the smoothing that follows evens it out.
+
+**D14. Order of operations.** Resample the real heights → convert to game height ((h + 214.5) ÷ 6) → Gaussian smooth with sigma 1.5 game m (1.5 cells, `smooth_sigma_game_m`), using nearest-edge padding. Smoothing is linear, so smoothing before or after the height conversion gives the same result.
+
+**D15. Grid storage.** The game grid is saved as `data/game_height.npy` (float32, row 0 = north edge = game Y 0, column 0 = game X 0) for later stages. It's in `data/`, so not in Git. It is rebuilt from the DEM by `--stage 2`.
+
+**D16. Heights below zero.** The lowest game height in the region is −0.42 m, at game (1080, 3095): real ground about 2.5 m below the lake surface in the Jordan valley, about 100 m south of the lake's tip. The south margin goes down to −1.05 m at (1097, 3145), further down the same valley. These are real data, so they are kept. Because of the smoothing, the edge cells of Stage 1's lake area now read between −0.05 and +0.64 m. Stage 3's mask and carved bed will set the water cells properly.
+
+**D17. Stage 2 render.** The left panel is the whole grid, with the same lighting and land colours as Stage 1, Stage 1's lake area tinted blue, and the region box in red. The right panel is a 300 × 300 m detail at 1:1 around Arbel (`detail_view`), for checking that the 30 m stepping is gone. The 2× vertical exaggeration is for the render only.

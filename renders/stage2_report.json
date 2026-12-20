@@ -1,0 +1,25 @@
+{
+  "grid_vertices": [
+    2269,
+    3151
+  ],
+  "origin_utm": [
+    731896.93,
+    3645701.41
+  ],
+  "lake_surface_real_m": -214.5,
+  "game_heights_whole_grid_m": {
+    "min": -1.051601529121399,
+    "max": 97.51972198486328
+  },
+  "game_heights_region_only_m": {
+    "min": -0.42249560356140137,
+    "max": 97.51972198486328
+  },
+  "lake_cells_height_m": {
+    "min": -0.04790714383125305,
+    "max": 0.6361151337623596
+  },
+  "region_area_game_m2": 6941874,
+  "region_off_grid_percent": 1.13
+}
