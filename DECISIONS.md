@@ -283,20 +283,24 @@ Each has a suggested marker point 30 m in from the border. The walkable ground r
 
 **D64. Town size rule recorded, and Capernaum's footprint checked (read-only).** The decision is now rule 5 under World rules in TERRAIN.md. Buildings and streets are full size and only a town's footprint shrinks, most along the shore and less inland. Houses are packed wall to wall on 2–3 m lanes, with wide main streets only. Each town gets its own plan from its historical site. Capernaum is about 300 m along the shore (480 m real) by 140 m inland, about 55 house compounds, with a plan in the artifact linked in TERRAIN.md and README.md. Nothing was rebuilt and no output changed.
 
-The footprint was first checked as a 300 × 140 m east–west box, which ran 14% into the lake because the shore here rises about 29° north of east. The plan was then redrawn to follow the real shoreline, and this result replaces the box one. Outline, game metres (x east, y south), south side = the shore:
-`[[1004,653],[983,626],[974,587],[980,546],[1000,506],[1032,472],[1070,451],[1108,423],[1152,412],[1194,423],[1228,453],[1254,499],[1259,506],[1004,655]]`
+Earlier versions of the footprint were checked first:
+- a 300 × 140 m east–west box, which ran 14% into the lake because the shore here rises about 29° north of east;
+- a first shoreline outline, whose straight shore edge took in 916 m² of lake and left Capernaum's point 4.3 m outside.
+The plan was then revised:
+- its shore side now traces the real shoreline;
+- its north edge moved back so the tombs are at least 50 cubits (about 25 m) from the town (Mishnah Bava Batra 2:9; now in the Towns rule).
+This result replaces the earlier ones. Outline, game metres (x east, y south), 93 points, south side = the shore:
+`[[1004,653],[983,626],[974,587],[980,546],[1004,512],[1037,483],[1076,463],[1114,433],[1152,412],[1194,423],[1228,453],[1254,498],[1254,506],[1252,508],[1249,511],[1245,512],[1244,512],[1242,514],[1241,515],[1237,516],[1230,522],[1226,523],[1222,526],[1221,528],[1220,532],[1217,536],[1216,540],[1214,542],[1213,544],[1212,547],[1212,548],[1208,549],[1206,550],[1204,552],[1200,553],[1196,556],[1189,557],[1188,557],[1186,559],[1184,561],[1182,563],[1180,565],[1179,566],[1176,569],[1175,573],[1167,582],[1166,582],[1162,583],[1160,585],[1158,587],[1155,590],[1151,591],[1150,591],[1148,593],[1144,594],[1136,601],[1134,602],[1103,602],[1102,602],[1098,605],[1091,606],[1090,606],[1088,608],[1087,608],[1076,608],[1075,608],[1073,606],[1072,606],[1062,606],[1060,604],[1058,602],[1057,602],[1053,605],[1046,606],[1045,606],[1043,608],[1037,614],[1036,622],[1033,626],[1032,630],[1030,633],[1030,634],[1029,644],[1026,648],[1025,652],[1018,660],[1017,667],[1017,668],[1015,670],[1013,672],[1011,674],[1009,676],[1007,676]]`
 Checked read-only against `output/heightmap.png` and `output/lake_mask.png`:
-- **Shape:** 37,500 m², no self-crossings. 299 m along the shore and up to 148 m inland, measured from its shore side. That side is one straight 295 m edge from (1259, 506) to (1004, 655), rising 30° north of east.
-- **Water:** 916 m² (2.4%), all along the shore side, as expected. It is in two stretches:
-  - near the west end, 830 m² where a small bay (around x 1030–1060, y 600–640) curves inside the straight shore edge;
-  - at the east tip, 87 m², under 3.2 m deep into the outline.
-  No water lies more than 19.4 m from land, so nothing reaches 20 m from the real shoreline. Measured from the outline's straight shore side instead, 9 m² of that bay is 20–21.6 m in (game x 1041–1048, y 606–610).
-- **Slope (land):** mean 8.3°, steepest 32.4°. Ground 0.1–20.3 m. 928 m² (2.5%) is steeper than 15°, in five small patches:
-  - 96 m² at the east tip, by the shore (x 1237–1256, y 498–508), which is where the 32.4° is;
-  - 223 m² up to 19.9° on the slope at x 1104–1113, y 437–470;
-  - 207 m² up to 17.8° at the west end (x 989–1018, y 611–635);
+- **Shape:** 36,950 m², no self-crossings; game x 974–1254, y 412–676.
+- **Water:** 129 m² (0.35%), in thin slivers along the traced shore, none more than 1 m from land: the 1 m lake mask's cells along the line. The largest is 34 m² at x 1101–1134, y 602–603.
+- **Slope (land):** mean 8.1°, steepest 19.9°. Ground 0.1–18.8 m. 805 m² (2.2%) is steeper than 15°, in six small patches:
+  - 220 m² up to 19.9° at x 1104–1113, y 438–470;
+  - 207 m² up to 17.8° at x 989–1018, y 611–635;
   - 113 m² up to 18.3° at x 1023–1035, y 597–617;
-  - 61 m² up to 16.1° at x 1090–1108, y 543–554.
-- **Edge distances:** Tombs and olive groves 16.9 m, Warm springs (Tabgha) 172 m, Lepers' camp 204 m, Chorazin 287 m, all outside.
-- **Capernaum's own point** in `locations.json` (1125.7, 588.9) is 4.3 m outside the outline, on the lake side of the straight shore edge, at the water's edge. Nothing was moved.
+  - 85 m² up to 19.0° at the east tip, x 1237–1253, y 498–508;
+  - 61 m² up to 16.1° at x 1090–1108, y 543–554;
+  - 40 m² up to 17.2° at x 979–984, y 545–555.
+- **Capernaum's point** in `locations.json` (1125.7, 588.9) is inside the outline, 13.1 m from its edge, on land.
+- **Edge distances:** Tombs and olive groves 29.0 m (meets the 25 m minimum), Warm springs (Tabgha) 172 m, Lepers' camp 207 m, Chorazin 298 m, all outside.
 
