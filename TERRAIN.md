@@ -102,12 +102,17 @@ Four places were re-sited at the Stage 4 check-in, so their names match the terr
 
 ## Stage 7: The map's edges (only after the Stage 6 renders are approved)
 
-The game has no invisible walls and never takes control to turn the player around. The edges must stop him naturally.
+The edges keep the land's real shape: **no artificial cliffs or steepening anywhere.** In the game, the player walks up to the boundary, can't go further, and a short message says why. That's built in Unreal; this stage only supplies the data for it.
 
-- **Natural walls.** Along the map's edges, follow the real high ground: the Golan escarpment above the east shore, the Arbel cliffs and the Wadi Amud gorge to the west, the hills to the north. Where the slope at 1:6 is gentle enough to walk or climb, steepen a band about 30–60 m wide into sheer cliff faces (steeper than 70°) so they can't be climbed. Keep the cliff tops and the land below them believable: no straight lines, no flat walls.
-- **Road gaps.** Leave a walkable gap only where a road leaves the map: the imperial road north toward Damascus, the road west toward Sepphoris, and the Jordan valley at the south edge. Export each gap's position in game metres and Unreal centimetres to `output/edge_exits.json`. A caravan stop or milestone will be placed there in Unreal, with a travel prompt the player can decline.
+- **The boundary.** Export the playable boundary as a polygon in game metres and Unreal centimetres (`output/boundary.json`), set about 20 m inside the heightmap's edge. Split it into four edges, each with its message key and whether it joins later:
+  - north: `edge_north`, "Upper Galilee opens in Act 3", joins later
+  - west: `edge_west`, "Sepphoris and western Galilee open in Act 3", joins later
+  - south: `edge_south`, "The Jordan valley and Samaria open in Act 4", joins later
+  - east: `edge_east`, "The Golan plateau lies beyond this story", permanent
+  In the first release the joins-later messages read "in a future update" instead of the act; put both versions in the file.
 - **Land past the edge.** Export a separate, low-detail heightmap of the land 2–3 km (game scale) beyond each edge, from the same data at the same scales, for distant scenery only (`output/far_terrain.png`, with its own import settings). It is never walkable.
-- **Checks:** a render of each edge from inside the map, `renders/stage7_edges.png` showing where the cliffs and gaps are, and a slope map proving every edge cell outside the gaps is steeper than 70°.
+- **Arbel's face.** A heightmap can't hold a sheer cliff: steepening it to near-vertical only stretches the grid into vertical stripes. So keep Arbel's face in the heightmap as a smooth, steep slope (no steeper than about 65°, no stripes, no terraces), and export a mask of the face (`output/cliff_mask_arbel.png`) marking where rock cliff meshes go in Unreal. The sheer rock, the ledges and the caves are built from those meshes, not from the heightmap.
+- **Checks:** a render of each edge from inside the map (`renders/stage7_edges.png`), a render of Arbel's face from the valley below it (`renders/stage7_arbel.png`), and a slope map showing that no cell anywhere outside real terrain is steeper than it was in Stage 6.
 
 ## World rules: joining future regions
 
@@ -116,7 +121,7 @@ Later regions (Samaria, Judea) will be built with copies of this spec and joined
 1. **Same scales everywhere:** 1:8 horizontal, 1:6 vertical.
 2. **One shared origin:** this region's NW corner (lat 32.925, lon 35.480) in UTM 36N is the origin for the whole country. Record its exact easting and northing in `params.json` as `world_origin`. Future regions use it too, even if their coordinates come out negative.
 3. **One fixed height zero:** record the lake surface height found in Stage 1 in `params.json` as `world_height_zero_m`, as a fixed number. Every future region uses that same number rather than measuring its own.
-4. **Temporary edges:** Stage 7's steepened cliffs are for the current outer border only. Mark each edge in `params.json` as `permanent` or `joins_later`. When a region joins on, that edge is rebuilt without the steepening; real cliffs like Arbel stay.
+4. **Temporary edges:** mark each edge in `params.json` as `permanent` (east) or `joins_later` (north, west, south). When a region joins on, that edge's boundary and message are removed and the land simply continues.
 
 If Stage 1 or 2 already computed the origin and height zero, don't redo any terrain: just write the two values into `params.json` and note it in `DECISIONS.md`.
 

@@ -1,0 +1,121 @@
+{
+  "units": "game metres (1 game m = 100 Unreal cm); Unreal X/Y in cm with the main landscape at location X 0, Y 0. +X = east, +Y = south.",
+  "inset_from_heightmap_edge_m": 20.0,
+  "polygon_clockwise": [
+    {
+      "game_x_m": 20.0,
+      "game_y_m": 20.0,
+      "unreal_x_cm": 2000.0,
+      "unreal_y_cm": 2000.0
+    },
+    {
+      "game_x_m": 2248.0,
+      "game_y_m": 20.0,
+      "unreal_x_cm": 224800.0,
+      "unreal_y_cm": 2000.0
+    },
+    {
+      "game_x_m": 2248.0,
+      "game_y_m": 3130.0,
+      "unreal_x_cm": 224800.0,
+      "unreal_y_cm": 313000.0
+    },
+    {
+      "game_x_m": 20.0,
+      "game_y_m": 3130.0,
+      "unreal_x_cm": 2000.0,
+      "unreal_y_cm": 313000.0
+    }
+  ],
+  "edges": [
+    {
+      "edge": "north",
+      "message_key": "edge_north",
+      "status": "joins_later",
+      "from": {
+        "game_x_m": 20.0,
+        "game_y_m": 20.0,
+        "unreal_x_cm": 2000.0,
+        "unreal_y_cm": 2000.0
+      },
+      "to": {
+        "game_x_m": 2248.0,
+        "game_y_m": 20.0,
+        "unreal_x_cm": 224800.0,
+        "unreal_y_cm": 2000.0
+      },
+      "length_m": 2228.0,
+      "messages": {
+        "story": "Upper Galilee opens in Act 3",
+        "first_release": "Upper Galilee opens in a future update"
+      }
+    },
+    {
+      "edge": "east",
+      "message_key": "edge_east",
+      "status": "permanent",
+      "from": {
+        "game_x_m": 2248.0,
+        "game_y_m": 20.0,
+        "unreal_x_cm": 224800.0,
+        "unreal_y_cm": 2000.0
+      },
+      "to": {
+        "game_x_m": 2248.0,
+        "game_y_m": 3130.0,
+        "unreal_x_cm": 224800.0,
+        "unreal_y_cm": 313000.0
+      },
+      "length_m": 3110.0,
+      "messages": {
+        "story": "The Golan plateau lies beyond this story",
+        "first_release": "The Golan plateau lies beyond this story"
+      }
+    },
+    {
+      "edge": "south",
+      "message_key": "edge_south",
+      "status": "joins_later",
+      "from": {
+        "game_x_m": 2248.0,
+        "game_y_m": 3130.0,
+        "unreal_x_cm": 224800.0,
+        "unreal_y_cm": 313000.0
+      },
+      "to": {
+        "game_x_m": 20.0,
+        "game_y_m": 3130.0,
+        "unreal_x_cm": 2000.0,
+        "unreal_y_cm": 313000.0
+      },
+      "length_m": 2228.0,
+      "messages": {
+        "story": "The Jordan valley and Samaria open in Act 4",
+        "first_release": "The Jordan valley and Samaria open in a future update"
+      }
+    },
+    {
+      "edge": "west",
+      "message_key": "edge_west",
+      "status": "joins_later",
+      "from": {
+        "game_x_m": 20.0,
+        "game_y_m": 3130.0,
+        "unreal_x_cm": 2000.0,
+        "unreal_y_cm": 313000.0
+      },
+      "to": {
+        "game_x_m": 20.0,
+        "game_y_m": 20.0,
+        "unreal_x_cm": 2000.0,
+        "unreal_y_cm": 2000.0
+      },
+      "length_m": 3110.0,
+      "messages": {
+        "story": "Sepphoris and western Galilee open in Act 3",
+        "first_release": "Sepphoris and western Galilee open in a future update"
+      }
+    }
+  ],
+  "messages_note": "'story' names the act in which the land beyond opens; 'first_release' is the text to use until then. A 'joins_later' edge and its message are removed when the next region joins; the land simply continues."
+}

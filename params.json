@@ -328,154 +328,52 @@
     "spike_threshold_m": 0.5
   },
   "stage7": {
-    "_comment": "Stage 7: edge walls, road gaps, far terrain, and Arbel's sheer north face. See DECISIONS.md D47 onward.",
-    "arbel": {
-      "_comment": "Arbel's north face made a true sheer cliff (user request, Stage 7). See DECISIONS.md.",
-      "x_range_m": [
-        175,
-        335
-      ],
-      "search_y_m": [
-        1280,
-        1445
-      ],
-      "edge_slope_deg": 30,
-      "line_smooth_sigma_m": 4,
-      "foot_search_m": 110,
-      "foot_min_m": 15,
-      "sheer_fraction": 0.6667,
-      "bench_fall_m": 5.0,
-      "param_smooth_sigma_m": 3,
-      "face_angle_deg": 88,
-      "taper_m": 40,
-      "bench_smooth_from_face_m": 3,
-      "bench_smooth_sigma_m": 2.0,
-      "ledges": [
-        {
-          "depth_fraction": 0.33,
-          "width_m": 3.5,
-          "span_fraction": [
-            0.2,
-            0.7
-          ],
-          "depth_wobble": 0.03
+    "_comment": "Stage 7 (rewritten): real land at the edges, a boundary with messages, Arbel's cliff mask, far terrain. See DECISIONS.md D57 onward.",
+    "boundary": {
+      "inset_m": 20,
+      "edges": {
+        "north": {
+          "message_key": "edge_north",
+          "story": "Upper Galilee opens in Act 3",
+          "first_release": "Upper Galilee opens in a future update"
         },
-        {
-          "depth_fraction": 0.66,
-          "width_m": 3.5,
-          "span_fraction": [
-            0.35,
-            0.85
-          ],
-          "depth_wobble": 0.03
+        "west": {
+          "message_key": "edge_west",
+          "story": "Sepphoris and western Galilee open in Act 3",
+          "first_release": "Sepphoris and western Galilee open in a future update"
+        },
+        "south": {
+          "message_key": "edge_south",
+          "story": "The Jordan valley and Samaria open in Act 4",
+          "first_release": "The Jordan valley and Samaria open in a future update"
+        },
+        "east": {
+          "message_key": "edge_east",
+          "story": "The Golan plateau lies beyond this story",
+          "first_release": "The Golan plateau lies beyond this story"
         }
+      }
+    },
+    "cliff_mask_arbel": {
+      "_comment": "The face = vertices steeper than min_slope_deg in the box, in groups touching the Stage 6 steepest cell.",
+      "box_x_m": [
+        0,
+        420
       ],
-      "stage6_steepest_cell": [
+      "box_y_m": [
+        1250,
+        1560
+      ],
+      "seed_xy": [
         261,
         1378
       ],
-      "supersample": 4,
-      "supersample_footprint_m": 0.5,
-      "required_slope_deg": 80,
-      "min_steep_fraction_median": 0.8
+      "seed_radius_m": 3,
+      "min_slope_deg": 45,
+      "closing_m": 3,
+      "edge_m": 2,
+      "max_slope_deg": 65
     },
-    "route": {
-      "_comment": "Option B: the west wall follows the Arbel cliffs and the ridge above Tiberias.",
-      "route_grid_m": 4,
-      "route_slope_sigma_m": 8,
-      "min_from_water_m": 40,
-      "min_from_border_m": 30,
-      "place_buffer_m": 40,
-      "cost_flat": 0.03,
-      "cost_inward_penalty": 0.5,
-      "inward_penalty_scale_m": 400,
-      "zone_depth_m": {
-        "north": 400,
-        "east": 400,
-        "south": 400,
-        "west": 1000
-      },
-      "line_smooth_sigma_m": 20,
-      "gaps": [
-        {
-          "name": "north",
-          "edge": "north",
-          "ccw_end_range_m": [
-            1540,
-            1650
-          ],
-          "cw_end_range_m": [
-            1810,
-            1990
-          ],
-          "road": "Imperial road north toward Damascus"
-        },
-        {
-          "name": "south",
-          "edge": "south",
-          "ccw_end_range_m": [
-            1550,
-            1990
-          ],
-          "cw_end_range_m": [
-            650,
-            1000
-          ],
-          "road": "Jordan valley road south"
-        },
-        {
-          "name": "west",
-          "edge": "west",
-          "ccw_end_range_m": [
-            1285,
-            1420
-          ],
-          "cw_end_range_m": [
-            1150,
-            1265
-          ],
-          "road": "Road west toward Sepphoris"
-        }
-      ],
-      "segments": [
-        {
-          "from": "north",
-          "to": "south"
-        },
-        {
-          "from": "south",
-          "to": "west"
-        },
-        {
-          "from": "west",
-          "to": "north"
-        }
-      ]
-    },
-    "wall": {
-      "band_half_m": 25,
-      "face_fraction_of_rise": 0.8,
-      "min_face_m": 5.0,
-      "max_face_m": 30.0,
-      "face_angle_deg": 80,
-      "ramp_min_width_m": 1.5,
-      "rise_sample_sigma_m": 3,
-      "rise_smooth_sigma_m": 8,
-      "wiggle": [
-        {
-          "amplitude_m": 3.0,
-          "sigma_m": 15
-        },
-        {
-          "amplitude_m": 0.7,
-          "sigma_m": 3
-        }
-      ],
-      "end_taper_m": 30,
-      "skip_edges": [],
-      "walkable_limit_deg": 70
-    },
-    "exit_marker_inset_m": 30,
     "far_terrain": {
       "spacing_game_m": 16,
       "section_quads": 63,
@@ -499,66 +397,75 @@
     },
     "view_settings": {
       "far_m": 6000,
-      "haze_m": 6000
+      "haze_m": 6000,
+      "image_size": [
+        1200,
+        600
+      ]
     },
-    "views": [
+    "boundary_line_width_m": 2.0,
+    "boundary_colour": [
+      0.85,
+      0.12,
+      0.1
+    ],
+    "cliff_mask_colour": [
+      0.95,
+      0.45,
+      0.05
+    ],
+    "edge_views": [
       {
-        "file": "stage7_edge_north.png",
-        "title": "North edge: from Chorazin looking north",
-        "place": "Chorazin",
+        "edge": "north",
+        "title": "70 m south of the boundary above Chorazin, looking north",
+        "x": 982,
+        "y": 90,
         "yaw_deg": -90,
         "eye_height_m": 1.7,
-        "pitch_deg": 2
+        "pitch_deg": -3
       },
       {
-        "file": "stage7_gap_north.png",
-        "title": "North road gap: from Bethsaida looking north toward Damascus",
-        "place": "Bethsaida",
-        "yaw_deg": -95,
-        "eye_height_m": 1.7,
-        "pitch_deg": 0
-      },
-      {
-        "file": "stage7_edge_east.png",
-        "title": "East edge: from the lake looking east at the Golan wall",
-        "x": 1900,
-        "y": 1300,
+        "edge": "east",
+        "title": "70 m west of the boundary, east of Hippos, looking east",
+        "x": 2178,
+        "y": 1977,
         "yaw_deg": 0,
-        "eye_height_m": 1.5,
-        "pitch_deg": 4
+        "eye_height_m": 1.7,
+        "pitch_deg": -3
       },
       {
-        "file": "stage7_edge_south.png",
-        "title": "South edge: from Tel Bet Yerah looking south down the Jordan valley",
-        "place": "Tel Bet Yerah (ruin mound)",
+        "edge": "south",
+        "title": "70 m north of the boundary in the Jordan valley, looking south",
+        "x": 1378,
+        "y": 3060,
         "yaw_deg": 90,
         "eye_height_m": 1.7,
-        "pitch_deg": 0
+        "pitch_deg": -3
       },
       {
-        "file": "stage7_edge_west.png",
-        "title": "West edge: from Magdala looking west up Wadi Arbel",
-        "place": "Magdala",
-        "look_at": [
-          0,
-          1236
-        ],
+        "edge": "west",
+        "title": "70 m east of the boundary, west of the Farmsteads, looking west",
+        "x": 90,
+        "y": 618,
+        "yaw_deg": 180,
         "eye_height_m": 1.7,
-        "pitch_deg": 2
-      },
-      {
-        "file": "stage7_arbel_face.png",
-        "title": "Arbel's north face from the valley floor below it",
-        "x": 250,
-        "y": 1290,
-        "look_at": [
-          262,
-          1390
-        ],
-        "eye_height_m": 1.7,
-        "pitch_deg": 14,
-        "fov_deg": 75
+        "pitch_deg": -3
       }
-    ]
+    ],
+    "arbel_view": {
+      "x": 250,
+      "y": 1290,
+      "look_at": [
+        262,
+        1390
+      ],
+      "eye_height_m": 1.7,
+      "pitch_deg": 14,
+      "fov_deg": 75,
+      "image_size": [
+        1600,
+        800
+      ]
+    }
   }
 }

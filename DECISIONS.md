@@ -206,7 +206,9 @@ The existing code still works out the origin from lat/lon and checks the lake su
 
 The spec names only Samaria and Judea, which both lie south. North and west were added as joining later, and east was kept as the permanent border. For Stage 7, the steepening on the north, south and west edges is temporary and will be rebuilt away when those regions join. Real cliffs such as Arbel stay either way.
 
-## Stage 7: The map's edges
+## Stage 7: The map's edges (first version, superseded)
+
+> D47–D56 describe the first Stage 7, which steepened the edges into cliff walls and shaped Arbel into a sheer face. TERRAIN.md's Stage 7 was then rewritten, and that work was undone (D57). They are kept as a record only.
 
 **D47. West wall: Option B, the ridge above Tiberias (assumed).** Two routes for the west wall were offered at this check-in (`renders/proposals/stage7_option_A_border.png`, `stage7_option_B_ridge.png`). The question went unanswered, so B was taken: it follows real high ground almost all the way (0.9 km of 9 km with under 4 m of real rise, against 1.9 km for A, plus 0.45 km in A where the land falls away outward). Cost: the south-west hill country beyond the ridge (about 13% of the grid) is scenery, not playable. All 23 places stay inside. Easy to revisit: it is the `route` settings in `params.json`.
 
@@ -246,3 +248,27 @@ Each has a suggested marker point 30 m in from the border. The walkable ground r
 **D55. Views.** Edge renders from inside the map, with the far terrain beyond the border: north from Chorazin, the north gap from Bethsaida, east from the lake at the Golan wall, south from Tel Bet Yerah, west from Magdala up Wadi Arbel, and Arbel's face from the valley below.
 
 **D56. The low walls look built.** Where the real rise is small (mostly the north and north-west hills, and short stretches on the east side where the wall crosses a gully), the 5–7 m wall is a fairly even band that follows the ground, which reads more like a built wall than a cliff (`renders/stage7_edge_north.png`). It does its job, but it doesn't fully meet "no flat walls". Options are left for review: more variation in face height along the line, or rock dressing in Unreal.
+
+## Stage 7: The map's edges (as rewritten)
+
+**D57. Spec update, and the first Stage 7 undone.** TERRAIN.md's Stage 7 was rewritten: no artificial cliffs or steepening anywhere. The player is stopped at a boundary with a message, built in Unreal. Arbel's face stays a smooth slope, with a mask for rock meshes. The new file was moved in from the Drive. As before, the Drive copy had the older Stage 4 table, so the four re-sited coordinates and their note (D29, D31) were re-applied; nothing else was changed. All the first version's terrain work is undone:
+- Stage 5 was re-run, and `output/heightmap.png`, `.r16`, `import_settings.json`, `README.md` and `lake_mask.png` are byte-identical to the Stage 5/6 commit again.
+- Stage 7 no longer writes the main heightmap at all; it reads it back and checks it.
+- The first version's outputs that the new spec doesn't ask for are removed: `output/edge_exits.json`, the edge, gap and Arbel-profile renders, and `renders/proposals/`. They remain in Git history (commit c1fdc6a).
+- The wall and Arbel-shaping settings are gone from `params.json`; the far-terrain settings and the N33 tile record are kept.
+
+**D58. Boundary.** `output/boundary.json`: a rectangle 20 m inside the heightmap's edge (game x 20–2248, y 20–3130; Unreal cm ×100), clockwise from the north-west corner, split into four edges. Each edge has its message key, its status from `params.json` (`edges`), and two texts: the story version (naming the act) and the first-release version ("in a future update"). East is permanent and its text is the same in both. A plain rectangle was used because the spec asks for "about 20 m inside the heightmap's edge" and the land itself is left alone. Every place is inside (closest: Hippos, 108 m), and so is the whole lake (133 m clear).
+
+**D59. Arbel's face: real shape kept.** The real face is already a smooth slope under the spec's "about 65°": steepest triangle 64.2°. The heightmap is left exactly as Stage 5 exported it. Stage 6's checks still hold on it (no spikes, no terracing beyond what Stage 6 approved, one water body).
+
+**D60. Arbel cliff mask.** `output/cliff_mask_arbel.png`: 8-bit, same size and orientation as the heightmap, 255 = where rock cliff meshes go. It is the ground steeper than 45° in a search box round Arbel (game x 0–420, y 1250–1560), kept only where it joins the Stage 6 steepest cell (261, 1378). Small gaps are closed, holes filled, and it is widened 2 m so meshes can cover the face's top edge and foot. Result: 4,356 m², a band along the plateau's steep north edge, game x 87–306, y 1363–1470, mean slope 51°.
+- 35° was tried first; it took in the whole hillside down into the valley, more than "the face".
+- 54° kept only the steepest core and dropped the face's western half.
+
+**D61. Far terrain.** Unchanged in method from D53, now built against the unmodified heightmap: 505 × 568 vertices at 16 m, about 2.9–3.0 km beyond each edge of the heightmap, heights −37.2 to 233.7 m. It stays under the main ground at every main vertex (closest 0.03 m below).
+
+**D62. Checks.**
+- Slope map (`renders/stage7_slope.png`): compared with Stage 6's terrain (Stage 5's 16-bit export of the Stage 3 grid), no quad anywhere is steeper. The comparison has to use the 16-bit version: against the unrounded grid, rounding alone shows up as increases of up to 0.14°.
+- Edge views (`renders/stage7_edges.png`): one from 70 m inside each edge, boundary painted red, far terrain beyond.
+- Arbel (`renders/stage7_arbel.png`): from the valley floor below the face, plain and with the mask tinted.
+- The stage gives byte-identical files when run twice.

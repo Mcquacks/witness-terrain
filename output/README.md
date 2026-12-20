@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 7`. Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake) and `--stage 7` (boundary, cliff mask, far terrain). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -12,7 +12,8 @@ Built by `python build_terrain.py --stage 7`. Don't edit these files by hand: re
 | `shoreline.geojson` | The lake's shoreline as one closed line, in game metres (×100 for Unreal cm). Use it for the Water Body Lake spline. Water surface at Z = 0 |
 | `locations.json` | Every named place in game metres and Unreal cm (X, Y and ground Z) |
 | `import_settings.json` | The values below, in machine-readable form |
-| `edge_exits.json` | The three road gaps through the edge walls, with a suggested marker point for each |
+| `boundary.json` | The playable boundary (four edges) and each edge's message |
+| `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |
 | `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
 | `far_terrain_import_settings.json` | Import values for the far terrain |
 
@@ -38,17 +39,22 @@ Use these exact values. The Z location is the only one that isn't round: it puts
 - The file's heights run from -7.1667 m (deepest lake bed) to 97.5197 m, as values 2313–63222.
 - These settings could hold anything from -11.143 m to 101.496 m, which leaves room to sculpt.
 
-## The map's edges
+## The boundary
 
-The playable area is closed by natural cliff walls a little inside the map's border, built in Stage 7. Everything beyond a wall is scenery: there is no walkable way to it. The only ways out are three road gaps, where the walkable land reaches the border:
+The land at the edges keeps its real shape. The player can walk to the boundary but no further, and a short message says why (built in Unreal). The boundary is a rectangle 20 m inside the heightmap's edge: Unreal X 2000 to 224800 cm, Y 2000 to 313000 cm. `boundary.json` gives its corners and the four edges:
 
-| Road | Edge | Gap width | Suggested marker (Unreal cm) |
-| --- | --- | --- | --- |
-| Imperial road north toward Damascus | north (joins_later) | 352 m | X 173600, Y 3000, Z 1308 |
-| Jordan valley road south | south (joins_later) | 1220 m | X 137800, Y 312000, Z 325 |
-| Road west toward Sepphoris | west (joins_later) | 144 m | X 3000, Y 123600, Z 3849 |
+| Edge | Message key | Status | Story text | First-release text |
+| --- | --- | --- | --- | --- |
+| north | `edge_north` | joins_later | Upper Galilee opens in Act 3 | Upper Galilee opens in a future update |
+| east | `edge_east` | permanent | The Golan plateau lies beyond this story | The Golan plateau lies beyond this story |
+| south | `edge_south` | joins_later | The Jordan valley and Samaria open in Act 4 | The Jordan valley and Samaria open in a future update |
+| west | `edge_west` | joins_later | Sepphoris and western Galilee open in Act 3 | Sepphoris and western Galilee open in a future update |
 
-The walkable ground in each gap runs right up to the landscape's edge, so something in Unreal has to meet the player there (the caravan stop and its travel prompt).
+When a later region joins an edge marked `joins_later`, that edge and its message are removed and the land simply continues.
+
+## Arbel's cliff
+
+The heightmap keeps Arbel's face as the real, smooth slope (steepest 64.2°). `cliff_mask_arbel.png` marks the face (4,356 m², game x 87–306, y 1363–1470): place rock cliff meshes there for the sheer rock, the ledges and the caves. It is the same size and orientation as the heightmap, so it can be imported as a landscape layer or read as a placement mask.
 
 ## Far terrain (distant scenery)
 
@@ -65,7 +71,7 @@ A second, separate Landscape (or a static mesh made from it), imported with thes
 | Rotation | 0, 0, 0 |
 | Scale | X 1600, Y 1600, Z 56 |
 
-It is 16 m between vertices and reaches about 2898–2961 m beyond each border. Under the main map it is sunk 30 m out of sight, except a 16 m strip just inside the border, where it sits 0.5 m below the real height so the seam doesn't show a gap. Give it no collision.
+It is 16 m between vertices and reaches about 2898–2961 m beyond each edge of the heightmap. Under the main map it sits below the main ground everywhere (sunk 30 m out of sight away from the edges), so it never shows through. Give it no collision.
 
 ## Coordinates
 
