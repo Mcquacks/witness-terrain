@@ -2,7 +2,17 @@
 
 Terrain for The Witness's lake region (the Sea of Galilee and its shores), built from real elevation data at the game's scale and exported for Unreal Engine 5.9's Landscape tool. The full spec is in [TERRAIN.md](TERRAIN.md). Assumptions are in [DECISIONS.md](DECISIONS.md), and every value used is in [params.json](params.json).
 
-This project only makes files. It never touches the Unreal project.
+This project only makes files. It never touches the Unreal project. The files to import, and how to import them, are in [output/](output/) and [output/README.md](output/README.md).
+
+## Scale
+
+| Setting | Value |
+| --- | --- |
+| Region | lat 32.700–32.925 N, lon 35.480–35.670 E. The NW corner is the origin, in UTM zone 36N |
+| Horizontal scale | 1:8 (8 m of real land = 1 game m) |
+| Vertical scale | 1:6 (6 m of real height = 1 game m) |
+| Height zero | the lake surface, −214.5 m real |
+| Landscape | 2269 × 3151 vertices, 1 m apart (Unreal X/Y scale 100) |
 
 ## Setup
 
@@ -11,20 +21,38 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-## Run
+## Build
+
+Run the stages in order. Each one reads `params.json`, can be re-run on its own, and gives the same result every time.
 
 ```powershell
 .\.venv\Scripts\python build_terrain.py --stage 1
 ```
 
-Each stage can be re-run on its own and gives the same result every time.
+| Stage | What it does | Main results |
+| --- | --- | --- |
+| 1 | Downloads the Copernicus GLO-30 elevation tile, then crops and reprojects it to UTM 36N at 30 m | `data/dem_utm36n_crop.tif`, `renders/stage1_real.png` |
+| 2 | Shrinks it to game scale on the 1 m Landscape grid | `data/game_height.npy`, `renders/stage2_game.png` |
+| 3 | Finds the lake, cleans its outline and carves a lake bed | `data/game_height_lake.npy`, `output/shoreline.geojson` |
+| 4 | Converts the map's 23 places to game metres and Unreal centimetres | `output/locations.json`, `renders/stage4_locations.png` |
+| 5 | Exports the 16-bit heightmap, the lake mask and the Unreal import settings | `output/heightmap.png` / `.r16`, `output/lake_mask.png`, `output/import_settings.json` |
+| 6 | Renders views from the exported heightmap and checks for artefacts | `renders/stage6_*.png` |
+| 7 | Exports the playable boundary and its edge messages, Arbel's cliff mask and the far terrain. The land itself is left as it is | `output/boundary.json`, `output/cliff_mask_arbel.png`, `output/far_terrain.png` |
+
+The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/`, and Stage 7 downloads the tile north of it (29 MB) for the far terrain. Both are checked against the size and checksum in `params.json` on every run.
+
+## Folders
 
 | Folder | What it holds | In Git |
 | --- | --- | --- |
-| `data/` | Downloaded DEM and intermediate rasters | No |
-| `output/` | Files Unreal imports | Yes, unless over 20 MB |
-| `renders/` | Check images and per-stage reports | Yes |
-| `terrain/` | Build code | Yes |
+| `data/` | Downloaded elevation tiles and in-between rasters | No: the build recreates them |
+| `output/` | The files Unreal imports, and their instructions | Yes |
+| `renders/` | Check images and a JSON report for each stage | Yes |
+| `terrain/` | Build code, one module per stage | Yes |
+
+## Status
+
+Stages 1–7 are done and approved. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
 
 ## Credit
 
