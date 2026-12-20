@@ -1,0 +1,29 @@
+{
+  "dem_file": "Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+  "dem_size_bytes": 44324196,
+  "dem_sha256": "5b088dc8b6d9fab50873ea6daf7459141b4ee2e52cdd23b73297adf6bf602d22",
+  "cropped_grid": {
+    "width": 681,
+    "height": 914,
+    "resolution_m": 30,
+    "west": 730890.0,
+    "east": 751320.0,
+    "south": 3619740.0,
+    "north": 3647160.0
+  },
+  "heights_whole_crop_m": {
+    "min": -229.8944549560547,
+    "max": 503.13043212890625
+  },
+  "heights_region_only_m": {
+    "min": -216.90887451171875,
+    "max": 382.2146911621094
+  },
+  "lake_surface_m": -214.5,
+  "lake_height_mode_m": -214.45,
+  "lake_area_km2": 160.92,
+  "lake_surface_spread_m": {
+    "min": -214.5,
+    "max": -213.95091247558594
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "_comment": "Every fixed value from TERRAIN.md and every value chosen while building. See DECISIONS.md for the reasons behind the chosen ones.",
+
+  "scale": {
+    "horizontal_real_m_per_game_m": 8,
+    "vertical_real_m_per_game_m": 6
+  },
+
+  "region": {
+    "lat_min": 32.700,
+    "lat_max": 32.925,
+    "lon_min": 35.480,
+    "lon_max": 35.670,
+    "origin": "NW corner (lat_max, lon_min)"
+  },
+
+  "height_zero": "lake surface",
+
+  "landscape": {
+    "vertex_spacing_game_m": 1,
+    "unreal_xy_scale": 100
+  },
+
+  "random_seed": 42,
+
+  "stage1": {
+    "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E035_00_DEM/Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+    "dem_file": "Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+    "dem_size_bytes": 44324196,
+    "dem_sha256": "5b088dc8b6d9fab50873ea6daf7459141b4ee2e52cdd23b73297adf6bf602d22",
+    "margin_m": 1000,
+    "utm_epsg": 32636,
+    "utm_resolution_m": 30,
+    "reproject_resampling": "bilinear",
+    "cropped_file": "dem_utm36n_crop.tif",
+    "lake_search_min_m": -220,
+    "lake_search_max_m": -200,
+    "lake_flat_tolerance_m": 0.5,
+    "hillshade_azimuth_deg": 315,
+    "hillshade_altitude_deg": 45,
+    "hillshade_vert_exag": 2
+  }
+}

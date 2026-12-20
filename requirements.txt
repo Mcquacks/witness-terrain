@@ -1,0 +1,21 @@
+# Direct dependencies (Python 3.11 or later; built with 3.14.7)
+numpy==2.5.5
+scipy==1.18.1
+rasterio==1.5.2
+pyproj==3.8.0
+pillow==13.0.0
+matplotlib==3.11.2
+
+# Pinned sub-dependencies, so a fresh install matches exactly
+affine==3.0.1
+attrs==26.1.0
+certifi==2026.11.20
+click==8.5.1
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+packaging==26.4
+pyparsing==3.3.4
+python-dateutil==4.0.0
+tzdata==2026.6

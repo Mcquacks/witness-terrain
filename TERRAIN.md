@@ -1,0 +1,110 @@
+# TERRAIN.md: lake region heightmap for The Witness
+
+Read this whole file before each stage. Do one stage at a time, stop at the end of it, show the checks, and wait for a go-ahead before the next stage.
+
+## Goal
+
+Build the terrain for the game's first-release map: the Sea of Galilee and its shores, from real elevation data, shrunk to the game's scale, exported as a heightmap that Unreal Engine 5.9's Landscape tool imports directly. Also export the lake, its shoreline and the map's locations in Unreal coordinates.
+
+This project only makes files. It never opens, edits or writes into the Unreal project. Alex imports the results.
+
+## Fixed decisions (don't change these without asking)
+
+| Setting | Value | Meaning |
+| --- | --- | --- |
+| Horizontal scale | 1:8 | 8 m of real land = 1 m in the game |
+| Vertical scale | 1:6 | 6 m of real height = 1 m in the game. Slopes come out about a third steeper than real |
+| Region | lat 32.700 to 32.925 N, lon 35.480 to 35.670 E | The whole first-release map. NW corner is the origin |
+| Height zero | the lake's surface | Game height 0 m = water level. Everything else is measured from it |
+| Landscape grid | 1 m between vertices | Unreal Landscape X/Y scale 100 |
+
+Put every value above, and every value you choose, in `params.json`. Write each assumption you make where this file is silent into `DECISIONS.md`, with the reason, the way the peters-house-capernaum repo does.
+
+## Project setup
+
+- A new folder and Git repo named `witness-terrain`.
+- Python 3.11 or later in a virtual environment. Packages: numpy, scipy, rasterio, pyproj, pillow, matplotlib. Pin versions in `requirements.txt`.
+- One entry point: `python build_terrain.py --stage N`. Each stage can be re-run on its own and gives the same result every time (fixed random seed).
+- Folders: `data/` for downloads (not in Git), `output/` for the files Unreal imports, `renders/` for check images (in Git), `terrain/` for the code.
+- `.gitignore`: `data/`, large `output/` files over 20 MB, Python caches.
+
+## Stage 1: Get the elevation data
+
+- Download the Copernicus GLO-30 DEM tile that covers the region: `Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif`, from the public AWS bucket at `https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E035_00_DEM/Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif`. It's free, about 30 m resolution, and needs no account. If that address fails, stop and tell me; don't swap in another source on your own.
+- Save it in `data/`. Record its file size and a checksum in `DECISIONS.md`.
+- Crop it to the region plus a 1 km margin, and reproject to UTM zone 36N (EPSG:32636) so distances are in metres.
+- **Checks:** a hillshade render of the cropped real terrain (`renders/stage1_real.png`) with the lake visible. Report the lowest and highest heights, and the lake surface height (the large flat area at around −210 m).
+
+## Stage 2: Shrink to game scale
+
+- Origin: the region's NW corner (lat 32.925, lon 35.480) in UTM. Game X = (easting − origin easting) ÷ 8. Game Y = (origin northing − northing) ÷ 8, so **+Y points south**, matching image rows and Unreal's Landscape import.
+- Game height = (real height − lake surface) ÷ 6.
+- Resample to a 1 m grid. Use a grid size Unreal accepts: **2269 × 3151 vertices** (X × Y), which is 18 × 25 components of 2 × 2 sections of 63 quads. That covers about 2.27 × 3.15 km, a little more than the region; fill the extra edge from the 1 km margin.
+- Use bicubic resampling, then a light Gaussian smooth (sigma about 1.5 m) to remove the 30 m data's stepping. Don't add noise yet.
+- **Checks:** `renders/stage2_game.png`, a hillshade of the game grid. Report the game's lowest and highest heights.
+
+## Stage 3: The lake
+
+- Make a lake mask from the flat water area of the real data at the lake's surface height. Clean it (fill holes, drop specks smaller than 50 m² in game).
+- The data has no lake bed (water is one flat surface), so carve one: depth grows with distance from the shore, shallow near the shore and deepest in the middle. Use a smooth curve that reaches the real maximum of about 43 m at the deepest point, divided by 6, so about **7 m in the game**. Keep a gentle shelf about 2 m deep for the first 40 m from shore, so boats can be beached and the shore can be waded.
+- Export the shoreline as a polyline in game metres (`output/shoreline.geojson`) for Unreal's water body.
+- **Checks:** `renders/stage3_lake.png` with the mask outline, and a cross-section from Capernaum straight out into the lake (`renders/stage3_profile.png`).
+
+## Stage 4: Locations
+
+Convert these points to game metres and to Unreal centimetres (X = game X × 100, Y = game Y × 100, Z = ground height × 100 at that point). Write `output/locations.json`, one record per place with name, lat, lon, game x/y, ground height, and Unreal x/y/z.
+
+| Place | Lat | Lon |
+| --- | --- | --- |
+| Capernaum | 32.8806 | 35.5750 |
+| Tombs and olive groves | 32.8930 | 35.5720 |
+| Warm springs (Tabgha) | 32.8733 | 35.5492 |
+| Chorazin | 32.9114 | 35.5636 |
+| Shepherds' hills | 32.9000 | 35.5350 |
+| Lepers' camp | 32.8880 | 35.6030 |
+| Toll post at the Jordan | 32.9000 | 35.6240 |
+| Bethsaida | 32.9100 | 35.6309 |
+| Reeds of the inlet | 32.8930 | 35.6360 |
+| Old Yeshua's wreck (lake bed) | 32.8620 | 35.5850 |
+| Gennesaret plain | 32.8500 | 35.5270 |
+| Flooding wadi (mouth) | 32.8660 | 35.5120 |
+| Farmsteads | 32.8800 | 35.5000 |
+| Magdala | 32.8250 | 35.5156 |
+| Arbel cliffs and caves | 32.8197 | 35.4990 |
+| Inn on the Tiberias road | 32.8000 | 35.5280 |
+| Hill of the crucified | 32.7890 | 35.5330 |
+| Tiberias | 32.7760 | 35.5450 |
+| Hot springs (Hammat) | 32.7570 | 35.5530 |
+| Hippos | 32.7787 | 35.6587 |
+| Jordan outlet (south edge) | 32.7080 | 35.5720 |
+
+- If a land place lands in the lake mask, or the wreck lands on land, move it to the nearest correct cell, and log the move in `DECISIONS.md`.
+- **Checks:** `renders/stage4_locations.png`, the game hillshade with every place dotted and labelled. Report the straight-line game distances Capernaum to Tiberias (expect about 1.5 km), Capernaum to Magdala, and Capernaum to Hippos.
+
+## Stage 5: Export for Unreal
+
+- `output/heightmap.png`: 16-bit grayscale PNG, 2269 × 3151, row 0 = north edge.
+- `output/heightmap.r16`: the same data as raw 16-bit little-endian.
+- `output/lake_mask.png`: 8-bit, white = water.
+- Choose the Landscape Z scale and Z location so the game's height range fits the 16-bit range with about 5% headroom, and so the lake surface lands at Z = 0. In Unreal, a Z scale of 100 covers 512 m (−256 to +256 m), so Z scale = range in metres ÷ 512 × 100, rounded up.
+- `output/import_settings.json` and `output/README.md`: the exact Unreal import values (X/Y scale 100, Z scale, location, section size 63 quads, 2 × 2 sections per component, 18 × 25 components), and what each file is.
+- **Checks:** read the PNG back and compare it to the in-memory grid (max difference under one height unit). Render `renders/stage5_check.png` from the exported file, not from memory.
+
+## Stage 6: Look at it
+
+- Render three perspective views from the exported heightmap with the lake filled at height 0: from Capernaum looking south down the lake, from the lake looking west at Arbel, and from Hippos looking west across the water.
+- Report Arbel's cliff drop in game metres (expect roughly 60 m) and whether anything looks wrong: spikes, terraces from the 30 m data, a broken shoreline.
+- Stop there. Don't tune anything further until I've seen the renders.
+
+## Rules for every stage
+
+- Never write into the Unreal project or any repo but this one.
+- Never invent elevation data. Real data first; only the lake bed is carved.
+- Keep code plain and commented. No hidden manual steps: everything comes from `build_terrain.py`.
+- Commit at the end of each stage with a short message saying what it did.
+- If a check fails or looks wrong, stop and say so rather than working around it.
+
+## Sources
+
+- Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Free to use; credit it in the game's credits.
+- Map plan: the Lake region map plan (in the game's design doc) gives the same locations and the 1:8 scale.

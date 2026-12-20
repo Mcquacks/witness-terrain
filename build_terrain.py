@@ -1,0 +1,31 @@
+"""Entry point for the lake-region terrain build.
+
+Usage:
+    python build_terrain.py --stage N
+
+Each stage reads params.json, can be re-run on its own, and gives the same
+result every time. See TERRAIN.md for what each stage does.
+"""
+
+import argparse
+import sys
+
+from terrain import stage1
+
+STAGES = {
+    1: stage1.run,
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Build the lake-region terrain.")
+    parser.add_argument("--stage", type=int, required=True, help="stage number to run")
+    args = parser.parse_args()
+
+    if args.stage not in STAGES:
+        sys.exit(f"Stage {args.stage} is not built yet. Built stages: {sorted(STAGES)}")
+    STAGES[args.stage]()
+
+
+if __name__ == "__main__":
+    main()
