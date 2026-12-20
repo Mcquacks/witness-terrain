@@ -290,15 +290,17 @@
     },
     {
       "name": "Tel Bet Yerah (ruin mound)",
-      "lat": 32.7186,
-      "lon": 35.5728,
+      "lat": 32.717,
+      "lon": 35.5724,
       "kind": "land",
-      "game_x_m": 1154.66,
-      "game_y_m": 2835.29,
-      "ground_height_m": 0.822,
-      "unreal_x_cm": 115466.3,
-      "unreal_y_cm": 283528.7,
-      "unreal_z_cm": 82.2
+      "map_plan_lat": 32.7186,
+      "map_plan_lon": 35.5728,
+      "game_x_m": 1150.51,
+      "game_y_m": 2857.58,
+      "ground_height_m": 4.414,
+      "unreal_x_cm": 115051.4,
+      "unreal_y_cm": 285758.1,
+      "unreal_z_cm": 441.4
     }
   ]
 }
