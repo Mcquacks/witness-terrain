@@ -1,20 +1,6 @@
 {
   "places": 23,
-  "moves": [
-    {
-      "name": "Lepers' camp",
-      "from_game_xy": [
-        1450.73,
-        478.24
-      ],
-      "to_game_xy": [
-        1451,
-        436
-      ],
-      "distance_m": 42.24,
-      "reason": "land place was in the lake"
-    }
-  ],
+  "moves": [],
   "distances_game_m": {
     "Capernaum to Tiberias": 1492.4,
     "Capernaum to Magdala": 1038.2,
@@ -26,7 +12,7 @@
     "Warm springs (Tabgha)": 2.226,
     "Chorazin": 45.138,
     "Shepherds' hills": 47.658,
-    "Lepers' camp": 0.092,
+    "Lepers' camp": 0.079,
     "Toll post at the Jordan": 1.105,
     "Bethsaida": 7.5,
     "Reeds of the inlet": 1.717,

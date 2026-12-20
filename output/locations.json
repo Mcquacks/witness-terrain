@@ -67,28 +67,17 @@
     },
     {
       "name": "Lepers' camp",
-      "lat": 32.888,
-      "lon": 35.603,
+      "lat": 32.89104,
+      "lon": 35.60311,
       "kind": "land",
-      "moved": {
-        "name": "Lepers' camp",
-        "from_game_xy": [
-          1450.73,
-          478.24
-        ],
-        "to_game_xy": [
-          1451,
-          436
-        ],
-        "distance_m": 42.24,
-        "reason": "land place was in the lake"
-      },
-      "game_x_m": 1451.0,
-      "game_y_m": 436.0,
-      "ground_height_m": 0.092,
-      "unreal_x_cm": 145100.0,
-      "unreal_y_cm": 43600.0,
-      "unreal_z_cm": 9.2
+      "map_plan_lat": 32.888,
+      "map_plan_lon": 35.603,
+      "game_x_m": 1450.98,
+      "game_y_m": 436.07,
+      "ground_height_m": 0.079,
+      "unreal_x_cm": 145098.0,
+      "unreal_y_cm": 43606.8,
+      "unreal_z_cm": 7.9
     },
     {
       "name": "Toll post at the Jordan",
