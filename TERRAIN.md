@@ -61,7 +61,7 @@ Convert these points to game metres and to Unreal centimetres (X = game X × 100
 | Warm springs (Tabgha) | 32.8733 | 35.5492 |
 | Chorazin | 32.9114 | 35.5636 |
 | Shepherds' hills | 32.9000 | 35.5350 |
-| Lepers' camp | 32.8880 | 35.6030 |
+| Lepers' camp | 32.89104 | 35.60311 |
 | Toll post at the Jordan | 32.9000 | 35.6240 |
 | Bethsaida | 32.9100 | 35.6309 |
 | Reeds of the inlet | 32.8930 | 35.6360 |
@@ -80,7 +80,7 @@ Convert these points to game metres and to Unreal centimetres (X = game X × 100
 | Tel Kinrot (ruin mound) | 32.8690 | 35.5400 |
 | Tel Bet Yerah (ruin mound) | 32.7170 | 35.5724 |
 
-Four places were re-sited at the Stage 4 check-in, so their names match the terrain: Flooding wadi (mouth), Hot springs (Hammat), Jordan outlet and Tel Bet Yerah. The table gives their new positions. The map plan's originals are kept in `params.json` (`map_plan_lat`, `map_plan_lon`) and in `output/locations.json`, and the reasons are in `DECISIONS.md` (D29, D31).
+Five places have moved from the map plan, so their names match the terrain: Flooding wadi (mouth), Hot springs (Hammat), Jordan outlet and Tel Bet Yerah were re-sited at the Stage 4 check-in, and Lepers' camp is where the build moved it off the lake (its 5 decimals keep it on land; 4 would put it back in the water). The table gives their new positions. The map plan's originals are kept in `params.json` (`map_plan_lat`, `map_plan_lon`) and in `output/locations.json`, and the reasons are in `DECISIONS.md` (D28, D29, D31, D63).
 
 - If a land place lands in the lake mask, or the wreck lands on land, move it to the nearest correct cell, and log the move in `DECISIONS.md`.
 - **Checks:** `renders/stage4_locations.png`, the game hillshade with every place dotted and labelled. Report the straight-line game distances Capernaum to Tiberias (expect about 1.5 km), Capernaum to Magdala, and Capernaum to Hippos.

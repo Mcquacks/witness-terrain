@@ -272,3 +272,9 @@ Each has a suggested marker point 30 m in from the border. The walkable ground r
 - Edge views (`renders/stage7_edges.png`): one from 70 m inside each edge, boundary painted red, far terrain beyond.
 - Arbel (`renders/stage7_arbel.png`): from the valley floor below the face, plain and with the mask tinted.
 - The stage gives byte-identical files when run twice.
+
+## Lepers' camp coordinates (after Stage 7)
+
+**D63. Lepers' camp: the table now gives the position the build moved it to.** The map plan's coordinates (lat 32.8880, lon 35.6030) land 42 m out in the lake, and Stage 4 has always moved the camp to the nearest land cell, game (1451, 436) (D28). TERRAIN.md's Stage 4 table and `params.json` now give that position directly: lat 32.89104, lon 35.60311, which converts to game (1450.98, 436.07). The originals are kept as `map_plan_lat` / `map_plan_lon`, like the other four re-sited places.
+- It needs 5 decimals. At 4 (32.8910, 35.6031) it converts to game (1450.88, 436.63), whose nearest cell is water, so the build would move it again.
+- Nothing was rebuilt. `output/locations.json` still shows the old lat/lon, the `moved` record and no `map_plan_*` fields for the camp until Stage 4 is next run. Its game position and heights (1451, 436, ground 0.09 m) are what that run would give, to within 0.1 m.
