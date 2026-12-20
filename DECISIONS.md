@@ -105,11 +105,17 @@ The spec's "deepest in the middle" is taken as the point furthest from any shore
 
 **D28. One place moved: Lepers' camp.** Its coordinates (lat 32.8880, lon 35.6030) land at game (1450.7, 478.2), 42 m out in the lake off the north-east shore. As the spec says, it was moved to the nearest land cell, game (1451, 436), a 42.2 m move due north. Its ground height there is 0.09 m, so it now sits right at the water's edge, 1 m from the water. "Nearest correct cell" was taken literally. If the camp should sit further inland, its coordinates in `params.json` should change rather than the code. The move is also recorded in the place's `moved` field in `output/locations.json`. The wreck is on the lake bed as given, 6.82 m deep, and was not moved.
 
-**D29. Three places whose heights don't match their names (not moved).** The spec only moves places that are on the wrong side of the shoreline, so these were left where their coordinates put them:
-- **Hot springs (Hammat):** 26.0 m up a steep slope, 87 m from the shore. The ground within 40 m ranges from 7.8 to 51.8 m. Hot springs would normally be at the shore.
-- **Flooding wadi (mouth):** 15.8 m up, 290 m (2.3 km real) inland. A wadi's mouth is usually where it meets the lake or the plain.
-- **Jordan outlet (south edge):** 3.0 m up, 82 m south of the lake's tip. The river isn't in the lake mask (it's narrower than the 30 m data), and the lowest ground within 40 m is 1.1 m.
+**D29. Three places re-sited (decided at the Stage 4 check-in).** The map plan's coordinates put three places at heights that didn't match their names. The spec only moves places that are on the wrong side of the shoreline, so these were raised at the check-in. New positions were worked out from the terrain, and both were approved:
 
-These were reported at the Stage 4 check-in for a decision on the coordinates.
+| Place | Map plan (lat, lon) | Where that lands | New (lat, lon) | Where it lands now | How the new point was found |
+| --- | --- | --- | --- | --- | --- |
+| Hot springs (Hammat) | 32.7570, 35.5530 | 26.0 m up a steep slope, 87 m from the shore | 32.7596, 35.5586 | 1.7 m, at the shore, 12 m from the water | The nearest land 8–12 m from the water |
+| Flooding wadi (mouth) | 32.8660, 35.5120 | 15.8 m up, 290 m inland | 32.8633, 35.5192 | 4.9 m, where the wadi meets the Gennesaret plain | The point where a downhill trace stops |
+| Jordan outlet (south edge) | 32.7080, 35.5720 | 3.0 m up, 82 m south of the lake's tip | 32.7108, 35.5770 | 1.7 m, on the lake's south shore | The nearest land 8–12 m from the water |
 
+How the points were found:
+- **Hot springs and Jordan outlet:** the nearest land cell 8–12 m from the water, so the point sits at the shore without touching the water.
+- **Wadi mouth:** a steepest-descent trace downhill from the map-plan point, on the grid lightly smoothed (sigma 4 m), so the trace isn't caught by small bumps. It stops where the wadi flattens onto the plain, 200 m from the lake. That point was chosen over the nearest lake shore (lat 32.8609, lon 35.5351), because a flooding wadi spreads out onto the plain where it leaves the hills.
+
+The moves are 602 m, 738 m and 567 m in real distance (75, 92 and 71 game m). The new lat/lon, rounded to 4 decimals (about 10 m real), is in `params.json`. The map plan's originals are kept beside them as `map_plan_lat` and `map_plan_lon`, and are copied into `output/locations.json`, so the game's design doc can be updated to match. The heights in the table are the final values from `locations.json`.
 **D30. Distances.** These are straight-line distances in the horizontal game plane (x, y), not along the ground. Capernaum to Tiberias is 1,492 m, as the spec expects (about 1.5 km). Capernaum to Magdala is 1,038 m, and Capernaum to Hippos is 1,720 m.

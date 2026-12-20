@@ -152,15 +152,17 @@
     },
     {
       "name": "Flooding wadi (mouth)",
-      "lat": 32.866,
-      "lon": 35.512,
+      "lat": 32.8633,
+      "lon": 35.5192,
       "kind": "land",
-      "game_x_m": 393.61,
-      "game_y_m": 809.04,
-      "ground_height_m": 15.782,
-      "unreal_x_cm": 39361.3,
-      "unreal_y_cm": 80904.0,
-      "unreal_z_cm": 1578.2
+      "map_plan_lat": 32.866,
+      "map_plan_lon": 35.512,
+      "game_x_m": 478.74,
+      "game_y_m": 844.46,
+      "ground_height_m": 4.924,
+      "unreal_x_cm": 47874.2,
+      "unreal_y_cm": 84446.1,
+      "unreal_z_cm": 492.4
     },
     {
       "name": "Farmsteads",
@@ -236,15 +238,17 @@
     },
     {
       "name": "Hot springs (Hammat)",
-      "lat": 32.757,
-      "lon": 35.553,
+      "lat": 32.7596,
+      "lon": 35.5586,
       "kind": "land",
-      "game_x_m": 909.79,
-      "game_y_m": 2308.57,
-      "ground_height_m": 26.013,
-      "unreal_x_cm": 90979.5,
-      "unreal_y_cm": 230857.3,
-      "unreal_z_cm": 2601.3
+      "map_plan_lat": 32.757,
+      "map_plan_lon": 35.553,
+      "game_x_m": 974.52,
+      "game_y_m": 2270.95,
+      "ground_height_m": 1.732,
+      "unreal_x_cm": 97452.0,
+      "unreal_y_cm": 227094.6,
+      "unreal_z_cm": 173.2
     },
     {
       "name": "Hippos",
@@ -260,15 +264,17 @@
     },
     {
       "name": "Jordan outlet (south edge)",
-      "lat": 32.708,
-      "lon": 35.572,
+      "lat": 32.7108,
+      "lon": 35.577,
       "kind": "land",
-      "game_x_m": 1148.86,
-      "game_y_m": 2982.46,
-      "ground_height_m": 3.041,
-      "unreal_x_cm": 114885.6,
-      "unreal_y_cm": 298245.9,
-      "unreal_z_cm": 304.1
+      "map_plan_lat": 32.708,
+      "map_plan_lon": 35.572,
+      "game_x_m": 1206.51,
+      "game_y_m": 2942.22,
+      "ground_height_m": 1.72,
+      "unreal_x_cm": 120651.3,
+      "unreal_y_cm": 294222.0,
+      "unreal_z_cm": 172.0
     }
   ]
 }

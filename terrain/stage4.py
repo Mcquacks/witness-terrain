@@ -65,6 +65,9 @@ def run():
         want_water = place.get("water", False)
         rec = {"name": place["name"], "lat": place["lat"], "lon": place["lon"],
                "kind": "water" if want_water else "land"}
+        # Places re-sited at a check-in keep the map plan's original lat/lon.
+        if "map_plan_lat" in place:
+            rec["map_plan_lat"], rec["map_plan_lon"] = place["map_plan_lat"], place["map_plan_lon"]
 
         if in_water(x, y) != want_water:
             # Wrong side of the shoreline: move to the nearest correct cell.
