@@ -95,7 +95,9 @@
       {"name": "Tiberias", "lat": 32.7760, "lon": 35.5450},
       {"name": "Hot springs (Hammat)", "lat": 32.7596, "lon": 35.5586, "map_plan_lat": 32.7570, "map_plan_lon": 35.5530},
       {"name": "Hippos", "lat": 32.7787, "lon": 35.6587},
-      {"name": "Jordan outlet (south edge)", "lat": 32.7108, "lon": 35.5770, "map_plan_lat": 32.7080, "map_plan_lon": 35.5720}
+      {"name": "Jordan outlet (south edge)", "lat": 32.7108, "lon": 35.5770, "map_plan_lat": 32.7080, "map_plan_lon": 35.5720},
+      {"name": "Tel Kinrot (ruin mound)", "lat": 32.8690, "lon": 35.5400},
+      {"name": "Tel Bet Yerah (ruin mound)", "lat": 32.7186, "lon": 35.5728}
     ],
     "distance_from": "Capernaum",
     "distance_to": ["Tiberias", "Magdala", "Hippos"],

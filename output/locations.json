@@ -275,6 +275,30 @@
       "unreal_x_cm": 120651.3,
       "unreal_y_cm": 294222.0,
       "unreal_z_cm": 172.0
+    },
+    {
+      "name": "Tel Kinrot (ruin mound)",
+      "lat": 32.869,
+      "lon": 35.54,
+      "kind": "land",
+      "game_x_m": 720.19,
+      "game_y_m": 759.61,
+      "ground_height_m": 10.888,
+      "unreal_x_cm": 72019.3,
+      "unreal_y_cm": 75960.9,
+      "unreal_z_cm": 1088.8
+    },
+    {
+      "name": "Tel Bet Yerah (ruin mound)",
+      "lat": 32.7186,
+      "lon": 35.5728,
+      "kind": "land",
+      "game_x_m": 1154.66,
+      "game_y_m": 2835.29,
+      "ground_height_m": 0.822,
+      "unreal_x_cm": 115466.3,
+      "unreal_y_cm": 283528.7,
+      "unreal_z_cm": 82.2
     }
   ]
 }

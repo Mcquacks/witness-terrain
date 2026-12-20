@@ -119,3 +119,9 @@ How the points were found:
 
 The moves are 602 m, 738 m and 567 m in real distance (75, 92 and 71 game m). The new lat/lon, rounded to 4 decimals (about 10 m real), is in `params.json`. The map plan's originals are kept beside them as `map_plan_lat` and `map_plan_lon`, and are copied into `output/locations.json`, so the game's design doc can be updated to match. The heights in the table are the final values from `locations.json`.
 **D30. Distances.** These are straight-line distances in the horizontal game plane (x, y), not along the ground. Capernaum to Tiberias is 1,492 m, as the spec expects (about 1.5 km). Capernaum to Magdala is 1,038 m, and Capernaum to Hippos is 1,720 m.
+
+**D31. Two places added (TERRAIN.md updated on 19 Dec 2026).** Tel Kinrot (ruin mound), lat 32.8690, lon 35.5400, and Tel Bet Yerah (ruin mound), lat 32.7186, lon 35.5728, were added to the spec's Stage 4 table and to `params.json`. Both are land places, both land on dry ground, and neither needed moving:
+- **Tel Kinrot:** game (720.2, 759.6), 10.9 m up, 31 m from the water, on the north-west shore between Tabgha and the wadi mouth.
+- **Tel Bet Yerah:** game (1154.7, 2835.3), 0.8 m up, 7 m from the water, on the south-west shore just north of the Jordan outlet. That's low for a ruin mound: the ground within 40 m rises to 4.5 m, so the given point is probably on the mound's lakeside edge rather than its top. It's left as given.
+
+Nothing else in the update changed. The table still lists the map-plan coordinates for the three places re-sited in D29, and `params.json` keeps the approved new values. The Capernaum distances are unchanged.

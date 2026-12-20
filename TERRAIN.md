@@ -77,6 +77,8 @@ Convert these points to game metres and to Unreal centimetres (X = game X × 100
 | Hot springs (Hammat) | 32.7570 | 35.5530 |
 | Hippos | 32.7787 | 35.6587 |
 | Jordan outlet (south edge) | 32.7080 | 35.5720 |
+| Tel Kinrot (ruin mound) | 32.8690 | 35.5400 |
+| Tel Bet Yerah (ruin mound) | 32.7186 | 35.5728 |
 
 - If a land place lands in the lake mask, or the wreck lands on land, move it to the nearest correct cell, and log the move in `DECISIONS.md`.
 - **Checks:** `renders/stage4_locations.png`, the game hillshade with every place dotted and labelled. Report the straight-line game distances Capernaum to Tiberias (expect about 1.5 km), Capernaum to Magdala, and Capernaum to Hippos.
