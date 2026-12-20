@@ -1,0 +1,274 @@
+{
+  "units": {
+    "game": "metres, x east, y south (+Y south), origin NW corner (lat 32.925, lon 35.480)",
+    "unreal": "centimetres, X = game x * 100, Y = game y * 100, Z = ground height * 100",
+    "height_zero": "lake surface"
+  },
+  "places": [
+    {
+      "name": "Capernaum",
+      "lat": 32.8806,
+      "lon": 35.575,
+      "kind": "land",
+      "game_x_m": 1125.73,
+      "game_y_m": 588.87,
+      "ground_height_m": 1.641,
+      "unreal_x_cm": 112573.3,
+      "unreal_y_cm": 58887.2,
+      "unreal_z_cm": 164.1
+    },
+    {
+      "name": "Tombs and olive groves",
+      "lat": 32.893,
+      "lon": 35.572,
+      "kind": "land",
+      "game_x_m": 1086.45,
+      "game_y_m": 417.83,
+      "ground_height_m": 19.238,
+      "unreal_x_cm": 108644.8,
+      "unreal_y_cm": 41782.6,
+      "unreal_z_cm": 1923.8
+    },
+    {
+      "name": "Warm springs (Tabgha)",
+      "lat": 32.8733,
+      "lon": 35.5492,
+      "kind": "land",
+      "game_x_m": 826.38,
+      "game_y_m": 697.4,
+      "ground_height_m": 2.226,
+      "unreal_x_cm": 82638.3,
+      "unreal_y_cm": 69740.2,
+      "unreal_z_cm": 222.6
+    },
+    {
+      "name": "Chorazin",
+      "lat": 32.9114,
+      "lon": 35.5636,
+      "kind": "land",
+      "game_x_m": 982.0,
+      "game_y_m": 165.14,
+      "ground_height_m": 45.138,
+      "unreal_x_cm": 98199.8,
+      "unreal_y_cm": 16513.9,
+      "unreal_z_cm": 4513.8
+    },
+    {
+      "name": "Shepherds' hills",
+      "lat": 32.9,
+      "lon": 35.535,
+      "kind": "land",
+      "game_x_m": 651.37,
+      "game_y_m": 331.27,
+      "ground_height_m": 47.658,
+      "unreal_x_cm": 65136.8,
+      "unreal_y_cm": 33126.7,
+      "unreal_z_cm": 4765.8
+    },
+    {
+      "name": "Lepers' camp",
+      "lat": 32.888,
+      "lon": 35.603,
+      "kind": "land",
+      "moved": {
+        "name": "Lepers' camp",
+        "from_game_xy": [
+          1450.73,
+          478.24
+        ],
+        "to_game_xy": [
+          1451,
+          436
+        ],
+        "distance_m": 42.24,
+        "reason": "land place was in the lake"
+      },
+      "game_x_m": 1451.0,
+      "game_y_m": 436.0,
+      "ground_height_m": 0.092,
+      "unreal_x_cm": 145100.0,
+      "unreal_y_cm": 43600.0,
+      "unreal_z_cm": 9.2
+    },
+    {
+      "name": "Toll post at the Jordan",
+      "lat": 32.9,
+      "lon": 35.624,
+      "kind": "land",
+      "game_x_m": 1692.23,
+      "game_y_m": 305.8,
+      "ground_height_m": 1.105,
+      "unreal_x_cm": 169222.5,
+      "unreal_y_cm": 30579.6,
+      "unreal_z_cm": 110.5
+    },
+    {
+      "name": "Bethsaida",
+      "lat": 32.91,
+      "lon": 35.6309,
+      "kind": "land",
+      "game_x_m": 1769.46,
+      "game_y_m": 165.15,
+      "ground_height_m": 7.5,
+      "unreal_x_cm": 176946.2,
+      "unreal_y_cm": 16515.1,
+      "unreal_z_cm": 750.0
+    },
+    {
+      "name": "Reeds of the inlet",
+      "lat": 32.893,
+      "lon": 35.636,
+      "kind": "land",
+      "game_x_m": 1834.99,
+      "game_y_m": 399.34,
+      "ground_height_m": 1.717,
+      "unreal_x_cm": 183499.4,
+      "unreal_y_cm": 39933.8,
+      "unreal_z_cm": 171.7
+    },
+    {
+      "name": "Old Yeshua's wreck (lake bed)",
+      "lat": 32.862,
+      "lon": 35.585,
+      "kind": "water",
+      "game_x_m": 1249.03,
+      "game_y_m": 843.86,
+      "ground_height_m": -6.819,
+      "unreal_x_cm": 124902.7,
+      "unreal_y_cm": 84386.3,
+      "unreal_z_cm": -681.9
+    },
+    {
+      "name": "Gennesaret plain",
+      "lat": 32.85,
+      "lon": 35.527,
+      "kind": "land",
+      "game_x_m": 574.41,
+      "game_y_m": 1026.65,
+      "ground_height_m": 1.718,
+      "unreal_x_cm": 57441.4,
+      "unreal_y_cm": 102665.4,
+      "unreal_z_cm": 171.8
+    },
+    {
+      "name": "Flooding wadi (mouth)",
+      "lat": 32.866,
+      "lon": 35.512,
+      "kind": "land",
+      "game_x_m": 393.61,
+      "game_y_m": 809.04,
+      "ground_height_m": 15.782,
+      "unreal_x_cm": 39361.3,
+      "unreal_y_cm": 80904.0,
+      "unreal_z_cm": 1578.2
+    },
+    {
+      "name": "Farmsteads",
+      "lat": 32.88,
+      "lon": 35.5,
+      "kind": "land",
+      "game_x_m": 248.62,
+      "game_y_m": 618.3,
+      "ground_height_m": 32.482,
+      "unreal_x_cm": 24862.3,
+      "unreal_y_cm": 61829.7,
+      "unreal_z_cm": 3248.2
+    },
+    {
+      "name": "Magdala",
+      "lat": 32.825,
+      "lon": 35.5156,
+      "kind": "land",
+      "game_x_m": 449.27,
+      "game_y_m": 1376.41,
+      "ground_height_m": 1.194,
+      "unreal_x_cm": 44927.4,
+      "unreal_y_cm": 137640.7,
+      "unreal_z_cm": 119.4
+    },
+    {
+      "name": "Arbel cliffs and caves",
+      "lat": 32.8197,
+      "lon": 35.499,
+      "kind": "land",
+      "game_x_m": 256.72,
+      "game_y_m": 1454.49,
+      "ground_height_m": 57.992,
+      "unreal_x_cm": 25671.6,
+      "unreal_y_cm": 145449.1,
+      "unreal_z_cm": 5799.2
+    },
+    {
+      "name": "Inn on the Tiberias road",
+      "lat": 32.8,
+      "lon": 35.528,
+      "kind": "land",
+      "game_x_m": 602.7,
+      "game_y_m": 1719.51,
+      "ground_height_m": 22.603,
+      "unreal_x_cm": 60270.4,
+      "unreal_y_cm": 171951.0,
+      "unreal_z_cm": 2260.3
+    },
+    {
+      "name": "Hill of the crucified",
+      "lat": 32.789,
+      "lon": 35.533,
+      "kind": "land",
+      "game_x_m": 664.9,
+      "game_y_m": 1870.6,
+      "ground_height_m": 8.464,
+      "unreal_x_cm": 66489.8,
+      "unreal_y_cm": 187059.8,
+      "unreal_z_cm": 846.4
+    },
+    {
+      "name": "Tiberias",
+      "lat": 32.776,
+      "lon": 35.545,
+      "kind": "land",
+      "game_x_m": 809.75,
+      "game_y_m": 2047.44,
+      "ground_height_m": 1.8,
+      "unreal_x_cm": 80974.9,
+      "unreal_y_cm": 204743.9,
+      "unreal_z_cm": 180.0
+    },
+    {
+      "name": "Hot springs (Hammat)",
+      "lat": 32.757,
+      "lon": 35.553,
+      "kind": "land",
+      "game_x_m": 909.79,
+      "game_y_m": 2308.57,
+      "ground_height_m": 26.013,
+      "unreal_x_cm": 90979.5,
+      "unreal_y_cm": 230857.3,
+      "unreal_z_cm": 2601.3
+    },
+    {
+      "name": "Hippos",
+      "lat": 32.7787,
+      "lon": 35.6587,
+      "kind": "land",
+      "game_x_m": 2140.4,
+      "game_y_m": 1977.25,
+      "ground_height_m": 55.232,
+      "unreal_x_cm": 214039.7,
+      "unreal_y_cm": 197725.1,
+      "unreal_z_cm": 5523.2
+    },
+    {
+      "name": "Jordan outlet (south edge)",
+      "lat": 32.708,
+      "lon": 35.572,
+      "kind": "land",
+      "game_x_m": 1148.86,
+      "game_y_m": 2982.46,
+      "ground_height_m": 3.041,
+      "unreal_x_cm": 114885.6,
+      "unreal_y_cm": 298245.9,
+      "unreal_z_cm": 304.1
+    }
+  ]
+}

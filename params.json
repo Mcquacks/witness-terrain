@@ -71,5 +71,34 @@
     "profile_back_m": 30,
     "carved_height_file": "game_height_lake.npy",
     "mask_file": "lake_mask.npy"
+  },
+
+  "stage4": {
+    "places": [
+      {"name": "Capernaum", "lat": 32.8806, "lon": 35.5750},
+      {"name": "Tombs and olive groves", "lat": 32.8930, "lon": 35.5720},
+      {"name": "Warm springs (Tabgha)", "lat": 32.8733, "lon": 35.5492},
+      {"name": "Chorazin", "lat": 32.9114, "lon": 35.5636},
+      {"name": "Shepherds' hills", "lat": 32.9000, "lon": 35.5350},
+      {"name": "Lepers' camp", "lat": 32.8880, "lon": 35.6030},
+      {"name": "Toll post at the Jordan", "lat": 32.9000, "lon": 35.6240},
+      {"name": "Bethsaida", "lat": 32.9100, "lon": 35.6309},
+      {"name": "Reeds of the inlet", "lat": 32.8930, "lon": 35.6360},
+      {"name": "Old Yeshua's wreck (lake bed)", "lat": 32.8620, "lon": 35.5850, "water": true},
+      {"name": "Gennesaret plain", "lat": 32.8500, "lon": 35.5270},
+      {"name": "Flooding wadi (mouth)", "lat": 32.8660, "lon": 35.5120},
+      {"name": "Farmsteads", "lat": 32.8800, "lon": 35.5000},
+      {"name": "Magdala", "lat": 32.8250, "lon": 35.5156},
+      {"name": "Arbel cliffs and caves", "lat": 32.8197, "lon": 35.4990},
+      {"name": "Inn on the Tiberias road", "lat": 32.8000, "lon": 35.5280},
+      {"name": "Hill of the crucified", "lat": 32.7890, "lon": 35.5330},
+      {"name": "Tiberias", "lat": 32.7760, "lon": 35.5450},
+      {"name": "Hot springs (Hammat)", "lat": 32.7570, "lon": 35.5530},
+      {"name": "Hippos", "lat": 32.7787, "lon": 35.6587},
+      {"name": "Jordan outlet (south edge)", "lat": 32.7080, "lon": 35.5720}
+    ],
+    "distance_from": "Capernaum",
+    "distance_to": ["Tiberias", "Magdala", "Hippos"],
+    "label_offsets": {"Tombs and olive groves": [-6, 6]}
   }
 }

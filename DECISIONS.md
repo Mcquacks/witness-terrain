@@ -96,3 +96,20 @@ The spec's "deepest in the middle" is taken as the point furthest from any shore
 **D24. Profile direction.** "Straight out from Capernaum" is drawn as the straight line from Capernaum to the lake's deepest point (726 m long), starting 30 m inland (`profile_back_m`). Capernaum is 13 m from the water at game (1125.7, 588.9). The line runs almost straight out from the shore there: it is 2.006 m deep at 40 m out.
 
 **D25. Outputs for later stages.** `data/game_height_lake.npy` (the grid with the carved bed) and `data/lake_mask.npy`. Both are rebuilt by `--stage 3` from the Stage 2 grid.
+
+## Stage 4: Locations
+
+**D26. Same transform as the terrain.** Places go through Stage 2's own lat/lon → UTM 36N → game transform (`game_transform`), so they can't drift from the grid. Ground height is read bilinearly from the carved grid (`data/game_height_lake.npy`), so the wreck's height is the lake bed's. Whether a point counts as water is read bilinearly from the clean lake mask (water at 0.5 or above). The places and their lat/lon are in `params.json` (`stage4.places`). The wreck is marked `"water": true`, and every other place is land.
+
+**D27. Unreal values.** X = game x × 100, Y = game y × 100, Z = ground height × 100, all in centimetres, with the lake surface at Z = 0. The spec gives these exactly. Z is the ground height, so an actor placed there sits on the terrain.
+
+**D28. One place moved: Lepers' camp.** Its coordinates (lat 32.8880, lon 35.6030) land at game (1450.7, 478.2), 42 m out in the lake off the north-east shore. As the spec says, it was moved to the nearest land cell, game (1451, 436), a 42.2 m move due north. Its ground height there is 0.09 m, so it now sits right at the water's edge, 1 m from the water. "Nearest correct cell" was taken literally. If the camp should sit further inland, its coordinates in `params.json` should change rather than the code. The move is also recorded in the place's `moved` field in `output/locations.json`. The wreck is on the lake bed as given, 6.82 m deep, and was not moved.
+
+**D29. Three places whose heights don't match their names (not moved).** The spec only moves places that are on the wrong side of the shoreline, so these were left where their coordinates put them:
+- **Hot springs (Hammat):** 26.0 m up a steep slope, 87 m from the shore. The ground within 40 m ranges from 7.8 to 51.8 m. Hot springs would normally be at the shore.
+- **Flooding wadi (mouth):** 15.8 m up, 290 m (2.3 km real) inland. A wadi's mouth is usually where it meets the lake or the plain.
+- **Jordan outlet (south edge):** 3.0 m up, 82 m south of the lake's tip. The river isn't in the lake mask (it's narrower than the 30 m data), and the lowest ground within 40 m is 1.1 m.
+
+These were reported at the Stage 4 check-in for a decision on the coordinates.
+
+**D30. Distances.** These are straight-line distances in the horizontal game plane (x, y), not along the ground. Capernaum to Tiberias is 1,492 m, as the spec expects (about 1.5 km). Capernaum to Magdala is 1,038 m, and Capernaum to Hippos is 1,720 m.

@@ -1,0 +1,46 @@
+{
+  "places": 21,
+  "moves": [
+    {
+      "name": "Lepers' camp",
+      "from_game_xy": [
+        1450.73,
+        478.24
+      ],
+      "to_game_xy": [
+        1451,
+        436
+      ],
+      "distance_m": 42.24,
+      "reason": "land place was in the lake"
+    }
+  ],
+  "distances_game_m": {
+    "Capernaum to Tiberias": 1492.4,
+    "Capernaum to Magdala": 1038.2,
+    "Capernaum to Hippos": 1719.6
+  },
+  "heights_m": {
+    "Capernaum": 1.641,
+    "Tombs and olive groves": 19.238,
+    "Warm springs (Tabgha)": 2.226,
+    "Chorazin": 45.138,
+    "Shepherds' hills": 47.658,
+    "Lepers' camp": 0.092,
+    "Toll post at the Jordan": 1.105,
+    "Bethsaida": 7.5,
+    "Reeds of the inlet": 1.717,
+    "Old Yeshua's wreck (lake bed)": -6.819,
+    "Gennesaret plain": 1.718,
+    "Flooding wadi (mouth)": 15.782,
+    "Farmsteads": 32.482,
+    "Magdala": 1.194,
+    "Arbel cliffs and caves": 57.992,
+    "Inn on the Tiberias road": 22.603,
+    "Hill of the crucified": 8.464,
+    "Tiberias": 1.8,
+    "Hot springs (Hammat)": 26.013,
+    "Hippos": 55.232,
+    "Jordan outlet (south edge)": 3.041
+  }
+}
