@@ -231,7 +231,7 @@
     {
       "name": "Lepers' camp",
       "inside": true,
-      "to_boundary_m": 416.0
+      "to_boundary_m": 416.1
     },
     {
       "name": "Toll post at the Jordan",
