@@ -118,11 +118,11 @@ The edges keep the land's real shape: **no artificial cliffs or steepening anywh
 
 Lay out the first-release road network as lines for Unreal Landscape Splines. The heightmap doesn't change.
 
-- **Follow the ancient roads.** Many of today's roads round the lake still follow the ancient ones: route 90 on the west shore, 87 along the north shore to the Jordan, 92 down the east shore, 807 through the Arbel valley. Use OpenStreetMap's main roads for those routes (`sources/osm_roads.json`, © OpenStreetMap contributors, ODbL) as a guide: a road follows the modern line wherever one runs its way, and finds its own way over the land where none does.
+- **Follow the old roads.** Before cars, the roads round the lake were the ancient ones. Use the main roads of the 1880 Survey of Western Palestine, Sheet VI (public domain), traced from the scan into `sources/swp_roads.json` and georeferenced to this map, as a guide: a road follows the surveyed line wherever one runs its way, and finds its own way over the land where none does (the survey's Sheet VI covers the west and north-west shores; the north-east, the east shore and Chorazin are laid from the terrain alone).
 - **Waypoints** in `params.json` (`stage8.roads`) say where each road must pass: town edges, gates and the places on the map.
 - **Three kinds,** each with a width and a steepest grade: main (the shore road), road (between towns) and track (to farms, folds, caves and the Hippos stair).
 - **Outputs:** `output/roads.geojson` (lines in game metres) and `output/roads.json` (spline points every 10 m, in game metres and Unreal cm, with the road surface height and the ground height under it).
-- **Checks:** for every road, its length, steepest grade, the most cut or fill the road surface needs, how much of it follows a modern road, and its nearest water. Renders of the whole map and two close-ups (`renders/stage8_*.png`).
+- **Checks:** for every road, its length, steepest grade, the most cut or fill the road surface needs, how much of it follows a surveyed road, and its nearest water. Renders of the whole map and two close-ups (`renders/stage8_*.png`).
 
 ## World rules: joining future regions
 
@@ -152,7 +152,7 @@ If Stage 1 or 2 already computed the origin and height zero, don't redo any terr
 
 ## Sources
 
-- Road alignments: OpenStreetMap, © OpenStreetMap contributors, available under the Open Database License (ODbL 1.0). Credit it in the game's credits.
+- Road alignments: Survey of Western Palestine, Sheet VI (Palestine Exploration Fund, C. R. Conder and H. H. Kitchener, 1880). Public domain; scan from Wikimedia Commons. No credit is required.
 
 - Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Free to use; credit it in the game's credits.
 - Map plan: the Lake region map plan (in the game's design doc) gives the same locations and the 1:8 scale.

@@ -532,16 +532,16 @@
             1060
           ],
           [
-            440,
-            1200
+            468,
+            1215
           ],
           [
             430,
             1330
           ],
           [
-            700,
-            1840
+            790,
+            1960
           ],
           [
             815,
@@ -691,19 +691,19 @@
         "kind": "track",
         "waypoints": [
           [
-            430,
-            1330
+            455,
+            1360
           ],
           [
-            372,
-            1407
+            300,
+            1342
           ],
           [
-            280,
-            1440
+            300,
+            1385
           ]
         ],
-        "note": "From Magdala up the Arbel valley (the old pass road, today's route 807) to the foot of the cliffs. The cliff path itself is built with the cliff meshes."
+        "note": "From Magdala up Wady el Hamam (the road on the 1880 survey) to the foot of the cliffs. The cliff path itself is built with the cliff meshes."
       },
       {
         "name": "Hippos stair",
@@ -729,25 +729,16 @@
             1720
           ],
           [
-            700,
-            1725
+            641,
+            1689
           ]
         ],
         "note": "From the shore road up to the inn's yard."
       }
     ],
-    "osm_refs": [
-      "90",
-      "87",
-      "92",
-      "888",
-      "8277",
-      "807",
-      "8077"
-    ],
-    "osm_corridor_m": 4,
-    "osm_cost_factor": 0.35,
     "surface_smooth_points": 2,
-    "plan_smooth_sigma_m": 0
+    "plan_smooth_sigma_m": 0,
+    "survey_corridor_m": 12,
+    "survey_cost_factor": 0.4
   }
 }
