@@ -65,7 +65,7 @@ Convert these points to game metres and to Unreal centimetres (X = game X × 100
 | Toll post at the Jordan | 32.9000 | 35.6240 |
 | Bethsaida | 32.9100 | 35.6309 |
 | Reeds of the inlet | 32.8930 | 35.6360 |
-| Old Yeshua's wreck (lake bed) | 32.8620 | 35.5850 |
+| Old Malluch's wreck (lake bed) | 32.8620 | 35.5850 |
 | Gennesaret plain | 32.8500 | 35.5270 |
 | Flooding wadi (mouth) | 32.8633 | 35.5192 |
 | Farmsteads | 32.8800 | 35.5000 |
