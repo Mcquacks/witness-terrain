@@ -326,13 +326,14 @@ Checked read-only against `output/heightmap.png` and `output/lake_mask.png`:
 
 The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), so these limits sit a little above real ancient road grades.
 
-**D68. The road surface is graded.** On the 1 m heightmap a path that keeps within its limit step by step can still be steeper over a few metres between the 10 m points. So the road surface height is the ground averaged over 5 points along the road, then cut or filled down to the road's limit where it is still too steep (a forward and a backward pass). `roads.json` gives both the surface and the ground. The most cut or fill on any road is 1.63 m (Hippos stair); on the shore road it is 0.91 m.
+**D68. The road surface is graded.** On the 1 m heightmap a path that keeps within its limit step by step can still be steeper over a few metres between the 10 m points. So the road surface height is the ground averaged over 5 points along the road, then cut or filled down to the road's limit where it is still too steep (a forward and a backward pass). `roads.json` gives both the surface and the ground. The most cut or fill on any road is 1.63 m (Hippos stair); on the shore road it is 0.86 m.
 
 **D69. Choices in the network.**
 - The Hippos main street is left out until the Hippos plateau is sculpted (the town plan asks for that terrain change). The Hippos stair runs from the harbor to the west end of the ridge.
 - The inn on the Tiberias road stands back from the shore road, so it has its own short lane instead of the road looping up to it.
 - The shore road passes through Capernaum (a waypoint at 1126, 565) and through Magdala's main street (468, 1215), and through Tiberias's low city (790, 1960) to its south gate.
 - The Arbel track follows the survey's Wady el Hamam road west from Magdala, then climbs to the foot of the cliffs (300, 1385).
+- Places that sit off the road (Tabgha, the Gennesaret plain) are not waypoints: a waypoint off the road makes the road run out to it and back. The road follows the survey past them.
 - The terrain has no Jordan channel, so the roads cross at the toll post with no bridge; the ford is built in Unreal.
 - Found while georeferencing: the survey's Hammam Ibrahim Basha (the Hammath hot springs) lands at about game (869, 2151), about 160 m north-west of the map's "Hot springs (Hammat)" place (975, 2271). Not changed here.
 
@@ -340,8 +341,8 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 
 | Road | Kind | Length | Steepest | Most cut/fill | On a surveyed road |
 | --- | --- | --- | --- | --- | --- |
-| Shore road | main | 3816 m | 15.0% | 0.91 m | 62% |
-| Chorazin road | road | 430 m | 20.0% | 0.95 m | 0% |
+| Shore road | main | 3805 m | 15.0% | 0.86 m | 62% |
+| Chorazin road | road | 421 m | 20.0% | 1.18 m | 0% |
 | Bethsaida road | road | 227 m | 5.4% | 0.35 m | 0% |
 | Bethsaida landing road | road | 436 m | 5.1% | 0.46 m | 0% |
 | East shore road | road | 1540 m | 3.9% | 0.32 m | 0% |
@@ -349,6 +350,6 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 | Chorazin hill track | track | 181 m | 35.0% | 1.06 m | 0% |
 | Shepherds' track | track | 491 m | 16.8% | 0.93 m | 24% |
 | Farmsteads track | track | 579 m | 19.8% | 0.71 m | 3% |
-| Arbel track | track | 310 m | 35.0% | 1.53 m | 81% |
+| Arbel track | track | 235 m | 35.0% | 1.21 m | 75% |
 | Hippos stair | track | 182 m | 19.8% | 1.63 m | 0% |
 | Inn lane | track | 149 m | 26.4% | 1.58 m | 41% |
