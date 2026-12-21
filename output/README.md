@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5` (landscape, lake) and `--stage 7` (boundary, cliff mask, far terrain). Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain) and `--stage 8` (roads). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -16,6 +16,8 @@ Built by `python build_terrain.py --stage 5` (landscape, lake) and `--stage 7` (
 | `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |
 | `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
 | `far_terrain_import_settings.json` | Import values for the far terrain |
+| `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |
+| `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |
 
 ## Landscape import (New Landscape → Import from File)
 
@@ -80,3 +82,7 @@ Vertex (col i, row j) is at world X = i * 100 cm, Y = j * 100 cm. +Y is south. G
 ## Credit
 
 Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA.
+
+## Roads (Landscape Splines)
+
+`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. Use the points as Landscape Spline control points with the road's width, and let the spline raise and lower the terrain to meet them. `ground_m` gives the untouched ground height at each point, for comparison.

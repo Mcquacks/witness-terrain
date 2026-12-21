@@ -469,5 +469,285 @@
         800
       ]
     }
+  },
+  "stage8": {
+    "_comment": "Stage 8: the roads. Waypoints in game metres (x east, y south). See DECISIONS.md D65 onward.",
+    "grid_m": 2,
+    "shore_buffer_m": 4,
+    "shore_penalty": 3.0,
+    "simplify_m": 1.0,
+    "smooth_passes": 1,
+    "spacing_m": 10,
+    "kinds": {
+      "main": {
+        "width_m": 6,
+        "max_grade": 0.15,
+        "soft_grade": 0.08,
+        "_comment": "The shore road, the through route of the map"
+      },
+      "road": {
+        "width_m": 4,
+        "max_grade": 0.2,
+        "soft_grade": 0.1,
+        "_comment": "Roads between towns"
+      },
+      "track": {
+        "width_m": 2.5,
+        "max_grade": 0.35,
+        "soft_grade": 0.15,
+        "_comment": "Paths to farms, folds, caves and the Hippos stair"
+      }
+    },
+    "roads": [
+      {
+        "name": "Shore road",
+        "kind": "main",
+        "waypoints": [
+          [
+            1692,
+            306
+          ],
+          [
+            1240,
+            500
+          ],
+          [
+            1126,
+            565
+          ],
+          [
+            975,
+            598
+          ],
+          [
+            826,
+            697
+          ],
+          [
+            574,
+            1027
+          ],
+          [
+            530,
+            1060
+          ],
+          [
+            440,
+            1200
+          ],
+          [
+            430,
+            1330
+          ],
+          [
+            700,
+            1840
+          ],
+          [
+            815,
+            2130
+          ],
+          [
+            975,
+            2271
+          ],
+          [
+            1151,
+            2858
+          ],
+          [
+            1207,
+            2942
+          ]
+        ],
+        "note": "Jordan crossing toll post, through Capernaum, Tabgha, the Gennesaret plain, through Magdala, past the inn and the hill of the crucified, Tiberias and its south gate, Hammath, Tel Bet Yerah, the Jordan outlet. Crosses the Jordan by the ford at the toll post."
+      },
+      {
+        "name": "Chorazin road",
+        "kind": "road",
+        "waypoints": [
+          [
+            1110,
+            468
+          ],
+          [
+            1061,
+            398
+          ],
+          [
+            1010,
+            230
+          ],
+          [
+            1050,
+            140
+          ]
+        ],
+        "note": "Capernaum's north edge, the terebinth fork, up into Chorazin."
+      },
+      {
+        "name": "Bethsaida road",
+        "kind": "road",
+        "waypoints": [
+          [
+            1692,
+            306
+          ],
+          [
+            1790,
+            110
+          ]
+        ],
+        "note": "From the toll post to the mound."
+      },
+      {
+        "name": "Bethsaida landing road",
+        "kind": "road",
+        "waypoints": [
+          [
+            1790,
+            150
+          ],
+          [
+            1765,
+            580
+          ]
+        ],
+        "note": "From the mound down to the jetty."
+      },
+      {
+        "name": "East shore road",
+        "kind": "road",
+        "waypoints": [
+          [
+            1765,
+            580
+          ],
+          [
+            1905,
+            2030
+          ]
+        ],
+        "note": "Along the east shore from the Bethsaida landing to the Hippos harbor."
+      },
+      {
+        "name": "Tombs track",
+        "kind": "track",
+        "waypoints": [
+          [
+            1061,
+            398
+          ],
+          [
+            1086,
+            418
+          ]
+        ]
+      },
+      {
+        "name": "Chorazin hill track",
+        "kind": "track",
+        "waypoints": [
+          [
+            1050,
+            140
+          ],
+          [
+            922,
+            45
+          ]
+        ]
+      },
+      {
+        "name": "Shepherds' track",
+        "kind": "track",
+        "waypoints": [
+          [
+            826,
+            697
+          ],
+          [
+            651,
+            331
+          ]
+        ]
+      },
+      {
+        "name": "Farmsteads track",
+        "kind": "track",
+        "waypoints": [
+          [
+            574,
+            1027
+          ],
+          [
+            249,
+            618
+          ]
+        ]
+      },
+      {
+        "name": "Arbel track",
+        "kind": "track",
+        "waypoints": [
+          [
+            430,
+            1330
+          ],
+          [
+            372,
+            1407
+          ],
+          [
+            280,
+            1440
+          ]
+        ],
+        "note": "From Magdala up the Arbel valley (the old pass road, today's route 807) to the foot of the cliffs. The cliff path itself is built with the cliff meshes."
+      },
+      {
+        "name": "Hippos stair",
+        "kind": "track",
+        "waypoints": [
+          [
+            1905,
+            2030
+          ],
+          [
+            2060,
+            1990
+          ]
+        ],
+        "note": "From the harbor up the west end of the ridge."
+      },
+      {
+        "name": "Inn lane",
+        "kind": "track",
+        "waypoints": [
+          [
+            603,
+            1720
+          ],
+          [
+            700,
+            1725
+          ]
+        ],
+        "note": "From the shore road up to the inn's yard."
+      }
+    ],
+    "osm_refs": [
+      "90",
+      "87",
+      "92",
+      "888",
+      "8277",
+      "807",
+      "8077"
+    ],
+    "osm_corridor_m": 4,
+    "osm_cost_factor": 0.35,
+    "surface_smooth_points": 2,
+    "plan_smooth_sigma_m": 0
   }
 }

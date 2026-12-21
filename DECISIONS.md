@@ -304,3 +304,44 @@ Checked read-only against `output/heightmap.png` and `output/lake_mask.png`:
 - **Capernaum's point** in `locations.json` (1125.7, 588.9) is inside the outline, 13.1 m from its edge, on land.
 - **Edge distances:** Tombs and olive groves 29.0 m (meets the 25 m minimum), Warm springs (Tabgha) 172 m, Lepers' camp 207 m, Chorazin 298 m, all outside.
 
+
+## Stage 8: Roads
+
+**D65. Roads follow today's main roads where they run the ancient way.** Many modern roads round the lake follow ancient routes, so OpenStreetMap's trunk, primary and secondary roads numbered 90, 87, 92, 888, 8277, 807 and 8077 were fetched from the Overpass API (OSM base 2026-12-21T15:55Z), simplified and stored in `sources/osm_roads.json`. The workspace can't reach Overpass, so they were fetched in a browser and copied in; a few tiny roundabout pieces were left out. Within 4 m of one of these roads, travel costs 0.35 of normal, so a road keeps to the modern line where one runs its way. Where none does (into Capernaum and Magdala, to the inn, the farms, the caves, the Hippos stair), the road finds its own way. Modern Tiberias lies north of the ancient city, so the shore road is held to the ancient city by waypoints. OSM data is © OpenStreetMap contributors under the ODbL: it is credited in TERRAIN.md and must be in the game's credits.
+
+**D66. How a road is laid.** Waypoints are in `params.json` (`stage8.roads`). Between waypoints, the cheapest path is found on a 2 m grid (scipy's Dijkstra). A step costs its length × (1 + (grade ÷ soft grade)²). Steps steeper than the road's limit can't be taken, nor can water or Arbel's cliff face. Steps within 4 m of the water cost 3 times as much, so roads keep off the beach. The path is simplified (1 m), rounded once (Chaikin) and re-sampled every 10 m.
+
+**D67. Kinds and limits.**
+
+| Kind | Width | Steepest | Used for |
+| --- | --- | --- | --- |
+| main | 6 m | 15% | the shore road |
+| road | 4 m | 20% | roads between towns |
+| track | 2.5 m | 35% | farms, folds, caves, the inn lane, the Hippos stair |
+
+The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), so these limits sit a little above real ancient road grades.
+
+**D68. The road surface is graded.** On the 1 m heightmap a path that keeps within its limit step by step can still be steeper over a few metres between the 10 m points. So the road surface height is the ground averaged over 5 points along the road, then cut or filled down to the road's limit where it is still too steep (a forward and a backward pass). `roads.json` gives both the surface and the ground. The most cut or fill on any road is 1.70 m (the Chorazin hill track); on the shore road it is 0.98 m.
+
+**D69. Choices in the network.**
+- The Hippos main street is left out until the Hippos plateau is sculpted (the town plan asks for that terrain change). The Hippos stair runs from the harbor to the west end of the ridge.
+- The inn on the Tiberias road stands about 100 m from the shore road, so it has its own short lane instead of the road looping up to it.
+- The shore road passes through Capernaum (a waypoint at 1126, 565), not along route 87, which runs north of the ancient town.
+- The terrain has no Jordan channel, so the roads cross at the toll post with no bridge; the ford is built in Unreal.
+
+**D70. Checks** (`renders/stage8_report.json`): every road stays within its limit; no point is on water; the nearest water is 1.4 m (the east shore road and the Hippos stair at the harbor).
+
+| Road | Kind | Length | Steepest | Most cut/fill | On a modern road |
+| --- | --- | --- | --- | --- | --- |
+| Shore road | main | 4289 m | 15.0% | 0.98 m | 77% |
+| Chorazin road | road | 452 m | 20.0% | 0.94 m | 8% |
+| Bethsaida road | road | 284 m | 5.9% | 0.47 m | 77% |
+| Bethsaida landing road | road | 452 m | 4.4% | 0.44 m | 27% |
+| East shore road | road | 1632 m | 7.0% | 0.53 m | 78% |
+| Tombs track | track | 34 m | 9.1% | 0.66 m | 0% |
+| Chorazin hill track | track | 206 m | 33.1% | 1.7 m | 38% |
+| Shepherds' track | track | 601 m | 15.2% | 1.04 m | 86% |
+| Farmsteads track | track | 887 m | 14.8% | 1.3 m | 76% |
+| Arbel track | track | 410 m | 35.0% | 1.56 m | 9% |
+| Hippos stair | track | 192 m | 19.8% | 1.63 m | 14% |
+| Inn lane | track | 100 m | 27.0% | 0.75 m | 0% |
