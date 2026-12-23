@@ -225,17 +225,17 @@
    "name": "Centurion's lane",
    "kind": "road",
    "width_m": 4,
-   "length_m": 61.0,
+   "length_m": 62.7,
    "points": 8,
-   "steepest_grade_pct": 3.6,
+   "steepest_grade_pct": 6.1,
    "graded_stretches_m": 0.0,
-   "steepest_ground_grade_pct": 10.9,
-   "most_cut_or_fill_m": 0.48,
+   "steepest_ground_grade_pct": 11.7,
+   "most_cut_or_fill_m": 0.71,
    "on_surveyed_road_pct": 0.0,
-   "mean_grade_pct": 2.4,
+   "mean_grade_pct": 4.4,
    "grade_limit_pct": 20.0,
    "stretches_over_limit_m": 0.0,
-   "nearest_water_m": 140.4,
+   "nearest_water_m": 127.3,
    "points_on_water": 0
   }
  ]

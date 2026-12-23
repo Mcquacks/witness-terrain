@@ -376,7 +376,7 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **How it was measured:** house positions were read off a photo of the build's own map, lined up with the shoreline and the floor heights. They're good to 1 to 2 m. The road in that map matches `roads.json`, so both use the same axes.
 - **Shore road:** the stretch through town moves by the same step and fades back onto the old line over 70 m at each end (`shift` in `params.json`). It still keeps to its 15% limit. Only points 40 to 97 change, counting from 0.
 - **Chorazin road:** starts at (1106, 461), at the end of the moved main street, instead of (1110, 468).
-- **Centurion's house:** centre (1146, 409), about 20 by 25 m, long side about east to west, with its door in the west wall at (1132, 410). Its old spot (1107, 453) was on the Chorazin road itself. It's now at least 13 m from any house. A new road, Centurion's lane, runs 61 m from the Chorazin road at (1102, 446) to the door, and stays more than 14 m from the tombs' marker point.
+- **Centurion's house:** centre (1146, 409), about 20 by 25 m, long side about east to west, with its door in the middle of the south wall at about (1148, 419), facing the town and the lake (Matt: the door is on the south side; the first version had it on the west). Its old spot (1107, 453) was on the Chorazin road itself. It's now at least 13 m from any house. A new road, Centurion's lane, runs 63 m from the Chorazin road at (1102, 446), up to the door from below, and stays 23 m from the tombs' marker point.
 - **Benjamin's olive press:** centre (1054, 438), about 17 by 15 m, instead of (997, 488), where it would touch house U4. It's 14 m from the nearest house, 30 m from the tombs and nearly level (1.1 m of fall).
 - The sizes of these two buildings are assumptions: the plan gives none, so they use the kit's two-court house and small house.
 - **Boundary stones** move to the new edges of town, beside the roads: west (946, 611), east (1274, 477), north (1098, 449).
@@ -387,4 +387,4 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 | --- | --- | --- | --- | --- | --- |
 | Shore road | main | 3806 m | 15.0% | 0.91 m | 58% |
 | Chorazin road | road | 412 m | 20.0% | 1.15 m | 0% |
-| Centurion's lane | road | 61 m | 3.6% | 0.48 m | 0% |
+| Centurion's lane | road | 63 m | 6.1% | 0.71 m | 0% |
