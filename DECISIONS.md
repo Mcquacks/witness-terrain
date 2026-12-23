@@ -393,3 +393,8 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **Rule:** a tannery stands at least 50 cubits (about 25 m) from a town, and only on its east side (Mishnah, Bava Batra 2:9). This spot is about 109 m from the nearest house (H12) and about 50 m from the bathhouse.
 - **Site:** 5 m from the shore road's edge at its nearest corner, 18 m from the lake across the road, on ground that falls 1.8 m (2.8 to 4.6 m above the lake). The lepers' camp is about 78 m further on.
 - The size is an assumption (the kit's small house). The post and bathhouse were read from a photo of the build's map and are good to a few metres. No road or heightmap change.
+
+**D76. The lepers' rocks move east, beside the lepers' camp.** The wayside marker (number 21 in the plan doc's Map tab) stood at (1300, 477). That is now on the edge of the moved shore road and about 8 m from the Roman post, and it was about 156 m from the camp, although the story treats the rocks and the camp as one place. It moves to (1426, 420).
+- **Site:** on the lake side of the shore road, 2.5 m from its edge, about 13 m from the water, about 30 m from the camp and 41 m from the tannery.
+- **Story check:** the quests and dialogue only call it the rocks on the Bethsaida road, outside town, so none of them depends on the old spot. The walk from town is about 135 m longer, which matters most in Old Friends, where the player carries Hannah out to the rocks.
+- The marker is only in the plan doc, so no road, location or heightmap file changes. It's drawn on `renders/capernaum_move.png`.
