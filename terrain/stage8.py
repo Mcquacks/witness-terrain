@@ -181,6 +181,17 @@ def resample(points, spacing):
     return np.column_stack([np.interp(t, s, points[:, 0]), np.interp(t, s, points[:, 1])])
 
 
+def shift_part(xy, shift):
+    """Move the part of a road that runs through a town by a fixed step, so it
+    keeps its place between the houses when the town moves. Points between the
+    ones nearest `from` and `to` move by the whole `by_m`; on each side the
+    move fades out evenly over `ramp_m` metres, back onto the old line."""
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
+    ends = sorted(s[int(np.argmin(np.hypot(*(xy - np.array(shift[k], float)).T)))] for k in ("from", "to"))
+    w = np.interp(s, [ends[0] - shift["ramp_m"], ends[0], ends[1], ends[1] + shift["ramp_m"]], [0, 1, 1, 0])
+    return xy + w[:, None] * np.array(shift["by_m"], float)
+
+
 def sample(h, xy):
     """Bilinear heights at game (x, y) points."""
     return ndimage.map_coordinates(h, [xy[:, 1], xy[:, 0]], order=1, mode="nearest")
@@ -228,6 +239,8 @@ def run():
         xy = rdp(xy, p["simplify_m"])
         xy = chaikin(xy, p["smooth_passes"])
         xy = resample(xy, p["spacing_m"])
+        if "shift" in road:
+            xy = shift_part(xy, road["shift"])
         ground = sample(h, xy)
         # Road surface: the smoothed ground, averaged over a few points along the road.
         k = p["surface_smooth_points"]

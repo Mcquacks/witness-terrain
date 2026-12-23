@@ -123,6 +123,7 @@ Lay out the first-release road network as lines for Unreal Landscape Splines. Th
 - **Waypoints** in `params.json` (`stage8.roads`) say where each road must pass: town edges, gates and the places on the map.
 - **Three kinds,** each with a width and a steepest grade: main (the shore road), road (between towns) and track (to farms, folds, caves and the Hippos stair).
 - **Outputs:** `output/roads.geojson` (lines in game metres) and `output/roads.json` (spline points every 10 m, in game metres and Unreal cm, with the road surface height and the ground height under it).
+- **A road can move with its town.** A `shift` on a road in `params.json` moves one stretch of it by a fixed step and fades back onto the old line at both ends. The shore road uses it at Capernaum (D74).
 - **Checks:** for every road, its length, steepest grade, the most cut or fill the road surface needs, how much of it follows a surveyed road, and its nearest water. Renders of the whole map and two close-ups (`renders/stage8_*.png`).
 
 ## World rules: joining future regions
@@ -138,6 +139,7 @@ Later regions (Samaria, Judea) will be built with copies of this spec and joined
    - Houses are packed wall to wall along narrow 2–3 m lanes; only the main streets are wide.
    - Each town gets its own plan, based on its historical site.
    - Graves stay at least 50 cubits (about 25 m) from a town, per Mishnah Bava Batra 2:9.
+   - Houses keep clear of the lake: at Capernaum, the nearest wall is about 4 m from the water (D74). Leave the same gap when the other shore towns are laid out.
    - Capernaum: about 300 m along the shore (480 m in reality) and 140 m inland, about 55 house compounds. Plan: https://claude.ai/artifact/RLx7LWJLZeaVWY29EyEfw9
      Its outline traces the real shoreline on its south side and keeps the tombs at least 25 m away (game metres, x east, y south): `[[1004,653],[983,626],[974,587],[980,546],[1004,512],[1037,483],[1076,463],[1114,433],[1152,412],[1194,423],[1228,453],[1254,498],[1254,506],[1252,508],[1249,511],[1245,512],[1244,512],[1242,514],[1241,515],[1237,516],[1230,522],[1226,523],[1222,526],[1221,528],[1220,532],[1217,536],[1216,540],[1214,542],[1213,544],[1212,547],[1212,548],[1208,549],[1206,550],[1204,552],[1200,553],[1196,556],[1189,557],[1188,557],[1186,559],[1184,561],[1182,563],[1180,565],[1179,566],[1176,569],[1175,573],[1167,582],[1166,582],[1162,583],[1160,585],[1158,587],[1155,590],[1151,591],[1150,591],[1148,593],[1144,594],[1136,601],[1134,602],[1103,602],[1102,602],[1098,605],[1091,606],[1090,606],[1088,608],[1087,608],[1076,608],[1075,608],[1073,606],[1072,606],[1062,606],[1060,604],[1058,602],[1057,602],[1053,605],[1046,606],[1045,606],[1043,608],[1037,614],[1036,622],[1033,626],[1032,630],[1030,633],[1030,634],[1029,644],[1026,648],[1025,652],[1018,660],[1017,667],[1017,668],[1015,670],[1013,672],[1011,674],[1009,676],[1007,676]]`. Checked against the terrain in `DECISIONS.md` (D64).
 

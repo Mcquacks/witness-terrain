@@ -369,3 +369,22 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 
 **D73. Stage 8 adds its own part of the README.** Stage 5 writes `output/README.md` and Stage 7 adds to it. Stage 8 now adds the two road files and the Landscape Splines section too, so a full rebuild keeps them.
 
+## Capernaum moves inland
+
+**D74. Capernaum stands 8 m inland, and the shore road moves with it.** In the build, six lakeside houses (H1, S1, S2, H2, H4 and H8) stood on or over the waterline. Matt chose to move the whole town straight inland, by game x −3.7, y −7.1 (Unreal X −370, Y −710 cm). The jetties, quay and market stalls stay where they are.
+- **Why 8 m:** the nearest house wall ends up about 4 m from the water (H8) and the other five 5 to 9 m. The limit on the other side is the tombs: the nearest house is about 28 m from them, and the rule is at least 25 m, so the town can't go past about 10 m.
+- **How it was measured:** house positions were read off a photo of the build's own map, lined up with the shoreline and the floor heights. They're good to 1 to 2 m. The road in that map matches `roads.json`, so both use the same axes.
+- **Shore road:** the stretch through town moves by the same step and fades back onto the old line over 70 m at each end (`shift` in `params.json`). It still keeps to its 15% limit. Only points 40 to 97 change, counting from 0.
+- **Chorazin road:** starts at (1106, 461), at the end of the moved main street, instead of (1110, 468).
+- **Centurion's house:** centre (1146, 409), about 20 by 25 m, long side about east to west, with its door in the west wall at (1132, 410). Its old spot (1107, 453) was on the Chorazin road itself. It's now at least 13 m from any house. A new road, Centurion's lane, runs 61 m from the Chorazin road at (1102, 446) to the door, and stays more than 14 m from the tombs' marker point.
+- **Benjamin's olive press:** centre (1054, 438), about 17 by 15 m, instead of (997, 488), where it would touch house U4. It's 14 m from the nearest house, 30 m from the tombs and nearly level (1.1 m of fall).
+- The sizes of these two buildings are assumptions: the plan gives none, so they use the kit's two-court house and small house.
+- **Boundary stones** move to the new edges of town, beside the roads: west (946, 611), east (1274, 477), north (1098, 449).
+- The heightmap doesn't change. Map: `renders/capernaum_move.png`.
+- This replaces the Shore road and Chorazin road rows in D70:
+
+| Road | Kind | Length | Steepest | Most cut/fill | On a surveyed road |
+| --- | --- | --- | --- | --- | --- |
+| Shore road | main | 3806 m | 15.0% | 0.91 m | 58% |
+| Chorazin road | road | 412 m | 20.0% | 1.15 m | 0% |
+| Centurion's lane | road | 61 m | 3.6% | 0.48 m | 0% |

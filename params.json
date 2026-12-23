@@ -587,15 +587,31 @@
             2942
           ]
         ],
-        "note": "Jordan crossing toll post, through Capernaum, Tabgha, the Gennesaret plain, through Magdala, past the inn and the hill of the crucified, Tiberias and its south gate, Hammath, Tel Bet Yerah, the Jordan outlet. Crosses the Jordan by the ford at the toll post."
+        "note": "Jordan crossing toll post, through Capernaum, Tabgha, the Gennesaret plain, through Magdala, past the inn and the hill of the crucified, Tiberias and its south gate, Hammath, Tel Bet Yerah, the Jordan outlet. Crosses the Jordan by the ford at the toll post.",
+        "shift": {
+          "_comment": "Capernaum stands 8 m inland (D74): the road moves with the houses. Game metres.",
+          "by_m": [
+            -3.7,
+            -7.1
+          ],
+          "from": [
+            1279,
+            488
+          ],
+          "to": [
+            960,
+            614
+          ],
+          "ramp_m": 70
+        }
       },
       {
         "name": "Chorazin road",
         "kind": "road",
         "waypoints": [
           [
-            1110,
-            468
+            1106,
+            461
           ],
           [
             1061,
@@ -772,6 +788,21 @@
           ]
         ],
         "note": "From the shore road up to the inn's yard."
+      },
+      {
+        "name": "Centurion's lane",
+        "kind": "road",
+        "waypoints": [
+          [
+            1102,
+            446
+          ],
+          [
+            1132,
+            410
+          ]
+        ],
+        "note": "From the Chorazin road above Capernaum to the door of the centurion's house."
       }
     ],
     "surface_smooth_points": 2,
