@@ -114,6 +114,16 @@ The edges keep the land's real shape: **no artificial cliffs or steepening anywh
 - **Arbel's face.** A heightmap can't hold a sheer cliff: steepening it to near-vertical only stretches the grid into vertical stripes. So keep Arbel's face in the heightmap as a smooth, steep slope (no steeper than about 65°, no stripes, no terraces), and export a mask of the face (`output/cliff_mask_arbel.png`) marking where rock cliff meshes go in Unreal. The sheer rock, the ledges and the caves are built from those meshes, not from the heightmap.
 - **Checks:** a render of each edge from inside the map (`renders/stage7_edges.png`), a render of Arbel's face from the valley below it (`renders/stage7_arbel.png`), and a slope map showing that no cell anywhere outside real terrain is steeper than it was in Stage 6.
 
+## Stage 8: Roads
+
+Lay out the first-release road network as lines for Unreal Landscape Splines. The heightmap doesn't change.
+
+- **Follow the old roads.** Before cars, the roads round the lake were the ancient ones. Use the main roads of the 1880 Survey of Western Palestine, Sheet VI (public domain), traced from the scan into `sources/swp_roads.json` and georeferenced to this map, as a guide: a road follows the surveyed line wherever one runs its way, and finds its own way over the land where none does (the survey's Sheet VI covers the west and north-west shores; the north-east, the east shore and Chorazin are laid from the terrain alone).
+- **Waypoints** in `params.json` (`stage8.roads`) say where each road must pass: town edges, gates and the places on the map.
+- **Three kinds,** each with a width and a steepest grade: main (the shore road), road (between towns) and track (to farms, folds, caves and the Hippos stair).
+- **Outputs:** `output/roads.geojson` (lines in game metres) and `output/roads.json` (spline points every 10 m, in game metres and Unreal cm, with the road surface height and the ground height under it).
+- **Checks:** for every road, its length, steepest grade, the most cut or fill the road surface needs, how much of it follows a surveyed road, and its nearest water. Renders of the whole map and two close-ups (`renders/stage8_*.png`).
+
 ## World rules: joining future regions
 
 Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:
@@ -141,6 +151,8 @@ If Stage 1 or 2 already computed the origin and height zero, don't redo any terr
 - If a check fails or looks wrong, stop and say so rather than working around it.
 
 ## Sources
+
+- Road alignments: Survey of Western Palestine, Sheet VI (Palestine Exploration Fund, C. R. Conder and H. H. Kitchener, 1880). Public domain; scan from Wikimedia Commons. No credit is required.
 
 - Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Free to use; credit it in the game's credits.
 - Map plan: the Lake region map plan (in the game's design doc) gives the same locations and the 1:8 scale.

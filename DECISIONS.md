@@ -304,3 +304,52 @@ Checked read-only against `output/heightmap.png` and `output/lake_mask.png`:
 - **Capernaum's point** in `locations.json` (1125.7, 588.9) is inside the outline, 13.1 m from its edge, on land.
 - **Edge distances:** Tombs and olive groves 29.0 m (meets the 25 m minimum), Warm springs (Tabgha) 172 m, Lepers' camp 207 m, Chorazin 298 m, all outside.
 
+
+## Stage 8: Roads
+
+**D65. Roads follow the 1880 survey, not today's roads.** The old roads round the lake are the ones the Survey of Western Palestine mapped in the 1870s, before motor roads, and its maps are in the public domain, so no credit is needed. A first version used OpenStreetMap's modern roads (routes 90, 87, 92 and others); that was dropped because OpenStreetMap requires a credit and modern highways cut through hillsides and run through modern Tiberias, not the ancient city.
+- **Source:** Sheet VI, published 1880 (Palestine Exploration Fund; C. R. Conder and H. H. Kitchener), scan `File:Survey_of_Western_Palestine_1880.06.jpg` on Wikimedia Commons, 7512 × 6588 px. The workspace can't download it (Wikimedia rate-limits this host), so it was viewed in a browser and the roads traced by eye into scan-pixel points in `sources/swp_roads.json`.
+- **Georeferencing:** the sheet's printed graticule gives lat/lon (inner neat-line corners: x 527 px = 35°18′ E, x 6940 px = 35°40′ E, y 600 px = 32°55′ N, y 5778 px = 32°40′ N). An affine correction in game metres, stored in the same file, was then fitted to three identified sites (Tell Hum synagogue = Capernaum, Kh. el Kerak = Tel Bet Yerah, el Mejdel) and to the survey's shoreline matched against ours (the closest 35% of shoreline points). It puts the three sites within 4 m of their places here; along the shore, half the matched points lie within about 9 m of our shoreline.
+- **What was traced:** the main road from Tell Hum along the shore past et Tabghah and Khan Minia, across el Ghuweir (the Gennesaret plain), through el Mejdel, along the shore through Tiberias and south past the hot springs toward Kh. el Kerak; and the road west from el Mejdel up Wady el Hamam under the Arbel cliffs.
+- **What the survey doesn't give:** Sheet VI's east side is sketchy; its Jordan mouth lands about 250 m (game) west of ours, so the road from Capernaum to the Jordan crossing was not traced. The east shore (outside Western Palestine), Bethsaida and Chorazin (Sheet IV) are laid from the terrain alone.
+- **How it steers:** within 12 m of a surveyed line, travel costs 0.4 of normal, so a road keeps to the surveyed line where one runs its way and finds its own way over the land where none does.
+
+**D66. How a road is laid.** Waypoints are in `params.json` (`stage8.roads`). Between waypoints, the cheapest path is found on a 2 m grid (scipy's Dijkstra). A step costs its length × (1 + (grade ÷ soft grade)²). Steps steeper than the road's limit can't be taken, nor can water or Arbel's cliff face. Steps within 4 m of the water cost 3 times as much, so roads keep off the beach. The path is simplified (1 m), rounded once (Chaikin) and re-sampled every 10 m.
+
+**D67. Kinds and limits.**
+
+| Kind | Width | Steepest | Used for |
+| --- | --- | --- | --- |
+| main | 6 m | 15% | the shore road |
+| road | 4 m | 20% | roads between towns |
+| track | 2.5 m | 35% | farms, folds, caves, the inn lane, the Hippos stair |
+
+The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), so these limits sit a little above real ancient road grades.
+
+**D68. The road surface is graded.** On the 1 m heightmap a path that keeps within its limit step by step can still be steeper over a few metres between the 10 m points. So the road surface height is the ground averaged over 5 points along the road, then cut or filled down to the road's limit where it is still too steep (a forward and a backward pass). `roads.json` gives both the surface and the ground. The most cut or fill on any road is 1.63 m (Hippos stair); on the shore road it is 0.86 m.
+
+**D69. Choices in the network.**
+- The Hippos main street is left out until the Hippos plateau is sculpted (the town plan asks for that terrain change). The Hippos stair runs from the harbor to the west end of the ridge.
+- The inn on the Tiberias road stands back from the shore road, so it has its own short lane instead of the road looping up to it.
+- The shore road passes through Capernaum (a waypoint at 1126, 565) and through Magdala's main street (468, 1215), and through Tiberias's low city (790, 1960) to its south gate.
+- The Arbel track follows the survey's Wady el Hamam road west from Magdala, then climbs to the foot of the cliffs (300, 1385).
+- Places that sit off the road (Tabgha, the Gennesaret plain) are not waypoints: a waypoint off the road makes the road run out to it and back. The road follows the survey past them.
+- The terrain has no Jordan channel, so the roads cross at the toll post with no bridge; the ford is built in Unreal.
+- Found while georeferencing: the survey's Hammam Ibrahim Basha (the Hammath hot springs) lands at about game (869, 2151), about 160 m north-west of the map's "Hot springs (Hammat)" place (975, 2271). Not changed here.
+
+**D70. Checks** (`renders/stage8_report.json`): every road stays within its limit; no point is on water.
+
+| Road | Kind | Length | Steepest | Most cut/fill | On a surveyed road |
+| --- | --- | --- | --- | --- | --- |
+| Shore road | main | 3805 m | 15.0% | 0.86 m | 62% |
+| Chorazin road | road | 421 m | 20.0% | 1.18 m | 0% |
+| Bethsaida road | road | 227 m | 5.4% | 0.35 m | 0% |
+| Bethsaida landing road | road | 436 m | 5.1% | 0.46 m | 0% |
+| East shore road | road | 1540 m | 3.9% | 0.32 m | 0% |
+| Tombs track | track | 34 m | 9.1% | 0.66 m | 0% |
+| Chorazin hill track | track | 181 m | 35.0% | 1.06 m | 0% |
+| Shepherds' track | track | 491 m | 16.8% | 0.93 m | 24% |
+| Farmsteads track | track | 579 m | 19.8% | 0.71 m | 3% |
+| Arbel track | track | 235 m | 35.0% | 1.21 m | 75% |
+| Hippos stair | track | 182 m | 19.8% | 1.63 m | 0% |
+| Inn lane | track | 149 m | 26.4% | 1.58 m | 41% |
