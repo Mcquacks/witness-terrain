@@ -395,6 +395,11 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - The size is an assumption (the kit's small house). The post and bathhouse were read from a photo of the build's map and are good to a few metres. No road or heightmap change.
 
 **D76. The lepers' rocks move east, beside the lepers' camp.** The wayside marker (number 21 in the plan doc's Map tab) stood at (1300, 477). That is now on the edge of the moved shore road and about 8 m from the Roman post, and it was about 156 m from the camp, although the story treats the rocks and the camp as one place. It moves to (1426, 420).
-- **Site:** on the lake side of the shore road, 2.5 m from its edge, about 13 m from the water, about 30 m from the camp and 41 m from the tannery.
+- **Site:** on the lake side of the shore road, 2.5 m from its edge, about 13 m from the water, about 30 m from the camp (24 m since D77) and 41 m from the tannery.
 - **Story check:** the quests and dialogue only call it the rocks on the Bethsaida road, outside town, so none of them depends on the old spot. The walk from town is about 135 m longer, which matters most in Old Friends, where the player carries Hannah out to the rocks.
 - The marker is only in the plan doc, so no road, location or heightmap file changes. It's drawn on `renders/capernaum_move.png`.
+
+**D77. The lepers' camp moves off the waterline.** D28 and D63 left it on the nearest land cell, game (1451, 436), 1 m from the water and 0.08 m above it. It moves about 16 m inland to game (1450, 420): lat 32.89220, lon 35.60306. This replaces the position in D63; the map plan's originals are kept as before.
+- **Site:** about 13 m from the water, 12 m from the shore road's edge, 24 m from the lepers' rocks and 65 m from the tannery. The ground there is 0.54 m above the lake, and between 0.3 and 0.6 m within 6 m of the point, so anything with a floor should be set a little above the ground.
+- **How it was built:** Stage 4 wasn't re-run, because its working data isn't kept in the repo. The camp's one entry in `output/locations.json` was worked out with Stage 4's own transform, and its ground height read from the exported heightmap. No other place changes. `renders/stage4_locations.png` and Stage 7's report still use the old point.
+- No road or heightmap change. Map: `renders/capernaum_move.png`.
