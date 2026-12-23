@@ -388,3 +388,8 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 | Shore road | main | 3806 m | 15.0% | 0.91 m | 58% |
 | Chorazin road | road | 412 m | 20.0% | 1.15 m | 0% |
 | Centurion's lane | road | 63 m | 6.1% | 0.71 m | 0% |
+
+**D75. Judah's tannery goes further east.** The build now has the Roman post on the shore road just east of Capernaum, where the older town plan had the tannery. The tannery moves to centre (1376, 415), about 17 by 15 m, square to the map, with its door in the south wall toward the shore road.
+- **Rule:** a tannery stands at least 50 cubits (about 25 m) from a town, and only on its east side (Mishnah, Bava Batra 2:9). This spot is about 109 m from the nearest house (H12) and about 50 m from the bathhouse.
+- **Site:** 5 m from the shore road's edge at its nearest corner, 18 m from the lake across the road, on ground that falls 1.8 m (2.8 to 4.6 m above the lake). The lepers' camp is about 78 m further on.
+- The size is an assumption (the kit's small house). The post and bathhouse were read from a photo of the build's map and are good to a few metres. No road or heightmap change.
