@@ -48,6 +48,7 @@ Put every value above, and every value you choose, in `params.json`. Write each 
 - Make a lake mask from the flat water area of the real data at the lake's surface height. Clean it (fill holes, drop specks smaller than 50 m² in game).
 - The data has no lake bed (water is one flat surface), so carve one: depth grows with distance from the shore, shallow near the shore and deepest in the middle. Use a smooth curve that reaches the real maximum of about 43 m at the deepest point, divided by 6, so about **7 m in the game**. Keep a gentle shelf about 2 m deep for the first 40 m from shore, so boats can be beached and the shore can be waded.
 - Export the shoreline as a polyline in game metres (`output/shoreline.geojson`) for Unreal's water body.
+- **Town ground.** Flatten ground where a town needs it (`stage3.town_ground`): the Hippos plateau, a flat top 200 by 70 m at 55 m laid along the ridge, with steep sides and a ramp down to the harbor (D71). Ground is only raised round it, never lowered, and the lake never changes.
 - **Checks:** `renders/stage3_lake.png` with the mask outline, and a cross-section from Capernaum straight out into the lake (`renders/stage3_profile.png`).
 
 ## Stage 4: Locations
@@ -74,13 +75,13 @@ Convert these points to game metres and to Unreal centimetres (X = game X × 100
 | Inn on the Tiberias road | 32.8000 | 35.5280 |
 | Hill of the crucified | 32.7890 | 35.5330 |
 | Tiberias | 32.7760 | 35.5450 |
-| Hot springs (Hammat) | 32.7596 | 35.5586 |
+| Hot springs (Hammat) | 32.76843 | 35.54984 |
 | Hippos | 32.7787 | 35.6587 |
 | Jordan outlet (south edge) | 32.7108 | 35.5770 |
 | Tel Kinrot (ruin mound) | 32.8690 | 35.5400 |
 | Tel Bet Yerah (ruin mound) | 32.7170 | 35.5724 |
 
-Five places have moved from the map plan, so their names match the terrain: Flooding wadi (mouth), Hot springs (Hammat), Jordan outlet and Tel Bet Yerah were re-sited at the Stage 4 check-in, and Lepers' camp is where the build moved it off the lake (its 5 decimals keep it on land; 4 would put it back in the water). The table gives their new positions. The map plan's originals are kept in `params.json` (`map_plan_lat`, `map_plan_lon`) and in `output/locations.json`, and the reasons are in `DECISIONS.md` (D28, D29, D31, D63).
+Five places have moved from the map plan, so their names match the terrain: Flooding wadi (mouth), Jordan outlet and Tel Bet Yerah were re-sited at the Stage 4 check-in, Hot springs (Hammat) was re-sited then and moved again to the 1880 survey's position (D72), and Lepers' camp is where the build moved it off the lake (its 5 decimals keep it on land; 4 would put it back in the water). The table gives their new positions. The map plan's originals are kept in `params.json` (`map_plan_lat`, `map_plan_lon`) and in `output/locations.json`, and the reasons are in `DECISIONS.md` (D28, D29, D31, D63, D72).
 
 - If a land place lands in the lake mask, or the wreck lands on land, move it to the nearest correct cell, and log the move in `DECISIONS.md`.
 - **Checks:** `renders/stage4_locations.png`, the game hillshade with every place dotted and labelled. Report the straight-line game distances Capernaum to Tiberias (expect about 1.5 km), Capernaum to Magdala, and Capernaum to Hippos.
@@ -116,7 +117,7 @@ The edges keep the land's real shape: **no artificial cliffs or steepening anywh
 
 ## Stage 8: Roads
 
-Lay out the first-release road network as lines for Unreal Landscape Splines. The heightmap doesn't change.
+Lay out the first-release road network as lines for Unreal Landscape Splines. The heightmap doesn't change here (the Hippos plateau is shaped in Stage 3).
 
 - **Follow the old roads.** Before cars, the roads round the lake were the ancient ones. Use the main roads of the 1880 Survey of Western Palestine, Sheet VI (public domain), traced from the scan into `sources/swp_roads.json` and georeferenced to this map, as a guide: a road follows the surveyed line wherever one runs its way, and finds its own way over the land where none does (the survey's Sheet VI covers the west and north-west shores; the north-east, the east shore and Chorazin are laid from the terrain alone).
 - **Waypoints** in `params.json` (`stage8.roads`) say where each road must pass: town edges, gates and the places on the map.

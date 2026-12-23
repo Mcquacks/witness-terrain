@@ -179,6 +179,78 @@ def shoreline(mask, p3):
     return outer, simple, len(lines)
 
 
+
+# ---------------------------------------------------------------------------
+# Town ground
+# ---------------------------------------------------------------------------
+
+def plateau_distance(shape, e):
+    """Distance (m) outside a rounded rectangle turned to lie along a ridge
+    (negative inside)."""
+    ny, nx = shape
+    y, x = np.mgrid[0:ny, 0:nx].astype(np.float64)
+    (ax0, ay0), (ax1, ay1) = e["axis_from"], e["axis_to"]
+    length = np.hypot(ax1 - ax0, ay1 - ay0)
+    ux, uy = (ax1 - ax0) / length, (ay1 - ay0) / length
+    cx, cy = (ax0 + ax1) / 2, (ay0 + ay1) / 2
+    along = (x - cx) * ux + (y - cy) * uy
+    across = -(x - cx) * uy + (y - cy) * ux
+    r = e["corner_radius_m"]
+    hx, hy = length / 2 - r, e["width_m"] / 2 - r
+    qx, qy = np.abs(along) - hx, np.abs(across) - hy
+    d = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r
+    return d
+
+
+def segment_distance(shape, a, b):
+    """Distance (m) from every cell to the segment a-b."""
+    ny, nx = shape
+    y, x = np.mgrid[0:ny, 0:nx].astype(np.float64)
+    (ax, ay), (bx, by) = a, b
+    vx, vy = bx - ax, by - ay
+    t = np.clip(((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy), 0, 1)
+    return np.hypot(x - (ax + t * vx), y - (ay + t * vy))
+
+
+def town_ground(carved, mask, edits):
+    """Flatten ground for towns that need it (params stage3.town_ground).
+
+    A plateau is set to its height inside a rounded rectangle laid along the
+    ridge (axis_from to axis_to). Outside it the ground is raised, never
+    lowered, up to a slope falling from the plateau's edge at fall_per_m, so
+    the hill keeps its own shape wherever it is already higher than that
+    slope. A ramp can run down from the plateau along a line (ramp_from to
+    ramp_to), falling gently (ramp_fall_per_m) within ramp_half_width_m of
+    the line and steeply beyond, so a path can climb to the top. The new
+    ground's edge is lightly smoothed. Lake cells are never changed, so a
+    ramp that reaches the shore ends there like a quay."""
+    out = carved.copy()
+    log = []
+    for e in edits:
+        d = plateau_distance(carved.shape, e)
+        out_d = np.maximum(d, 0)
+        target = e["height_m"] - e["fall_per_m"] * out_d
+        if "ramp_from" in e:
+            off = np.maximum(segment_distance(carved.shape, e["ramp_from"], e["ramp_to"])
+                             - e["ramp_half_width_m"], 0)
+            ramp = e["height_m"] - e["ramp_fall_per_m"] * out_d - e["fall_per_m"] * off
+            target = np.maximum(target, ramp)
+        new = np.where(d <= 0, e["height_m"], np.maximum(carved, target))
+        new = np.where(mask, carved, new)            # the lake never changes
+        zone = new != carved
+        soft = ndimage.gaussian_filter(new, e["edge_smooth_sigma_m"])
+        rim = ndimage.binary_dilation(zone, iterations=4) & ~(d <= -e["edge_smooth_sigma_m"] * 2) & ~mask
+        new = np.where(rim, soft, new)
+        new = np.where(d <= -e["edge_smooth_sigma_m"] * 2, e["height_m"], new)
+        changed = np.abs(new - carved) > 1e-6
+        out = np.where(changed, new, out)
+        ys, xs = np.nonzero(changed)
+        log.append({"name": e["name"], "cells_changed": int(changed.sum()),
+                    "changed_box_game_xy": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+                    "most_raised_m": round(float((new - carved)[changed].max()), 3),
+                    "most_lowered_m": round(float((carved - new)[changed].max()), 3)})
+    return out, log
+
 # ---------------------------------------------------------------------------
 # Stage entry
 # ---------------------------------------------------------------------------
@@ -210,6 +282,8 @@ def run():
     shore_land_min = float(game[ring].min())
     if shore_land_min < 0:
         raise SystemExit(f"Land beside the shore dips to {shore_land_min:.2f} m, below the water.")
+
+    carved, ground_log = town_ground(carved, mask, p3.get("town_ground", []))
 
     np.save(DATA / p3["carved_height_file"], carved.astype(np.float32))
     np.save(DATA / p3["mask_file"], mask)
@@ -266,6 +340,7 @@ def run():
                       "points_full": int(len(outer) - 1), "points_simplified": int(len(simple) - 1)},
         "capernaum_game_xy": [round(cx, 1), round(cy, 1)],
         "profile": profile,
+        "town_ground": ground_log,
         "carved_height_range_m": {"min": float(carved.min()), "max": float(carved.max())},
     }
     with open(RENDERS / "stage3_report.json", "w", encoding="utf-8") as f:

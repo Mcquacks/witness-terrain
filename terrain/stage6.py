@@ -237,6 +237,8 @@ def run():
         if "place" in cam:                                     # stand on a named place
             p = places[cam["place"]]
             cam["x"], cam["y"] = p["game_x_m"], p["game_y_m"]
+        if "stand_at" in cam:                     # a spot near the place, e.g. a town's edge
+            cam["x"], cam["y"] = cam["stand_at"]
         if "look_at" in cam:                                   # aim at a place or a point
             tx, ty = cam["look_at"] if isinstance(cam["look_at"], list) else \
                 (places[cam["look_at"]]["game_x_m"], places[cam["look_at"]]["game_y_m"])

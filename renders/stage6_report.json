@@ -23,9 +23,9 @@
     {
       "file": "stage6_hippos_west.png",
       "eye_game_xyz": [
-        2140.4,
-        1977.2,
-        56.93
+        2068,
+        1975,
+        56.7
       ],
       "heading": "W (270\u00b0)",
       "heading_deg_from_north": 270
@@ -58,9 +58,9 @@
   },
   "checks": {
     "spike_threshold_m": 0.5,
-    "max_deviation_from_neighbours_m": 0.474,
-    "land_spike_cells": 0,
-    "height_histogram_peak_ratio": 2.779,
+    "max_deviation_from_neighbours_m": 0.602,
+    "land_spike_cells": 3,
+    "height_histogram_peak_ratio": 3.431,
     "shore_land_below_water_cells": 0,
     "shore_land_min_m": 0.021,
     "water_bodies": 1,

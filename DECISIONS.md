@@ -326,30 +326,46 @@ Checked read-only against `output/heightmap.png` and `output/lake_mask.png`:
 
 The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), so these limits sit a little above real ancient road grades.
 
-**D68. The road surface is graded.** On the 1 m heightmap a path that keeps within its limit step by step can still be steeper over a few metres between the 10 m points. So the road surface height is the ground averaged over 5 points along the road, then cut or filled down to the road's limit where it is still too steep (a forward and a backward pass). `roads.json` gives both the surface and the ground. The most cut or fill on any road is 1.63 m (Hippos stair); on the shore road it is 0.86 m.
+**D68. The road surface is graded.** On the 1 m heightmap a path that keeps within its limit step by step can still be steeper over a few metres between the 10 m points. So the road surface height is the ground averaged over 5 points along the road, then cut or filled down to the road's limit where it is still too steep (a forward and a backward pass). `roads.json` gives both the surface and the ground. The most cut or fill on any road is 1.58 m (Inn lane); on the shore road it is 0.91 m.
 
 **D69. Choices in the network.**
-- The Hippos main street is left out until the Hippos plateau is sculpted (the town plan asks for that terrain change). The Hippos stair runs from the harbor to the west end of the ridge.
+- The Hippos main street runs along the plateau (D71), from the west end, where the stair arrives, to the east end by the saddle. The Hippos stair climbs the plateau's ramp from the harbor.
 - The inn on the Tiberias road stands back from the shore road, so it has its own short lane instead of the road looping up to it.
 - The shore road passes through Capernaum (a waypoint at 1126, 565) and through Magdala's main street (468, 1215), and through Tiberias's low city (790, 1960) to its south gate.
 - The Arbel track follows the survey's Wady el Hamam road west from Magdala, then climbs to the foot of the cliffs (300, 1385).
 - Places that sit off the road (Tabgha, the Gennesaret plain) are not waypoints: a waypoint off the road makes the road run out to it and back. The road follows the survey past them.
 - The terrain has no Jordan channel, so the roads cross at the toll post with no bridge; the ford is built in Unreal.
-- Found while georeferencing: the survey's Hammam Ibrahim Basha (the Hammath hot springs) lands at about game (869, 2151), about 160 m north-west of the map's "Hot springs (Hammat)" place (975, 2271). Not changed here.
+- Found while georeferencing: the survey's Hammam Ibrahim Basha (the Hammath hot springs) lands at about game (869, 2151), about 160 m north-west of the map's "Hot springs (Hammat)" place (975, 2271). Moved there in D72.
 
 **D70. Checks** (`renders/stage8_report.json`): every road stays within its limit; no point is on water.
 
 | Road | Kind | Length | Steepest | Most cut/fill | On a surveyed road |
 | --- | --- | --- | --- | --- | --- |
-| Shore road | main | 3805 m | 15.0% | 0.86 m | 62% |
+| Shore road | main | 3807 m | 15.0% | 0.91 m | 61% |
 | Chorazin road | road | 421 m | 20.0% | 1.18 m | 0% |
 | Bethsaida road | road | 227 m | 5.4% | 0.35 m | 0% |
 | Bethsaida landing road | road | 436 m | 5.1% | 0.46 m | 0% |
-| East shore road | road | 1540 m | 3.9% | 0.32 m | 0% |
+| East shore road | road | 1541 m | 1.8% | 0.25 m | 0% |
 | Tombs track | track | 34 m | 9.1% | 0.66 m | 0% |
 | Chorazin hill track | track | 181 m | 35.0% | 1.06 m | 0% |
 | Shepherds' track | track | 491 m | 16.8% | 0.93 m | 24% |
 | Farmsteads track | track | 579 m | 19.8% | 0.71 m | 3% |
 | Arbel track | track | 235 m | 35.0% | 1.21 m | 75% |
-| Hippos stair | track | 182 m | 19.8% | 1.63 m | 0% |
+| Hippos stair | track | 186 m | 35.0% | 1.30 m | 0% |
+| Hippos main street | road | 178 m | 0.0% | 0.00 m | 0% |
 | Inn lane | track | 149 m | 26.4% | 1.58 m | 41% |
+
+## Hippos plateau and the Hammath springs
+
+**D71. The Hippos plateau** (Stage 3, `stage3.town_ground` in `params.json`). The town plan asks for a flat top about 200 by 70 m at about 55 m for the city, falling away steeply on the north, south and west, with the saddle on the east. The real ground there is a narrow knob, 40–50 m wide above 45 m, so Stage 3 now shapes it after carving the lake:
+- The flat top is a rounded rectangle 200 by 70 m, set to 55.0 m, laid along the real ridge rather than square to the map: its long axis runs from game (2062, 1962) to (2253, 2020), west-north-west to east-south-east. Its corners are at about (2072, 1929), (2263, 1987), (2243, 2053) and (2052, 1995). Square to the map, the west end would sit 30–40 m above the ground below it.
+- Round the top, the ground is only ever raised, up to a slope falling 0.9 m per m (about 42°), so the hill keeps its own shape wherever it is already steeper and higher. Bumps above 55 m on the top are cut down, by at most 3.7 m.
+- A ramp 12 m wide runs from the west end down to the harbor at (1912, 2028), falling 0.33 m per m, so the stair can climb straight up it. Before this the stair had to wind round to the saddle.
+- The edge of the new ground is smoothed (3 m). Lake cells never change.
+- The change covers game x 1903–2268, y 1884–2055, and raises the ground by up to 37.9 m at the west end. Nothing outside that box changes: a full rebuild of Stages 1–5 without the plateau gives the old heightmap exactly.
+- The Stage 6 view from Hippos now stands at the plateau's west end (2068, 1975), because from the middle of the flat top the plateau's edge hides the water.
+
+**D72. The Hammath springs follow the survey.** "Hot springs (Hammat)" moves from 32.7596, 35.5586 (game 975, 2271) to the survey's Hammam Ibrahim Basha, 32.76843, 35.54984 (game 869, 2151, ground 1.87 m, on the shore). The shore road's waypoint there moves with it, to (865, 2165).
+
+**D73. Stage 8 adds its own part of the README.** Stage 5 writes `output/README.md` and Stage 7 adds to it. Stage 8 now adds the two road files and the Landscape Splines section too, so a full rebuild keeps them.
+

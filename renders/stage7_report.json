@@ -129,7 +129,7 @@
     "slopes_vs_stage6": {
       "quads_steeper_than_stage6": 0,
       "largest_increase_deg": 0.0,
-      "steepest_anywhere_deg": 66.87,
+      "steepest_anywhere_deg": 73.95,
       "ok": true
     },
     "boundary": {
@@ -170,9 +170,9 @@
     },
     "artefacts": {
       "spike_threshold_m": 0.5,
-      "max_deviation_from_neighbours_m": 0.474,
-      "land_spike_cells": 0,
-      "height_histogram_peak_ratio": 2.779,
+      "max_deviation_from_neighbours_m": 0.602,
+      "land_spike_cells": 3,
+      "height_histogram_peak_ratio": 3.431,
       "shore_land_below_water_cells": 0,
       "shore_land_min_m": 0.021,
       "water_bodies": 1,
@@ -296,7 +296,7 @@
     {
       "name": "Hot springs (Hammat)",
       "inside": true,
-      "to_boundary_m": 859.1
+      "to_boundary_m": 849.0
     },
     {
       "name": "Hippos",
@@ -335,7 +335,7 @@
       "eye_game_xyz": [
         2178,
         1977,
-        55.56
+        56.7
       ],
       "heading": "E (90°)",
       "boundary_ahead_m": 70.0

@@ -227,17 +227,17 @@
     },
     {
       "name": "Hot springs (Hammat)",
-      "lat": 32.7596,
-      "lon": 35.5586,
+      "lat": 32.76843,
+      "lon": 35.54984,
       "kind": "land",
       "map_plan_lat": 32.757,
       "map_plan_lon": 35.553,
-      "game_x_m": 974.52,
-      "game_y_m": 2270.95,
-      "ground_height_m": 1.732,
-      "unreal_x_cm": 97452.0,
-      "unreal_y_cm": 227094.6,
-      "unreal_z_cm": 173.2
+      "game_x_m": 868.96,
+      "game_y_m": 2151.02,
+      "ground_height_m": 1.874,
+      "unreal_x_cm": 86896.1,
+      "unreal_y_cm": 215101.5,
+      "unreal_z_cm": 187.4
     },
     {
       "name": "Hippos",
@@ -246,10 +246,10 @@
       "kind": "land",
       "game_x_m": 2140.4,
       "game_y_m": 1977.25,
-      "ground_height_m": 55.232,
+      "ground_height_m": 55.0,
       "unreal_x_cm": 214039.7,
       "unreal_y_cm": 197725.1,
-      "unreal_z_cm": 5523.2
+      "unreal_z_cm": 5500.0
     },
     {
       "name": "Jordan outlet (south edge)",
