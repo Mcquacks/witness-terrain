@@ -57,6 +57,20 @@
     "depth_at_200m_m": 6.162,
     "depth_at_end_m": 7.167
   },
+  "town_ground": [
+    {
+      "name": "Hippos plateau",
+      "cells_changed": 40705,
+      "changed_box_game_xy": [
+        1903,
+        1884,
+        2268,
+        2055
+      ],
+      "most_raised_m": 37.86,
+      "most_lowered_m": 3.724
+    }
+  ],
   "carved_height_range_m": {
     "min": -7.166666263005158,
     "max": 97.51972198486328

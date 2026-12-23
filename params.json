@@ -88,7 +88,36 @@
     },
     "profile_back_m": 30,
     "carved_height_file": "game_height_lake.npy",
-    "mask_file": "lake_mask.npy"
+    "mask_file": "lake_mask.npy",
+    "town_ground": [
+      {
+        "name": "Hippos plateau",
+        "_comment": "The town plan asks for a plateau about 200 by 70 m at about 55 m for the city, falling away steeply on the north, south and west, with the saddle on the east. It is laid along the real ridge (west-north-west to east-south-east) so it changes as little ground as it can. A narrow ramp runs down from the west end toward the harbor, for the stair.",
+        "axis_from": [
+          2062,
+          1962
+        ],
+        "axis_to": [
+          2253,
+          2020
+        ],
+        "width_m": 70,
+        "corner_radius_m": 15,
+        "height_m": 55.0,
+        "fall_per_m": 0.9,
+        "edge_smooth_sigma_m": 3.0,
+        "ramp_from": [
+          2070,
+          1975
+        ],
+        "ramp_to": [
+          1912,
+          2028
+        ],
+        "ramp_half_width_m": 6,
+        "ramp_fall_per_m": 0.33
+      }
+    ]
   },
   "stage4": {
     "places": [
@@ -189,10 +218,11 @@
       },
       {
         "name": "Hot springs (Hammat)",
-        "lat": 32.7596,
-        "lon": 35.5586,
+        "lat": 32.76843,
+        "lon": 35.54984,
         "map_plan_lat": 32.757,
-        "map_plan_lon": 35.553
+        "map_plan_lon": 35.553,
+        "_comment": "Moved to the 1880 Survey of Western Palestine's Hammam Ibrahim Basha (game 869, 2151). Previous position 32.7596, 35.5586."
       },
       {
         "name": "Hippos",
@@ -262,7 +292,12 @@
         "place": "Hippos",
         "yaw_deg": 180,
         "eye_height_m": 1.7,
-        "pitch_deg": -4
+        "pitch_deg": -4,
+        "stand_at": [
+          2068,
+          1975
+        ],
+        "_comment": "Stands at the west end of the Hippos plateau (D71): from the middle of the flat top the plateau hides the water."
       }
     ],
     "image_size": [
@@ -540,8 +575,8 @@
             2130
           ],
           [
-            975,
-            2271
+            865,
+            2165
           ],
           [
             1151,
@@ -698,11 +733,30 @@
             2030
           ],
           [
-            2060,
-            1990
+            2075,
+            1968
           ]
         ],
         "note": "From the harbor up the west end of the ridge."
+      },
+      {
+        "name": "Hippos main street",
+        "kind": "road",
+        "waypoints": [
+          [
+            2075,
+            1968
+          ],
+          [
+            2157,
+            1992
+          ],
+          [
+            2240,
+            2016
+          ]
+        ],
+        "note": "Along the plateau from the west end, where the stair arrives, to the east end by the saddle."
       },
       {
         "name": "Inn lane",

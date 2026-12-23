@@ -290,7 +290,27 @@ def run():
                                 for r in roads_out]}, f, indent=1)
     with open(RENDERS / "stage8_report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=1)
+    add_to_readme(OUTPUT / "README.md")
     render(h, lake, roads_out, survey_lines)
+
+
+README_BUILT = "Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain) and `--stage 8` (roads). Don't edit these files by hand: re-run the stage."
+README_ROWS = ["| `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |", '| `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |']
+README_SECTION = "## Roads (Landscape Splines)\n\n`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. Use the points as Landscape Spline control points with the road's width, and let the spline raise and lower the terrain to meet them. `ground_m` gives the untouched ground height at each point, for comparison."
+
+
+def add_to_readme(path):
+    """Add the roads to the README that Stages 5 and 7 write, once."""
+    text = path.read_text(encoding="utf-8")
+    if "## Roads (Landscape Splines)" in text:
+        return
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("Built by"):
+            lines[i] = README_BUILT
+    far = next(i for i, line in enumerate(lines) if line.startswith("| `far_terrain_import_settings.json`"))
+    lines[far + 1:far + 1] = README_ROWS
+    path.write_text("\n".join(lines).rstrip("\n") + "\n\n" + README_SECTION + "\n", encoding="utf-8")
 
 
 def render(h, lake, roads, survey_lines=None):
