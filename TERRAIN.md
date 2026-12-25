@@ -142,9 +142,18 @@ Give the region a variety of settings, each with room to feel vast. The heightma
 
 - **Settings:** 11 outlines in `params.json` (`stage10.settings`) split the land by its real character. Every metre belongs to one.
 - **Wild cover:** ground nobody farms gets one of six covers: rock on steep faces, reeds on the marshy shore, thicket along streams, and otherwise the setting's own cover.
-- **No obvious lines.** Settings, and whole regions when they join, bleed into each other. The masks hold hard borders only as a guide; see D84.
+- **No obvious lines.** Settings, and whole regions when they join, bleed into each other. The masks hold hard borders only as a guide; Stage 11 makes the soft versions. See D84.
 - **Viewpoints:** for each setting, the spot that sees the most ground and water, with its longest view.
 - **Outputs:** `output/settings_mask.png`, `output/wild_cover_mask.png`, `output/settings.json`. Run it after Stage 9. Renders: `renders/stage10_*.png`.
+
+## Stage 11: Soft blends
+
+Turn Stage 10's hard masks into weight maps, so no setting ends at a visible line. The heightmap doesn't change here.
+
+- **Settings:** borders are bent by noise and by the shape of the ground, then blurred, more on flat open land. The fade averages about 85 m wide.
+- **Wild cover:** oak, scrub and dry grass are bent and blurred separately, with clumps, so plants change at a different place from the setting. Rock, reeds and thicket get a soft edge of a few metres.
+- **Sharp on purpose:** fields and the shoreline.
+- **Outputs:** `output/blend/setting_*.png` and `output/blend/wild_*.png`, 8-bit weights. Run it after Stage 10. Renders: `renders/stage11_*.png`.
 
 ## World rules: joining future regions
 

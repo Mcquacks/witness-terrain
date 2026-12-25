@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland) and `--stage 10` (settings, wild ground). Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground) and `--stage 11` (soft blends). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -24,6 +24,8 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `settings_mask.png` | 8-bit, same size as the heightmap. Each pixel is a setting number, 0 = lake |
 | `wild_cover_mask.png` | 8-bit, same size. What grows where nobody farms, 0 = lake or farmed |
 | `settings.json` | Each setting's size, height, farmed share, wild cover and viewpoint, and the cover numbers |
+| `blend/setting_*.png` | 8-bit, same size, one image per setting. How strongly that setting applies, 0 to 255. Soft version of `settings_mask.png` |
+| `blend/wild_*.png` | 8-bit, same size, one image per wild cover. Soft version of `wild_cover_mask.png` |
 
 ## Landscape import (New Landscape → Import from File)
 
@@ -103,6 +105,14 @@ Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space G
 
 Together `farmland_mask.png` and `wild_cover_mask.png` cover every metre of land exactly once. Wild cover values are 1 cliff and bare rock, 2 reeds and marsh, 3 streamside thicket, 4 open oak woodland, 5 thorny scrub and spring grass, 6 dry grass and low shrubs. The plants that belong to each are in the plan doc.
 
-`settings_mask.png` gives the 11 settings, for choosing foliage, sound, light and weather. Its borders are hard lines: blend over about 40 to 60 m.
+`settings_mask.png` gives the 11 settings, for choosing foliage, sound, light and weather. Its borders are hard lines. The soft version is in `blend/` (see Soft blends below).
 
 Each viewpoint in `settings.json` was found on the bare terrain, without trees or buildings. Keep tall things out of its longest view.
+
+## Soft blends
+
+Use the images in `blend/` to paint and plant, so that no setting ends at a visible line. Use `settings_mask.png` and `wild_cover_mask.png` only where one clear answer is needed, such as which sound or weather area the player is in.
+
+- The 11 `setting_*` weights add up to 255 everywhere on land. Use them to mix ground colour, grass, light and haze.
+- The 6 `wild_*` weights add up to 255 on wild ground, and are 0 on fields and in the lake. Use them as Landscape layer weights or as foliage density.
+- Fields keep the sharp edges in `farmland_mask.png`, because walls and terraces are sharp in life too.

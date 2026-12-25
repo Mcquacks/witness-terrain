@@ -3247,5 +3247,19 @@
         ]
       }
     ]
+  },
+  "stage11": {
+    "_comment": "Stage 11: soft versions of the Stage 10 masks. A sigma of 25 m makes a fade about 65 m wide on a straight border (from 90% to 10%). See DECISIONS.md D85.",
+    "seed": 11,
+    "wander_m": 34,
+    "wander_scale_m": 170,
+    "follow_ground_m": 15,
+    "sigma_broken_m": 25,
+    "sigma_open_m": 42,
+    "open_slope_pct": 20,
+    "sigma_cover_m": 32,
+    "clump_scale_m": 24,
+    "clump_strength": 0.9,
+    "sigma_edge_m": 2.5
   }
 }
