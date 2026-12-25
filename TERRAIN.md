@@ -142,6 +142,7 @@ Give the region a variety of settings, each with room to feel vast. The heightma
 
 - **Settings:** 11 outlines in `params.json` (`stage10.settings`) split the land by its real character. Every metre belongs to one.
 - **Wild cover:** ground nobody farms gets one of six covers: rock on steep faces, reeds on the marshy shore, thicket along streams, and otherwise the setting's own cover.
+- **No obvious lines.** Settings, and whole regions when they join, bleed into each other. The masks hold hard borders only as a guide; see D84.
 - **Viewpoints:** for each setting, the spot that sees the most ground and water, with its longest view.
 - **Outputs:** `output/settings_mask.png`, `output/wild_cover_mask.png`, `output/settings.json`. Run it after Stage 9. Renders: `renders/stage10_*.png`.
 
