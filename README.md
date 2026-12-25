@@ -57,7 +57,7 @@ The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/
 
 ## Status
 
-Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stage 11 (soft blends), Stage 12 (plots), Stage 13 (shaped land) and the course of the Jordan are proposals. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
+Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stages 11 (soft blends), 12 (plots) and 13 (shaped land) and the course of the Jordan are approved. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
 
 ## Credit
 
