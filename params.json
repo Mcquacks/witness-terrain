@@ -827,9 +827,11 @@
     "edge_seed": 9,
     "edge_bend_m": 15,
     "edge_bend_scale_m": 70,
+    "edge_setback_m": 3.5,
+    "edge_setback_scale_m": 30,
     "town_margin_m": 16,
     "gap_m": 3,
-    "grow_m": 45,
+    "grow_m": 80,
     "round_sigma_m": 3,
     "smallest_patch_m2": 250,
     "smallest_hole_m2": 150,
@@ -843,14 +845,14 @@
         "grows": "Barley and wheat, with about half the ground resting each year"
       },
       "garden": {
-        "value": 2,
+        "value": 2, "setback": 0.4,
         "name": "Vegetable gardens",
         "max_slope_pct": 10,
         "color": "#3fa66b",
         "grows": "Watered beds of onions, leeks, garlic, cucumbers, melons, lentils and beans"
       },
       "flax": {
-        "value": 3,
+        "value": 3, "setback": 0.5,
         "name": "Flax",
         "max_slope_pct": 12,
         "color": "#6f8fd6",
@@ -878,7 +880,7 @@
         "grows": "Olives, on terraces where it's steep"
       },
       "pasture": {
-        "value": 7,
+        "value": 7, "setback": 0,
         "name": "Grazing",
         "max_slope_pct": 60,
         "color": "#b9c98f",
@@ -1255,7 +1257,7 @@
         ],
         "who": "Families of Magdala",
         "why": "Year-round water where the Arbel stream leaves its gorge. Flax needs damp soil and a place to soak",
-        "grow_m": 40
+        "grow_m": 70
       },
       {
         "id": "G6",
@@ -1548,7 +1550,7 @@
         ],
         "who": "Ishpah (X2), Bechorath buys (H14)",
         "why": "A wide, fertile, well-watered plain. Sickles were found in the same house",
-        "grow_m": 60,
+        "grow_m": 100,
         "max_slope_pct": 12
       },
       {
@@ -1588,7 +1590,7 @@
         ],
         "who": "Farmers of the Bethsaida plain",
         "why": "The same plain, drier toward the hills",
-        "grow_m": 60,
+        "grow_m": 100,
         "max_slope_pct": 12
       },
       {
@@ -1623,7 +1625,7 @@
         ],
         "who": "Gentile farmers",
         "why": "A flat stream delta, the widest farmland on the east shore",
-        "grow_m": 50
+        "grow_m": 85
       },
       {
         "id": "E2",
@@ -1674,7 +1676,7 @@
         ],
         "who": "Citizens of Hippos and their tenants",
         "why": "The long flat strip under the hills",
-        "grow_m": 45,
+        "grow_m": 75,
         "max_slope_pct": 12
       },
       {
@@ -1709,7 +1711,7 @@
         ],
         "who": "Aristion (Hippos A1), sold by Demetrios (A3)",
         "why": "Flat basalt highland behind the city. The plan gives Aristion land east of the city, but the map ends there, so this is the same highland to the south",
-        "grow_m": 40,
+        "grow_m": 70,
         "max_slope_pct": 12
       },
       {
@@ -1731,7 +1733,7 @@
         ],
         "who": "Villagers of Arbel",
         "why": "The Jerusalem Talmud calls the Arbel valley very fertile (Peah 7:4)",
-        "grow_m": 50,
+        "grow_m": 85,
         "max_slope_pct": 12
       },
       {
@@ -1808,7 +1810,7 @@
         ],
         "who": "Landowners of Tiberias",
         "why": "Broad basalt upland behind the city. Deep heavy soil, little water",
-        "grow_m": 60,
+        "grow_m": 100,
         "max_slope_pct": 18
       },
       {
@@ -1831,7 +1833,7 @@
         ],
         "who": "Landowners and tenants",
         "why": "Leibner: only 300-400 mm of rain a year, on the edge for vines and olives, so mostly grain",
-        "grow_m": 70,
+        "grow_m": 120,
         "max_slope_pct": 12
       },
       {
@@ -1853,7 +1855,7 @@
         ],
         "who": "Farmers from the Jordan valley",
         "why": "Flat, silty ground by the river",
-        "grow_m": 50,
+        "grow_m": 85,
         "max_slope_pct": 12
       },
       {
@@ -1890,7 +1892,7 @@
         ],
         "who": "Farmers from the Jordan valley",
         "why": "Low, level lakeside soil",
-        "grow_m": 45,
+        "grow_m": 75,
         "max_slope_pct": 12
       },
       {
@@ -1979,7 +1981,7 @@
         ],
         "who": "Landowners and tenants",
         "why": "The same dry valley as T3, so grain",
-        "grow_m": 50,
+        "grow_m": 85,
         "max_slope_pct": 12
       },
       {
@@ -2012,7 +2014,7 @@
         ],
         "who": "Farmers of the upland villages",
         "why": "Broad, gentle basalt upland",
-        "grow_m": 60,
+        "grow_m": 100,
         "max_slope_pct": 15
       },
       {

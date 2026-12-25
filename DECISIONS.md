@@ -435,11 +435,11 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 
 ## Stage 12: plots, and the Jordan
 
-**D86. Every field is plotted here, not in Unreal (proposal).** Matt: "This is our job. He will render and skin it. We have to plot." Stage 12 divides the farmland into about 2,700 plots with walls, gates, lanes, works and trees.
+**D86. Every field is plotted here, not in Unreal (proposal).** Matt: "This is our job. He will render and skin it. We have to plot." Stage 12 divides the farmland into about 2,800 plots with walls, gates, lanes, works and trees.
 
 - What the sources give: a beit se'ah is 784 m² and a day's plowing about 1,176 m²; dry stone fences were about 1 m high and 0.75 m thick; a private road was 2 m wide; threshing floors stood at least 25 m from town, in the wind; ten olive trees to a beit se'ah ([land management in ancient Israel](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/agricultural-land-management-methods-and-implements-ancient-erez-israel), [Jerusalem Talmud, Sheviit 1.3](https://prod.sefaria.org.il/Jerusalem_Talmud_Sheviit.1.3)).
 - What is ours: no first-century field plan from Galilee was found, so the exact plots, tree spacing, floor and tower sizes, and where the works stand are picks. The middle plot is about 500 m², smaller than the real ones, to suit distances of 1:8.
-- Area outlines now bend, so the edges aren't ruler-straight. Four area centres moved with them (G4, E2, S2, B4).
+- Area outlines now bend, and fields stop at uneven distances (up to about 10 m) short of valley rims, roads and the shore, so the edges aren't ruler-straight even where the land is. To make up for the ground this costs, areas spread further than in D80 (`grow_m`, 80 m unless set); 38% of the land is farmed, against 40% before. Four area centres moved (G4, E2, S2, B4).
 - `params.json` held two `stage9` blocks. JSON keeps the last one, so the unused first one was removed.
 
 **D87. The Jordan's course (proposal).** Matt asked for the river's path into and out of the lake to be researched and mapped. This replaces the assumed line in D79.

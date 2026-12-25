@@ -167,12 +167,21 @@ def run():
     nearest = label[iy, ix]
     edge = (ndimage.maximum_filter(nearest, 2 * (cfg["gap_m"] // 2) + 1) != ndimage.minimum_filter(nearest, 2 * (cfg["gap_m"] // 2) + 1))
 
+    # A valley rim, road or shore can be dead straight, so fields stop at uneven distances short of them
+    limit_at = np.array([0, *limits], np.float32)[nearest]
+    grow_at = np.array([0, *(a.get("grow_m", cfg["grow_m"]) for a in cfg["areas"])], np.float32)[nearest]
+    usable = (label > 0) | (~blocked & (slope <= limit_at) & (distance <= grow_at * uneven))
+    usable = ~drop_small(~usable, cfg["smallest_hole_m2"] * 4)
+    setback = np.clip(cfg["edge_setback_m"] * (0.4 + noise(shape, cfg["edge_setback_scale_m"], rng)), 0, None)
+    from_open = ndimage.distance_transform_edt(usable)
+
     mask = np.zeros(shape, np.uint8)
     areas = []
     for i, (a, core, limit) in enumerate(zip(cfg["areas"], cores, limits), 1):
         crop = crops[a["crop"]]
         room = core | ((nearest == i) & ~edge & ~blocked & (distance <= a.get("grow_m", cfg["grow_m"]) * uneven))
-        cells = tidy(core | (room & (slope <= limit)), room, cfg["round_sigma_m"], cfg["smallest_patch_m2"], cfg["smallest_hole_m2"])
+        room &= from_open > setback * crop.get("setback", 1)
+        cells = tidy((core & room) | (room & (slope <= limit)), room, cfg["round_sigma_m"], cfg["smallest_patch_m2"], cfg["smallest_hole_m2"])
         mask[cells] = crop["value"]
         # The label point is the spot deepest inside the area
         depth = ndimage.distance_transform_edt(cells)
