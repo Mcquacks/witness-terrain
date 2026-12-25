@@ -126,6 +126,16 @@ Lay out the first-release road network as lines for Unreal Landscape Splines. Th
 - **A road can move with its town.** A `shift` on a road in `params.json` moves one stretch of it by a fixed step and fades back onto the old line at both ends. The shore road uses it at Capernaum (D74).
 - **Checks:** for every road, its length, steepest grade, the most cut or fill the road surface needs, how much of it follows a surveyed road, and its nearest water. Renders of the whole map and two close-ups (`renders/stage8_*.png`).
 
+## Stage 9: Farmland
+
+Mark where crops grew round the lake, as areas to plant in Unreal. The heightmap doesn't change here.
+
+- **From sources first.** Each area in `params.json` (`stage9.areas`) gives its crop, who farms it, why it is there and how strong the evidence is: `strong` (a text or a dig names that crop at that place), `likely` (it fits the soil, slope, water and what is known of the region) or `guess`. The sources are listed in D78.
+- **Then cut to the ground.** An outline loses any part that is in the lake, on a road, in a town, on a placed building, in the Jordan's assumed bed, or steeper than its crop allows (from 10% for watered gardens to 32% for olives on terraces). The area listed first keeps ground that two outlines share.
+- **Areas, not single fields.** Inside an area, Alex lays out plots of about 30 to 800 m² with low stone walls, and rests about half the grain land each year.
+- **Outputs:** `output/farmland.json` (areas in game metres and Unreal cm), `output/farmland.geojson` and `output/farmland_mask.png` (one crop number per Landscape vertex).
+- **Checks:** size and slope of every area, no overlaps, and the plan's fixed farm places inside the right area. Renders: `renders/stage9_farmland*.png`.
+
 ## World rules: joining future regions
 
 Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:

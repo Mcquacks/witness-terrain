@@ -817,5 +817,1026 @@
     "plan_smooth_sigma_m": 0,
     "survey_corridor_m": 12,
     "survey_cost_factor": 0.4
+  },
+  "stage9": {
+    "_comment": "Stage 9: farmland. Outlines in game metres (x east, y south), before cutting to the ground. See DECISIONS.md D78 onward.",
+    "slope_smooth_sigma_m": 4,
+    "shore_buffer_m": 6,
+    "road_verge_m": 1.5,
+    "gap_m": 3,
+    "round_sigma_m": 3,
+    "smallest_patch_m2": 250,
+    "smallest_hole_m2": 150,
+    "simplify_m": 0.7,
+    "crops": {
+      "grain": {
+        "value": 1,
+        "name": "Wheat and barley",
+        "max_slope_pct": 18,
+        "color": "#e3b93c",
+        "grows": "Barley and wheat, with about half the ground resting each year"
+      },
+      "garden": {
+        "value": 2,
+        "name": "Vegetable gardens",
+        "max_slope_pct": 10,
+        "color": "#3fa66b",
+        "grows": "Watered beds of onions, leeks, garlic, cucumbers, melons, lentils and beans"
+      },
+      "flax": {
+        "value": 3,
+        "name": "Flax",
+        "max_slope_pct": 12,
+        "color": "#6f8fd6",
+        "grows": "Flax for linen"
+      },
+      "orchard": {
+        "value": 4,
+        "name": "Fruit orchards",
+        "max_slope_pct": 15,
+        "color": "#d9702f",
+        "grows": "Figs, walnuts, dates and pomegranates"
+      },
+      "vine": {
+        "value": 5,
+        "name": "Vineyards",
+        "max_slope_pct": 30,
+        "color": "#8e4a9e",
+        "grows": "Grapes, on terraces where it's steep"
+      },
+      "olive": {
+        "value": 6,
+        "name": "Olive groves",
+        "max_slope_pct": 32,
+        "color": "#6b7a35",
+        "grows": "Olives, on terraces where it's steep"
+      },
+      "pasture": {
+        "value": 7,
+        "name": "Grazing",
+        "max_slope_pct": 60,
+        "color": "#b9c98f",
+        "grows": "Rough grass and scrub for sheep, goats and cattle"
+      }
+    },
+    "rivers": [
+      {
+        "name": "Jordan (the bed isn't in the terrain; this line is assumed)",
+        "half_width_m": 14,
+        "points": [
+          [1655, 0],
+          [1638, 60],
+          [1640, 130],
+          [1662, 220],
+          [1690, 306],
+          [1702, 400],
+          [1696, 530]
+        ]
+      }
+    ],
+    "keep_out": [
+      {
+        "name": "Magdala",
+        "outline": [
+          [345, 1066],
+          [585, 1066],
+          [585, 1390],
+          [345, 1390]
+        ]
+      },
+      {
+        "name": "Capernaum",
+        "outline": [
+          [1000, 515],
+          [1060, 475],
+          [1130, 462],
+          [1240, 455],
+          [1330, 440],
+          [1335, 500],
+          [1200, 560],
+          [1050, 620],
+          [985, 620]
+        ]
+      },
+      {
+        "name": "Chorazin",
+        "outline": [
+          [990, 45],
+          [1116, 45],
+          [1116, 222],
+          [990, 222]
+        ]
+      },
+      {
+        "name": "Bethsaida",
+        "outline": [
+          [1712, 30],
+          [1864, 30],
+          [1864, 205],
+          [1712, 170]
+        ]
+      },
+      {
+        "name": "Bethsaida landing",
+        "outline": [
+          [1722, 552],
+          [1812, 552],
+          [1812, 612],
+          [1722, 612]
+        ]
+      },
+      {
+        "name": "Tiberias",
+        "outline": [
+          [655, 1815],
+          [870, 1815],
+          [880, 2165],
+          [660, 2165]
+        ]
+      },
+      {
+        "name": "Tiberias palace hill",
+        "outline": [
+          [670, 2180],
+          [750, 2180],
+          [750, 2260],
+          [670, 2260]
+        ]
+      },
+      {
+        "name": "Hippos",
+        "outline": [
+          [2072, 1920],
+          [2269, 1980],
+          [2250, 2062],
+          [2045, 2000]
+        ]
+      },
+      {
+        "name": "Farmsteads",
+        "at": [249, 618],
+        "radius_m": 22
+      },
+      {
+        "name": "Tombs",
+        "at": [1086, 418],
+        "radius_m": 12
+      },
+      {
+        "name": "Olive press",
+        "at": [1054, 438],
+        "radius_m": 14
+      },
+      {
+        "name": "Centurion's house",
+        "at": [1146, 409],
+        "radius_m": 24
+      },
+      {
+        "name": "Tannery",
+        "at": [1376, 415],
+        "radius_m": 18
+      },
+      {
+        "name": "Lepers' camp",
+        "at": [1450, 420],
+        "radius_m": 16
+      },
+      {
+        "name": "Lepers' rocks",
+        "at": [1426, 420],
+        "radius_m": 8
+      },
+      {
+        "name": "Terebinth",
+        "at": [1063, 395],
+        "radius_m": 9
+      },
+      {
+        "name": "Toll post",
+        "at": [1692, 306],
+        "radius_m": 18
+      },
+      {
+        "name": "Reeds",
+        "at": [1835, 399],
+        "radius_m": 30
+      },
+      {
+        "name": "Hippos harbor",
+        "at": [1905, 2030],
+        "radius_m": 30
+      }
+    ],
+    "must_be_in": [
+      {
+        "name": "Reaping activity",
+        "at": [520, 1040],
+        "area": "G2"
+      },
+      {
+        "name": "Tombs and olive groves",
+        "at": [1100, 410],
+        "area": "C4"
+      }
+    ],
+    "points": [
+      {
+        "name": "Threshing floors, Chorazin",
+        "at": [1070, 60],
+        "status": "already in the plan"
+      },
+      {
+        "name": "Oil press, Chorazin",
+        "at": [1050, 70],
+        "status": "already in the plan"
+      },
+      {
+        "name": "Olive press, Capernaum",
+        "at": [1054, 438],
+        "status": "already in the plan"
+      }
+    ],
+    "areas": [
+      {
+        "id": "G1",
+        "name": "Gennesaret orchards",
+        "crop": "orchard",
+        "evidence": "strong",
+        "envelope": [
+          [455, 880],
+          [600, 800],
+          [690, 790],
+          [735, 790],
+          [700, 870],
+          [660, 930],
+          [640, 1010],
+          [600, 1030],
+          [560, 1010],
+          [590, 940],
+          [540, 915],
+          [500, 935]
+        ],
+        "who": "Old Hosea and Basemath (Magdala X5)",
+        "why": "Josephus, War 3.516-521 puts walnuts, palms, figs and olives here, fed by a strong spring. Leibner's survey: deep washed-in soil, streams and springs; the one place in his survey area that could be irrigated on a large scale"
+      },
+      {
+        "id": "G2",
+        "name": "Gennesaret grain fields",
+        "crop": "grain",
+        "evidence": "strong",
+        "envelope": [
+          [345, 1000],
+          [405, 960],
+          [450, 915],
+          [500, 945],
+          [520, 975],
+          [495, 1010],
+          [530, 1035],
+          [565, 1020],
+          [545, 1050],
+          [520, 1065],
+          [400, 1066],
+          [385, 1050]
+        ],
+        "who": "Hepher (Magdala X1), Paltiel (N8)",
+        "why": "Leibner: grain was grown dry beside the irrigated crops. The reaping activity is already here, at 520, 1040"
+      },
+      {
+        "id": "G3",
+        "name": "North plain grain fields",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [415, 850],
+          [470, 815],
+          [600, 760],
+          [665, 755],
+          [650, 790],
+          [600, 800],
+          [455, 880],
+          [430, 890]
+        ],
+        "who": "Ezbon (Magdala X4)",
+        "why": "Same deep soil, higher up the plain, away from the irrigated ground"
+      },
+      {
+        "id": "G4",
+        "name": "Magdala market gardens",
+        "crop": "garden",
+        "evidence": "likely",
+        "envelope": [
+          [570, 1025],
+          [640, 1015],
+          [635, 1040],
+          [590, 1066],
+          [530, 1066],
+          [550, 1050]
+        ],
+        "who": "Abdiel the gardener (Magdala X3)",
+        "why": "Wet ground near a stream mouth, next to a town that buys vegetables"
+      },
+      {
+        "id": "G5",
+        "name": "Arbel stream flax",
+        "crop": "flax",
+        "evidence": "guess",
+        "envelope": [
+          [282, 1235],
+          [345, 1230],
+          [347, 1310],
+          [290, 1308]
+        ],
+        "who": "Families of Magdala",
+        "why": "Year-round water where the Arbel stream leaves its gorge. Flax needs damp soil and a place to soak"
+      },
+      {
+        "id": "G6",
+        "name": "Vines above the plain",
+        "crop": "vine",
+        "evidence": "likely",
+        "envelope": [
+          [100, 1060],
+          [300, 1070],
+          [360, 1110],
+          [375, 1200],
+          [300, 1210],
+          [200, 1140],
+          [90, 1130]
+        ],
+        "who": "Families of Magdala",
+        "why": "Leibner: the hills grew mainly olives and grapes",
+        "max_slope_pct": 25
+      },
+      {
+        "id": "G7",
+        "name": "Hill olives north of the plain",
+        "crop": "olive",
+        "evidence": "likely",
+        "envelope": [
+          [320, 640],
+          [420, 690],
+          [560, 730],
+          [590, 760],
+          [470, 810],
+          [400, 835],
+          [340, 790],
+          [320, 720]
+        ],
+        "who": "Farmsteads and Magdala families",
+        "why": "Leibner: the hills grew mainly olives and grapes. Pollen from the lake bed shows olive groves replacing oak woods"
+      },
+      {
+        "id": "G8",
+        "name": "Tabgha spring gardens",
+        "crop": "garden",
+        "evidence": "likely",
+        "envelope": [
+          [775, 650],
+          [830, 650],
+          [850, 700],
+          [850, 735],
+          [770, 740],
+          [760, 700]
+        ],
+        "who": "Capernaum families",
+        "why": "Springs and level ground. No text says what grew here"
+      },
+      {
+        "id": "F1",
+        "name": "Farmstead fields",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [130, 460],
+          [210, 440],
+          [250, 500],
+          [262, 600],
+          [240, 650],
+          [190, 620],
+          [130, 580]
+        ],
+        "who": "Elkanah and Huldah (Magdala X7)",
+        "why": "The levellest ground by the farmsteads. Leibner: grain in the pockets of deeper soil"
+      },
+      {
+        "id": "F2",
+        "name": "Farmstead olives and vines",
+        "crop": "olive",
+        "evidence": "likely",
+        "envelope": [
+          [60, 590],
+          [190, 625],
+          [245, 655],
+          [262, 760],
+          [190, 760],
+          [110, 720]
+        ],
+        "who": "Elkanah and Huldah (Magdala X7)",
+        "why": "Sloping ground beside the fields"
+      },
+      {
+        "id": "C1",
+        "name": "Capernaum barley fields",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [1120, 300],
+          [1180, 250],
+          [1265, 270],
+          [1270, 370],
+          [1262, 435],
+          [1170, 440],
+          [1165, 395],
+          [1115, 370]
+        ],
+        "who": "Uzziel (U2), Ira (U3), Yehiel (X4)",
+        "why": "The gentlest ground above the town. Heavy basalt soil suits grain"
+      },
+      {
+        "id": "C2",
+        "name": "Phineas's fields",
+        "crop": "grain",
+        "evidence": "guess",
+        "envelope": [
+          [1300, 372],
+          [1375, 370],
+          [1440, 372],
+          [1530, 362],
+          [1590, 372],
+          [1560, 440],
+          [1480, 430],
+          [1420, 412],
+          [1310, 432]
+        ],
+        "who": "Phineas of Tiberias (H3)",
+        "why": "Flat, well-watered edge of the Jordan plain, the best grain land near the town: fitting for a rich absentee owner"
+      },
+      {
+        "id": "C3",
+        "name": "Phineas's orchard",
+        "crop": "orchard",
+        "evidence": "guess",
+        "envelope": [
+          [1290, 270],
+          [1370, 250],
+          [1382, 300],
+          [1378, 362],
+          [1295, 365]
+        ],
+        "who": "Phineas of Tiberias (H3), watchman Gaal",
+        "why": "Beside the small stream east of the town, so his dam can turn the water in (Water Under the Bridge)"
+      },
+      {
+        "id": "C4",
+        "name": "Tombs olive groves",
+        "crop": "olive",
+        "evidence": "strong",
+        "envelope": [
+          [985, 330],
+          [1040, 330],
+          [1055, 300],
+          [1110, 340],
+          [1125, 400],
+          [1105, 425],
+          [1050, 425],
+          [1000, 440],
+          [960, 420]
+        ],
+        "who": "Shamgar's farm (X7), Benjamin's press nearby",
+        "why": "Already on the map as the tombs and olive groves. A stone olive press was found at Capernaum, though it may be later"
+      },
+      {
+        "id": "C5",
+        "name": "West Capernaum olives and figs",
+        "crop": "olive",
+        "evidence": "likely",
+        "envelope": [
+          [870, 470],
+          [985, 460],
+          [1010, 500],
+          [975, 575],
+          [930, 610],
+          [880, 560]
+        ],
+        "who": "Amos (U4), Azgad (U5), Shelah (U7)",
+        "why": "Sloping ground near the town"
+      },
+      {
+        "id": "Z1",
+        "name": "Chorazin east wheat fields",
+        "crop": "grain",
+        "evidence": "strong",
+        "envelope": [
+          [1118, 40],
+          [1390, 30],
+          [1395, 190],
+          [1330, 260],
+          [1230, 240],
+          [1180, 215],
+          [1118, 215]
+        ],
+        "who": "Bela'el (X1), Elidad (U4), Jehallel (M3), Ishmael (U1)",
+        "why": "The Talmud praises Chorazin's wheat (Menahot 85a)",
+        "max_slope_pct": 22
+      },
+      {
+        "id": "Z2",
+        "name": "Chorazin west wheat fields",
+        "crop": "grain",
+        "evidence": "strong",
+        "envelope": [
+          [700, 25],
+          [895, 25],
+          [905, 110],
+          [900, 150],
+          [780, 215],
+          [690, 170],
+          [720, 90]
+        ],
+        "who": "Zadok (X4), Shamma (X5)",
+        "why": "The Talmud praises Chorazin's wheat (Menahot 85a). Level ground across the wadi, for the farms in the hills",
+        "max_slope_pct": 22
+      },
+      {
+        "id": "Z3",
+        "name": "Chorazin olives",
+        "crop": "olive",
+        "evidence": "strong",
+        "envelope": [
+          [1015, 225],
+          [1118, 220],
+          [1200, 240],
+          [1170, 260],
+          [1110, 300],
+          [1060, 290]
+        ],
+        "who": "Ishmael (U1), Shobach (U5)",
+        "why": "A large oil press was found at Chorazin. The remains are later than our story"
+      },
+      {
+        "id": "Z4",
+        "name": "Chorazin vines",
+        "crop": "vine",
+        "evidence": "likely",
+        "envelope": [
+          [890, 175],
+          [935, 170],
+          [945, 260],
+          [960, 330],
+          [900, 360],
+          [850, 300],
+          [850, 230]
+        ],
+        "who": "Jeriah (L4) buys from here",
+        "why": "Slope below the village, near the old winepress on the road"
+      },
+      {
+        "id": "B1",
+        "name": "Bethsaida vineyards",
+        "crop": "vine",
+        "evidence": "strong",
+        "envelope": [
+          [1866, 45],
+          [1960, 40],
+          [1985, 110],
+          [1930, 190],
+          [1868, 200],
+          [1862, 120]
+        ],
+        "who": "Zebina (T3), Gaham (H5), Bimhal (X3)",
+        "why": "A winegrower's house with a wine cellar was dug up at Bethsaida"
+      },
+      {
+        "id": "B2",
+        "name": "Bethsaida grain plain",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [1800, 215],
+          [1930, 205],
+          [2050, 300],
+          [2070, 470],
+          [1960, 470],
+          [1900, 350],
+          [1800, 330]
+        ],
+        "who": "Ishpah (X2), Bechorath buys (H14)",
+        "why": "A wide, fertile, well-watered plain. Sickles were found in the same house",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "B3",
+        "name": "Jordan bank grain",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [1625, 130],
+          [1680, 120],
+          [1720, 175],
+          [1755, 215],
+          [1700, 270],
+          [1640, 265],
+          [1620, 200]
+        ],
+        "who": "Families of Bethsaida and the crossing",
+        "why": "Level river soil above the wet ground",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "B4",
+        "name": "Bethsaida wet meadows",
+        "crop": "pasture",
+        "evidence": "likely",
+        "envelope": [
+          [1570, 410],
+          [1640, 400],
+          [1750, 395],
+          [1755, 560],
+          [1690, 540],
+          [1590, 490]
+        ],
+        "who": "Cattle of Bethsaida",
+        "why": "Low ground by the river mouths, too wet for grain"
+      },
+      {
+        "id": "B5",
+        "name": "Lakeside plain fields",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [1840, 540],
+          [1960, 500],
+          [2050, 520],
+          [2000, 680],
+          [1960, 800],
+          [1915, 790],
+          [1880, 690]
+        ],
+        "who": "Farmers of the Bethsaida plain",
+        "why": "The same plain, drier toward the hills",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "B6",
+        "name": "Landing gardens and figs",
+        "crop": "garden",
+        "evidence": "guess",
+        "envelope": [
+          [1785, 440],
+          [1850, 455],
+          [1850, 520],
+          [1800, 545],
+          [1785, 540]
+        ],
+        "who": "Families at the landing",
+        "why": "Stream water and flat ground close to houses"
+      },
+      {
+        "id": "E1",
+        "name": "Kursi valley fields",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [1920, 1200],
+          [1970, 1170],
+          [2040, 1230],
+          [2060, 1290],
+          [1990, 1390],
+          [1960, 1330]
+        ],
+        "who": "Gentile farmers",
+        "why": "A flat stream delta, the widest farmland on the east shore"
+      },
+      {
+        "id": "E2",
+        "name": "Kursi slopes",
+        "crop": "olive",
+        "evidence": "likely",
+        "envelope": [
+          [2000, 1000],
+          [2060, 1040],
+          [2050, 1190],
+          [2005, 1160]
+        ],
+        "who": "Gentile farmers",
+        "why": "Olive presses are known from villages of the Hippos territory, up in the Golan"
+      },
+      {
+        "id": "E3",
+        "name": "Harbor gardens and dates",
+        "crop": "garden",
+        "evidence": "guess",
+        "envelope": [
+          [1875, 1870],
+          [1965, 1850],
+          [1960, 1990],
+          [1930, 2000],
+          [1870, 1980]
+        ],
+        "who": "Hippos harbor families",
+        "why": "Flat ground with water from the stream below Hippos"
+      },
+      {
+        "id": "E4",
+        "name": "South-east shore grain",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [1890, 2240],
+          [1925, 2240],
+          [1890, 2480],
+          [1800, 2640],
+          [1740, 2720],
+          [1690, 2720],
+          [1780, 2580],
+          [1870, 2420]
+        ],
+        "who": "Citizens of Hippos and their tenants",
+        "why": "The long flat strip under the hills",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "E5",
+        "name": "Hippos olives and vines",
+        "crop": "olive",
+        "evidence": "likely",
+        "envelope": [
+          [1925, 2090],
+          [1990, 2090],
+          [1980, 2250],
+          [1930, 2450],
+          [1890, 2480],
+          [1920, 2240]
+        ],
+        "who": "Hegesias (Hippos A2)",
+        "why": "Lower slopes between the shore strip and the cliffs"
+      },
+      {
+        "id": "E6",
+        "name": "Hippos plateau wheat",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [2170, 2230],
+          [2248, 2210],
+          [2248, 2920],
+          [2130, 2880],
+          [2080, 2790],
+          [2100, 2620],
+          [2160, 2450]
+        ],
+        "who": "Aristion (Hippos A1), sold by Demetrios (A3)",
+        "why": "Flat basalt highland behind the city. The plan gives Aristion land east of the city, but the map ends there, so this is the same highland to the south",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "A1",
+        "name": "Arbel valley wheat",
+        "crop": "grain",
+        "evidence": "strong",
+        "envelope": [
+          [22, 1560],
+          [150, 1550],
+          [300, 1560],
+          [350, 1640],
+          [360, 1740],
+          [290, 1770],
+          [215, 1730],
+          [150, 1670],
+          [22, 1690]
+        ],
+        "who": "Villagers of Arbel",
+        "why": "The Jerusalem Talmud calls the Arbel valley very fertile (Peah 7:4)",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "A2",
+        "name": "Arbel flax",
+        "crop": "flax",
+        "evidence": "likely",
+        "envelope": [
+          [150, 1675],
+          [212, 1735],
+          [290, 1775],
+          [330, 1775],
+          [320, 1800],
+          [240, 1800],
+          [180, 1740],
+          [140, 1690]
+        ],
+        "who": "Villagers of Arbel",
+        "why": "Genesis Rabbah 19:1 links Arbel with linen. This is the dampest ground, along the stream",
+        "max_slope_pct": 15
+      },
+      {
+        "id": "A3",
+        "name": "Arbel olives",
+        "crop": "olive",
+        "evidence": "likely",
+        "envelope": [
+          [130, 1470],
+          [270, 1420],
+          [390, 1500],
+          [360, 1560],
+          [300, 1555],
+          [150, 1545],
+          [100, 1530]
+        ],
+        "who": "Villagers of Arbel",
+        "why": "Leibner: the hills grew mainly olives and grapes"
+      },
+      {
+        "id": "T1",
+        "name": "Inn terraces: vines and figs",
+        "crop": "vine",
+        "evidence": "likely",
+        "envelope": [
+          [545, 1745],
+          [700, 1755],
+          [760, 1800],
+          [740, 1826],
+          [620, 1826],
+          [560, 1800]
+        ],
+        "who": "The inn and rich houses of Tiberias",
+        "why": "Terraced slope close to the city, where wine sells",
+        "max_slope_pct": 25
+      },
+      {
+        "id": "T2",
+        "name": "Tiberias upland grain",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [300, 1960],
+          [480, 1990],
+          [560, 2110],
+          [690, 2190],
+          [680, 2280],
+          [560, 2230],
+          [420, 2170],
+          [250, 2110]
+        ],
+        "who": "Landowners of Tiberias",
+        "why": "Broad basalt upland behind the city. Deep heavy soil, little water",
+        "max_slope_pct": 18
+      },
+      {
+        "id": "T3",
+        "name": "Yavne'el valley grain",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [22, 2310],
+          [170, 2340],
+          [330, 2470],
+          [480, 2610],
+          [600, 2790],
+          [620, 2900],
+          [480, 2830],
+          [330, 2700],
+          [180, 2560],
+          [22, 2440]
+        ],
+        "who": "Landowners and tenants",
+        "why": "Leibner: only 300-400 mm of rain a year, on the edge for vines and olives, so mostly grain",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "S1",
+        "name": "Jordan outlet fields",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [1010, 2990],
+          [1090, 2960],
+          [1200, 2990],
+          [1330, 3030],
+          [1580, 3030],
+          [1600, 3128],
+          [1230, 3128],
+          [1120, 3060],
+          [1020, 3060]
+        ],
+        "who": "Farmers from the Jordan valley",
+        "why": "Flat, silty ground by the river",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "S2",
+        "name": "Bet Yerah gardens and dates",
+        "crop": "garden",
+        "evidence": "guess",
+        "envelope": [
+          [1110, 2700],
+          [1140, 2740],
+          [1150, 2830],
+          [1115, 2830],
+          [1098, 2760]
+        ],
+        "who": "Families by the outlet",
+        "why": "Hot, low ground beside the lake. Dates grew in hot valleys like this one"
+      },
+      {
+        "id": "S3",
+        "name": "South shore grain",
+        "crop": "grain",
+        "evidence": "likely",
+        "envelope": [
+          [1650, 2760],
+          [1700, 2740],
+          [1720, 2790],
+          [1690, 2850],
+          [1640, 2930],
+          [1610, 3010],
+          [1500, 3015],
+          [1560, 2920]
+        ],
+        "who": "Farmers from the Jordan valley",
+        "why": "Low, level lakeside soil",
+        "max_slope_pct": 12
+      },
+      {
+        "id": "P1",
+        "name": "Shepherds' hills grazing",
+        "crop": "pasture",
+        "evidence": "likely",
+        "envelope": [
+          [430, 170],
+          [640, 190],
+          [720, 290],
+          [720, 440],
+          [640, 470],
+          [500, 440],
+          [420, 330]
+        ],
+        "who": "Ehud (Capernaum X9)",
+        "why": "Rough, stony hills. Grazing starts where plowing stops"
+      },
+      {
+        "id": "P2",
+        "name": "Capernaum goat slopes",
+        "crop": "pasture",
+        "evidence": "likely",
+        "envelope": [
+          [985, 440],
+          [1050, 428],
+          [1045, 470],
+          [1015, 500],
+          [985, 470]
+        ],
+        "who": "Gera (Capernaum X5)",
+        "why": "Steep ground beside the town"
+      },
+      {
+        "id": "P3",
+        "name": "Hills toward Bethsaida",
+        "crop": "pasture",
+        "evidence": "likely",
+        "envelope": [
+          [1420, 130],
+          [1600, 130],
+          [1590, 220],
+          [1530, 330],
+          [1430, 360],
+          [1400, 260]
+        ],
+        "who": "Ahiah (Bethsaida X1)",
+        "why": "His fold is in the hills toward Capernaum"
+      },
+      {
+        "id": "P4",
+        "name": "Pig grazing above Kursi",
+        "crop": "pasture",
+        "evidence": "likely",
+        "envelope": [
+          [2060, 1000],
+          [2200, 900],
+          [2245, 1010],
+          [2245, 1180],
+          [2070, 1200]
+        ],
+        "who": "Gentile herders",
+        "why": "Steep Gentile shore, where the gospels place a herd of pigs"
+      },
+      {
+        "id": "P5",
+        "name": "Tiberias hill grazing",
+        "crop": "pasture",
+        "evidence": "likely",
+        "envelope": [
+          [300, 2230],
+          [560, 2300],
+          [830, 2420],
+          [850, 2650],
+          [640, 2650],
+          [480, 2480],
+          [300, 2350]
+        ],
+        "who": "Shepherds of the uplands",
+        "why": "Sloping, dry and stony"
+      }
+    ]
   }
 }

@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain) and `--stage 8` (roads). Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads) and `--stage 9` (farmland). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -18,6 +18,9 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `far_terrain_import_settings.json` | Import values for the far terrain |
 | `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |
 | `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |
+| `farmland.json` | Every farm area: crop, who farms it, how strong the evidence is, and its outline in game metres and Unreal cm |
+| `farmland.geojson` | The same outlines in game metres, for viewing or other tools |
+| `farmland_mask.png` | 8-bit, same size as the heightmap. Each pixel is a crop number, 0 = not farmed (see Farmland below). It looks almost black in an image viewer |
 
 ## Landscape import (New Landscape → Import from File)
 
@@ -86,3 +89,9 @@ Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space G
 ## Roads (Landscape Splines)
 
 `roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. Use the points as Landscape Spline control points with the road's width, and let the spline raise and lower the terrain to meet them. `ground_m` gives the untouched ground height at each point, for comparison.
+
+## Farmland
+
+`farmland_mask.png` lines up with the heightmap pixel for pixel. Its values are 1 wheat and barley, 2 vegetable gardens, 3 flax, 4 fruit orchards, 5 vineyards, 6 olive groves, 7 grazing. Split it into one mask per value to paint Landscape layers or to drive foliage (PCG).
+
+`farmland.json` has one entry per area. `patches_unreal_cm` holds its outlines (`outer`, and any `holes` that are too steep to farm). The areas stop short of roads, buildings and the shore, but only show where a crop belongs: break them into small plots with stone walls and paths.

@@ -403,3 +403,20 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **Site:** about 13 m from the water, 12 m from the shore road's edge, 24 m from the lepers' rocks and 65 m from the tannery. The ground there is 0.54 m above the lake, and between 0.3 and 0.6 m within 6 m of the point, so anything with a floor should be set a little above the ground.
 - **How it was built:** Stage 4 wasn't re-run, because its working data isn't kept in the repo. The camp's one entry in `output/locations.json` was worked out with Stage 4's own transform, and its ground height read from the exported heightmap. No other place changes. `renders/stage4_locations.png` and Stage 7's report still use the old point.
 - No road or heightmap change. Map: `renders/capernaum_move.png`.
+
+## Stage 9: farmland
+
+**D78. Farm areas are drawn from the evidence, then cut to the ground.** Matt asked for farmland over the whole region, placed where it likely was. "The region" is this map, the land round the lake; the rest of Galilee isn't built yet. 45 areas are listed in `params.json` (`stage9.areas`), each with its reason and one of three strengths: strong, likely or guess. No source maps first-century fields round the lake, so every outline is ours, even where the crop is well attested.
+- **Gennesaret plain:** walnuts, palms, figs, olives and grapes, watered by a strong spring (Josephus, War 3.516-521). U. Leibner's survey (Settlement and History in Hellenistic, Roman, and Byzantine Galilee) calls it the only place in the survey area where large-scale irrigation was possible, with dry farming beside it. So orchards and gardens go by the water and grain further back.
+- **Western hills:** mainly olives and grapes, with grain or flax in pockets of soil (Leibner). The Yavne'el valley gets only 300-400 mm of rain, so it is grain.
+- **Chorazin:** its wheat is praised in the Talmud (Menahot 85a), and a large oil press was found there.
+- **Arbel:** a fertile valley (Jerusalem Talmud, Peah 7:4) known for linen (Genesis Rabbah 19:1), so grain and flax.
+- **Bethsaida:** a winegrower's house with a cellar and sickles was dug up on the mound, so vines at its foot and grain on the plain.
+- **East shore and south end:** the weakest evidence. Placed mostly by slope, soil and water.
+- The Talmud, Genesis Rabbah and the Chorazin remains are later than AD 30.
+
+**D79. What the farm areas keep clear of.** 6 m from the lake, 1.5 m from a road's edge, town outlines, the buildings placed since D74, the reeds of the inlet, and 14 m either side of the Jordan. The terrain has no Jordan channel, so its line from the north edge through the toll post to the inlet is assumed; move it in `stage9.rivers` once Alex has built the river. Smaller streams aren't cut out.
+- Slope limits: gardens 10%, flax 12%, orchards 15%, grain 18%, vines 30%, olives 32%. Heights are 1:6 and distances 1:8, so slopes here are about a third steeper than the real ones.
+- The plan's reaping fields at (520, 1040) and the tombs' olive groves are checked on every run.
+
+**D80. Farms aren't wall to wall.** Josephus says nearly all of Galilee was farmed. Here about a fifth of the land is, with grazing on top, so that the player still finds open hills and Alex has less to plant. Areas can be enlarged in `params.json`.

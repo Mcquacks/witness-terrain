@@ -38,6 +38,8 @@ Run the stages in order. Each one reads `params.json`, can be re-run on its own,
 | 5 | Exports the 16-bit heightmap, the lake mask and the Unreal import settings | `output/heightmap.png` / `.r16`, `output/lake_mask.png`, `output/import_settings.json` |
 | 6 | Renders views from the exported heightmap and checks for artefacts | `renders/stage6_*.png` |
 | 7 | Exports the playable boundary and its edge messages, Arbel's cliff mask and the far terrain. The land itself is left as it is | `output/boundary.json`, `output/cliff_mask_arbel.png`, `output/far_terrain.png` |
+| 8 | Lays out the roads as Landscape Spline points | `output/roads.json`, `renders/stage8_*.png` |
+| 9 | Marks the farmland, by crop | `output/farmland.json`, `output/farmland_mask.png`, `renders/stage9_*.png` |
 
 The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/`, and Stage 7 downloads the tile north of it (29 MB) for the far terrain. Both are checked against the size and checksum in `params.json` on every run.
 
@@ -52,7 +54,7 @@ The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/
 
 ## Status
 
-Stages 1–7 are done and approved. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
+Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stage 9 (farmland) is a first proposal. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
 
 ## Credit
 
