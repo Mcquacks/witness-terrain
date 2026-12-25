@@ -11,7 +11,9 @@ How an area is found:
    roads, towns, buildings and the Jordan, and no steeper than the crop's
    limit. Specks are dropped, small holes are filled and edges are rounded.
 3. Where two outlines overlap, the one listed first keeps the ground.
-4. Checks: size, steepness, overlaps, and that every place in
+4. Each area then spreads up to grow_m metres past its outline over ground
+   that suits its crop. Between two areas, the ground goes to the nearer one.
+5. Checks: size, steepness, overlaps, and that every place in
    stage9.must_be_in falls inside the area it belongs to.
 
 Outputs (game metres, x east, y south; Unreal cm = game m * 100):
@@ -51,16 +53,21 @@ def fill(shape, outline):
     return out
 
 
-def near_line(shape, points, distance):
-    """True within `distance` metres of a line of [x, y] points (heights are ignored)."""
-    pts = np.asarray(points, float)[:, :2]
-    line = np.ones(shape, bool)
-    for a, b in zip(pts[:-1], pts[1:]):
-        n = int(np.hypot(*(b - a)) * 2) + 2
-        cells = np.rint(a + (b - a) * np.linspace(0, 1, n)[:, None]).astype(int)
-        ok = (cells >= 0).all(1) & (cells[:, 0] < shape[1]) & (cells[:, 1] < shape[0])
-        line[cells[ok, 1], cells[ok, 0]] = False
-    return ndimage.distance_transform_edt(line) <= distance
+def near_lines(shape, lines):
+    """True close to any line. `lines` holds (points, distance in metres) pairs;
+    a single point is a line of one. Heights on the points are ignored."""
+    out = np.zeros(shape, bool)
+    for distance in sorted({d for _, d in lines}):
+        off = np.ones(shape, bool)
+        for points in (p for p, d in lines if d == distance):
+            pts = np.asarray(points, float)[:, :2]
+            for a, b in zip(pts, np.vstack([pts[1:], pts[-1:]])):
+                n = int(np.hypot(*(b - a)) * 2) + 2
+                cells = np.rint(a + (b - a) * np.linspace(0, 1, n)[:, None]).astype(int)
+                ok = (cells >= 0).all(1) & (cells[:, 0] < shape[1]) & (cells[:, 1] < shape[0])
+                off[cells[ok, 1], cells[ok, 0]] = False
+        out |= ndimage.distance_transform_edt(off) <= distance
+    return out
 
 
 def drop_small(mask, smallest):
@@ -75,9 +82,17 @@ def drop_small(mask, smallest):
 
 def tidy(mask, allowed, sigma, smallest_patch, smallest_hole):
     """Round the edges, fill small holes and drop small patches."""
+    out = np.zeros(mask.shape, bool)
+    if not mask.any():
+        return out
+    ys, xs = np.nonzero(mask.any(1))[0], np.nonzero(mask.any(0))[0]
+    pad = 20                                           # work on the area's own corner of the map only
+    box = (slice(max(ys[0] - pad, 0), ys[-1] + pad), slice(max(xs[0] - pad, 0), xs[-1] + pad))
+    mask, allowed = mask[box], allowed[box]
     mask = ndimage.gaussian_filter(mask.astype(float), sigma) > 0.5
     mask = ~drop_small(~mask, smallest_hole) & allowed
-    return drop_small(mask, smallest_patch)
+    out[box] = drop_small(mask, smallest_patch)
+    return out
 
 
 def outlines(mask, simplify_m):
@@ -110,30 +125,44 @@ def run():
         places = json.load(f)["places"]
 
     blocked = ndimage.distance_transform_edt(~lake) <= cfg["shore_buffer_m"]
-    for r in roads:
-        blocked |= near_line(shape, r["points_game_m"], r["width_m"] / 2 + cfg["road_verge_m"])
-    for s in cfg["rivers"]:
-        blocked |= near_line(shape, s["points"], s["half_width_m"])
+    lines = [(r["points_game_m"], r["width_m"] / 2 + cfg["road_verge_m"]) for r in roads]
+    lines += [(v["points"], v["half_width_m"]) for v in cfg["rivers"]]
+    lines += [([t["at"]], t["radius_m"]) for t in cfg["keep_out"] if "at" in t]
+    blocked |= near_lines(shape, lines)
     for t in cfg["keep_out"]:
         if "outline" in t:
             blocked |= fill(shape, t["outline"])
-        else:
-            blocked |= near_line(shape, [t["at"], t["at"]], t["radius_m"])
+    m = cfg["map_edge_m"]
+    blocked[:m] = blocked[-m:] = blocked[:, :m] = blocked[:, -m:] = True
 
     crops = cfg["crops"]
-    mask = np.zeros(shape, np.uint8)
     taken = blocked.copy()
-    areas = []
+    cores, limits = [], []
     for a in cfg["areas"]:
-        crop = crops[a["crop"]]
-        limit = a.get("max_slope_pct", crop["max_slope_pct"])
+        limits.append(a.get("max_slope_pct", crops[a["crop"]]["max_slope_pct"]))
         inside = fill(shape, a["envelope"])
-        cells = tidy(inside & ~taken & (slope <= limit), inside & ~taken, cfg["round_sigma_m"],
-                     cfg["smallest_patch_m2"], cfg["smallest_hole_m2"])
-        if not cells.any():
+        free = inside & ~taken
+        core = tidy(free & (slope <= limits[-1]), free, cfg["round_sigma_m"], cfg["smallest_patch_m2"], cfg["smallest_hole_m2"])
+        if not core.any():
             raise SystemExit(f"{a['id']} {a['name']}: no ground left after the checks")
+        taken |= ndimage.binary_dilation(core, iterations=cfg["gap_m"])
+        cores.append(core)
+
+    # Spread every area at once, so that neighbours meet halfway
+    label = np.zeros(shape, np.uint8)
+    for i, core in enumerate(cores, 1):
+        label[core] = i
+    distance, (iy, ix) = ndimage.distance_transform_edt(label == 0, return_indices=True)
+    nearest = label[iy, ix]
+    edge = (ndimage.maximum_filter(nearest, 2 * (cfg["gap_m"] // 2) + 1) != ndimage.minimum_filter(nearest, 2 * (cfg["gap_m"] // 2) + 1))
+
+    mask = np.zeros(shape, np.uint8)
+    areas = []
+    for i, (a, core, limit) in enumerate(zip(cfg["areas"], cores, limits), 1):
+        crop = crops[a["crop"]]
+        room = core | ((nearest == i) & ~edge & ~blocked & (distance <= a.get("grow_m", cfg["grow_m"])))
+        cells = tidy(core | (room & (slope <= limit)), room, cfg["round_sigma_m"], cfg["smallest_patch_m2"], cfg["smallest_hole_m2"])
         mask[cells] = crop["value"]
-        taken |= ndimage.binary_dilation(cells, iterations=cfg["gap_m"])
         # The label point is the spot deepest inside the area
         depth = ndimage.distance_transform_edt(cells)
         cy, cx = np.unravel_index(depth.argmax(), shape)
@@ -143,7 +172,7 @@ def run():
             "farmed_by": a["who"], "why": a["why"],
             "centre_game_m": [int(cx), int(cy)],
             "centre_unreal_cm": [int(cx) * 100, int(cy) * 100, round(float(h[cy, cx]) * 100, 1)],
-            "size_m2": int(cells.sum()), "share_of_outline": round(float(cells.sum() / inside.sum()), 2),
+            "size_m2": int(cells.sum()),
             "slope_pct": {"mean": round(float(slope[cells].mean()), 1), "p95": round(float(np.percentile(slope[cells], 95)), 1)},
             "patches_game_m": patches,
             "patches_unreal_cm": [{"outer": [[round(x * 100), round(y * 100)] for x, y in p["outer"]],
@@ -151,7 +180,7 @@ def run():
                                   for p in patches],
         })
         cells_ok = not (cells & blocked).any()
-        print(f"{a['id']:>3} {a['name']:<34} {a['crop']:<8} {cells.sum():>7} m2  {areas[-1]['share_of_outline']:.0%} of outline"
+        print(f"{a['id']:>3} {a['name']:<34} {a['crop']:<8} {cells.sum():>7} m2  (core {core.sum()})"
               f"  slope {areas[-1]['slope_pct']['mean']}%  {len(patches)} patches  centre {cx},{cy}" + ("" if cells_ok else "  OVERLAPS"))
 
     by_id = {a["id"]: a for a in cfg["areas"]}

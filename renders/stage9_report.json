@@ -1,15 +1,15 @@
 {
  "land_m2": 4634925,
  "crops_m2": {
-  "grain": 661933,
-  "garden": 20842,
-  "flax": 9478,
-  "orchard": 34748,
-  "vine": 62546,
-  "olive": 134327,
-  "pasture": 293246
+  "grain": 1203529,
+  "garden": 35888,
+  "flax": 20610,
+  "orchard": 41056,
+  "vine": 158383,
+  "olive": 383801,
+  "pasture": 227789
  },
- "farmed_share_of_land": 0.199,
+ "farmed_share_of_land": 0.398,
  "areas": [
   {
    "id": "G1",
@@ -17,10 +17,10 @@
    "crop": "orchard",
    "source_strength": "strong",
    "centre_game_m": [
-    564,
-    874
+    549,
+    893
    ],
-   "size_m2": 27791,
+   "size_m2": 32598,
    "slope_pct": {
     "mean": 3.0,
     "p95": 7.0
@@ -32,13 +32,13 @@
    "crop": "grain",
    "source_strength": "strong",
    "centre_game_m": [
-    437,
-    1008
+    447,
+    999
    ],
-   "size_m2": 17280,
+   "size_m2": 24402,
    "slope_pct": {
-    "mean": 2.4,
-    "p95": 5.2
+    "mean": 2.9,
+    "p95": 8.9
    }
   },
   {
@@ -47,13 +47,13 @@
    "crop": "grain",
    "source_strength": "likely",
    "centre_game_m": [
-    481,
-    836
+    630,
+    760
    ],
-   "size_m2": 9634,
+   "size_m2": 13555,
    "slope_pct": {
-    "mean": 5.9,
-    "p95": 14.7
+    "mean": 6.4,
+    "p95": 15.0
    }
   },
   {
@@ -62,13 +62,13 @@
    "crop": "garden",
    "source_strength": "likely",
    "centre_game_m": [
-    573,
-    1045
+    570,
+    1046
    ],
-   "size_m2": 1484,
+   "size_m2": 1643,
    "slope_pct": {
-    "mean": 5.6,
-    "p95": 10.8
+    "mean": 5.2,
+    "p95": 10.7
    }
   },
   {
@@ -77,13 +77,13 @@
    "crop": "flax",
    "source_strength": "guess",
    "centre_game_m": [
-    315,
-    1262
+    309,
+    1260
    ],
-   "size_m2": 4450,
+   "size_m2": 6593,
    "slope_pct": {
-    "mean": 3.5,
-    "p95": 4.9
+    "mean": 4.4,
+    "p95": 9.1
    }
   },
   {
@@ -92,13 +92,13 @@
    "crop": "vine",
    "source_strength": "likely",
    "centre_game_m": [
-    285,
-    1134
+    276,
+    1147
    ],
-   "size_m2": 22858,
+   "size_m2": 40046,
    "slope_pct": {
-    "mean": 16.0,
-    "p95": 22.8
+    "mean": 14.4,
+    "p95": 22.4
    }
   },
   {
@@ -110,10 +110,10 @@
     390,
     739
    ],
-   "size_m2": 25805,
+   "size_m2": 37667,
    "slope_pct": {
-    "mean": 19.1,
-    "p95": 29.5
+    "mean": 19.5,
+    "p95": 30.4
    }
   },
   {
@@ -123,12 +123,12 @@
    "source_strength": "likely",
    "centre_game_m": [
     810,
-    712
+    713
    ],
-   "size_m2": 2307,
+   "size_m2": 2387,
    "slope_pct": {
     "mean": 6.0,
-    "p95": 9.5
+    "p95": 9.6
    }
   },
   {
@@ -137,13 +137,13 @@
    "crop": "grain",
    "source_strength": "likely",
    "centre_game_m": [
-    186,
-    547
+    183,
+    549
    ],
-   "size_m2": 15753,
+   "size_m2": 18927,
    "slope_pct": {
-    "mean": 9.2,
-    "p95": 15.1
+    "mean": 9.5,
+    "p95": 15.7
    }
   },
   {
@@ -152,13 +152,13 @@
    "crop": "olive",
    "source_strength": "likely",
    "centre_game_m": [
-    166,
-    681
+    181,
+    699
    ],
-   "size_m2": 20022,
+   "size_m2": 33002,
    "slope_pct": {
-    "mean": 17.4,
-    "p95": 25.4
+    "mean": 18.0,
+    "p95": 27.9
    }
   },
   {
@@ -167,13 +167,13 @@
    "crop": "grain",
    "source_strength": "likely",
    "centre_game_m": [
-    1225,
-    395
+    1226,
+    409
    ],
-   "size_m2": 18551,
+   "size_m2": 22729,
    "slope_pct": {
-    "mean": 11.0,
-    "p95": 17.1
+    "mean": 11.4,
+    "p95": 17.3
    }
   },
   {
@@ -182,13 +182,13 @@
    "crop": "grain",
    "source_strength": "guess",
    "centre_game_m": [
-    1545,
-    414
+    1538,
+    421
    ],
-   "size_m2": 11484,
+   "size_m2": 17243,
    "slope_pct": {
-    "mean": 6.5,
-    "p95": 16.7
+    "mean": 6.4,
+    "p95": 16.8
    }
   },
   {
@@ -200,10 +200,10 @@
     1329,
     295
    ],
-   "size_m2": 6957,
+   "size_m2": 8458,
    "slope_pct": {
-    "mean": 11.7,
-    "p95": 14.5
+    "mean": 11.8,
+    "p95": 14.6
    }
   },
   {
@@ -212,12 +212,12 @@
    "crop": "olive",
    "source_strength": "strong",
    "centre_game_m": [
-    1009,
-    395
+    997,
+    387
    ],
-   "size_m2": 13177,
+   "size_m2": 19681,
    "slope_pct": {
-    "mean": 18.1,
+    "mean": 17.5,
     "p95": 27.0
    }
   },
@@ -227,13 +227,13 @@
    "crop": "olive",
    "source_strength": "likely",
    "centre_game_m": [
-    933,
-    529
+    932,
+    507
    ],
-   "size_m2": 14232,
+   "size_m2": 22199,
    "slope_pct": {
-    "mean": 15.5,
-    "p95": 27.4
+    "mean": 16.9,
+    "p95": 28.5
    }
   },
   {
@@ -242,13 +242,13 @@
    "crop": "grain",
    "source_strength": "strong",
    "centre_game_m": [
-    1324,
-    176
+    1332,
+    183
    ],
-   "size_m2": 46750,
+   "size_m2": 60691,
    "slope_pct": {
-    "mean": 12.9,
-    "p95": 20.8
+    "mean": 13.2,
+    "p95": 21.0
    }
   },
   {
@@ -257,13 +257,13 @@
    "crop": "grain",
    "source_strength": "strong",
    "centre_game_m": [
-    801,
-    109
+    804,
+    106
    ],
-   "size_m2": 31479,
+   "size_m2": 49674,
    "slope_pct": {
-    "mean": 8.1,
-    "p95": 17.0
+    "mean": 9.2,
+    "p95": 19.1
    }
   },
   {
@@ -272,13 +272,13 @@
    "crop": "olive",
    "source_strength": "strong",
    "centre_game_m": [
-    1102,
-    260
+    1093,
+    264
    ],
-   "size_m2": 8638,
+   "size_m2": 11237,
    "slope_pct": {
-    "mean": 18.1,
-    "p95": 26.0
+    "mean": 18.7,
+    "p95": 26.7
    }
   },
   {
@@ -287,12 +287,12 @@
    "crop": "vine",
    "source_strength": "likely",
    "centre_game_m": [
-    914,
-    308
+    909,
+    329
    ],
-   "size_m2": 13522,
+   "size_m2": 24048,
    "slope_pct": {
-    "mean": 16.0,
+    "mean": 15.6,
     "p95": 27.9
    }
   },
@@ -302,13 +302,13 @@
    "crop": "vine",
    "source_strength": "strong",
    "centre_game_m": [
-    1921,
-    100
+    1934,
+    77
    ],
-   "size_m2": 14974,
+   "size_m2": 25023,
    "slope_pct": {
-    "mean": 12.3,
-    "p95": 15.4
+    "mean": 11.7,
+    "p95": 17.1
    }
   },
   {
@@ -317,13 +317,13 @@
    "crop": "grain",
    "source_strength": "likely",
    "centre_game_m": [
-    1982,
-    352
+    1968,
+    371
    ],
-   "size_m2": 44401,
+   "size_m2": 68569,
    "slope_pct": {
     "mean": 3.8,
-    "p95": 9.5
+    "p95": 10.4
    }
   },
   {
@@ -332,13 +332,388 @@
    "crop": "grain",
    "source_strength": "likely",
    "centre_game_m": [
-    1710,
-    214
+    1714,
+    209
    ],
-   "size_m2": 9342,
+   "size_m2": 18480,
+   "slope_pct": {
+    "mean": 2.2,
+    "p95": 5.8
+   }
+  },
+  {
+   "id": "B5",
+   "name": "Lakeside plain fields",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    1938,
+    606
+   ],
+   "size_m2": 64738,
    "slope_pct": {
     "mean": 1.9,
-    "p95": 4.5
+    "p95": 4.4
+   }
+  },
+  {
+   "id": "B6",
+   "name": "Landing gardens and figs",
+   "crop": "garden",
+   "source_strength": "guess",
+   "centre_game_m": [
+    1817,
+    475
+   ],
+   "size_m2": 12641,
+   "slope_pct": {
+    "mean": 1.6,
+    "p95": 5.1
+   }
+  },
+  {
+   "id": "E1",
+   "name": "Kursi valley fields",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    2027,
+    1290
+   ],
+   "size_m2": 25623,
+   "slope_pct": {
+    "mean": 5.0,
+    "p95": 13.2
+   }
+  },
+  {
+   "id": "E2",
+   "name": "Kursi slopes",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    2023,
+    1157
+   ],
+   "size_m2": 10838,
+   "slope_pct": {
+    "mean": 11.1,
+    "p95": 28.2
+   }
+  },
+  {
+   "id": "E3",
+   "name": "Harbor gardens and dates",
+   "crop": "garden",
+   "source_strength": "guess",
+   "centre_game_m": [
+    1962,
+    1937
+   ],
+   "size_m2": 12379,
+   "slope_pct": {
+    "mean": 4.6,
+    "p95": 9.1
+   }
+  },
+  {
+   "id": "E4",
+   "name": "South-east shore grain",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    1858,
+    2505
+   ],
+   "size_m2": 30411,
+   "slope_pct": {
+    "mean": 5.1,
+    "p95": 10.2
+   }
+  },
+  {
+   "id": "E5",
+   "name": "Hippos olives and vines",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    1958,
+    2116
+   ],
+   "size_m2": 32296,
+   "slope_pct": {
+    "mean": 15.8,
+    "p95": 29.5
+   }
+  },
+  {
+   "id": "E6",
+   "name": "Hippos plateau wheat",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    2179,
+    2579
+   ],
+   "size_m2": 59711,
+   "slope_pct": {
+    "mean": 3.1,
+    "p95": 6.8
+   }
+  },
+  {
+   "id": "A1",
+   "name": "Arbel valley wheat",
+   "crop": "grain",
+   "source_strength": "strong",
+   "centre_game_m": [
+    223,
+    1632
+   ],
+   "size_m2": 55949,
+   "slope_pct": {
+    "mean": 5.6,
+    "p95": 10.3
+   }
+  },
+  {
+   "id": "A2",
+   "name": "Arbel flax",
+   "crop": "flax",
+   "source_strength": "likely",
+   "centre_game_m": [
+    211,
+    1772
+   ],
+   "size_m2": 14017,
+   "slope_pct": {
+    "mean": 7.7,
+    "p95": 14.1
+   }
+  },
+  {
+   "id": "A3",
+   "name": "Arbel olives",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    263,
+    1478
+   ],
+   "size_m2": 38111,
+   "slope_pct": {
+    "mean": 11.3,
+    "p95": 24.6
+   }
+  },
+  {
+   "id": "T1",
+   "name": "Inn terraces: vines and figs",
+   "crop": "vine",
+   "source_strength": "likely",
+   "centre_game_m": [
+    572,
+    1770
+   ],
+   "size_m2": 19351,
+   "slope_pct": {
+    "mean": 13.3,
+    "p95": 21.9
+   }
+  },
+  {
+   "id": "T2",
+   "name": "Tiberias upland grain",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    381,
+    2082
+   ],
+   "size_m2": 107206,
+   "slope_pct": {
+    "mean": 9.5,
+    "p95": 14.4
+   }
+  },
+  {
+   "id": "T3",
+   "name": "Yavne'el valley grain",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    253,
+    2521
+   ],
+   "size_m2": 190366,
+   "slope_pct": {
+    "mean": 4.6,
+    "p95": 10.4
+   }
+  },
+  {
+   "id": "S1",
+   "name": "Jordan outlet fields",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    1192,
+    3044
+   ],
+   "size_m2": 102127,
+   "slope_pct": {
+    "mean": 3.3,
+    "p95": 9.5
+   }
+  },
+  {
+   "id": "S2",
+   "name": "Bet Yerah gardens and dates",
+   "crop": "garden",
+   "source_strength": "guess",
+   "centre_game_m": [
+    1110,
+    2717
+   ],
+   "size_m2": 6838,
+   "slope_pct": {
+    "mean": 6.0,
+    "p95": 9.7
+   }
+  },
+  {
+   "id": "S3",
+   "name": "South shore grain",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    1583,
+    2966
+   ],
+   "size_m2": 30394,
+   "slope_pct": {
+    "mean": 5.1,
+    "p95": 10.6
+   }
+  },
+  {
+   "id": "G9",
+   "name": "West hill olives",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    308,
+    916
+   ],
+   "size_m2": 41817,
+   "slope_pct": {
+    "mean": 16.0,
+    "p95": 28.8
+   }
+  },
+  {
+   "id": "G11",
+   "name": "North-west upland grain",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    448,
+    117
+   ],
+   "size_m2": 39200,
+   "slope_pct": {
+    "mean": 11.4,
+    "p95": 17.6
+   }
+  },
+  {
+   "id": "C6",
+   "name": "Tabgha hill vines and figs",
+   "crop": "vine",
+   "source_strength": "likely",
+   "centre_game_m": [
+    780,
+    491
+   ],
+   "size_m2": 49915,
+   "slope_pct": {
+    "mean": 18.6,
+    "p95": 28.2
+   }
+  },
+  {
+   "id": "B7",
+   "name": "Bethsaida foothill olives",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    2112,
+    511
+   ],
+   "size_m2": 31699,
+   "slope_pct": {
+    "mean": 8.4,
+    "p95": 19.7
+   }
+  },
+  {
+   "id": "T4",
+   "name": "Yavne'el lower fields",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    411,
+    2914
+   ],
+   "size_m2": 121590,
+   "slope_pct": {
+    "mean": 6.6,
+    "p95": 11.0
+   }
+  },
+  {
+   "id": "T5",
+   "name": "South ridge olives",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    751,
+    2790
+   ],
+   "size_m2": 63418,
+   "slope_pct": {
+    "mean": 13.2,
+    "p95": 20.4
+   }
+  },
+  {
+   "id": "T6",
+   "name": "West upland grain",
+   "crop": "grain",
+   "source_strength": "likely",
+   "centre_game_m": [
+    147,
+    2009
+   ],
+   "size_m2": 81944,
+   "slope_pct": {
+    "mean": 9.3,
+    "p95": 13.5
+   }
+  },
+  {
+   "id": "S4",
+   "name": "South-east foothill olives",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    1843,
+    2722
+   ],
+   "size_m2": 41836,
+   "slope_pct": {
+    "mean": 12.3,
+    "p95": 27.7
    }
   },
   {
@@ -350,265 +725,10 @@
     1634,
     452
    ],
-   "size_m2": 17345,
+   "size_m2": 17287,
    "slope_pct": {
     "mean": 2.1,
     "p95": 5.2
-   }
-  },
-  {
-   "id": "B5",
-   "name": "Lakeside plain fields",
-   "crop": "grain",
-   "source_strength": "likely",
-   "centre_game_m": [
-    1940,
-    594
-   ],
-   "size_m2": 37604,
-   "slope_pct": {
-    "mean": 1.5,
-    "p95": 3.2
-   }
-  },
-  {
-   "id": "B6",
-   "name": "Landing gardens and figs",
-   "crop": "garden",
-   "source_strength": "guess",
-   "centre_game_m": [
-    1817,
-    482
-   ],
-   "size_m2": 5747,
-   "slope_pct": {
-    "mean": 1.7,
-    "p95": 5.3
-   }
-  },
-  {
-   "id": "E1",
-   "name": "Kursi valley fields",
-   "crop": "grain",
-   "source_strength": "likely",
-   "centre_game_m": [
-    2021,
-    1284
-   ],
-   "size_m2": 15219,
-   "slope_pct": {
-    "mean": 3.2,
-    "p95": 7.4
-   }
-  },
-  {
-   "id": "E2",
-   "name": "Kursi slopes",
-   "crop": "olive",
-   "source_strength": "likely",
-   "centre_game_m": [
-    2033,
-    1053
-   ],
-   "size_m2": 7554,
-   "slope_pct": {
-    "mean": 11.4,
-    "p95": 27.9
-   }
-  },
-  {
-   "id": "E3",
-   "name": "Harbor gardens and dates",
-   "crop": "garden",
-   "source_strength": "guess",
-   "centre_game_m": [
-    1905,
-    1886
-   ],
-   "size_m2": 8659,
-   "slope_pct": {
-    "mean": 4.1,
-    "p95": 8.5
-   }
-  },
-  {
-   "id": "E4",
-   "name": "South-east shore grain",
-   "crop": "grain",
-   "source_strength": "likely",
-   "centre_game_m": [
-    1779,
-    2627
-   ],
-   "size_m2": 20987,
-   "slope_pct": {
-    "mean": 5.2,
-    "p95": 10.1
-   }
-  },
-  {
-   "id": "E5",
-   "name": "Hippos olives and vines",
-   "crop": "olive",
-   "source_strength": "likely",
-   "centre_game_m": [
-    1956,
-    2122
-   ],
-   "size_m2": 18641,
-   "slope_pct": {
-    "mean": 14.1,
-    "p95": 24.1
-   }
-  },
-  {
-   "id": "E6",
-   "name": "Hippos plateau wheat",
-   "crop": "grain",
-   "source_strength": "likely",
-   "centre_game_m": [
-    2166,
-    2768
-   ],
-   "size_m2": 81143,
-   "slope_pct": {
-    "mean": 2.9,
-    "p95": 5.9
-   }
-  },
-  {
-   "id": "A1",
-   "name": "Arbel valley wheat",
-   "crop": "grain",
-   "source_strength": "strong",
-   "centre_game_m": [
-    222,
-    1632
-   ],
-   "size_m2": 46706,
-   "slope_pct": {
-    "mean": 5.5,
-    "p95": 10.2
-   }
-  },
-  {
-   "id": "A2",
-   "name": "Arbel flax",
-   "crop": "flax",
-   "source_strength": "likely",
-   "centre_game_m": [
-    228,
-    1763
-   ],
-   "size_m2": 5028,
-   "slope_pct": {
-    "mean": 5.9,
-    "p95": 12.7
-   }
-  },
-  {
-   "id": "A3",
-   "name": "Arbel olives",
-   "crop": "olive",
-   "source_strength": "likely",
-   "centre_game_m": [
-    262,
-    1490
-   ],
-   "size_m2": 26258,
-   "slope_pct": {
-    "mean": 10.1,
-    "p95": 13.7
-   }
-  },
-  {
-   "id": "T1",
-   "name": "Inn terraces: vines and figs",
-   "crop": "vine",
-   "source_strength": "likely",
-   "centre_game_m": [
-    634,
-    1787
-   ],
-   "size_m2": 11192,
-   "slope_pct": {
-    "mean": 13.4,
-    "p95": 22.4
-   }
-  },
-  {
-   "id": "T2",
-   "name": "Tiberias upland grain",
-   "crop": "grain",
-   "source_strength": "likely",
-   "centre_game_m": [
-    425,
-    2074
-   ],
-   "size_m2": 62754,
-   "slope_pct": {
-    "mean": 9.5,
-    "p95": 14.1
-   }
-  },
-  {
-   "id": "T3",
-   "name": "Yavne'el valley grain",
-   "crop": "grain",
-   "source_strength": "likely",
-   "centre_game_m": [
-    135,
-    2420
-   ],
-   "size_m2": 114676,
-   "slope_pct": {
-    "mean": 3.6,
-    "p95": 8.3
-   }
-  },
-  {
-   "id": "S1",
-   "name": "Jordan outlet fields",
-   "crop": "grain",
-   "source_strength": "likely",
-   "centre_game_m": [
-    1248,
-    3068
-   ],
-   "size_m2": 57846,
-   "slope_pct": {
-    "mean": 2.4,
-    "p95": 6.3
-   }
-  },
-  {
-   "id": "S2",
-   "name": "Bet Yerah gardens and dates",
-   "crop": "garden",
-   "source_strength": "guess",
-   "centre_game_m": [
-    1124,
-    2800
-   ],
-   "size_m2": 2645,
-   "slope_pct": {
-    "mean": 5.2,
-    "p95": 9.4
-   }
-  },
-  {
-   "id": "S3",
-   "name": "South shore grain",
-   "crop": "grain",
-   "source_strength": "likely",
-   "centre_game_m": [
-    1580,
-    2968
-   ],
-   "size_m2": 20324,
-   "slope_pct": {
-    "mean": 4.9,
-    "p95": 9.8
    }
   },
   {
@@ -617,13 +737,13 @@
    "crop": "pasture",
    "source_strength": "likely",
    "centre_game_m": [
-    539,
-    297
+    550,
+    304
    ],
-   "size_m2": 70773,
+   "size_m2": 53033,
    "slope_pct": {
-    "mean": 16.8,
-    "p95": 35.1
+    "mean": 16.1,
+    "p95": 34.0
    }
   },
   {
@@ -635,7 +755,7 @@
     1020,
     462
    ],
-   "size_m2": 2660,
+   "size_m2": 2631,
    "slope_pct": {
     "mean": 18.1,
     "p95": 31.6
@@ -650,7 +770,7 @@
     1494,
     216
    ],
-   "size_m2": 34656,
+   "size_m2": 34630,
    "slope_pct": {
     "mean": 20.0,
     "p95": 28.6
@@ -665,10 +785,10 @@
     2154,
     1046
    ],
-   "size_m2": 42839,
+   "size_m2": 42803,
    "slope_pct": {
     "mean": 22.5,
-    "p95": 45.3
+    "p95": 45.2
    }
   },
   {
@@ -677,13 +797,13 @@
    "crop": "pasture",
    "source_strength": "likely",
    "centre_game_m": [
-    700,
-    2513
+    699,
+    2532
    ],
-   "size_m2": 124973,
+   "size_m2": 77405,
    "slope_pct": {
-    "mean": 12.9,
-    "p95": 20.4
+    "mean": 12.8,
+    "p95": 19.6
    }
   }
  ]

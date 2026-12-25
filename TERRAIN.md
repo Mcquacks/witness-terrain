@@ -131,10 +131,19 @@ Lay out the first-release road network as lines for Unreal Landscape Splines. Th
 Mark where crops grew round the lake, as areas to plant in Unreal. The heightmap doesn't change here.
 
 - **From sources first.** Each area in `params.json` (`stage9.areas`) gives its crop, who farms it, why it is there and how strong the evidence is: `strong` (a text or a dig names that crop at that place), `likely` (it fits the soil, slope, water and what is known of the region) or `guess`. The sources are listed in D78.
-- **Then cut to the ground.** An outline loses any part that is in the lake, on a road, in a town, on a placed building, in the Jordan's assumed bed, or steeper than its crop allows (from 10% for watered gardens to 32% for olives on terraces). The area listed first keeps ground that two outlines share.
+- **Then cut to the ground.** An outline loses any part that is in the lake, on a road, in a town, on a placed building, in the Jordan's assumed bed, or steeper than its crop allows (from 10% for watered gardens to 32% for olives on terraces). The area listed first keeps ground that two outlines share. Each area then spreads a set distance over ground that suits its crop, until it meets its neighbour.
 - **Areas, not single fields.** Inside an area, Alex lays out plots of about 30 to 800 m² with low stone walls, and rests about half the grain land each year.
 - **Outputs:** `output/farmland.json` (areas in game metres and Unreal cm), `output/farmland.geojson` and `output/farmland_mask.png` (one crop number per Landscape vertex).
 - **Checks:** size and slope of every area, no overlaps, and the plan's fixed farm places inside the right area. Renders: `renders/stage9_farmland*.png`.
+
+## Stage 10: Settings and wild ground
+
+Give the region a variety of settings, each with room to feel vast. The heightmap doesn't change here.
+
+- **Settings:** 11 outlines in `params.json` (`stage10.settings`) split the land by its real character. Every metre belongs to one.
+- **Wild cover:** ground nobody farms gets one of six covers: rock on steep faces, reeds on the marshy shore, thicket along streams, and otherwise the setting's own cover.
+- **Viewpoints:** for each setting, the spot that sees the most ground and water, with its longest view.
+- **Outputs:** `output/settings_mask.png`, `output/wild_cover_mask.png`, `output/settings.json`. Run it after Stage 9. Renders: `renders/stage10_*.png`.
 
 ## World rules: joining future regions
 

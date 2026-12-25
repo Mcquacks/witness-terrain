@@ -406,7 +406,7 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 
 ## Stage 9: farmland
 
-**D78. Farm areas are drawn from the evidence, then cut to the ground.** Matt asked for farmland over the whole region, placed where it likely was. "The region" is this map, the land round the lake; the rest of Galilee isn't built yet. 45 areas are listed in `params.json` (`stage9.areas`), each with its reason and one of three strengths: strong, likely or guess. No source maps first-century fields round the lake, so every outline is ours, even where the crop is well attested.
+**D78. Farm areas are drawn from the evidence, then cut to the ground.** Matt asked for farmland over the whole region, placed where it likely was. "The region" is this map, the land round the lake; the rest of Galilee isn't built yet. 53 areas are listed in `params.json` (`stage9.areas`), each with its reason and one of three strengths: strong, likely or guess. No source maps first-century fields round the lake, so every outline is ours, even where the crop is well attested.
 - **Gennesaret plain:** walnuts, palms, figs, olives and grapes, watered by a strong spring (Josephus, War 3.516-521). U. Leibner's survey (Settlement and History in Hellenistic, Roman, and Byzantine Galilee) calls it the only place in the survey area where large-scale irrigation was possible, with dry farming beside it. So orchards and gardens go by the water and grain further back.
 - **Western hills:** mainly olives and grapes, with grain or flax in pockets of soil (Leibner). The Yavne'el valley gets only 300-400 mm of rain, so it is grain.
 - **Chorazin:** its wheat is praised in the Talmud (Menahot 85a), and a large oil press was found there.
@@ -419,4 +419,12 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - Slope limits: gardens 10%, flax 12%, orchards 15%, grain 18%, vines 30%, olives 32%. Heights are 1:6 and distances 1:8, so slopes here are about a third steeper than the real ones.
 - The plan's reaping fields at (520, 1040) and the tombs' olive groves are checked on every run.
 
-**D80. Farms aren't wall to wall.** Josephus says nearly all of Galilee was farmed. Here about a fifth of the land is, with grazing on top, so that the player still finds open hills and Alex has less to plant. Areas can be enlarged in `params.json`.
+**D80. About two fifths of the land is farmed.** The first version farmed a fifth. Matt asked for a good bit more, though not nearly everything, as Josephus describes Galilee. So each area now spreads past its outline over ground that suits its crop (`grow_m`, 35 m unless set), and eight areas were added. Grazing doesn't spread, and nothing is planted within 8 m of the map's edge. The hills north-west of the plain and the south of the high plateau stay wild on purpose (D81).
+
+## Stage 10: settings and wild ground
+
+**D81. Eleven settings.** Matt wants a decent variety of settings in each region, no region that feels the same throughout, and a sense of vastness in each. The land is split by its real character into 11 settings, from the garden plain to the high plateau; the lake makes a twelfth. Farmland was arranged to help: the largest open grain is kept to the south-west, orchards to the plain, vines and olives to broken slopes, and oak woodland to the wild hills and the plateau's south.
+
+**D82. Vastness is checked, not assumed.** For every setting the build finds the point that sees the most ground and water. All reach more than 2 km on a map 2.3 by 3.2 km. The test uses the bare terrain and the lake surface, so trees, buildings and haze will shorten views in the game. The cliff-foot shore's viewpoint is held below 25 m, since its highest ground belongs to the plateau's look.
+
+**D83. Wild cover is a rule, not a survey.** Steeper than 60% is rock, the delta's shore and inlet are reeds, 6 m either side of a traced stream is thicket, and the rest takes its setting's cover. Pollen shows olive groves replacing oak woods round the lake by this time, so oak is kept to the rougher hills. The straight borders between settings are meant to be blended in Unreal.

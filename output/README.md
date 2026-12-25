@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads) and `--stage 9` (farmland). Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland) and `--stage 10` (settings, wild ground). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -21,6 +21,9 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `farmland.json` | Every farm area: crop, who farms it, how strong the evidence is, and its outline in game metres and Unreal cm |
 | `farmland.geojson` | The same outlines in game metres, for viewing or other tools |
 | `farmland_mask.png` | 8-bit, same size as the heightmap. Each pixel is a crop number, 0 = not farmed (see Farmland below). It looks almost black in an image viewer |
+| `settings_mask.png` | 8-bit, same size as the heightmap. Each pixel is a setting number, 0 = lake |
+| `wild_cover_mask.png` | 8-bit, same size. What grows where nobody farms, 0 = lake or farmed |
+| `settings.json` | Each setting's size, height, farmed share, wild cover and viewpoint, and the cover numbers |
 
 ## Landscape import (New Landscape → Import from File)
 
@@ -95,3 +98,11 @@ Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space G
 `farmland_mask.png` lines up with the heightmap pixel for pixel. Its values are 1 wheat and barley, 2 vegetable gardens, 3 flax, 4 fruit orchards, 5 vineyards, 6 olive groves, 7 grazing. Split it into one mask per value to paint Landscape layers or to drive foliage (PCG).
 
 `farmland.json` has one entry per area. `patches_unreal_cm` holds its outlines (`outer`, and any `holes` that are too steep to farm). The areas stop short of roads, buildings and the shore, but only show where a crop belongs: break them into small plots with stone walls and paths.
+
+## Settings and wild ground
+
+Together `farmland_mask.png` and `wild_cover_mask.png` cover every metre of land exactly once. Wild cover values are 1 cliff and bare rock, 2 reeds and marsh, 3 streamside thicket, 4 open oak woodland, 5 thorny scrub and spring grass, 6 dry grass and low shrubs. The plants that belong to each are in the plan doc.
+
+`settings_mask.png` gives the 11 settings, for choosing foliage, sound, light and weather. Its borders are hard lines: blend over about 40 to 60 m.
+
+Each viewpoint in `settings.json` was found on the bare terrain, without trees or buildings. Keep tall things out of its longest view.
