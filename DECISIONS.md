@@ -459,3 +459,13 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - River widths, depths, bank slopes and verges are picks (`stage13` and `stage9.rivers` in `params.json`).
 - `load_heights` now reads the uncut land from `data/`, so Stages 1 to 3 have to be run once on a new copy of the repo.
 - Terrace steps are not cut. On a 1 m grid a step under 2 m high turns into a short slope, so the terrace walls still stand on sloping ground.
+
+## Stage 14: terraces
+
+**D89. The steps of the terraces are cut into the heightmap (trial on area C5).** Matt: "lets try it. i would like the terraced land to look realistic." It is tried on the olive hill west of Capernaum first.
+
+- The plots of D86 were blocks with straight sides, which is not how terraces look. Here each wall keeps to one height round the hill, so walls curve with the ground, crowd together where it is steep and spread out where it is gentle. Walls stop at paths, at boundary walls and where the hill flattens.
+- Terraces with dry stone walls and levelled soil behind them are well attested in the hills of Israel. Many walls standing today were rebuilt later, and we found no published plan or measurements for a first-century terrace near Capernaum. Wall heights (about 1.2 m, 1.5 m at most), spacing and the slight fall of the soil are picks.
+- On a 1 m grid a step takes about 1 m, not zero. The step is set back 0.4 m so that a wall 0.8 m thick covers most of it. Checked in 3D at eye level.
+- About 0.9 m is the most ground cut or filled, and the two nearly balance.
+- Lanes that zigzagged along plot edges on this hill are replaced by paths that take the easiest way up. Stone steps in the walls let people climb between terraces.

@@ -1,0 +1,26 @@
+{
+ "C5": {
+  "plots": 72,
+  "walls": 67,
+  "wall_length_m": 2375,
+  "wall_height_m": {
+   "low": 0.47,
+   "middle": 1.2,
+   "high": 1.39,
+   "highest": 1.47
+  },
+  "steps": 65,
+  "trees": 251,
+  "most_cut_m": 0.86,
+  "most_filled_m": 0.85,
+  "soil_moved_net_m3": -62,
+  "changed_outside_the_hill_m2": 0,
+  "middle_slope_before_pct": 16.2,
+  "middle_slope_now_pct": 7.5,
+  "slope_under_trees_pct": 4.5,
+  "share_of_step_kept_within_1_m": 0.88,
+  "path_steepness_pct_p95": 12.0,
+  "lanes_replaced": 16
+ },
+ "ok": true
+}

@@ -129,7 +129,8 @@ Use the images in `blend/` to paint and plant, so that no setting ends at a visi
 
 `plots/` holds the finished layout of the farmland, so nothing needs laying out by hand. Everything is in Unreal centimetres with the ground height as Z.
 
-- **Walls** are centre lines, meant for a spline mesh. `height_m` is how tall to build each one. A terrace wall holds up the ground on its uphill side. The heightmap has no steps cut in it, so let the wall mesh hide the slope behind it.
+- **Walls** are centre lines, meant for a spline mesh. `height_m` is how tall to build each one. A terrace wall holds up the ground on its uphill side. In the areas listed under `stage14` (so far only C5) the ground is stepped to match: `points_unreal_cm` is the foot of the wall and `top_unreal_z_cm` its top at each point. Build those about 0.8 m thick, centred on the line, to cover the short slope in the heightmap. Elsewhere the ground is not stepped yet.
+- **Steps** (`terrace_steps` in `features.json`) are long stones set into a terrace wall. `climb_m` is how high they go and `uphill_deg` which way, from east (X) toward south (Y).
 - **Lanes** are 2 m wide centre lines. The plots and walls already stand back from them.
 - **Trees** can be read as a data table, or by a script that places foliage. X, Y and Z are the foot of the trunk.
 - **Rows**: `row_direction_deg` is the way furrows and vines run, measured from east (X) toward south (Y).

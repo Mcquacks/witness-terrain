@@ -179,6 +179,10 @@ Cut the rivers and road beds into the heightmap, so nothing is left to sculpt in
 - **Outputs:** the finished `output/heightmap.png` and `.r16`, `output/river_mask.png`, and new ground heights in every file that places something.
 - **Checks:** water depth along each river, no bank below the water, each road within 3 points of its steepest grade, and the shoreline unchanged. Renders: `renders/stage13_*.png`.
 
+## Stage 14: Terraces (on trial)
+
+Run after Stage 13. It re-plots the areas listed in `stage14` as hill terraces and steps the heightmap to match. So far that is one hill, C5, west of Capernaum (D89). To run it again, run Stages 12 and 13 first.
+
 ## World rules: joining future regions
 
 Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:

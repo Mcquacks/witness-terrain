@@ -2540,5 +2540,43 @@
     "_comment": "Stage 13: the rivers and road beds cut into the land. See DECISIONS.md D88.",
     "bank_reach_m": 16, "bank_slope": 0.45, "bank_lip_m": 0.12, "bank_top_m": 3,
     "verge_reach_m": 10, "verge_slope": 0.7
+  },
+  "stage14": {
+    "_comment": "Stage 14: real terraces, on trial on one hill. See DECISIONS.md D89.",
+    "seed": 5,
+    "fine": 4,
+    "calm_m": 5,
+    "rise_m": [1.1, 1.9],
+    "wander_m": 0.3,
+    "tread_fall": 0.18,
+    "keep_bumps": 0.5,
+    "step_back_m": 0.4,
+    "slope_fade_pct": [5, 11],
+    "edge_fade_m": 4,
+    "path_fade_m": 3.5,
+    "path_width_m": 2.0,
+    "path_grade": 0.1,
+    "lowest_wall_m": 0.35,
+    "coping_m": 0.15,
+    "smallest_plot_m2": 30,
+    "tree_gap_m": 7.5,
+    "tree_from_wall_m": 1.6,
+    "steps_every_m": 35,
+    "areas": {
+      "C5": {
+        "paths": [
+          [[874, 612], [922, 556]],
+          [[922, 556], [926, 424]],
+          [[922, 556], [856, 504]],
+          [[922, 556], [854, 544]],
+          [[922, 556], [984, 486]]
+        ],
+        "holding_lines": [
+          [[927, 541], [946, 561], [958, 584], [968, 612]],
+          [[876, 398], [884, 440], [889, 475], [892, 516]],
+          [[964, 426], [955, 460], [947, 514]]
+        ]
+      }
+    }
   }
 }
