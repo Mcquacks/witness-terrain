@@ -453,7 +453,7 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 
 **D88. Rivers and road beds are cut into the heightmap here (proposal).** Matt: "We cut the river channel. We do all plotting and land modeling." This replaces D87's and D69's plan of shaping the ground with splines in Unreal. The roads were included because the plan had Alex raise and lower the ground for them.
 
-- About 80,000 m² of ground changes. The deepest cut is 5.6 m, where the Lower Jordan passes a rise at the map's south edge. Elsewhere river cuts are mostly 1 to 4 m deep, bed included.
+- About 80,000 m² of ground changes. The deepest cut is 5.6 m, where the Lower Jordan passes a rise at the map's south edge. River cuts are mostly 0.7 to 3.8 m deep, bed included.
 - The import settings (Z scale 22, Z location 4517.734375 cm) stay the same, but the heightmap has to be imported again.
 - The Meshushim stream began in mid-field. It now runs from the map's north edge, down the floor of its real gorge, to the lake (873 m).
 - River widths, depths, bank slopes and verges are picks (`stage13` and `stage9.rivers` in `params.json`).
