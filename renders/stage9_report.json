@@ -1,15 +1,15 @@
 {
  "land_m2": 4634925,
  "crops_m2": {
-  "grain": 1139678,
-  "garden": 30335,
+  "grain": 1135725,
+  "garden": 30337,
   "flax": 23309,
   "orchard": 36849,
-  "vine": 156559,
+  "vine": 155145,
   "olive": 394445,
-  "pasture": 222365
+  "pasture": 222368
  },
- "farmed_share_of_land": 0.384,
+ "farmed_share_of_land": 0.383,
  "areas": [
   {
    "id": "G1",
@@ -305,10 +305,10 @@
     1934,
     77
    ],
-   "size_m2": 25791,
+   "size_m2": 24377,
    "slope_pct": {
-    "mean": 11.2,
-    "p95": 16.5
+    "mean": 11.3,
+    "p95": 16.3
    }
   },
   {
@@ -320,7 +320,7 @@
     1968,
     371
    ],
-   "size_m2": 57361,
+   "size_m2": 53408,
    "slope_pct": {
     "mean": 3.6,
     "p95": 9.6
@@ -365,7 +365,7 @@
     1817,
     475
    ],
-   "size_m2": 13415,
+   "size_m2": 13417,
    "slope_pct": {
     "mean": 1.8,
     "p95": 5.6
@@ -723,12 +723,12 @@
    "source_strength": "likely",
    "centre_game_m": [
     1706,
-    461
+    460
    ],
-   "size_m2": 14484,
+   "size_m2": 14487,
    "slope_pct": {
     "mean": 1.8,
-    "p95": 4.5
+    "p95": 4.4
    }
   },
   {

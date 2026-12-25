@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground), `--stage 11` (soft blends) and `--stage 12` (plots). Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground), `--stage 11` (soft blends), `--stage 12` (plots) and `--stage 13` (rivers and road beds cut into the land; always run it last). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -19,6 +19,7 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |
 | `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |
 | `rivers.json` | The Jordan above and below the lake, and the Meshushim stream: water surface, bed, width and road crossings |
+| `river_mask.png` | 8-bit, same size as the heightmap. White (255) = river water, black = everything else. The lake is in `lake_mask.png` |
 | `farmland.json` | Every farm area: crop, who farms it, how strong the evidence is, and its outline in game metres and Unreal cm |
 | `farmland.geojson` | The same outlines in game metres, for viewing or other tools |
 | `farmland_mask.png` | 8-bit, same size as the heightmap. Each pixel is a crop number, 0 = not farmed (see Farmland below). It looks almost black in an image viewer |
@@ -100,7 +101,7 @@ Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space G
 
 ## Roads (Landscape Splines)
 
-`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. Use the points as Landscape Spline control points with the road's width, and let the spline raise and lower the terrain to meet them. `ground_m` gives the untouched ground height at each point, for comparison.
+`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. The heightmap already has every road bed and verge shaped in it, so use the points to place the road's surface only, and turn off anything that raises or lowers the terrain. `planned_surface_m` is the height each road was planned at, before it was joined to its neighbours and brought down to the fords.
 
 ## Farmland
 
@@ -136,4 +137,4 @@ Use the images in `blend/` to paint and plant, so that no setting ends at a visi
 
 ## Rivers
 
-`rivers.json` holds each river as spline points about 5 m apart, in Unreal centimetres, in the direction the water flows. Z is the water surface, `bed_z_cm` the river bed and `ground_z_cm` the land as it is now. The heightmap has no channel cut in it, so use a river spline that carves the ground (a Water Body River, for example) with `width_m`. `crossings` gives the place and depth of each ford.
+`rivers.json` holds each river as spline points about 5 m apart, in Unreal centimetres, in the direction the water flows. Z is the water surface, `bed_z_cm` the planned river bed and `ground_z_cm` the finished ground, which is higher at the fords. The heightmap already has the channels, banks and fords cut in it, so lay the water with `width_m` and turn off anything that carves the ground. `river_mask.png` marks the water. `crossings` gives the place and depth of each ford.

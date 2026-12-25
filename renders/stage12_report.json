@@ -1,10 +1,10 @@
 {
- "plots": 2823,
+ "plots": 2815,
  "size_m2": {
-  "small": 163,
-  "middle": 511,
+  "small": 174,
+  "middle": 509,
   "large": 1213,
-  "largest": 2720
+  "largest": 3257
  },
  "by_crop": {
   "orchard": {
@@ -12,60 +12,60 @@
    "middle_m2": 675
   },
   "grain": {
-   "plots": 1385,
-   "middle_m2": 713
+   "plots": 1384,
+   "middle_m2": 706
   },
   "garden": {
-   "plots": 154,
-   "middle_m2": 159
+   "plots": 146,
+   "middle_m2": 178
   },
   "flax": {
    "plots": 43,
-   "middle_m2": 485
+   "middle_m2": 466
   },
   "vine": {
    "plots": 390,
-   "middle_m2": 331
+   "middle_m2": 322
   },
   "olive": {
-   "plots": 803,
-   "middle_m2": 413
+   "plots": 804,
+   "middle_m2": 412
   }
  },
  "walls_km": {
-  "earth_bank": 30.1,
-  "stone_line": 29.3,
-  "terrace_wall": 85.9,
-  "stone_fence": 79.4
+  "earth_bank": 29.9,
+  "stone_line": 29.1,
+  "terrace_wall": 86.0,
+  "stone_fence": 79.2
  },
- "lanes_km": 93.4,
+ "lanes_km": 94.0,
  "gates": {
-  "lane": 2273,
-  "road": 53,
-  "neighbour": 481,
-  "open ground": 16
+  "lane": 2284,
+  "road": 52,
+  "neighbour": 465,
+  "open ground": 14
  },
  "features": {
   "watchtower": 9,
   "threshing_floor": 24,
   "winepress": 5,
-  "stone_heap": 399
+  "stone_heap": 411
  },
  "trees": {
-  "fig": 250,
-  "pomegranate": 56,
-  "walnut": 59,
-  "date palm": 46,
-  "olive": 2639
+  "pomegranate": 55,
+  "fig": 262,
+  "date palm": 48,
+  "walnut": 58,
+  "olive": 2601
  },
  "checks": {
-  "plots_overlap_m2": -0.0,
+  "plots_overlap_m2": 0.0,
   "plots_in_lake_m2": 0,
-  "plots_outside_farmland_m2": 7824,
+  "plots_outside_farmland_m2": 7827,
   "share_of_farmland_in_plots": 0.924,
   "trees_outside_their_plot": 0,
   "lane_nets_with_no_way_to_a_road": 0,
   "lanes_across_a_river": 0,
-  "lane_steepness_pct_p95": 13.5
+  "lane_steepness_pct_p95": 14.5
  }
 }

@@ -448,3 +448,14 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - *Into the lake (likely):* the terrain has two troughs in the delta. The western one, under the hills, is the Jordan, and the eastern one is the Meshushim stream; the assumed line followed the wrong one. No source maps the exact first-century bed, and delta channels shift ([Bet Zayda trenches](https://www.tau.ac.il/~shmulikm/Publications/BetZayda_trenches-EPSL.pdf)).
 - The toll post moved from game (1692, 306) to (1526, 379), on Antipas's bank beside the ford. The roads did not move.
 - Widths, depths and the three fords are picks. The known bridge at the outlet is from the Crusader period, so the crossing there is a ford.
+
+## Stage 13: shape the land
+
+**D88. Rivers and road beds are cut into the heightmap here (proposal).** Matt: "We cut the river channel. We do all plotting and land modeling." This replaces D87's and D69's plan of shaping the ground with splines in Unreal. The roads were included because the plan had Alex raise and lower the ground for them.
+
+- About 80,000 m² of ground changes. The deepest cut is 5.6 m, where the Lower Jordan passes a rise at the map's south edge. Elsewhere river cuts are mostly 1 to 4 m deep, bed included.
+- The import settings (Z scale 22, Z location 4517.734375 cm) stay the same, but the heightmap has to be imported again.
+- The Meshushim stream began in mid-field. It now runs from the map's north edge, down the floor of its real gorge, to the lake (873 m).
+- River widths, depths, bank slopes and verges are picks (`stage13` and `stage9.rivers` in `params.json`).
+- `load_heights` now reads the uncut land from `data/`, so Stages 1 to 3 have to be run once on a new copy of the repo.
+- Terrace steps are not cut. On a 1 m grid a step under 2 m high turns into a short slope, so the terrace walls still stand on sloping ground.

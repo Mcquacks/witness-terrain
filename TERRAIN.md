@@ -134,7 +134,7 @@ Mark where crops grew round the lake, as areas to plant in Unreal. The heightmap
 - **Then cut to the ground.** An outline loses any part that is in the lake, on a road, in a town, on a placed building, in or beside a river, or steeper than its crop allows (from 10% for watered gardens to 32% for olives on terraces). The area listed first keeps ground that two outlines share. Each area then spreads a set distance over ground that suits its crop, until it meets its neighbour.
 - **No ruler-straight edges.** Outlines are bent by noise, and each area spreads further in some places than in others.
 - **Areas, not single fields.** Stage 12 divides every area into finished plots.
-- **Rivers.** The Jordan above and below the lake, and the Meshushim stream, are laid out here from `stage9.rivers`, because the fields have to keep clear of them (D87). The heightmap has no channel cut in it: `output/rivers.json` gives the water, bed and ground heights for a river spline that carves one.
+- **Rivers.** The Jordan above and below the lake, and the Meshushim stream, are laid out here from `stage9.rivers`, because the fields have to keep clear of them (D87). Stage 13 cuts them into the land.
 - **Outputs:** `output/farmland.json` (areas in game metres and Unreal cm), `output/farmland.geojson`, `output/farmland_mask.png` (one crop number per Landscape vertex) and `output/rivers.json`.
 - **Checks:** size and slope of every area, no overlaps, and the plan's fixed farm places inside the right area. Renders: `renders/stage9_farmland*.png`.
 
@@ -168,6 +168,17 @@ Lay out every field, so nothing in the farmland is left to be plotted in Unreal.
 - **Outputs:** `output/plots/`. Run it after Stage 9. Renders: `renders/stage12_*.png`.
 - **Checks:** no plots overlap or stand in the lake, every tree is inside its plot, every lane reaches a road, and no lane crosses a river.
 
+## Stage 13: Shape the land
+
+Cut the rivers and road beds into the heightmap, so nothing is left to sculpt in Unreal. Run it last: Stages 8 to 12 plan on the uncut land from Stage 3, and this stage sets everything they placed down on the finished ground.
+
+- **Rivers:** a rounded bed below the water, and banks that rise to the real ground. The water never climbs, and the banks always hold it.
+- **Roads:** a level bed at each road's surface height, with verges that fade back to the real ground. Side roads meet main roads at the same height.
+- **Fords:** the road runs down through the bank and across a raised bar in the bed, at the ford's depth.
+- **Real land first.** Shaping fades out within 16 m of a river's edge and 10 m of a road's. On a cliff the verge is steep, so the face stays.
+- **Outputs:** the finished `output/heightmap.png` and `.r16`, `output/river_mask.png`, and new ground heights in every file that places something.
+- **Checks:** water depth along each river, no bank below the water, each road within 3 points of its steepest grade, and the shoreline unchanged. Renders: `renders/stage13_*.png`.
+
 ## World rules: joining future regions
 
 Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:
@@ -190,7 +201,8 @@ If Stage 1 or 2 already computed the origin and height zero, don't redo any terr
 ## Rules for every stage
 
 - Never write into the Unreal project or any repo but this one.
-- Never invent elevation data. Real data first; only the lake bed is carved.
+- Never invent elevation data. Real data first; only the lake bed, the river channels, the road beds and the Hippos plateau are shaped.
+- We do all plotting and land modeling. Alex renders and skins it. Nothing is left to lay out or sculpt in Unreal.
 - Keep code plain and commented. No hidden manual steps: everything comes from `build_terrain.py`.
 - Commit at the end of each stage with a short message saying what it did.
 - If a check fails or looks wrong, stop and say so rather than working around it.

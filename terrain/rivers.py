@@ -3,8 +3,7 @@
 The courses are points in params.json (stage9.rivers), placed on the real
 troughs that the terrain still shows, and chosen from the sources in
 DECISIONS.md D87. Stage 9 runs this first, because fields keep clear of the
-water. The heightmap isn't cut: the bed is given as numbers, for a river
-spline that carves the ground as it is laid.
+water. Stage 13 cuts the channels into the land.
 
 Output: output/rivers.json. For every river, a point about every 5 m with the
 water surface, the bed and the width, and each place a road crosses it.
@@ -34,9 +33,10 @@ def course(points, step=5):
 
 
 README_ROW = "| `rivers.json` | The Jordan above and below the lake, and the Meshushim stream: water surface, bed, width and road crossings |"
+MASK_ROW = "| `river_mask.png` | 8-bit, same size as the heightmap. White (255) = river water, black = everything else. The lake is in `lake_mask.png` |"
 README_SECTION = """## Rivers
 
-`rivers.json` holds each river as spline points about 5 m apart, in Unreal centimetres, in the direction the water flows. Z is the water surface, `bed_z_cm` the river bed and `ground_z_cm` the land as it is now. The heightmap has no channel cut in it, so use a river spline that carves the ground (a Water Body River, for example) with `width_m`. `crossings` gives the place and depth of each ford.
+`rivers.json` holds each river as spline points about 5 m apart, in Unreal centimetres, in the direction the water flows. Z is the water surface, `bed_z_cm` the planned river bed and `ground_z_cm` the finished ground, which is higher at the fords. The heightmap already has the channels, banks and fords cut in it, so lay the water with `width_m` and turn off anything that carves the ground. `river_mask.png` marks the water. `crossings` gives the place and depth of each ford.
 """
 
 
@@ -47,7 +47,7 @@ def add_to_readme(path):
         return
     lines = text.splitlines()
     last = next(i for i, line in enumerate(lines) if line.startswith("| `roads.geojson`"))
-    lines[last + 1:last + 1] = [README_ROW]
+    lines[last + 1:last + 1] = [README_ROW, MASK_ROW]
     path.write_text("\n".join(lines).rstrip("\n") + "\n\n" + README_SECTION, encoding="utf-8")
 
 

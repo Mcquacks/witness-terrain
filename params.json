@@ -978,8 +978,7 @@
         "crossing": "ford",
         "ford_depth_m": 0.3,
         "points": [
-          [1835, 399],
-          [1800, 385],
+          [2200, 0], [2183, 39], [2160, 66], [2133, 91], [2095, 109], [2058, 122], [2028, 148], [2001, 171], [1972, 184], [1956, 199], [1942, 224], [1945, 252], [1938, 280], [1931, 314], [1914, 338], [1896, 354], [1874, 367], [1838, 373], [1800, 381],
           [1765, 376],
           [1724, 378],
           [1711, 392],
@@ -990,8 +989,7 @@
           [1655, 474],
           [1668, 486],
           [1688, 492],
-          [1696, 506],
-          [1692, 545]
+          [1695, 507], [1691, 522]
         ]
       }
     ],
@@ -2537,5 +2535,10 @@
       ["stage12_jordan_in.png", [1480, 1900, 180, 600], "The Jordan and the Meshushim stream enter the lake"],
       ["stage12_jordan_out.png", [960, 1330, 2690, 3151], "The Jordan leaves the lake round Tel Bet Yerah"]
     ]
+  },
+  "stage13": {
+    "_comment": "Stage 13: the rivers and road beds cut into the land. See DECISIONS.md D88.",
+    "bank_reach_m": 16, "bank_slope": 0.45, "bank_lip_m": 0.12, "bank_top_m": 3,
+    "verge_reach_m": 10, "verge_slope": 0.7
   }
 }

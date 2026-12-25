@@ -1,0 +1,134 @@
+{
+ "ground_changed_m2": 80129,
+ "most_cut_m": 5.57,
+ "cut_over_2_5_m_m2": 7648,
+ "most_raised_m": 1.78,
+ "lake_shore_changed": false,
+ "rivers": [
+  {
+   "name": "Upper Jordan",
+   "shallowest_on_centre_line_m": 0.6,
+   "deepest_m": 1.4,
+   "bank_cells_below_the_water": 0,
+   "water_drops_all_the_way": true,
+   "ok": true
+  },
+  {
+   "name": "Lower Jordan",
+   "shallowest_on_centre_line_m": 0.8,
+   "deepest_m": 1.8,
+   "bank_cells_below_the_water": 0,
+   "water_drops_all_the_way": true,
+   "ok": true
+  },
+  {
+   "name": "Meshushim stream",
+   "shallowest_on_centre_line_m": 0.29,
+   "deepest_m": 0.61,
+   "bank_cells_below_the_water": 0,
+   "water_drops_all_the_way": true,
+   "ok": true
+  }
+ ],
+ "roads": [
+  {
+   "name": "Shore road",
+   "steepest_pct": 15.8,
+   "limit_pct": 15,
+   "side_tilt_pct_p95": 1.2,
+   "furthest_from_plan_m": 0.04
+  },
+  {
+   "name": "Chorazin road",
+   "steepest_pct": 21.2,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 1.8,
+   "furthest_from_plan_m": 0.19
+  },
+  {
+   "name": "Bethsaida road",
+   "steepest_pct": 7.6,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 2.2,
+   "furthest_from_plan_m": 0.11
+  },
+  {
+   "name": "Bethsaida landing road",
+   "steepest_pct": 15.9,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 1.2,
+   "furthest_from_plan_m": 0.03
+  },
+  {
+   "name": "East shore road",
+   "steepest_pct": 1.9,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 1.4,
+   "furthest_from_plan_m": 0.0
+  },
+  {
+   "name": "Tombs track",
+   "steepest_pct": 10.2,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 3.4,
+   "furthest_from_plan_m": 0.06
+  },
+  {
+   "name": "Chorazin hill track",
+   "steepest_pct": 35.4,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 4.2,
+   "furthest_from_plan_m": 0.07
+  },
+  {
+   "name": "Shepherds' track",
+   "steepest_pct": 24.0,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 4.6,
+   "furthest_from_plan_m": 0.6
+  },
+  {
+   "name": "Farmsteads track",
+   "steepest_pct": 20.4,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 3.2,
+   "furthest_from_plan_m": 0.21
+  },
+  {
+   "name": "Arbel track",
+   "steepest_pct": 36.9,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 9.1,
+   "furthest_from_plan_m": 0.1
+  },
+  {
+   "name": "Hippos stair",
+   "steepest_pct": 35.4,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 6.0,
+   "furthest_from_plan_m": 0.08
+  },
+  {
+   "name": "Hippos main street",
+   "steepest_pct": 0.0,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 0.0,
+   "furthest_from_plan_m": 0.0
+  },
+  {
+   "name": "Inn lane",
+   "steepest_pct": 27.3,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 4.4,
+   "furthest_from_plan_m": 0.06
+  },
+  {
+   "name": "Centurion's lane",
+   "steepest_pct": 18.9,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 2.3,
+   "furthest_from_plan_m": 0.04
+  }
+ ],
+ "ok": true
+}

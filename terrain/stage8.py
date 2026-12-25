@@ -38,17 +38,22 @@ from scipy import ndimage
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
-from .common import OUTPUT, RENDERS, load_params
+from .common import DATA, OUTPUT, RENDERS, load_params
+from .stage5 import decode, encode
 
 
 def load_heights():
-    """Ground height in game metres at every 1 m vertex, read back from the
-    exported heightmap with the import settings, so it matches Unreal."""
+    """Ground height in game metres at every 1 m vertex, before Stage 13 cuts
+    the rivers and road beds. Stages 8 to 12 plan on this land, so running
+    them again after Stage 13 gives the same result."""
+    params = load_params()
+    path = DATA / params["stage3"]["carved_height_file"]
+    if not path.exists():
+        raise SystemExit(f"{path} is missing: run --stage 1, 2 and 3 first.")
     with open(OUTPUT / "import_settings.json", encoding="utf-8") as f:
         imp = json.load(f)
-    nx, ny = imp["resolution"]["x"], imp["resolution"]["y"]
-    raw = np.fromfile(OUTPUT / "heightmap.r16", dtype="<u2").reshape(ny, nx).astype(np.float64)
-    return (imp["location_cm"]["z"] + (raw - 32768) * imp["scale"]["z"] / 128) / 100.0
+    values = encode(np.load(path).astype(np.float64), imp["scale"]["z"], imp["location_cm"]["z"])
+    return decode(values, imp["scale"]["z"], imp["location_cm"]["z"])
 
 
 def survey_corridor(params, shape, step, width_m):
@@ -309,7 +314,7 @@ def run():
 
 README_BUILT = "Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain) and `--stage 8` (roads). Don't edit these files by hand: re-run the stage."
 README_ROWS = ["| `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |", '| `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |']
-README_SECTION = "## Roads (Landscape Splines)\n\n`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. Use the points as Landscape Spline control points with the road's width, and let the spline raise and lower the terrain to meet them. `ground_m` gives the untouched ground height at each point, for comparison."
+README_SECTION = "## Roads (Landscape Splines)\n\n`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. The heightmap already has every road bed and verge shaped in it, so use the points to place the road's surface only, and turn off anything that raises or lowers the terrain. `planned_surface_m` is the height each road was planned at, before it was joined to its neighbours and brought down to the fords."
 
 
 def add_to_readme(path):

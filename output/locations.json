@@ -24,10 +24,10 @@
       "kind": "land",
       "game_x_m": 1086.45,
       "game_y_m": 417.83,
-      "ground_height_m": 19.238,
+      "ground_height_m": 19.944,
       "unreal_x_cm": 108644.8,
       "unreal_y_cm": 41782.6,
-      "unreal_z_cm": 1923.8
+      "unreal_z_cm": 1994.4
     },
     {
       "name": "Warm springs (Tabgha)",
@@ -36,10 +36,10 @@
       "kind": "land",
       "game_x_m": 826.38,
       "game_y_m": 697.4,
-      "ground_height_m": 2.226,
+      "ground_height_m": 2.281,
       "unreal_x_cm": 82638.3,
       "unreal_y_cm": 69740.2,
-      "unreal_z_cm": 222.6
+      "unreal_z_cm": 228.1
     },
     {
       "name": "Chorazin",
@@ -60,10 +60,10 @@
       "kind": "land",
       "game_x_m": 651.37,
       "game_y_m": 331.27,
-      "ground_height_m": 47.658,
+      "ground_height_m": 47.066,
       "unreal_x_cm": 65136.8,
       "unreal_y_cm": 33126.7,
-      "unreal_z_cm": 4765.8
+      "unreal_z_cm": 4706.6
     },
     {
       "name": "Lepers' camp",
@@ -134,10 +134,10 @@
       "kind": "land",
       "game_x_m": 574.41,
       "game_y_m": 1026.65,
-      "ground_height_m": 1.718,
+      "ground_height_m": 1.712,
       "unreal_x_cm": 57441.4,
       "unreal_y_cm": 102665.4,
-      "unreal_z_cm": 171.8
+      "unreal_z_cm": 171.2
     },
     {
       "name": "Flooding wadi (mouth)",
@@ -148,10 +148,10 @@
       "map_plan_lon": 35.512,
       "game_x_m": 478.74,
       "game_y_m": 844.46,
-      "ground_height_m": 4.924,
+      "ground_height_m": 4.923,
       "unreal_x_cm": 47874.2,
       "unreal_y_cm": 84446.1,
-      "unreal_z_cm": 492.4
+      "unreal_z_cm": 492.3
     },
     {
       "name": "Farmsteads",
@@ -160,10 +160,10 @@
       "kind": "land",
       "game_x_m": 248.62,
       "game_y_m": 618.3,
-      "ground_height_m": 32.482,
+      "ground_height_m": 32.696,
       "unreal_x_cm": 24862.3,
       "unreal_y_cm": 61829.7,
-      "unreal_z_cm": 3248.2
+      "unreal_z_cm": 3269.6
     },
     {
       "name": "Magdala",
@@ -172,10 +172,10 @@
       "kind": "land",
       "game_x_m": 449.27,
       "game_y_m": 1376.41,
-      "ground_height_m": 1.194,
+      "ground_height_m": 1.239,
       "unreal_x_cm": 44927.4,
       "unreal_y_cm": 137640.7,
-      "unreal_z_cm": 119.4
+      "unreal_z_cm": 123.9
     },
     {
       "name": "Arbel cliffs and caves",
@@ -196,10 +196,10 @@
       "kind": "land",
       "game_x_m": 602.7,
       "game_y_m": 1719.51,
-      "ground_height_m": 22.603,
+      "ground_height_m": 22.5,
       "unreal_x_cm": 60270.4,
       "unreal_y_cm": 171951.0,
-      "unreal_z_cm": 2260.3
+      "unreal_z_cm": 2250.0
     },
     {
       "name": "Hill of the crucified",
@@ -260,10 +260,10 @@
       "map_plan_lon": 35.572,
       "game_x_m": 1121.0,
       "game_y_m": 2790.0,
-      "ground_height_m": 0.756,
+      "ground_height_m": 0.438,
       "unreal_x_cm": 112100.0,
       "unreal_y_cm": 279000.0,
-      "unreal_z_cm": 75.6
+      "unreal_z_cm": 43.8
     },
     {
       "name": "Tel Kinrot (ruin mound)",
@@ -286,10 +286,10 @@
       "map_plan_lon": 35.5728,
       "game_x_m": 1150.51,
       "game_y_m": 2857.58,
-      "ground_height_m": 4.414,
+      "ground_height_m": 3.598,
       "unreal_x_cm": 115051.4,
       "unreal_y_cm": 285758.1,
-      "unreal_z_cm": 441.4
+      "unreal_z_cm": 359.8
     }
   ]
 }

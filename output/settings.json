@@ -316,17 +316,17 @@
    "value": 5,
    "name": "Jordan delta",
    "size_m2": 310724,
-   "farmed_share": 0.55,
+   "farmed_share": 0.53,
    "height_m": [
     0.5,
     12.6
    ],
    "wild_cover_m2": {
     "rock": 0,
-    "reeds": 5717,
-    "thicket": 18710,
+    "reeds": 5720,
+    "thicket": 22852,
     "oak": 0,
-    "scrub": 101074,
+    "scrub": 101725,
     "shrub": 0
    },
    "viewpoint": {
@@ -390,8 +390,8 @@
    "wild_cover_m2": {
     "rock": 8476,
     "reeds": 0,
-    "thicket": 0,
-    "oak": 191005,
+    "thicket": 3917,
+    "oak": 187654,
     "scrub": 0,
     "shrub": 0
    },
