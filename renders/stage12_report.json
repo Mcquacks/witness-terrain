@@ -1,0 +1,71 @@
+{
+ "plots": 2682,
+ "size_m2": {
+  "small": 166,
+  "middle": 505,
+  "large": 1238,
+  "largest": 2371
+ },
+ "by_crop": {
+  "orchard": {
+   "plots": 49,
+   "middle_m2": 698
+  },
+  "grain": {
+   "plots": 1354,
+   "middle_m2": 714
+  },
+  "garden": {
+   "plots": 141,
+   "middle_m2": 166
+  },
+  "flax": {
+   "plots": 45,
+   "middle_m2": 453
+  },
+  "vine": {
+   "plots": 365,
+   "middle_m2": 312
+  },
+  "olive": {
+   "plots": 728,
+   "middle_m2": 394
+  }
+ },
+ "walls_km": {
+  "earth_bank": 29.4,
+  "terrace_wall": 82.4,
+  "stone_line": 27.8,
+  "stone_fence": 72.1
+ },
+ "lanes_km": 83.1,
+ "gates": {
+  "lane": 2193,
+  "road": 50,
+  "neighbour": 432,
+  "open ground": 7
+ },
+ "features": {
+  "watchtower": 9,
+  "threshing_floor": 22,
+  "winepress": 5,
+  "stone_heap": 389
+ },
+ "trees": {
+  "date palm": 56,
+  "fig": 250,
+  "walnut": 54,
+  "pomegranate": 51,
+  "olive": 2422
+ },
+ "checks": {
+  "plots_overlap_m2": 0.0,
+  "plots_in_lake_m2": 0,
+  "plots_outside_farmland_m2": 6782,
+  "share_of_farmland_in_plots": 0.924,
+  "trees_outside_their_plot": 0,
+  "lane_nets_with_no_way_to_a_road": 0,
+  "lanes_across_a_river": 0,
+  "lane_steepness_pct_p95": 14.9
+ }
+}

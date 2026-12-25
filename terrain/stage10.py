@@ -11,8 +11,8 @@ Needs Stage 9's farmland mask.
    bare rock on steep faces, reeds on the marshy shore, thicket along the
    streams, and otherwise the setting's own cover.
 3. Streams are traced from the terrain itself: rain is run downhill, and a
-   stream starts where enough land drains through one point. The Jordan has no
-   channel in the terrain, so it follows the assumed line in stage9.rivers.
+   stream starts where enough land drains through one point. The Jordan
+   and the Meshushim stream follow the courses in stage9.rivers.
 4. For each setting, points on a coarse grid are tested by looking out in
    every direction. The one that sees the most ground and water is its
    viewpoint, and its longest view is recorded.
@@ -31,6 +31,7 @@ from PIL import Image
 from scipy import ndimage
 
 from .common import OUTPUT, RENDERS, load_params
+from .rivers import course
 from .stage8 import load_heights
 from .stage9 import fill, near_lines
 
@@ -141,7 +142,7 @@ def run():
     for s in cfg["settings"]:                          # on flat delta ground a traced line means little
         if not s.get("trace_streams", True):
             thicket &= setting != s["value"]
-    thicket |= near_lines(shape, [(v["points"], v["half_width_m"]) for v in params["stage9"]["rivers"]])
+    thicket |= near_lines(shape, [(course(v["points"]), v["half_width_m"]) for v in params["stage9"]["rivers"]])
     cover[thicket] = kinds["thicket"]["value"]
     marsh = fill(shape, cfg["marsh"]) & (ndimage.distance_transform_edt(~lake) <= cfg["reed_depth_m"] * 2)
     for t in params["stage9"]["keep_out"]:

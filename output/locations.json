@@ -81,15 +81,15 @@
     },
     {
       "name": "Toll post at the Jordan",
-      "lat": 32.9,
-      "lon": 35.624,
+      "lat": 32.895,
+      "lon": 35.6096,
       "kind": "land",
-      "game_x_m": 1692.23,
-      "game_y_m": 305.8,
-      "ground_height_m": 1.105,
-      "unreal_x_cm": 169222.5,
-      "unreal_y_cm": 30579.6,
-      "unreal_z_cm": 110.5
+      "game_x_m": 1526.0,
+      "game_y_m": 379.0,
+      "ground_height_m": 0.743,
+      "unreal_x_cm": 152600.0,
+      "unreal_y_cm": 37900.0,
+      "unreal_z_cm": 74.2
     },
     {
       "name": "Bethsaida",
@@ -253,17 +253,17 @@
     },
     {
       "name": "Jordan outlet (south edge)",
-      "lat": 32.7108,
-      "lon": 35.577,
+      "lat": 32.7219,
+      "lon": 35.57,
       "kind": "land",
       "map_plan_lat": 32.708,
       "map_plan_lon": 35.572,
-      "game_x_m": 1206.51,
-      "game_y_m": 2942.22,
-      "ground_height_m": 1.72,
-      "unreal_x_cm": 120651.3,
-      "unreal_y_cm": 294222.0,
-      "unreal_z_cm": 172.0
+      "game_x_m": 1121.0,
+      "game_y_m": 2790.0,
+      "ground_height_m": 0.756,
+      "unreal_x_cm": 112100.0,
+      "unreal_y_cm": 279000.0,
+      "unreal_z_cm": 75.6
     },
     {
       "name": "Tel Kinrot (ruin mound)",

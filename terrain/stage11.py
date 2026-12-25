@@ -23,20 +23,10 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from .common import OUTPUT, RENDERS, load_params
+from .common import OUTPUT, RENDERS, load_params, noise
 from .stage8 import load_heights
 
 BLEND = OUTPUT / "blend"
-
-
-def noise(shape, scale, rng):
-    """Smooth random field, about -2 to 2, with bumps roughly scale metres wide."""
-    step = max(1, int(scale / 4))
-    small = rng.standard_normal((shape[0] // step + 9, shape[1] // step + 9)).astype(np.float32)
-    small = ndimage.gaussian_filter(small, scale / step / 2)
-    small /= small.std()
-    yy, xx = np.mgrid[:shape[0], :shape[1]].astype(np.float32)
-    return ndimage.map_coordinates(small, [yy / step + 4, xx / step + 4], order=1)
 
 
 def bend(mask, h, cfg, rng):

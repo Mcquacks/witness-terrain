@@ -10,9 +10,11 @@ How an area is found:
 2. The outline is cut down to the ground that suits its crop: off the water,
    roads, towns, buildings and the Jordan, and no steeper than the crop's
    limit. Specks are dropped, small holes are filled and edges are rounded.
+   Outlines are bent by a few metres first, and towns push the fields back
+   unevenly, so no field edge is ruler-straight.
 3. Where two outlines overlap, the one listed first keeps the ground.
-4. Each area then spreads up to grow_m metres past its outline over ground
-   that suits its crop. Between two areas, the ground goes to the nearer one.
+4. Each area then spreads about grow_m metres past its outline, further in
+   some places than others, over ground that suits its crop. Between two areas, the ground goes to the nearer one.
 5. Checks: size, steepness, overlaps, and that every place in
    stage9.must_be_in falls inside the area it belongs to.
 
@@ -31,7 +33,8 @@ from matplotlib.path import Path as Outline
 from PIL import Image
 from scipy import ndimage
 
-from .common import OUTPUT, RENDERS, load_params
+from .common import OUTPUT, RENDERS, load_params, noise
+from .rivers import build as build_rivers
 from .stage8 import load_heights, rdp
 
 # Places labelled on the renders: their name in locations.json, and the label
@@ -126,12 +129,19 @@ def run():
 
     blocked = ndimage.distance_transform_edt(~lake) <= cfg["shore_buffer_m"]
     lines = [(r["points_game_m"], r["width_m"] / 2 + cfg["road_verge_m"]) for r in roads]
-    lines += [(v["points"], v["half_width_m"]) for v in cfg["rivers"]]
+    lines += [(xy, v["half_width_m"]) for xy, v in zip(build_rivers(cfg, h, lake, roads), cfg["rivers"])]
     lines += [([t["at"]], t["radius_m"]) for t in cfg["keep_out"] if "at" in t]
     blocked |= near_lines(shape, lines)
+    rng = np.random.default_rng(cfg["edge_seed"])
+    yy, xx = np.mgrid[:shape[0], :shape[1]]
+    by, bx = (np.rint(i + cfg["edge_bend_m"] * noise(shape, cfg["edge_bend_scale_m"], rng)).astype(int) for i in (yy, xx))
+    by, bx = np.clip(by, 0, shape[0] - 1), np.clip(bx, 0, shape[1] - 1)
+    towns = np.zeros(shape, bool)
     for t in cfg["keep_out"]:
         if "outline" in t:
-            blocked |= fill(shape, t["outline"])
+            towns |= fill(shape, t["outline"])
+    margin = np.clip(cfg["town_margin_m"] * (0.5 + 0.5 * noise(shape, cfg["edge_bend_scale_m"], rng)), 0, None)
+    blocked |= ndimage.distance_transform_edt(~towns) <= margin
     m = cfg["map_edge_m"]
     blocked[:m] = blocked[-m:] = blocked[:, :m] = blocked[:, -m:] = True
 
@@ -140,7 +150,7 @@ def run():
     cores, limits = [], []
     for a in cfg["areas"]:
         limits.append(a.get("max_slope_pct", crops[a["crop"]]["max_slope_pct"]))
-        inside = fill(shape, a["envelope"])
+        inside = fill(shape, a["envelope"])[by, bx]
         free = inside & ~taken
         core = tidy(free & (slope <= limits[-1]), free, cfg["round_sigma_m"], cfg["smallest_patch_m2"], cfg["smallest_hole_m2"])
         if not core.any():
@@ -148,6 +158,7 @@ def run():
         taken |= ndimage.binary_dilation(core, iterations=cfg["gap_m"])
         cores.append(core)
 
+    uneven = np.clip(0.7 + 0.35 * noise(shape, cfg["edge_bend_scale_m"] / 2, rng), 0, 1.4)
     # Spread every area at once, so that neighbours meet halfway
     label = np.zeros(shape, np.uint8)
     for i, core in enumerate(cores, 1):
@@ -160,12 +171,14 @@ def run():
     areas = []
     for i, (a, core, limit) in enumerate(zip(cfg["areas"], cores, limits), 1):
         crop = crops[a["crop"]]
-        room = core | ((nearest == i) & ~edge & ~blocked & (distance <= a.get("grow_m", cfg["grow_m"])))
+        room = core | ((nearest == i) & ~edge & ~blocked & (distance <= a.get("grow_m", cfg["grow_m"]) * uneven))
         cells = tidy(core | (room & (slope <= limit)), room, cfg["round_sigma_m"], cfg["smallest_patch_m2"], cfg["smallest_hole_m2"])
         mask[cells] = crop["value"]
         # The label point is the spot deepest inside the area
         depth = ndimage.distance_transform_edt(cells)
         cy, cx = np.unravel_index(depth.argmax(), shape)
+        if "label_at" in a and depth[a["label_at"][1], a["label_at"][0]] >= 5:   # keeps the plan doc's positions
+            cx, cy = a["label_at"]
         patches = outlines(cells, cfg["simplify_m"])
         areas.append({
             "id": a["id"], "name": a["name"], "crop": a["crop"], "source_strength": a["evidence"],

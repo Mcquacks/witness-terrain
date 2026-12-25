@@ -39,8 +39,9 @@ Run the stages in order. Each one reads `params.json`, can be re-run on its own,
 | 6 | Renders views from the exported heightmap and checks for artefacts | `renders/stage6_*.png` |
 | 7 | Exports the playable boundary and its edge messages, Arbel's cliff mask and the far terrain. The land itself is left as it is | `output/boundary.json`, `output/cliff_mask_arbel.png`, `output/far_terrain.png` |
 | 8 | Lays out the roads as Landscape Spline points | `output/roads.json`, `renders/stage8_*.png` |
-| 9 | Marks the farmland, by crop | `output/farmland.json`, `output/farmland_mask.png`, `renders/stage9_*.png` |
+| 9 | Marks the farmland, by crop, and lays out the Jordan | `output/farmland.json`, `output/rivers.json`, `output/farmland_mask.png`, `renders/stage9_*.png` |
 | 10 | Splits the land into settings, fills in wild ground and finds viewpoints | `output/settings_mask.png`, `output/wild_cover_mask.png`, `renders/stage10_*.png` |
+| 12 | Divides the farmland into plots with walls, gates, lanes, works and trees | `output/plots/`, `renders/stage12_*.png` |
 
 The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/`, and Stage 7 downloads the tile north of it (29 MB) for the far terrain. Both are checked against the size and checksum in `params.json` on every run.
 
@@ -55,7 +56,7 @@ The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/
 
 ## Status
 
-Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stage 11 (soft blends) is a proposal. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
+Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stage 11 (soft blends), Stage 12 (plots) and the course of the Jordan are proposals. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
 
 ## Credit
 

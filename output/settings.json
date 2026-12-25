@@ -36,7 +36,7 @@
    "value": 1,
    "name": "Garden plain",
    "size_m2": 168238,
-   "farmed_share": 0.57,
+   "farmed_share": 0.54,
    "height_m": [
     0.6,
     14.1
@@ -44,9 +44,9 @@
    "wild_cover_m2": {
     "rock": 865,
     "reeds": 0,
-    "thicket": 6468,
+    "thicket": 7393,
     "oak": 0,
-    "scrub": 64371,
+    "scrub": 68341,
     "shrub": 0
    },
    "viewpoint": {
@@ -110,7 +110,7 @@
    "value": 2,
    "name": "Arbel cliffs and high valley",
    "size_m2": 294538,
-   "farmed_share": 0.37,
+   "farmed_share": 0.36,
    "height_m": [
     9.7,
     58.5
@@ -118,9 +118,9 @@
    "wild_cover_m2": {
     "rock": 26934,
     "reeds": 0,
-    "thicket": 5462,
+    "thicket": 5442,
     "oak": 0,
-    "scrub": 153101,
+    "scrub": 155257,
     "shrub": 0
    },
    "viewpoint": {
@@ -172,7 +172,7 @@
    "value": 3,
    "name": "Oak hills and gorges",
    "size_m2": 690074,
-   "farmed_share": 0.29,
+   "farmed_share": 0.28,
    "height_m": [
     14.2,
     78.8
@@ -180,8 +180,8 @@
    "wild_cover_m2": {
     "rock": 16844,
     "reeds": 0,
-    "thicket": 7329,
-    "oak": 416165,
+    "thicket": 9033,
+    "oak": 424542,
     "scrub": 0,
     "shrub": 0
    },
@@ -246,7 +246,7 @@
    "value": 4,
    "name": "Black stone hills",
    "size_m2": 506113,
-   "farmed_share": 0.54,
+   "farmed_share": 0.48,
    "height_m": [
     2.8,
     68.1
@@ -254,9 +254,9 @@
    "wild_cover_m2": {
     "rock": 84,
     "reeds": 0,
-    "thicket": 5373,
+    "thicket": 6960,
     "oak": 0,
-    "scrub": 189046,
+    "scrub": 215082,
     "shrub": 0
    },
    "viewpoint": {
@@ -316,17 +316,17 @@
    "value": 5,
    "name": "Jordan delta",
    "size_m2": 310724,
-   "farmed_share": 0.59,
+   "farmed_share": 0.55,
    "height_m": [
     0.5,
     12.6
    ],
    "wild_cover_m2": {
     "rock": 0,
-    "reeds": 6096,
-    "thicket": 14459,
+    "reeds": 5717,
+    "thicket": 18710,
     "oak": 0,
-    "scrub": 87514,
+    "scrub": 100529,
     "shrub": 0
    },
    "viewpoint": {
@@ -382,16 +382,16 @@
    "value": 6,
    "name": "Wooded eastern foothills",
    "size_m2": 289908,
-   "farmed_share": 0.16,
+   "farmed_share": 0.14,
    "height_m": [
     4.9,
     37.8
    ],
    "wild_cover_m2": {
-    "rock": 8473,
+    "rock": 8476,
     "reeds": 0,
     "thicket": 0,
-    "oak": 191308,
+    "oak": 200048,
     "scrub": 0,
     "shrub": 0
    },
@@ -444,7 +444,7 @@
    "value": 7,
    "name": "Cliff-foot shore",
    "size_m2": 609400,
-   "farmed_share": 0.23,
+   "farmed_share": 0.2,
    "height_m": [
     1.1,
     75.6
@@ -452,10 +452,10 @@
    "wild_cover_m2": {
     "rock": 85567,
     "reeds": 0,
-    "thicket": 922,
+    "thicket": 1736,
     "oak": 0,
     "scrub": 0,
-    "shrub": 382096
+    "shrub": 398422
    },
    "viewpoint": {
     "game_m": [
@@ -522,7 +522,7 @@
    "value": 8,
    "name": "High plateau",
    "size_m2": 188126,
-   "farmed_share": 0.32,
+   "farmed_share": 0.33,
    "height_m": [
     63.9,
     95.1
@@ -531,7 +531,7 @@
     "rock": 12529,
     "reeds": 0,
     "thicket": 0,
-    "oak": 115886,
+    "oak": 114053,
     "scrub": 0,
     "shrub": 0
    },
@@ -576,7 +576,7 @@
    "value": 9,
    "name": "Hot south valley",
    "size_m2": 280382,
-   "farmed_share": 0.54,
+   "farmed_share": 0.46,
    "height_m": [
     0.4,
     15.9
@@ -584,10 +584,10 @@
    "wild_cover_m2": {
     "rock": 0,
     "reeds": 0,
-    "thicket": 4206,
+    "thicket": 19413,
     "oak": 0,
     "scrub": 0,
-    "shrub": 126026
+    "shrub": 132877
    },
    "viewpoint": {
     "game_m": [
@@ -642,7 +642,7 @@
    "value": 10,
    "name": "Tiberias shore and steep hillside",
    "size_m2": 262477,
-   "farmed_share": 0.07,
+   "farmed_share": 0.06,
    "height_m": [
     1.7,
     62.4
@@ -653,7 +653,7 @@
     "thicket": 1685,
     "oak": 0,
     "scrub": 0,
-    "shrub": 223494
+    "shrub": 226292
    },
    "viewpoint": {
     "game_m": [
@@ -716,7 +716,7 @@
    "value": 11,
    "name": "Open grain country",
    "size_m2": 1034945,
-   "farmed_share": 0.55,
+   "farmed_share": 0.5,
    "height_m": [
     22.6,
     72.0
@@ -724,10 +724,10 @@
    "wild_cover_m2": {
     "rock": 10027,
     "reeds": 0,
-    "thicket": 2211,
+    "thicket": 2756,
     "oak": 0,
     "scrub": 0,
-    "shrub": 380847
+    "shrub": 425785
    },
    "viewpoint": {
     "game_m": [

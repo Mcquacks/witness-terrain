@@ -63,7 +63,7 @@ Convert these points to game metres and to Unreal centimetres (X = game X × 100
 | Chorazin | 32.9114 | 35.5636 |
 | Shepherds' hills | 32.9000 | 35.5350 |
 | Lepers' camp | 32.89220 | 35.60306 |
-| Toll post at the Jordan | 32.9000 | 35.6240 |
+| Toll post at the Jordan | 32.8950 | 35.6096 |
 | Bethsaida | 32.9100 | 35.6309 |
 | Reeds of the inlet | 32.8930 | 35.6360 |
 | Old Malluch's wreck (lake bed) | 32.8620 | 35.5850 |
@@ -77,11 +77,11 @@ Convert these points to game metres and to Unreal centimetres (X = game X × 100
 | Tiberias | 32.7760 | 35.5450 |
 | Hot springs (Hammat) | 32.76843 | 35.54984 |
 | Hippos | 32.7787 | 35.6587 |
-| Jordan outlet (south edge) | 32.7108 | 35.5770 |
+| Jordan outlet (south edge) | 32.7219 | 35.5700 |
 | Tel Kinrot (ruin mound) | 32.8690 | 35.5400 |
 | Tel Bet Yerah (ruin mound) | 32.7170 | 35.5724 |
 
-Five places have moved from the map plan, so their names match the terrain: Flooding wadi (mouth), Jordan outlet and Tel Bet Yerah were re-sited at the Stage 4 check-in, Hot springs (Hammat) was re-sited then and moved again to the 1880 survey's position (D72), and Lepers' camp was moved off the lake, then 16 m further inland so it isn't at the waterline (D77). The table gives their new positions. The map plan's originals are kept in `params.json` (`map_plan_lat`, `map_plan_lon`) and in `output/locations.json`, and the reasons are in `DECISIONS.md` (D28, D29, D31, D63, D72, D77).
+Six places have moved from the map plan, so their names match the terrain: Flooding wadi (mouth), Jordan outlet and Tel Bet Yerah were re-sited at the Stage 4 check-in, Hot springs (Hammat) was re-sited then and moved again to the 1880 survey's position (D72), and Lepers' camp was moved off the lake, then 16 m further inland so it isn't at the waterline (D77). The Jordan outlet moved again, and the toll post moved for the first time, when the Jordan was mapped (D87). The table gives their new positions. The map plan's originals are kept in `params.json` (`map_plan_lat`, `map_plan_lon`) and in `output/locations.json`, and the reasons are in `DECISIONS.md` (D28, D29, D31, D63, D72, D77, D87).
 
 - If a land place lands in the lake mask, or the wreck lands on land, move it to the nearest correct cell, and log the move in `DECISIONS.md`.
 - **Checks:** `renders/stage4_locations.png`, the game hillshade with every place dotted and labelled. Report the straight-line game distances Capernaum to Tiberias (expect about 1.5 km), Capernaum to Magdala, and Capernaum to Hippos.
@@ -131,9 +131,11 @@ Lay out the first-release road network as lines for Unreal Landscape Splines. Th
 Mark where crops grew round the lake, as areas to plant in Unreal. The heightmap doesn't change here.
 
 - **From sources first.** Each area in `params.json` (`stage9.areas`) gives its crop, who farms it, why it is there and how strong the evidence is: `strong` (a text or a dig names that crop at that place), `likely` (it fits the soil, slope, water and what is known of the region) or `guess`. The sources are listed in D78.
-- **Then cut to the ground.** An outline loses any part that is in the lake, on a road, in a town, on a placed building, in the Jordan's assumed bed, or steeper than its crop allows (from 10% for watered gardens to 32% for olives on terraces). The area listed first keeps ground that two outlines share. Each area then spreads a set distance over ground that suits its crop, until it meets its neighbour.
-- **Areas, not single fields.** Inside an area, Alex lays out plots of about 30 to 800 m² with low stone walls, and rests about half the grain land each year.
-- **Outputs:** `output/farmland.json` (areas in game metres and Unreal cm), `output/farmland.geojson` and `output/farmland_mask.png` (one crop number per Landscape vertex).
+- **Then cut to the ground.** An outline loses any part that is in the lake, on a road, in a town, on a placed building, in or beside a river, or steeper than its crop allows (from 10% for watered gardens to 32% for olives on terraces). The area listed first keeps ground that two outlines share. Each area then spreads a set distance over ground that suits its crop, until it meets its neighbour.
+- **No ruler-straight edges.** Outlines are bent by noise, and each area spreads further in some places than in others.
+- **Areas, not single fields.** Stage 12 divides every area into finished plots.
+- **Rivers.** The Jordan above and below the lake, and the Meshushim stream, are laid out here from `stage9.rivers`, because the fields have to keep clear of them (D87). The heightmap has no channel cut in it: `output/rivers.json` gives the water, bed and ground heights for a river spline that carves one.
+- **Outputs:** `output/farmland.json` (areas in game metres and Unreal cm), `output/farmland.geojson`, `output/farmland_mask.png` (one crop number per Landscape vertex) and `output/rivers.json`.
 - **Checks:** size and slope of every area, no overlaps, and the plan's fixed farm places inside the right area. Renders: `renders/stage9_farmland*.png`.
 
 ## Stage 10: Settings and wild ground
@@ -154,6 +156,17 @@ Turn Stage 10's hard masks into weight maps, so no setting ends at a visible lin
 - **Wild cover:** oak, scrub and dry grass are bent and blurred separately, with clumps, so plants change at a different place from the setting. Rock, reeds and thicket get a soft edge of a few metres.
 - **Sharp on purpose:** fields and the shoreline.
 - **Outputs:** `output/blend/setting_*.png` and `output/blend/wild_*.png`, 8-bit weights. Run it after Stage 10. Renders: `renders/stage11_*.png`.
+
+## Stage 12: Plots
+
+Lay out every field, so nothing in the farmland is left to be plotted in Unreal. Alex renders and skins it. The heightmap doesn't change here.
+
+- **Plots:** every farm area is divided into plots sized for its crop. On slopes they run long along the contour, as terraces do. Each has a use for the spring of Act 1, with a little under half the grain land resting.
+- **Edges:** terrace walls, stone fences, lines of cleared stones or earth banks, by crop and slope, each with a height. Every plot has a gate or a way in through its neighbour.
+- **Lanes:** 2 m wide, joined to the roads.
+- **Works and trees:** threshing floors, winepresses, watchtowers, stone heaps, and every olive and fruit tree.
+- **Outputs:** `output/plots/`. Run it after Stage 9. Renders: `renders/stage12_*.png`.
+- **Checks:** no plots overlap or stand in the lake, every tree is inside its plot, every lane reaches a road, and no lane crosses a river.
 
 ## World rules: joining future regions
 

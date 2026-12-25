@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground) and `--stage 11` (soft blends). Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground), `--stage 11` (soft blends) and `--stage 12` (plots). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -18,6 +18,7 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `far_terrain_import_settings.json` | Import values for the far terrain |
 | `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |
 | `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |
+| `rivers.json` | The Jordan above and below the lake, and the Meshushim stream: water surface, bed, width and road crossings |
 | `farmland.json` | Every farm area: crop, who farms it, how strong the evidence is, and its outline in game metres and Unreal cm |
 | `farmland.geojson` | The same outlines in game metres, for viewing or other tools |
 | `farmland_mask.png` | 8-bit, same size as the heightmap. Each pixel is a crop number, 0 = not farmed (see Farmland below). It looks almost black in an image viewer |
@@ -26,6 +27,12 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `settings.json` | Each setting's size, height, farmed share, wild cover and viewpoint, and the cover numbers |
 | `blend/setting_*.png` | 8-bit, same size, one image per setting. How strongly that setting applies, 0 to 255. Soft version of `settings_mask.png` |
 | `blend/wild_*.png` | 8-bit, same size, one image per wild cover. Soft version of `wild_cover_mask.png` |
+| `plots/plots.json` | Every plot: its crop, what it holds this year, its outline, gate and row direction |
+| `plots/walls.json` | Every wall, terrace, stone line and earth bank as a line of points, with its height. Gates are already left open |
+| `plots/lanes.json` | The farm lanes, and the paths that join them to the roads |
+| `plots/features.json` | Threshing floors, winepresses, watchtowers and stone heaps |
+| `plots/trees.csv` | Every olive and fruit tree: kind, position, scale and turn |
+| `plots/plots_mask.png` | 16-bit, same size as the heightmap. Each pixel is a plot's place in `plots.json`, counted from 1, 0 = none |
 
 ## Landscape import (New Landscape → Import from File)
 
@@ -99,7 +106,7 @@ Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space G
 
 `farmland_mask.png` lines up with the heightmap pixel for pixel. Its values are 1 wheat and barley, 2 vegetable gardens, 3 flax, 4 fruit orchards, 5 vineyards, 6 olive groves, 7 grazing. Split it into one mask per value to paint Landscape layers or to drive foliage (PCG).
 
-`farmland.json` has one entry per area. `patches_unreal_cm` holds its outlines (`outer`, and any `holes` that are too steep to farm). The areas stop short of roads, buildings and the shore, but only show where a crop belongs: break them into small plots with stone walls and paths.
+`farmland.json` has one entry per area. `patches_unreal_cm` holds its outlines (`outer`, and any `holes` that are too steep to farm). The areas stop short of roads, buildings and the shore, and are divided into finished plots, walls and lanes in `plots/` (see Plots below).
 
 ## Settings and wild ground
 
@@ -116,3 +123,17 @@ Use the images in `blend/` to paint and plant, so that no setting ends at a visi
 - The 11 `setting_*` weights add up to 255 everywhere on land. Use them to mix ground colour, grass, light and haze.
 - The 6 `wild_*` weights add up to 255 on wild ground, and are 0 on fields and in the lake. Use them as Landscape layer weights or as foliage density.
 - Fields keep the sharp edges in `farmland_mask.png`, because walls and terraces are sharp in life too.
+
+## Plots
+
+`plots/` holds the finished layout of the farmland, so nothing needs laying out by hand. Everything is in Unreal centimetres with the ground height as Z.
+
+- **Walls** are centre lines, meant for a spline mesh. `height_m` is how tall to build each one. A terrace wall holds up the ground on its uphill side. The heightmap has no steps cut in it, so let the wall mesh hide the slope behind it.
+- **Lanes** are 2 m wide centre lines. The plots and walls already stand back from them.
+- **Trees** can be read as a data table, or by a script that places foliage. X, Y and Z are the foot of the trunk.
+- **Rows**: `row_direction_deg` is the way furrows and vines run, measured from east (X) toward south (Y).
+- **This year's use** is for the spring of Act 1. Fallow plots are plowed earth or weeds.
+
+## Rivers
+
+`rivers.json` holds each river as spline points about 5 m apart, in Unreal centimetres, in the direction the water flows. Z is the water surface, `bed_z_cm` the river bed and `ground_z_cm` the land as it is now. The heightmap has no channel cut in it, so use a river spline that carves the ground (a Water Body River, for example) with `width_m`. `crossings` gives the place and depth of each ford.
