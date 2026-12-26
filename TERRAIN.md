@@ -210,9 +210,19 @@ Run it last. It turns the field lanes into ways a person can walk, then walks ev
 - **Clearing:** walls, trees, stones and field edges stand back from every way, and a wall that crosses one gets an opening.
 - **Checks:** climb, bumps, sideways lean, water, things standing in the way, and whether everything is one network. It fails on any fault. Renders: `renders/stage17_*.png`.
 
-## Stage 18: Holes under the wells
+## Stage 18: The ground under Capernaum
 
-Opens the land under a well so its shaft shows. It reads the heightmap but never changes it, so it can run at any time after Stage 17.
+Fits the land to the town plan in `layouts/capernaum.json`: 80 buildings and the lanes between them. It works on the finished files of Stage 17, so Stages 12 to 17 have to run again before it can run a second time.
+
+- **Floors:** one level floor per building, close to the lane at its street door. Steps climb to the door where that saves a deep cut. Neighbours that touch share a level.
+- **Ground:** level under every building and just beyond its walls. Between buildings the hillside stays, held by dry stone walls and short banks. The shoreline and the older roads keep their heights.
+- **Clearing:** field plots, field walls, trees and old field lanes make way for the lots and lanes.
+- **Outputs:** `output/towns/capernaum.json`, and new heights in every file that places things on the ground.
+- **Checks:** floors level, no wall base in the air, the lake unchanged, and every way in the region walked again as in Stage 17. Renders: `renders/stage18_*`.
+
+## Stage 19: Holes under the wells
+
+Opens the land under a well so its shaft shows. It reads the heightmap but never changes it, so it can run at any time after Stage 18.
 
 - **On the grid:** a landscape opens only on its own 1 m grid. Each well is set down with its shaft in the middle of a grid square.
 - **Outputs:** `output/holes.json` (spot, turn and hole for each well) and `output/holes_mask.png`.

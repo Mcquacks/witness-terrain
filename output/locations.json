@@ -12,10 +12,10 @@
       "kind": "land",
       "game_x_m": 1125.73,
       "game_y_m": 588.87,
-      "ground_height_m": 1.642,
+      "ground_height_m": 2.384,
       "unreal_x_cm": 112573.3,
       "unreal_y_cm": 58887.2,
-      "unreal_z_cm": 164.2
+      "unreal_z_cm": 238.4
     },
     {
       "name": "Tombs and olive groves",
@@ -24,10 +24,10 @@
       "kind": "land",
       "game_x_m": 1086.45,
       "game_y_m": 417.83,
-      "ground_height_m": 19.944,
+      "ground_height_m": 19.849,
       "unreal_x_cm": 108644.8,
       "unreal_y_cm": 41782.6,
-      "unreal_z_cm": 1994.4
+      "unreal_z_cm": 1984.9
     },
     {
       "name": "Warm springs (Tabgha)",
@@ -74,10 +74,10 @@
       "map_plan_lon": 35.603,
       "game_x_m": 1450.0,
       "game_y_m": 420.0,
-      "ground_height_m": 0.54,
+      "ground_height_m": 0.751,
       "unreal_x_cm": 144999.9,
       "unreal_y_cm": 42000.1,
-      "unreal_z_cm": 54.0
+      "unreal_z_cm": 75.1
     },
     {
       "name": "Toll post at the Jordan",

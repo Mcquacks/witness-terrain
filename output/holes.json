@@ -12,12 +12,12 @@
    "shaft_unreal_cm": [
     112050.0,
     52850.0,
-    607.8
+    540.0
    ],
    "building_location_unreal_cm": [
     111860.9,
     53560.8,
-    607.8
+    540.0
    ],
    "building_yaw_deg": -29,
    "shaft_radius_cm": 47,

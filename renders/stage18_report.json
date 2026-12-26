@@ -1,15 +1,556 @@
 {
- "holes": [
-  {
-   "name": "Capernaum town well",
-   "ground_rise_under_paving_m": 0.57,
-   "gap_to_nearest_way_m": 24.4,
-   "in_water": false,
-   "nearest_land_to_shaft_middle_m": 0.84,
-   "open_to_m": 0.97,
-   "collision_open_to_at_most_m": 2.12,
-   "ok": true
+ "buildings": 80,
+ "steps_at_doors": 20,
+ "mending_rounds": 13,
+ "walls_cut": 6,
+ "plots_trimmed": 28,
+ "plots_gone": 4,
+ "field_works_gone": 5,
+ "trees_moved": 0,
+ "trees_gone": 12,
+ "ground_changed_m2": 28820,
+ "most_cut_m": 5.2,
+ "most_filled_m": 4.6,
+ "changed_lake": false,
+ "floors_not_level": [],
+ "ground_too_low_at_a_wall": [],
+ "floors": {
+  "H2": {
+   "floor_m": 2.69,
+   "above_the_lane_m": -0.82,
+   "deepest_cut_m": 0.6,
+   "highest_fill_m": 2.1
+  },
+  "S1": {
+   "floor_m": 3.5,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": -0.5,
+   "highest_fill_m": 1.7
+  },
+  "S2": {
+   "floor_m": 2.38,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 0.2,
+   "highest_fill_m": 1.1
+  },
+  "H1": {
+   "floor_m": 2.82,
+   "above_the_lane_m": -0.05,
+   "deepest_cut_m": -0.3,
+   "highest_fill_m": 1.7
+  },
+  "H4": {
+   "floor_m": 2.55,
+   "above_the_lane_m": -0.69,
+   "deepest_cut_m": 0.2,
+   "highest_fill_m": 1.7
+  },
+  "H7": {
+   "floor_m": 2.83,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": -0.2,
+   "highest_fill_m": 1.2
+  },
+  "H14": {
+   "floor_m": 2.73,
+   "above_the_lane_m": -0.15,
+   "deepest_cut_m": -0.1,
+   "highest_fill_m": 1.6
+  },
+  "H15": {
+   "floor_m": 3.17,
+   "above_the_lane_m": -0.27,
+   "deepest_cut_m": -0.2,
+   "highest_fill_m": 1.6
+  },
+  "W2": {
+   "floor_m": 13.48,
+   "above_the_lane_m": 1.2,
+   "deepest_cut_m": 4.1,
+   "highest_fill_m": 0.1
+  },
+  "W3": {
+   "floor_m": 9.07,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 2.6,
+   "highest_fill_m": 0.3
+  },
+  "W1b": {
+   "floor_m": 6.88,
+   "above_the_lane_m": -0.03,
+   "deepest_cut_m": 0.0,
+   "highest_fill_m": 4.3
+  },
+  "W4": {
+   "floor_m": 6.53,
+   "above_the_lane_m": 0.85,
+   "deepest_cut_m": 2.8,
+   "highest_fill_m": 0.8
+  },
+  "W6s": {
+   "floor_m": 3.85,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.0,
+   "highest_fill_m": -0.0
+  },
+  "W6": {
+   "floor_m": 3.69,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.0,
+   "highest_fill_m": -0.1
+  },
+  "W8": {
+   "floor_m": 4.0,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 3.1,
+   "highest_fill_m": 0.3
+  },
+  "S3": {
+   "floor_m": 4.0,
+   "above_the_lane_m": 0.47,
+   "deepest_cut_m": 3.7,
+   "highest_fill_m": -0.1
+  },
+  "X20": {
+   "floor_m": 4.75,
+   "above_the_lane_m": 0.72,
+   "deepest_cut_m": 3.7,
+   "highest_fill_m": 1.0
+  },
+  "H3": {
+   "floor_m": 2.93,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.3,
+   "highest_fill_m": -0.2
+  },
+  "H5": {
+   "floor_m": 2.9,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 0.9,
+   "highest_fill_m": -0.2
+  },
+  "H11": {
+   "floor_m": 2.84,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.2,
+   "highest_fill_m": -0.3
+  },
+  "H10": {
+   "floor_m": 3.02,
+   "above_the_lane_m": 0.05,
+   "deepest_cut_m": 2.4,
+   "highest_fill_m": -0.4
+  },
+  "H12": {
+   "floor_m": 3.02,
+   "above_the_lane_m": -0.05,
+   "deepest_cut_m": 1.8,
+   "highest_fill_m": -0.7
+  },
+  "H6": {
+   "floor_m": 3.32,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.8,
+   "highest_fill_m": 0.0
+  },
+  "H13": {
+   "floor_m": 3.53,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 2.2,
+   "highest_fill_m": -0.4
+  },
+  "H9": {
+   "floor_m": 3.86,
+   "above_the_lane_m": 0.09,
+   "deepest_cut_m": 2.8,
+   "highest_fill_m": -0.4
+  },
+  "H8": {
+   "floor_m": 5.06,
+   "above_the_lane_m": 1.2,
+   "deepest_cut_m": 4.1,
+   "highest_fill_m": 0.4
+  },
+  "W7": {
+   "floor_m": 12.09,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.7,
+   "highest_fill_m": -0.3
+  },
+  "W9": {
+   "floor_m": 11.72,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.4,
+   "highest_fill_m": -0.2
+  },
+  "W5": {
+   "floor_m": 10.9,
+   "above_the_lane_m": 0.52,
+   "deepest_cut_m": 2.8,
+   "highest_fill_m": 0.2
+  },
+  "W1": {
+   "floor_m": 8.55,
+   "above_the_lane_m": 1.2,
+   "deepest_cut_m": 4.0,
+   "highest_fill_m": 1.3
+  },
+  "S5": {
+   "floor_m": 7.34,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 2.6,
+   "highest_fill_m": -0.3
+  },
+  "S7": {
+   "floor_m": 8.19,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 2.3,
+   "highest_fill_m": -0.4
+  },
+  "S4": {
+   "floor_m": 5.29,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 0.8,
+   "highest_fill_m": -0.0
+  },
+  "S9": {
+   "floor_m": 5.5,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.9,
+   "highest_fill_m": 0.0
+  },
+  "E3": {
+   "floor_m": 5.82,
+   "above_the_lane_m": -0.05,
+   "deepest_cut_m": 1.0,
+   "highest_fill_m": -0.3
+  },
+  "E9": {
+   "floor_m": 5.82,
+   "above_the_lane_m": 0.05,
+   "deepest_cut_m": 1.0,
+   "highest_fill_m": -0.2
+  },
+  "E6": {
+   "floor_m": 6.76,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.4,
+   "highest_fill_m": 0.3
+  },
+  "E1": {
+   "floor_m": 7.47,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.0,
+   "highest_fill_m": -0.2
+  },
+  "E4": {
+   "floor_m": 8.5,
+   "above_the_lane_m": 0.26,
+   "deepest_cut_m": 1.1,
+   "highest_fill_m": -0.1
+  },
+  "E8": {
+   "floor_m": 8.5,
+   "above_the_lane_m": -0.26,
+   "deepest_cut_m": 1.5,
+   "highest_fill_m": -0.7
+  },
+  "E11": {
+   "floor_m": 10.42,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 0.7,
+   "highest_fill_m": 0.2
+  },
+  "U2": {
+   "floor_m": 16.83,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 3.5,
+   "highest_fill_m": 0.8
+  },
+  "U5": {
+   "floor_m": 14.81,
+   "above_the_lane_m": 1.02,
+   "deepest_cut_m": 3.9,
+   "highest_fill_m": 0.8
+  },
+  "S6": {
+   "floor_m": 12.47,
+   "above_the_lane_m": 0.78,
+   "deepest_cut_m": 2.8,
+   "highest_fill_m": 0.5
+  },
+  "U3": {
+   "floor_m": 11.65,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 2.7,
+   "highest_fill_m": -0.3
+  },
+  "S10": {
+   "floor_m": 12.32,
+   "above_the_lane_m": 0.71,
+   "deepest_cut_m": 2.9,
+   "highest_fill_m": 0.6
+  },
+  "S8": {
+   "floor_m": 8.12,
+   "above_the_lane_m": 0.19,
+   "deepest_cut_m": 2.7,
+   "highest_fill_m": 0.1
+  },
+  "E2": {
+   "floor_m": 8.12,
+   "above_the_lane_m": -0.19,
+   "deepest_cut_m": 2.3,
+   "highest_fill_m": -0.3
+  },
+  "E5": {
+   "floor_m": 8.39,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 0.9,
+   "highest_fill_m": -0.2
+  },
+  "E7": {
+   "floor_m": 9.0,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.2,
+   "highest_fill_m": 0.0
+  },
+  "E10": {
+   "floor_m": 9.46,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.5,
+   "highest_fill_m": -0.3
+  },
+  "U4": {
+   "floor_m": 17.05,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 5.1,
+   "highest_fill_m": 0.7
+  },
+  "U7": {
+   "floor_m": 15.71,
+   "above_the_lane_m": 0.44,
+   "deepest_cut_m": 2.3,
+   "highest_fill_m": 0.1
+  },
+  "U6": {
+   "floor_m": 15.71,
+   "above_the_lane_m": -0.39,
+   "deepest_cut_m": 2.7,
+   "highest_fill_m": -0.1
+  },
+  "U8": {
+   "floor_m": 17.56,
+   "above_the_lane_m": 0.45,
+   "deepest_cut_m": 2.8,
+   "highest_fill_m": 0.0
+  },
+  "X1": {
+   "floor_m": 21.22,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.1,
+   "highest_fill_m": -0.0
+  },
+  "X1h": {
+   "floor_m": 20.54,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.6,
+   "highest_fill_m": -0.1
+  },
+  "X2": {
+   "floor_m": 10.95,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.4,
+   "highest_fill_m": -0.4
+  },
+  "X2h": {
+   "floor_m": 11.24,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 2.0,
+   "highest_fill_m": -0.2
+  },
+  "X3": {
+   "floor_m": 1.92,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 2.7,
+   "highest_fill_m": -0.9
+  },
+  "X3h": {
+   "floor_m": 3.38,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.1,
+   "highest_fill_m": 0.1
+  },
+  "X4": {
+   "floor_m": 10.78,
+   "above_the_lane_m": 0.09,
+   "deepest_cut_m": 2.7,
+   "highest_fill_m": -0.0
+  },
+  "X5": {
+   "floor_m": 20.28,
+   "above_the_lane_m": 0.53,
+   "deepest_cut_m": 3.1,
+   "highest_fill_m": 0.0
+  },
+  "X5p": {
+   "floor_m": 22.84,
+   "above_the_lane_m": 0.78,
+   "deepest_cut_m": 3.7,
+   "highest_fill_m": 1.1
+  },
+  "X6": {
+   "floor_m": 15.85,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 3.2,
+   "highest_fill_m": 0.0
+  },
+  "X7": {
+   "floor_m": 24.91,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.2,
+   "highest_fill_m": 0.9
+  },
+  "X8": {
+   "floor_m": 13.21,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.8,
+   "highest_fill_m": -0.2
+  },
+  "P2": {
+   "floor_m": 5.4,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.1,
+   "highest_fill_m": -0.4
+  },
+  "P3": {
+   "floor_m": 8.93,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 0.7,
+   "highest_fill_m": -0.3
+  },
+  "P4": {
+   "floor_m": 13.2,
+   "above_the_lane_m": 0.13,
+   "deepest_cut_m": 1.8,
+   "highest_fill_m": -0.6
+  },
+  "P5": {
+   "floor_m": 4.27,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.8,
+   "highest_fill_m": -0.3
+  },
+  "P6": {
+   "floor_m": 3.22,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.2,
+   "highest_fill_m": 1.4
+  },
+  "P7": {
+   "floor_m": 0.75,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": -0.0,
+   "highest_fill_m": 0.5
+  },
+  "P1": {
+   "floor_m": 0.95,
+   "above_the_lane_m": -0.14,
+   "deepest_cut_m": 0.4,
+   "highest_fill_m": 2.4
+  },
+  "P8": {
+   "floor_m": 0.95,
+   "above_the_lane_m": 1.0,
+   "deepest_cut_m": -0.7,
+   "highest_fill_m": 1.7
+  },
+  "P9": {
+   "floor_m": 1.1,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.4,
+   "highest_fill_m": 1.2
+  },
+  "T1": {
+   "floor_m": 18.6,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 0.9,
+   "highest_fill_m": 1.0
+  },
+  "T2": {
+   "floor_m": 18.08,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 0.8,
+   "highest_fill_m": 0.8
+  },
+  "T3": {
+   "floor_m": 20.29,
+   "above_the_lane_m": 0.0,
+   "deepest_cut_m": 1.7,
+   "highest_fill_m": 0.5
+  },
+  "F1": {
+   "floor_m": 23.6,
+   "above_the_lane_m": 7.75,
+   "deepest_cut_m": 0.3,
+   "highest_fill_m": 0.2
   }
- ],
+ },
+ "walk": {
+  "ways": {
+   "main": {
+    "ways": 1,
+    "length_m": 3751,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 0,
+    "in water_m": 0
+   },
+   "road": {
+    "ways": 8,
+    "length_m": 4884,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 0,
+    "in water_m": 0
+   },
+   "track": {
+    "ways": 13,
+    "length_m": 5277,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 2,
+    "in water_m": 0
+   },
+   "town path": {
+    "ways": 47,
+    "length_m": 2086,
+    "too steep_m": 0,
+    "bump_m": 2,
+    "leans_m": 2,
+    "in water_m": 1
+   },
+   "steps": {
+    "ways": 44,
+    "length_m": 413,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 0,
+    "in water_m": 0
+   },
+   "lane": {
+    "ways": 999,
+    "length_m": 59642,
+    "too steep_m": 0,
+    "bump_m": 10,
+    "leans_m": 2,
+    "in water_m": 0
+   }
+  },
+  "total_km": 76.1,
+  "faults": [],
+  "fault_count": 0,
+  "ok": true
+ },
  "ok": true
 }

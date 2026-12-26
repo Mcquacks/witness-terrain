@@ -523,10 +523,20 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **The sides** are the real hillside. The real summit's outline is paired with the new one, and every point round it takes its height from the real ground closer in, so spurs and gullies move outward with the wider top. The shift fades out within 140 m. The saddle on the east stays where it is, and lake cells never change.
 - **The stair** no longer climbs a ramp. It leaves the harbor eastward, winds up the south-west side and enters at the west end: about 280 m, never steeper than 35%. Its line is given in `params.json`, because the router's own line zigzagged on the grid.
 
-**D99. Holes under the wells come as a mask, and the heightmap stays as it is (Stage 18).** The released well needs its shaft open in the land, and plotting is our job (Matt, 2026-12-25).
+**D99. Holes under the wells come as a mask, and the heightmap stays as it is (now Stage 19).** The released well needs its shaft open in the land, and plotting is our job (Matt, 2026-12-25).
 - **The spot** of the town well is the one in Alex's published town layout (Rev 04), moved 0.6 m so that the shaft sits in the middle of a 1 m grid square. The well turns with the town, 29 degrees.
 - **The size.** The four corners of that square are marked. Drawn, the hole is about 1.7 m across: wider than the shaft (0.94 m) and hidden by the paving, which has no gaps out to 1.8 m (measured on the model). If the engine opens every square that touches a marked point, one corner could reach 2.1 m. That strip is narrower than the player.
 - **The clay pit has no hole.** Its rim is only about 30 cm wide, and a hole on a 1 m grid cannot follow it: land would show in the pit or a gap would show round it. The pit is 27 cm deep, so the ground can dip under it instead. That is done when the yard's ground is levelled.
 - **Not done yet: level ground.** The land rises about 0.5 m across the well's paving and more across the potter's yard. Levelling it changes the heightmap, so it waits until all of Capernaum's buildings are placed, and Alex imports the land once.
 - **The other wells** (the inn, Magdala, Bethsaida, Hammath) get theirs when those places are laid out: one entry each in `params.json`.
 - How Unreal takes the mask is not tested, and we found no official page on importing the Visibility layer from a file. `holes.json` therefore also gives the exact grid points to paint by hand.
+
+**D100. Capernaum stands on level steps cut for its real buildings (Stage 18).** Matt asked for the finished buildings to be plotted and the ground fixed under them so it looks right (2026-12-26). The plan of who lives where comes from the design work and is kept in `layouts/capernaum.json`.
+- **Why level.** The finished models are built on flat ground: their walls start only about 14 cm below it. The town slopes about 3 m across a normal lot, so unlevelled houses would be buried at the back and hang in the air at the front.
+- **Floor heights** follow the lane at the street door, moved up to 1.2 m by doorsteps where that saves a cut deeper than 2.6 m. The deepest cut inside a lot is 5.1 m (U4); the highest fill is 4.3 m, at the storehouse W1b, which stands on a stone base above the harbour.
+- **Walls** stand where the ground makes its step, up to about 5 m tall. Where a lane and a house share a step there is one wall, not two. The grid has one point per metre, so soil lies in small heaps against the foot of a wall.
+- **Main street added.** The plan's lanes end on a street from the Chorazin road down to the Shore road that no file held. It is now drawn, 4 m wide.
+- **Small moves:** the harbour (P1) 5 m toward the lake, so that its front stands in water; the lepers' camp (P7) 5 m, off the Shore road; the boatyard (P9) 1.5 m toward the lake, with its path coming in from the side.
+- **The clay pit** in the potter's yard: the ground dips 45 cm under it (see D99).
+- **The Centurion's lane** ends at the south door of the house (Matt chose the south side).
+- Wall heights, step sizes and floor heights are our choices, not from a dig. Not tested in Unreal.

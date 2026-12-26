@@ -17,6 +17,7 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `edge/obstacles.csv` | Every boulder and thorn bush that closes a gap in the east edge: a Data Table with position, radius, height and turn |
 | `edge/gaps.json` | Each closed gap, and the ways out of ground that can be slid into but not walked out of |
 | `towns/gamla.json`, `towns/arbel_village.json` | Every house, public building, lane and stair of the two hill towns, with corners and floor heights |
+| `towns/capernaum.json` | Where every building of Capernaum stands: model, location, turn and floor height, with the lanes, doorsteps and stone walls |
 | `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |
 | `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
 | `far_terrain_import_settings.json` | Import values for the far terrain |
@@ -147,6 +148,10 @@ Nothing invisible stops the player on the east side. Slopes over 35° can't be c
 ## Hill towns
 
 `towns/gamla.json` and `towns/arbel_village.json` say where everything stands. The heightmap already has a level floor cut for every building with `ground_is_level`, so set each house at its `floor_z_cm`. Within a metre of a downhill wall the ground drops away under the floor, so every house needs its own floor slab. A building over two or three levels has one entry in `floors` for each. The back wall of a house stands against the cut hillside, and the roof is about level with the ground behind it. Build stone steps along every line in `stairs`: the ground under them is a plain slope. `lane_walls` are dry stone walls beside the lanes and steps and along the fronts of the terraces, each with a bottom line and a top line down its middle. Build them `lane_walls_thick_m` thick: they hide the metre of slope the grid needs for every sharp step. Each floor's `foundation_bottom_z_cm` says how far down its walls must go so they meet the ground on the downhill side. `code` matches the household lists in the plan doc.
+
+## Capernaum
+
+`towns/capernaum.json` places all 80 buildings. Put every part of a `model` at `location_unreal_cm`, turned by `yaw_deg`; that is the model's own origin, and its Z is the floor. The heightmap is already level under each one, so shape nothing by hand. `release` names the download the model is in. Build stone steps along every line in `stairs`, from the street door to the lane. `lane_walls` are dry stone walls that hold the ground between levels, each with a bottom line and a top line down its middle, `lane_walls_thick_m` thick. The quay, Zebedee's jetty and the boatyard stand on the shore, where the ground slopes under them as their models expect.
 
 ## Holes under the wells
 

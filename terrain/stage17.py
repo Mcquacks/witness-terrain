@@ -34,6 +34,7 @@ from scipy import ndimage, sparse
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import substring
 from skimage.measure import label
 from skimage.morphology import skeletonize
 
@@ -43,6 +44,7 @@ from .stage12 import lines_of
 from .stage13 import along, dense, even_out, read, sample, soften, write
 from .stage5 import decode, encode
 
+HILL_TOWNS = ("gamla", "arbel_village")
 FINE = 0.5                                                             # metres per pixel when strands are merged
 
 
@@ -432,9 +434,9 @@ def walk(h, line, width, built=None):
     return q, climb, bump, lean
 
 
-def town_floors(shape):
+def town_floors(shape, towns=HILL_TOWNS):
     """1 where a building of the hill towns stands, with a metre round it for its walls."""
-    floors = [Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100).buffer(1) for t in ("gamla", "arbel_village")
+    floors = [Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100).buffer(1) for t in towns
               for b in read(f"towns/{t}.json")["buildings"] if b["ground_is_level"] and b["type"] not in ("open square", "water") for f in b["floors"]]
     return rio.rasterize([(f, 1) for f in floors], out_shape=shape, transform=(1, 0, -0.5, 0, 1, -0.5)).astype(float)
 
@@ -664,23 +666,23 @@ def run():
         raise SystemExit("Stage 17 check failed: see renders/stage17_report.json")
 
 
-def every_way():
+def every_way(towns=HILL_TOWNS):
     """Every way in the finished files: name, kind, width, line in game metres."""
     flat = lambda q: np.asarray(q["points_unreal_cm"], float)[:, :2] / 100  # noqa: E731
     out = [(r["name"], r["kind"], r["width_m"], flat(r)) for r in read("roads.json")["roads"]]
-    for t in ("gamla", "arbel_village"):
+    for t in towns:
         d = read(f"towns/{t}.json")
         out += [(f"{d['town']}: {k['name']}", "town path", k["width_m"], flat(k)) for k in d["lanes"]]
         out += [(f"{d['town']}: {k['name']}", "steps", k["width_m"], flat(k)) for k in d["stairs"]]
     return out + [(f"Lane {i}", "steps" if k["kind"] == "steps" else "lane", 2.0, flat(k)) for i, k in enumerate(read("plots/lanes.json")["lanes"], 1)]
 
 
-def check(h, wet, cfg, params):
+def check(h, wet, cfg, params, towns=HILL_TOWNS):
     """Walk all of it, from the finished files."""
-    ways = every_way()
+    ways = every_way(towns)
     limit = {k: v["max_grade"] for k, v in params["stage8"]["kinds"].items()} | {"lane": cfg["steps_from_grade"], "town path": cfg["steps_from_grade"], "steps": 9}
     fords = [np.array(x["at_game_m"]) for v in read("rivers.json")["rivers"] for x in v["crossings"]]
-    total, faults, built = {}, [], town_floors(h.shape)
+    total, faults, built = {}, [], town_floors(h.shape, towns)
     for name, kind, width, g in ways:
         if LineString(g).length < 1.5:
             total.setdefault(kind, {"ways": 0, "length_m": 0})["ways"] += 1
@@ -710,14 +712,21 @@ def check(h, wet, cfg, params):
         things += [("boulder or thorn", Point(float(t["X"]) / 100, float(t["Y"]) / 100).buffer(float(t["Radius"]) / 100)) for t in csv.DictReader(f)]
     things += [(q["kind"], Point(np.array(q["at_unreal_cm"][:2]) / 100).buffer(q["radius_m"])) for q in read("plots/features.json")["features"] if q["kind"] != "terrace_steps"]
     things += [(w["kind"], LineString(np.array(w["points_unreal_cm"])[:, :2] / 100).buffer(0.35)) for w in read("plots/walls.json")["walls"]]
-    for t in ("gamla", "arbel_village"):
-        things += [("building " + b["code"], Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100)) for b in read(f"towns/{t}.json")["buildings"] if b["type"] not in ("open square", "water") for f in b["floors"]]
+    for t in towns:
+        things += [("building " + b["code"], Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100)) for b in read(f"towns/{t}.json")["buildings"] if b["type"] not in ("open square", "water", "shore", "camp") for f in b["floors"]]
+    doors = {"building " + b["code"]: Point(np.array(b["street_door_unreal_cm"][:2]) / 100) for t in towns for b in read(f"towns/{t}.json")["buildings"] if "street_door_unreal_cm" in b}
     a, b = tree.query([s for _, s in things], "dwithin", 3)
     blocked = {}
     for i, j in zip(a, b):
         if ways[j][0] == "Gorge road" and things[i][0] == "boulder or thorn":
             continue                                                   # the rockslide is meant to be there
-        depth = widths[j] / 2 - shapes[j].distance(things[i][1])
+        way = shapes[j]
+        if things[i][0] in doors:                                      # a path may run up to the door it leads to
+            last = [doors[things[i][0]].distance(Point(way.coords[end])) < 4 for end in (0, -1)]
+            if way.length <= 1.2 + last[0] + last[1] and any(last):
+                continue
+            way = substring(way, float(last[0]), way.length - last[1])
+        depth = widths[j] / 2 - way.distance(things[i][1])
         if depth > (0.6 if things[i][0].startswith("building") else 0.15):    # a house corner may stand on the edge of a street
             blocked[things[i][0], ways[j][1]] = blocked.get((things[i][0], ways[j][1]), 0) + 1
             at = things[i][1].centroid
