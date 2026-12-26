@@ -25,7 +25,9 @@ import numpy as np
 from contourpy import contour_generator
 from matplotlib import pyplot as plt
 from matplotlib.colors import LightSource, ListedColormap, Normalize
+from matplotlib.path import Path
 from scipy import ndimage
+from scipy.spatial import cKDTree
 
 from .common import DATA, OUTPUT, RENDERS, load_params
 from .hilltowns import shape_ground
@@ -185,71 +187,122 @@ def shoreline(mask, p3):
 # Town ground
 # ---------------------------------------------------------------------------
 
-def plateau_distance(shape, e):
-    """Distance (m) outside a rounded rectangle turned to lie along a ridge
-    (negative inside)."""
-    ny, nx = shape
-    y, x = np.mgrid[0:ny, 0:nx].astype(np.float64)
-    (ax0, ay0), (ax1, ay1) = e["axis_from"], e["axis_to"]
-    length = np.hypot(ax1 - ax0, ay1 - ay0)
-    ux, uy = (ax1 - ax0) / length, (ay1 - ay0) / length
-    cx, cy = (ax0 + ax1) / 2, (ay0 + ay1) / 2
-    along = (x - cx) * ux + (y - cy) * uy
-    across = -(x - cx) * uy + (y - cy) * ux
-    r = e["corner_radius_m"]
-    hx, hy = length / 2 - r, e["width_m"] / 2 - r
-    qx, qy = np.abs(along) - hx, np.abs(across) - hy
-    d = np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r
-    return d
+def hilltop_outline(e):
+    """The edge of the flat top, in game metres, with its place along the ridge.
+
+    A rounded rectangle along the ridge (axis_from to axis_to), wandering
+    outward by up to `ragged_m` so no side is a ruled line. The rectangle
+    itself always stays inside it, so the town plan fits."""
+    a, b = np.array(e["axis_from"], float), np.array(e["axis_to"], float)
+    length = np.hypot(*(b - a))
+    u = (b - a) / length
+    v = np.array([-u[1], u[0]])
+    r, hx, hy = e["corner_radius_m"], length / 2, e["width_m"] / 2
+    t = np.linspace(0, np.pi / 2, 20)
+    q = np.concatenate([np.column_stack([sx * (hx - r) + r * np.cos(t + k), sy * (hy - r) + r * np.sin(t + k)])
+                        for k, sx, sy in ((0, 1, 1), (np.pi / 2, -1, 1), (np.pi, -1, -1), (3 * np.pi / 2, 1, -1))])
+    q = np.vstack([q, q[:1]])
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))])
+    n = 1999
+    at = np.linspace(0, s[-1], n + 1)[:-1]
+    q = np.column_stack([np.interp(at, s, q[:, 0]), np.interp(at, s, q[:, 1])])
+    rng = np.random.default_rng(e["seed"])
+    waves = np.concatenate([[0], (rng.normal(size=13) + 1j * rng.normal(size=13)) / np.arange(1, 14) ** 0.6, np.zeros(987)])
+    wander = np.fft.irfft(waves, n + 1)[:-1]
+    wander = (wander - wander.min()) / (wander.max() - wander.min())
+    out = np.gradient(q, axis=0)
+    out = np.column_stack([out[:, 1], -out[:, 0]]) / np.hypot(*out.T)[:, None]
+    q = q + out * (wander * e["ragged_m"])[:, None]
+    return (a + b) / 2 + q @ np.array([u, v]), q, u, v
 
 
-def segment_distance(shape, a, b):
-    """Distance (m) from every cell to the segment a-b."""
-    ny, nx = shape
-    y, x = np.mgrid[0:ny, 0:nx].astype(np.float64)
-    (ax, ay), (bx, by) = a, b
-    vx, vy = bx - ax, by - ay
-    t = np.clip(((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy), 0, 1)
-    return np.hypot(x - (ax + t * vx), y - (ay + t * vy))
+def widen_hill(ground, mask, e):
+    """Widen a real hilltop for a town, and keep the hill's own slopes round it.
+
+    The flat top is set to height_m inside hilltop_outline. Outside it nothing
+    is drawn by hand: every point takes its height from the real ground, read
+    from closer in, so the real hillside with its spurs and gullies moves
+    outward with the wider top. How far it moves fades to nothing at most
+    reach_m from the top. Toward the saddle the ground stays where it is, and
+    any difference in height at the rim is taken up over a short slope. Lake
+    cells never change, and the change fades out near the shore."""
+    top, reach = e["height_m"], e["reach_m"]
+    rim, q, u, v = hilltop_outline(e)
+    x0, y0 = np.floor(rim.min(0) - reach - 60).astype(int)
+    x1, y1 = np.ceil(rim.max(0) + reach + 60).astype(int)
+    x0, y0 = max(x0, 0), max(y0, 0)
+    part = ground[y0:y1, x0:x1]
+    shape = part.shape
+
+    # The real top: the lowest closed contour round the summit
+    summit = np.array(e["summit"], float) - [x0, y0]
+    contours = contour_generator(z=ndimage.gaussian_filter(part, 1.5))
+    real = None
+    for level in np.arange(e["real_top_from_m"], top, 0.5):
+        for line in contours.lines(level):
+            if len(line) > 20 and np.allclose(line[0], line[-1]) and Path(line).contains_point(summit):
+                real = line + [x0, y0]
+        if real is not None:
+            break
+
+    # Pair each point of the new rim with the real rim in the same direction
+    angle = np.linspace(-np.pi, np.pi, 721)[:-1]
+    middle = real.mean(0)
+    d = real - middle
+    a = np.arctan2(d @ v, d @ u)
+    order = np.argsort(a)
+    radius = ndimage.gaussian_filter1d(np.interp(angle, a[order], np.hypot(*d.T)[order], period=2 * np.pi), 6, mode="wrap")
+    a = np.arctan2(q[:, 1], q[:, 0])
+    paired = middle + np.interp(a, angle, radius, period=2 * np.pi)[:, None] * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * v)
+    stay = np.clip((e["saddle_from_m"] - q[:, 0]) / e["saddle_fade_m"], 0, 1)
+    move = ndimage.gaussian_filter1d((paired - rim) * (stay * stay * (3 - 2 * stay))[:, None], 25, axis=0, mode="wrap")
+
+    yy, xx = np.mgrid[y0:y0 + shape[0], x0:x0 + shape[1]]
+    p = np.column_stack([xx.ravel(), yy.ravel()]).astype(float)
+    dist, k = cKDTree(rim).query(p, k=24)
+    w = 1 / (dist + 1e-3) ** 3
+    w /= w.sum(1)[:, None]
+    inside = Path(rim).contains_points(p)
+    out = np.where(inside, 0, dist[:, 0])
+    far = np.clip(out / 25, 0, 1)                                      # exact at the rim, evened out farther down
+
+    def spread(values):
+        near = (values[k] * w).sum(1)
+        return near * (1 - far) + ndimage.gaussian_filter(near.reshape(shape), 12).ravel() * far
+
+    def real_height(at):
+        return ndimage.map_coordinates(ground, [at[:, 1], at[:, 0]], order=1, mode="nearest")
+
+    run = spread(ndimage.gaussian_filter1d(np.clip(3.2 * np.hypot(*move.T), 30, reach), 60, mode="wrap"))
+    t = np.clip(out / run, 0, 1)
+    source = p + np.column_stack([spread(move[:, 0]), spread(move[:, 1])]) * (1 - t * t * (3 - 2 * t))[:, None]
+    lift = spread(ndimage.gaussian_filter1d(top - real_height(rim + move), 20, mode="wrap"))
+    t = np.clip(out / np.maximum(e["lift_run"] * np.abs(lift), 14), 0, 1)
+    new = np.where(inside, top, real_height(source) + lift * (1 - t) ** 2 * (1 + 2 * t)).reshape(shape)
+    inside = inside.reshape(shape)
+    lip = np.where(inside, 0, np.clip(1 - ndimage.distance_transform_edt(~inside) / 12, 0, 1))
+    new += (ndimage.gaussian_filter(new, 2.5) - new) * lip
+    edge = dist[:, 0].reshape(shape)                                   # and no stair-steps along the rim itself
+    new += (ndimage.gaussian_filter(new, 1.5) - new) * np.clip(2 - edge / 4, 0, 1)
+    shore = np.clip(ndimage.distance_transform_edt(~mask)[y0:y1, x0:x1] / 40, 0, 1)
+    made = ground.copy()
+    made[y0:y1, x0:x1] = np.where(mask[y0:y1, x0:x1], part, part + (new - part) * shore)
+    return made
 
 
 def town_ground(carved, mask, edits):
-    """Flatten ground for towns that need it (params stage3.town_ground).
-
-    A plateau is set to its height inside a rounded rectangle laid along the
-    ridge (axis_from to axis_to). Outside it the ground is raised, never
-    lowered, up to a slope falling from the plateau's edge at fall_per_m, so
-    the hill keeps its own shape wherever it is already higher than that
-    slope. A ramp can run down from the plateau along a line (ramp_from to
-    ramp_to), falling gently (ramp_fall_per_m) within ramp_half_width_m of
-    the line and steeply beyond, so a path can climb to the top. The new
-    ground's edge is lightly smoothed. Lake cells are never changed, so a
-    ramp that reaches the shore ends there like a quay."""
-    out = carved.copy()
+    """Widen hills for towns that need it (params stage3.town_ground)."""
+    out = carved
     log = []
     for e in edits:
-        d = plateau_distance(carved.shape, e)
-        out_d = np.maximum(d, 0)
-        target = e["height_m"] - e["fall_per_m"] * out_d
-        if "ramp_from" in e:
-            off = np.maximum(segment_distance(carved.shape, e["ramp_from"], e["ramp_to"])
-                             - e["ramp_half_width_m"], 0)
-            ramp = e["height_m"] - e["ramp_fall_per_m"] * out_d - e["fall_per_m"] * off
-            target = np.maximum(target, ramp)
-        new = np.where(d <= 0, e["height_m"], np.maximum(carved, target))
-        new = np.where(mask, carved, new)            # the lake never changes
-        zone = new != carved
-        soft = ndimage.gaussian_filter(new, e["edge_smooth_sigma_m"])
-        rim = ndimage.binary_dilation(zone, iterations=4) & ~(d <= -e["edge_smooth_sigma_m"] * 2) & ~mask
-        new = np.where(rim, soft, new)
-        new = np.where(d <= -e["edge_smooth_sigma_m"] * 2, e["height_m"], new)
-        changed = np.abs(new - carved) > 1e-6
-        out = np.where(changed, new, out)
+        new = widen_hill(out, mask, e)
+        changed = np.abs(new - out) > 1e-6
         ys, xs = np.nonzero(changed)
         log.append({"name": e["name"], "cells_changed": int(changed.sum()),
                     "changed_box_game_xy": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
-                    "most_raised_m": round(float((new - carved)[changed].max()), 3),
-                    "most_lowered_m": round(float((carved - new)[changed].max()), 3)})
+                    "most_raised_m": round(float((new - out).max()), 3),
+                    "most_lowered_m": round(float((out - new).max()), 3)})
+        out = new
     return out, log
 
 # ---------------------------------------------------------------------------

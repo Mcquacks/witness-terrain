@@ -59,7 +59,7 @@
   "checks": {
     "spike_threshold_m": 0.5,
     "max_deviation_from_neighbours_m": 8.889,
-    "land_spike_cells": 379,
+    "land_spike_cells": 373,
     "height_histogram_peak_ratio": 3.083,
     "shore_land_below_water_cells": 0,
     "shore_land_min_m": 0.021,

@@ -60,10 +60,10 @@
       "kind": "land",
       "game_x_m": 651.37,
       "game_y_m": 331.27,
-      "ground_height_m": 47.066,
+      "ground_height_m": 47.395,
       "unreal_x_cm": 65136.8,
       "unreal_y_cm": 33126.7,
-      "unreal_z_cm": 4706.6
+      "unreal_z_cm": 4739.5
     },
     {
       "name": "Lepers' camp",
@@ -134,10 +134,10 @@
       "kind": "land",
       "game_x_m": 574.41,
       "game_y_m": 1026.65,
-      "ground_height_m": 1.712,
+      "ground_height_m": 1.693,
       "unreal_x_cm": 57441.4,
       "unreal_y_cm": 102665.4,
-      "unreal_z_cm": 171.2
+      "unreal_z_cm": 169.3
     },
     {
       "name": "Flooding wadi (mouth)",
@@ -172,10 +172,10 @@
       "kind": "land",
       "game_x_m": 449.27,
       "game_y_m": 1376.41,
-      "ground_height_m": 1.239,
+      "ground_height_m": 1.242,
       "unreal_x_cm": 44927.4,
       "unreal_y_cm": 137640.7,
-      "unreal_z_cm": 123.9
+      "unreal_z_cm": 124.2
     },
     {
       "name": "Arbel cliffs and caves",
@@ -184,10 +184,10 @@
       "kind": "land",
       "game_x_m": 256.72,
       "game_y_m": 1454.49,
-      "ground_height_m": 57.993,
+      "ground_height_m": 58.334,
       "unreal_x_cm": 25671.6,
       "unreal_y_cm": 145449.1,
-      "unreal_z_cm": 5799.3
+      "unreal_z_cm": 5833.4
     },
     {
       "name": "Inn on the Tiberias road",
@@ -196,10 +196,10 @@
       "kind": "land",
       "game_x_m": 602.7,
       "game_y_m": 1719.51,
-      "ground_height_m": 22.5,
+      "ground_height_m": 22.617,
       "unreal_x_cm": 60270.4,
       "unreal_y_cm": 171951.0,
-      "unreal_z_cm": 2250.0
+      "unreal_z_cm": 2261.7
     },
     {
       "name": "Hill of the crucified",
@@ -286,10 +286,10 @@
       "map_plan_lon": 35.5728,
       "game_x_m": 1150.51,
       "game_y_m": 2857.58,
-      "ground_height_m": 3.598,
+      "ground_height_m": 3.47,
       "unreal_x_cm": 115051.4,
       "unreal_y_cm": 285758.1,
-      "unreal_z_cm": 359.8
+      "unreal_z_cm": 347.0
     },
     {
       "name": "Gamla",

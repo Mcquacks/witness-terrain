@@ -184,7 +184,7 @@ def run():
         ly, lx = np.nonzero((speck[box] < chance) & ~core & ~frame[box])
         loose = np.column_stack([lx + box[1].start + rng.uniform(-0.5, 0.5, len(lx)), ly + box[0].start + rng.uniform(-0.5, 0.5, len(lx)), rng.uniform(*c["loose_radius_m"], len(lx))])
         if kind == "rockslide" and len(loose):                   # leave the road down to the slide clear
-            loose = loose[cKDTree(roads["Gorge road"][:-3] - [x0, 0]).query(loose[:, :2])[0] > 5]
+            loose = loose[cKDTree(roads["Gorge road"][np.hypot(*(roads["Gorge road"] - roads["Gorge road"][-1]).T) > 25] - [x0, 0]).query(loose[:, :2])[0] > 5]
         if kind != "rockslide" and len(loose):                   # and every other road and field lane
             loose = loose[~intersects(ways_clear, buffer(points(loose[:, 0] + x0, loose[:, 1]), loose[:, 2]))]
         solid[box] |= core

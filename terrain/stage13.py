@@ -8,8 +8,9 @@ Stage 3 (load_heights); this one runs last and writes the finished heightmap.
    banks that rise from the water until they meet the real ground. Where the
    ground beside the water is lower than the water, it is raised just enough
    to hold the river in.
-2. Roads (output/roads.json): a level bed as wide as the road at its surface
-   height, with verges that slope back to the real ground.
+2. Roads (output/roads.json): corners are rounded and the climb evened out,
+   then a level bed as wide as the road is laid at its surface height, with
+   verges that slope back to the real ground.
 3. Fords: where a road crosses a river, the road runs down through the bank
    and over a raised bar in the bed, at the ford's depth.
 4. Everything the other stages placed is set down on the finished ground.
@@ -25,11 +26,13 @@ Checks: renders/stage13_report.json and renders/stage13_*.png.
 import json
 
 import numpy as np
+import shapely
 from matplotlib import pyplot as plt
 from matplotlib.colors import LightSource
 from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
+from shapely.geometry import LineString
 
 from .common import OUTPUT, RENDERS, load_params
 from .hilltowns import cells, layout
@@ -122,6 +125,51 @@ def ford_road(name, line, rivers, max_grade):
     return line
 
 
+def soften(values, metres, step=0.5):
+    """Smooth along a line, keeping both ends exactly where they are."""
+    n = min(int(3 * metres / step), len(values) - 1)
+    if n < 2:
+        return values
+    v = np.concatenate([2 * values[0] - values[n:0:-1], values, 2 * values[-1] - values[-2:-n - 2:-1]])
+    return ndimage.gaussian_filter1d(v, metres / step, axis=0, mode="nearest")[n:n + len(values)]
+
+
+def round_corners(planned, kinds, cfg):
+    """Rounded lines for the planned roads, each still ending on the road it met."""
+    lines = {n: soften(dense(p), cfg["round_m"][kinds[n]["name"]]) for n, p in planned.items()}
+    for n, line in lines.items():
+        for end in (0, -1):
+            for other, p in planned.items():
+                old = dense(p)[:, :2]
+                d = np.hypot(*(old - line[end, :2]).T)
+                k = int(d.argmin())
+                if other == n or d[k] > kinds[other]["width_m"] / 2 + 1 or min(k, len(old) - 1 - k) < 10:
+                    continue
+                on = lines[other][:, :2]
+                meet = on[np.hypot(*(on - line[end, :2]).T).argmin()]
+                if np.hypot(*(meet - line[end, :2])) > 0.3:
+                    lines[n] = np.vstack([[*meet, line[0, 2]], line]) if end == 0 else np.vstack([line, [*meet, line[-1, 2]]])
+                    line = lines[n]
+    return {n: dense(p) for n, p in lines.items()}
+
+
+def even_out(line, grade, hold=()):
+    """Take out climbs steeper than `grade`, sharing the change between cut and fill."""
+    s, z = along(line), line[:, 2]
+    up, down = z.copy(), z.copy()
+    ds = np.diff(s) * grade
+    for i in range(1, len(z)):
+        up[i], down[i] = min(up[i], up[i - 1] + ds[i - 1]), max(down[i], down[i - 1] - ds[i - 1])
+    for i in range(len(z) - 2, -1, -1):
+        up[i], down[i] = min(up[i], up[i + 1] + ds[i]), max(down[i], down[i + 1] - ds[i])
+    new = (up + down) / 2
+    for i in hold:                                                     # places whose height is fixed
+        room = grade * np.abs(s - s[i])
+        new = np.clip(new, z[i] - room, z[i] + room)
+    line[:, 2] = new
+    return line
+
+
 def join_ends(beds, kinds):
     """Where a road ends on another one, bring its end to that road's height."""
     names = list(beds)
@@ -137,7 +185,7 @@ def join_ends(beds, kinds):
                 d, m = cKDTree(o[:, :2]).query(line[:, :2])
                 inside = min(m[end], len(o) - 1 - m[end]) > 10         # it meets the other road part way along
                 if d[end] <= kinds[other]["width_m"] / 2 + 1 and (inside or j > i) and (best is None or d[end] < best[0]):
-                    on = d[step] <= (kinds[other]["width_m"] + kinds[name]["width_m"]) / 2
+                    on = d[step] <= (kinds[other]["width_m"] + kinds[name]["width_m"]) / 2 + 1
                     n = len(on) if on.all() else int(on.argmin())       # how long the two run as one
                     best = (d[end], step[:n], o[m[step[:n]], 2])
             if best:
@@ -185,7 +233,7 @@ def place_everything(h, roads):
     write("locations.json", d, 2)
 
     for r in roads["roads"]:
-        xy = np.asarray(r["points_game_m"])[:, :2]
+        xy = r.pop("line")
         z = sample(h, xy)
         r["points_game_m"] = [[round(float(x), 2), round(float(y), 2), round(float(v), 3)] for (x, y), v in zip(xy, z)]
         r["points_unreal_cm"] = [[round(float(x) * 100, 1), round(float(y) * 100, 1), round(float(v) * 100, 1)] for (x, y), v in zip(xy, z)]
@@ -231,18 +279,30 @@ def run():
     # The roads' planned surface comes from Stage 8, before anything was cut
     planned = {}
     for r in roads["roads"]:
-        r.setdefault("planned_surface_m", [q[2] for q in r["points_game_m"]])
-        planned[r["name"]] = np.column_stack([np.asarray(r["points_game_m"])[:, :2], r["planned_surface_m"]])
+        r.setdefault("planned_line_m", r["points_game_m"])
+        r.pop("planned_surface_m", None)
+        planned[r["name"]] = np.asarray(r["planned_line_m"])
 
     steep = ndimage.gaussian_filter(np.hypot(*np.gradient(base)), 3)
     water = np.zeros(h.shape, bool)
     for v in rivers:
         water |= cut_river(h, lake, v, p, steep)
-    kinds = {r["name"]: roads["kinds"][r["kind"]] for r in roads["roads"]}
+    kinds = {r["name"]: {**roads["kinds"][r["kind"]], "name": r["kind"]} for r in roads["roads"]}
     order = sorted(kinds, key=lambda n: kinds[n]["width_m"])           # the widest last, so it wins at a junction
-    beds = {n: ford_road(n, dense(planned[n]), rivers, kinds[n]["max_grade"]) for n in order}
-    for _ in range(2):
+    lines = round_corners(planned, kinds, p)
+    for r in roads["roads"]:
+        line = lines[r["name"]]
+        # closer points where the road bends, so a spline through them keeps to the bed
+        r["line"] = np.asarray(shapely.segmentize(shapely.simplify(LineString(line[:, :2]), p["off_line_m"]), p["point_every_m"]).coords)
+    roads["spacing_m"] = p["point_every_m"]
+    beds = {}
+    for n in order:
+        lines[n][:, 2] = soften(lines[n][:, 2], p["even_m"])
+        beds[n] = even_out(ford_road(n, lines[n], rivers, kinds[n]["max_grade"]), p["grade_share"] * kinds[n]["max_grade"])
+    for _ in range(3):
         beds = join_ends(beds, kinds)
+        for n in order:
+            beds[n] = even_out(beds[n], p["grade_share"] * kinds[n]["max_grade"], hold=(0, len(beds[n]) - 1))
     for verge in (True, False):                                        # beds after every verge, so no verge cuts into one
         for n in order:
             lay_road(h, lake, beds[n], kinds[n]["width_m"], p, steep, verge)
@@ -295,7 +355,7 @@ def run():
                                 "limit_pct": round(100 * roads["kinds"][r["kind"]]["max_grade"]),
                                 "side_tilt_pct_p95": round(100 * float(np.percentile(tilt, 95)), 1),
                                 "furthest_from_plan_m": round(float(np.abs(z - line[:, 2]).max()), 2)})
-        good &= bool(grade.max() <= roads["kinds"][r["kind"]]["max_grade"] + 0.03)
+        good &= bool(grade.max() <= roads["kinds"][r["kind"]]["max_grade"] + 0.01)
     report["ok"] = bool(good)
     with open(RENDERS / "stage13_report.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=1)

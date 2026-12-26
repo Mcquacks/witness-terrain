@@ -20,7 +20,7 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |
 | `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
 | `far_terrain_import_settings.json` | Import values for the far terrain |
-| `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |
+| `roads.json` | Every road as Landscape Spline points up to 5 m apart, closer in the bends: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |
 | `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |
 | `farmland.json` | Every farm area: crop, who farms it, how strong the evidence is, and its outline in game metres and Unreal cm |
 | `farmland.geojson` | The same outlines in game metres, for viewing or other tools |
@@ -98,7 +98,7 @@ Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space G
 
 ## Roads (Landscape Splines)
 
-`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. The heightmap already has every road bed and verge shaped in it, so use the points to place the road's surface only, and turn off anything that raises or lowers the terrain. `planned_surface_m` is the height each road was planned at, before it was joined to its neighbours and brought down to the fords.
+`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points along the road, up to 5 m apart and closer where it bends. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. The heightmap already has every road bed and verge shaped in it, so use the points to place the road's surface only, and turn off anything that raises or lowers the terrain. `planned_line_m` is the line as first planned, before its corners were rounded: don't build from it.
 
 ## Rivers
 
@@ -131,7 +131,7 @@ Use the images in `blend/` to paint and plant, so that no setting ends at a visi
 `plots/` holds the finished layout of the farmland, so nothing needs laying out by hand. Everything is in Unreal centimetres with the ground height as Z.
 
 - **Walls** are centre lines, meant for a spline mesh. `height_m` is how tall to build each one. A terrace wall holds up the ground on its uphill side. The steps are cut into the heightmap. `points_unreal_cm` is the foot of the wall and `top_unreal_z_cm` its top at each point; build it 0.8 m thick, so it covers the short slope behind it. `terrace_steps` in `features.json` are stone steps to set into a wall, climbing toward `uphill_deg`.
-- **Lanes** are 2 m wide centre lines. The plots and walls already stand back from them.
+- **Lanes** are 2 m wide centre lines, `lane` or `steps`. The ground under a lane is already level from side to side. Where `kind` is `steps` the hill is too steep for a path, so build a flight of rough stone steps along the line. Plots, walls and trees already stand back from both.
 - **Trees** can be read as a data table, or by a script that places foliage. X, Y and Z are the foot of the trunk.
 - **Rows**: `row_direction_deg` is the way furrows and vines run, measured from east (X) toward south (Y).
 - **This year's use** is for the spring of Act 1. Fallow plots are plowed earth or weeds.

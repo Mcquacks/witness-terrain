@@ -668,7 +668,7 @@ README_SECTION = """## Plots
 `plots/` holds the finished layout of the farmland, so nothing needs laying out by hand. Everything is in Unreal centimetres with the ground height as Z.
 
 - **Walls** are centre lines, meant for a spline mesh. `height_m` is how tall to build each one. A terrace wall holds up the ground on its uphill side. The heightmap has no steps cut in it, so let the wall mesh hide the slope behind it.
-- **Lanes** are 2 m wide centre lines. The plots and walls already stand back from them.
+- **Lanes** are 2 m wide centre lines, `lane` or `steps`. The ground under a lane is already level from side to side. Where `kind` is `steps` the hill is too steep for a path, so build a flight of rough stone steps along the line. Plots, walls and trees already stand back from both.
 - **Trees** can be read as a data table, or by a script that places foliage. X, Y and Z are the foot of the trunk.
 - **Rows**: `row_direction_deg` is the way furrows and vines run, measured from east (X) toward south (Y).
 - **This year's use** is for the spring of Act 1. Fallow plots are plowed earth or weeds.

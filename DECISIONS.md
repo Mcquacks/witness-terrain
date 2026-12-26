@@ -329,7 +329,7 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 **D68. The road surface is graded.** On the 1 m heightmap a path that keeps within its limit step by step can still be steeper over a few metres between the 10 m points. So the road surface height is the ground averaged over 5 points along the road, then cut or filled down to the road's limit where it is still too steep (a forward and a backward pass). `roads.json` gives both the surface and the ground. The most cut or fill on any road is 1.58 m (Inn lane); on the shore road it is 0.91 m.
 
 **D69. Choices in the network.**
-- The Hippos main street runs along the plateau (D71), from the west end, where the stair arrives, to the east end by the saddle. The Hippos stair climbs the plateau's ramp from the harbor.
+- The Hippos main street runs along the plateau (D71), from the west end, where the stair arrives, to the east end by the saddle. The Hippos stair winds up the south-west side from the harbor (D98).
 - The inn on the Tiberias road stands back from the shore road, so it has its own short lane instead of the road looping up to it.
 - The shore road passes through Capernaum (a waypoint at 1126, 565) and through Magdala's main street (468, 1215), and through Tiberias's low city (790, 1960) to its south gate.
 - The Arbel track follows the survey's Wady el Hamam road west from Magdala, then climbs to the foot of the cliffs (300, 1385).
@@ -357,7 +357,7 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 
 ## Hippos plateau and the Hammath springs
 
-**D71. The Hippos plateau** (Stage 3, `stage3.town_ground` in `params.json`). The town plan asks for a flat top about 200 by 70 m at about 55 m for the city, falling away steeply on the north, south and west, with the saddle on the east. The real ground there is a narrow knob, 40–50 m wide above 45 m, so Stage 3 now shapes it after carving the lake:
+**D71. The Hippos plateau** (its sides and ramp are replaced by D98) (Stage 3, `stage3.town_ground` in `params.json`). The town plan asks for a flat top about 200 by 70 m at about 55 m for the city, falling away steeply on the north, south and west, with the saddle on the east. The real ground there is a narrow knob, 40–50 m wide above 45 m, so Stage 3 now shapes it after carving the lake:
 - The flat top is a rounded rectangle 200 by 70 m, set to 55.0 m, laid along the real ridge rather than square to the map: its long axis runs from game (2062, 1962) to (2253, 2020), west-north-west to east-south-east. Its corners are at about (2072, 1929), (2263, 1987), (2243, 2053) and (2052, 1995). Square to the map, the west end would sit 30–40 m above the ground below it.
 - Round the top, the ground is only ever raised, up to a slope falling 0.9 m per m (about 42°), so the hill keeps its own shape wherever it is already steeper and higher. Bumps above 55 m on the top are cut down, by at most 3.7 m.
 - A ramp 12 m wide runs from the west end down to the harbor at (1912, 2028), falling 0.33 m per m, so the stair can climb straight up it. Before this the stair had to wind round to the saddle.
@@ -509,3 +509,16 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **New check.** Stage 16 fails if a path in a town ends anywhere but on another path, on a road or at a building.
 - The plateau farms, huts and folds have no footpath of their own: the ground there is open and nearly level.
 - **The way in** makes a wider bend below the rim, past the first olive farm. The straighter line came out steeper than the 35% limit for tracks once the main street reached out to meet it.
+
+**D97. Every way walked and mended (Stages 13 and 17, asked for by Matt).** "I want you to walk every road and path in the game an fix any errors you see in the road or terrain." Measured on the finished files, every half metre, the ways had these faults:
+- **Field lanes** were about 18,000 to 33,000 short pieces, some side by side, lying on unlevelled ground. About 10 km leaned sideways more than 15%, 4 km had bumps over 12 cm, and walls stood in or across them in about 1,500 places. Stage 17 makes about 1,000 clean lanes of them, levels a bed under each, moves walls, trees, stones and field edges off, and opens a wall that crosses one.
+- **Steep stretches.** Where the hill climbs more than 42% even after levelling, the way becomes a flight of steps, in the lanes and on the town footpaths.
+- **Road corners** came from the 1 m routing grid, with turns up to 116°. Stage 13 now rounds each corner (by 2.5 to 4 m of smoothing, by kind) and evens the climb to 87% of the limit, so the finished road stays under it. `roads.json` has points up to 5 m apart and closer in bends, so a spline through them stays on the bed. `planned_line_m` keeps the line as routed.
+- **Junctions.** Where two ways of different heights meet, the ground is smoothed across both until nobody leans or stumbles. A road with nothing wrong is left as it is, and the lane is fitted to it.
+- **The east edge.** Lanes stop at the boulders and thorn that close the map.
+- **The check** fails on any fault longer than 2 m: climb over the limit, a bump over 12 cm, or a lean over 15%. The last 2 m of a way are not checked for lean, because there it lies on the way it joins, and the inside of a sharp climbing bend may lean up to 25%. A house corner may stand up to 0.6 m into a street in the hill towns, and the rockslide on the Gorge road is meant to block it.
+
+**D98. The hill of Hippos gets its own slopes back (asked for by Matt; replaces the sides and ramp of D71).** He marked the hill on the map: "What is this here on the map? It looks unnatural". It was a rectangle with one even slope all round and a straight ramp to the harbor.
+- **The top** stays as D71 has it: 200 by 70 m at 55 m, so the city plan still fits. Its outline is no longer a clean rectangle (up to about 9 m of irregularity).
+- **The sides** are the real hillside. The real summit's outline is paired with the new one, and every point round it takes its height from the real ground closer in, so spurs and gullies move outward with the wider top. The shift fades out within 140 m. The saddle on the east stays where it is, and lake cells never change.
+- **The stair** no longer climbs a ramp. It leaves the harbor eastward, winds up the south-west side and enters at the west end: about 280 m, never steeper than 35%. Its line is given in `params.json`, because the router's own line zigzagged on the grid.

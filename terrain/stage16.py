@@ -155,6 +155,9 @@ def meet_roads(cfg, lanes, stairs, roads):
         end = Point(p[0] if first else p[-1])
         if 0.1 < road.distance(end) < 8:
             meet = np.array(road.interpolate(road.project(end)).coords[0])
+            a, b = (p[1], p[0]) if first else (p[-2], p[-1])
+            if (b - a) @ (meet - b) < 0:                                # the road is behind the end: stop there, don't double back
+                p = p[1:] if first else p[:-1]
             k["points"] = np.vstack([meet, p]) if first else np.vstack([p, meet])
 
 

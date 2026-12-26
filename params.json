@@ -92,20 +92,31 @@
     "mask_file": "lake_mask.npy",
     "town_ground": [
       {
-        "name": "Hippos plateau",
-        "_comment": "The town plan asks for a plateau about 200 by 70 m at about 55 m for the city, falling away steeply on the north, south and west, with the saddle on the east. It is laid along the real ridge (west-north-west to east-south-east) so it changes as little ground as it can. A narrow ramp runs down from the west end toward the harbor, for the stair.",
-        "axis_from": [2062, 1962],
-        "axis_to": [2253, 2020],
-        "width_m": 70,
-        "corner_radius_m": 15,
-        "height_m": 55.0,
-        "fall_per_m": 0.9,
-        "edge_smooth_sigma_m": 3.0,
-        "ramp_from": [2070, 1975],
-        "ramp_to": [1912, 2028],
-        "ramp_half_width_m": 6,
-        "ramp_fall_per_m": 0.33
-      }
+          "name": "Hippos plateau",
+          "_comment": "The town plan asks for a flat top about 200 by 70 m at about 55 m for the city, laid along the real ridge with the saddle on the east. The real top is too narrow for a full-size city, so it is widened and the hill's own slopes move outward with it (D98).",
+          "axis_from": [
+            2062,
+            1962
+          ],
+          "axis_to": [
+            2253,
+            2020
+          ],
+          "width_m": 70,
+          "corner_radius_m": 22,
+          "height_m": 55.0,
+          "ragged_m": 9,
+          "summit": [
+            2145,
+            1972
+          ],
+          "real_top_from_m": 44,
+          "reach_m": 140,
+          "saddle_from_m": 75,
+          "saddle_fade_m": 70,
+          "lift_run": 1.5,
+          "seed": 17
+        }
     ]
   },
   "stage4": {
@@ -605,11 +616,11 @@
       {
         "name": "Hippos stair",
         "kind": "track",
-        "waypoints": [
+        "line": [[1906, 2030], [1974, 2030], [2024, 2054], [2060, 2046], [2069, 2037], [2064, 2027], [2040, 1998], [2038, 1982], [2056, 1957], [2064, 1956], [2075, 1968]], "waypoints": [
           [1905, 2030],
           [2075, 1968]
         ],
-        "note": "From the harbor up the west end of the ridge."
+        "note": "Winds from the harbor up the south-west side of the hill to the west gate."
       },
       {
         "name": "Hippos main street",
@@ -646,7 +657,7 @@
         "kind": "road",
         "waypoints": [
           [2240, 2016],
-          [2633, 1950],
+          [2257, 2031], [2633, 1950],
           [3360, 1790]
         ],
         "note": "From Hippos's east gate over the saddle and across the grassland to the rim of the last gorge."
@@ -2868,7 +2879,7 @@
     "bank_slope": 0.45,
     "bank_lip_m": 0.12,
     "bank_top_m": 3,
-    "verge_reach_m": 10,
+    "round_m": {"main": 4, "road": 3.5, "track": 2.5}, "even_m": 3, "grade_share": 0.87, "point_every_m": 5, "off_line_m": 0.08, "verge_reach_m": 10,
     "verge_slope": 0.7
   },
   "stage14": {
@@ -2984,6 +2995,13 @@
       }
     },
     "band_m": 30
+  },
+  "stage17": {
+    "_comment": "Stage 17: every lane made walkable, then every way walked. Sizes in game metres. See DECISIONS.md D97.",
+    "width_m": 2, "gate_reach_m": 4, "double_m": 12, "beside_m": 2.6, "mend_turns": 14, "merge_m": 1.3, "smallest_loop_m2": 40, "whisker_m": 3, "round_m": 1.5, "reach_m": 6,
+    "even_m": 3, "max_grade": 0.33, "deepest_m": 1.0, "flat_m": 0.5, "verge_m": 4, "stay_inside_m": 12,
+    "steps_from_grade": 0.42, "wall_gap_m": 0.5, "tree_gap_m": 0.8, "bump_m": 0.12, "lean": 0.15,
+    "footpaths": ["Tomb path", "Olive farm path", "Olive farm path 2", "Cistern path", "North lane", "Spring lane", "Press lane"]
   },
   "hill_towns": {
     "Gamla": {

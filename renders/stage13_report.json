@@ -1,8 +1,8 @@
 {
- "ground_changed_m2": 143774,
+ "ground_changed_m2": 143525,
  "most_cut_m": 12.8,
- "cut_over_2_5_m_m2": 13859,
- "most_raised_m": 2.28,
+ "cut_over_2_5_m_m2": 13521,
+ "most_raised_m": 2.55,
  "lake_shore_changed": false,
  "rivers": [
   {
@@ -41,157 +41,157 @@
  "roads": [
   {
    "name": "Shore road",
-   "steepest_pct": 15.8,
+   "steepest_pct": 14.0,
    "limit_pct": 15,
-   "side_tilt_pct_p95": 1.2,
-   "furthest_from_plan_m": 0.04
-  },
-  {
-   "name": "Chorazin road",
-   "steepest_pct": 21.2,
-   "limit_pct": 20,
-   "side_tilt_pct_p95": 1.8,
-   "furthest_from_plan_m": 0.19
-  },
-  {
-   "name": "Bethsaida road",
-   "steepest_pct": 10.7,
-   "limit_pct": 20,
-   "side_tilt_pct_p95": 2.2,
-   "furthest_from_plan_m": 0.11
-  },
-  {
-   "name": "Bethsaida landing road",
-   "steepest_pct": 16.0,
-   "limit_pct": 20,
-   "side_tilt_pct_p95": 1.2,
+   "side_tilt_pct_p95": 1.1,
    "furthest_from_plan_m": 0.03
   },
   {
+   "name": "Chorazin road",
+   "steepest_pct": 17.8,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 1.8,
+   "furthest_from_plan_m": 0.16
+  },
+  {
+   "name": "Bethsaida road",
+   "steepest_pct": 11.6,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 2.3,
+   "furthest_from_plan_m": 0.09
+  },
+  {
+   "name": "Bethsaida landing road",
+   "steepest_pct": 15.9,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 1.3,
+   "furthest_from_plan_m": 0.04
+  },
+  {
    "name": "East shore road",
-   "steepest_pct": 1.9,
+   "steepest_pct": 3.8,
    "limit_pct": 20,
    "side_tilt_pct_p95": 1.4,
-   "furthest_from_plan_m": 0.0
+   "furthest_from_plan_m": 0.01
   },
   {
    "name": "Tombs track",
-   "steepest_pct": 10.2,
+   "steepest_pct": 9.8,
    "limit_pct": 35,
    "side_tilt_pct_p95": 3.4,
-   "furthest_from_plan_m": 0.06
+   "furthest_from_plan_m": 0.03
   },
   {
    "name": "Chorazin hill track",
-   "steepest_pct": 35.4,
+   "steepest_pct": 32.0,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 4.2,
-   "furthest_from_plan_m": 0.07
+   "side_tilt_pct_p95": 4.3,
+   "furthest_from_plan_m": 0.08
   },
   {
    "name": "Shepherds' track",
-   "steepest_pct": 24.0,
+   "steepest_pct": 17.6,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 4.6,
-   "furthest_from_plan_m": 0.59
+   "side_tilt_pct_p95": 4.1,
+   "furthest_from_plan_m": 0.22
   },
   {
    "name": "Farmsteads track",
-   "steepest_pct": 20.4,
+   "steepest_pct": 20.6,
    "limit_pct": 35,
    "side_tilt_pct_p95": 3.2,
    "furthest_from_plan_m": 0.21
   },
   {
    "name": "Arbel track",
-   "steepest_pct": 37.0,
+   "steepest_pct": 34.2,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 9.0,
-   "furthest_from_plan_m": 0.1
+   "side_tilt_pct_p95": 5.8,
+   "furthest_from_plan_m": 0.23
   },
   {
    "name": "Hippos stair",
-   "steepest_pct": 35.4,
+   "steepest_pct": 32.0,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 6.0,
-   "furthest_from_plan_m": 0.08
+   "side_tilt_pct_p95": 5.3,
+   "furthest_from_plan_m": 0.07
   },
   {
    "name": "Hippos main street",
-   "steepest_pct": 3.1,
+   "steepest_pct": 1.3,
    "limit_pct": 20,
    "side_tilt_pct_p95": 0.0,
-   "furthest_from_plan_m": 0.06
+   "furthest_from_plan_m": 0.02
   },
   {
    "name": "Inn lane",
-   "steepest_pct": 27.3,
+   "steepest_pct": 30.1,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 4.4,
+   "side_tilt_pct_p95": 4.6,
    "furthest_from_plan_m": 0.06
   },
   {
    "name": "Centurion's lane",
-   "steepest_pct": 18.9,
+   "steepest_pct": 17.9,
    "limit_pct": 20,
-   "side_tilt_pct_p95": 2.3,
+   "side_tilt_pct_p95": 1.7,
    "furthest_from_plan_m": 0.04
   },
   {
    "name": "Hippos east road",
-   "steepest_pct": 16.8,
+   "steepest_pct": 18.3,
    "limit_pct": 20,
-   "side_tilt_pct_p95": 1.7,
+   "side_tilt_pct_p95": 1.6,
    "furthest_from_plan_m": 0.03
   },
   {
    "name": "Gorge road",
-   "steepest_pct": 37.4,
+   "steepest_pct": 32.0,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 7.0,
-   "furthest_from_plan_m": 0.08
+   "side_tilt_pct_p95": 5.3,
+   "furthest_from_plan_m": 0.07
   },
   {
    "name": "Gamla road",
    "steepest_pct": 16.1,
    "limit_pct": 20,
    "side_tilt_pct_p95": 1.8,
-   "furthest_from_plan_m": 0.04
+   "furthest_from_plan_m": 0.03
   },
   {
    "name": "Gamla hill track",
-   "steepest_pct": 36.8,
+   "steepest_pct": 32.4,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 3.9,
+   "side_tilt_pct_p95": 3.7,
    "furthest_from_plan_m": 0.08
   },
   {
    "name": "Gamla approach",
-   "steepest_pct": 35.1,
+   "steepest_pct": 31.8,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 7.4,
-   "furthest_from_plan_m": 0.13
+   "side_tilt_pct_p95": 6.6,
+   "furthest_from_plan_m": 0.06
   },
   {
    "name": "Daliyot path",
-   "steepest_pct": 21.8,
+   "steepest_pct": 19.8,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 3.2,
+   "side_tilt_pct_p95": 3.1,
    "furthest_from_plan_m": 0.08
   },
   {
    "name": "Arbel village track",
-   "steepest_pct": 13.5,
+   "steepest_pct": 17.3,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 5.1,
-   "furthest_from_plan_m": 0.08
+   "side_tilt_pct_p95": 6.0,
+   "furthest_from_plan_m": 0.07
   },
   {
    "name": "Arbel donkey path",
-   "steepest_pct": 37.1,
+   "steepest_pct": 32.7,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 4.5,
-   "furthest_from_plan_m": 0.08
+   "side_tilt_pct_p95": 4.1,
+   "furthest_from_plan_m": 0.07
   }
  ],
  "ok": true

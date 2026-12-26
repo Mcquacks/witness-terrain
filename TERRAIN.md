@@ -48,7 +48,7 @@ Put every value above, and every value you choose, in `params.json`. Write each 
 - Make a lake mask from the flat water area of the real data at the lake's surface height. Clean it (fill holes, drop specks smaller than 50 m² in game).
 - The data has no lake bed (water is one flat surface), so carve one: depth grows with distance from the shore, shallow near the shore and deepest in the middle. Use a smooth curve that reaches the real maximum of about 43 m at the deepest point, divided by 6, so about **7 m in the game**. Keep a gentle shelf about 2 m deep for the first 40 m from shore, so boats can be beached and the shore can be waded.
 - Export the shoreline as a polyline in game metres (`output/shoreline.geojson`) for Unreal's water body.
-- **Town ground.** Flatten ground where a town needs it (`stage3.town_ground`): the Hippos plateau, a flat top 200 by 70 m at 55 m laid along the ridge, with steep sides and a ramp down to the harbor (D71). Ground is only raised round it, never lowered, and the lake never changes.
+- **Town ground.** Flatten ground where a town needs it (`stage3.town_ground`): the Hippos plateau, a flat top 200 by 70 m at 55 m laid along the ridge (D71). Its sides are the real hill's own slopes and gullies, moved outward to make room for the top (D98). The lake never changes.
 - **Checks:** `renders/stage3_lake.png` with the mask outline, and a cross-section from Capernaum straight out into the lake (`renders/stage3_profile.png`).
 
 ## Stage 4: Locations
@@ -118,7 +118,7 @@ Lay out the first-release road network as lines for Unreal Landscape Splines. Th
 - **Follow the old roads.** Before cars, the roads round the lake were the ancient ones. Use the main roads of the 1880 Survey of Western Palestine, Sheet VI (public domain), traced from the scan into `sources/swp_roads.json` and georeferenced to this map, as a guide: a road follows the surveyed line wherever one runs its way, and finds its own way over the land where none does (the survey's Sheet VI covers the west and north-west shores; the north-east, the east shore and Chorazin are laid from the terrain alone).
 - **Waypoints** in `params.json` (`stage8.roads`) say where each road must pass: town edges, gates and the places on the map.
 - **Three kinds,** each with a width and a steepest grade: main (the shore road), road (between towns) and track (to farms, folds, caves and the Hippos stair).
-- **Outputs:** `output/roads.geojson` (lines in game metres) and `output/roads.json` (spline points every 10 m, in game metres and Unreal cm, with the road surface height and the ground height under it).
+- **Outputs:** `output/roads.geojson` (lines in game metres) and `output/roads.json` (spline points, in game metres and Unreal cm, with the road surface height and the ground height under it).
 - **A road can move with its town.** A `shift` on a road in `params.json` moves one stretch of it by a fixed step and fades back onto the old line at both ends. The shore road uses it at Capernaum (D74).
 - **Checks:** for every road, its length, steepest grade, the most cut or fill the road surface needs, how much of it follows a surveyed road, and its nearest water. Renders of the whole map and two close-ups (`renders/stage8_*.png`).
 
@@ -169,7 +169,7 @@ Lay out every field, so nothing in the farmland is left to be plotted in Unreal.
 Cut the rivers and road beds into the heightmap, so nothing is left to sculpt in Unreal. Run it after Stage 12: Stages 8 to 12 plan on the uncut land from Stage 3, and this stage sets everything they placed down on the finished ground.
 
 - **Rivers:** a rounded bed below the water, and banks that rise to the real ground. The water never climbs, and the banks always hold it.
-- **Roads:** a level bed at each road's surface height, with verges that fade back to the real ground. Side roads meet main roads at the same height.
+- **Roads:** a level bed at each road's surface height, with verges that fade back to the real ground. Corners are rounded and climbs evened out first (D97). Side roads meet main roads at the same height.
 - **Fords:** the road runs down through the bank and across a raised bar in the bed, at the ford's depth.
 - **Real land first.** Shaping fades out within 16 m of a river's edge and 10 m of a road's. On a cliff the verge is steep, so the face stays.
 - **Outputs:** the finished `output/heightmap.png` and `.r16`, `output/river_mask.png`, and new ground heights in every file that places something.
@@ -201,6 +201,15 @@ Gamla and Arbel village stand on real slopes, so their ground is part of the ter
 - **Outputs:** `output/towns/gamla.json` and `output/towns/arbel_village.json`, with every building's corners, floor heights, how deep its walls go and which side its door can be on, plus dry stone walls where the ground steps beside a lane.
 - **Checks:** floors are level, nothing overlaps, every building has a side (or roof) level with the ground for a way in, and a walker from the nearest road gets to every building. Renders: `renders/stage16_*.png`.
 
+## Stage 17: Walk every way
+
+Run it last. It turns the field lanes into ways a person can walk, then walks every road, lane, path and stair on the finished files.
+
+- **Lanes:** pieces that run side by side become one line, corners are rounded, and loose ends within 6 m are carried on to the next way.
+- **Ground:** a level bed 2 m wide under every lane and town footpath, with bumps taken out. Where the hill is steeper than 42% even so, the way becomes a flight of steps.
+- **Clearing:** walls, trees, stones and field edges stand back from every way, and a wall that crosses one gets an opening.
+- **Checks:** climb, bumps, sideways lean, water, things standing in the way, and whether everything is one network. It fails on any fault. Renders: `renders/stage17_*.png`.
+
 ## World rules: joining future regions
 
 Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:
@@ -223,7 +232,7 @@ If Stage 1 or 2 already computed the origin and height zero, don't redo any terr
 ## Rules for every stage
 
 - Never write into the Unreal project or any repo but this one.
-- Never invent elevation data. Real data first; only the lake bed, the river channels, the road beds and the Hippos plateau are shaped.
+- Never invent elevation data. Real data first; only the lake bed, the river channels, the beds of roads and lanes, terraces, and the ground of Hippos and the two hill towns are shaped.
 - We do all plotting and land modeling. Alex renders and skins it. Nothing is left to lay out or sculpt in Unreal.
 - Keep code plain and commented. No hidden manual steps: everything comes from `build_terrain.py`.
 - Commit at the end of each stage with a short message saying what it did.

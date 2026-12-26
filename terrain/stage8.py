@@ -258,6 +258,8 @@ def run():
         cells = np.array(cells)
         xy = np.column_stack([(cells % cx) * step, (cells // cx) * step]).astype(np.float64)
         xy = rdp(xy, p["simplify_m"])
+        if "line" in road:                                       # a winding climb worked out beforehand (D98)
+            xy = np.array(road["line"], float)
         xy = chaikin(xy, p["smooth_passes"])
         xy = resample(xy, p["spacing_m"])
         if "shift" in road:
@@ -329,8 +331,8 @@ def run():
 
 
 README_BUILT = "Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain) and `--stage 8` (roads). Don't edit these files by hand: re-run the stage."
-README_ROWS = ["| `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |", '| `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |']
-README_SECTION = "## Roads (Landscape Splines)\n\n`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. The heightmap already has every road bed and verge shaped in it, so use the points to place the road's surface only, and turn off anything that raises or lowers the terrain. `planned_surface_m` is the height each road was planned at, before it was joined to its neighbours and brought down to the fords."
+README_ROWS = ["| `roads.json` | Every road as Landscape Spline points up to 5 m apart, closer in the bends: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |", '| `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |']
+README_SECTION = "## Roads (Landscape Splines)\n\n`roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points along the road, up to 5 m apart and closer where it bends. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. The heightmap already has every road bed and verge shaped in it, so use the points to place the road's surface only, and turn off anything that raises or lowers the terrain. `planned_line_m` is the line as first planned, before its corners were rounded: don't build from it."
 
 
 def add_to_readme(path):

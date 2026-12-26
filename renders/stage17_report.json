@@ -1,0 +1,72 @@
+{
+ "lane_pieces_before": 18466,
+ "lanes_now": 1005,
+ "ends_joined_up": 168,
+ "parts_linked_in": 8,
+ "walls_moved_back": 2223,
+ "walls_opened": 609,
+ "trees_moved": 5,
+ "farm_works_moved": 8,
+ "plots_trimmed": 1139,
+ "mending_rounds": 13,
+ "ground_changed_m2": 402982,
+ "most_cut_m": 3.03,
+ "most_filled_m": 2.8,
+ "walk": {
+  "ways": {
+   "main": {
+    "ways": 1,
+    "length_m": 3751,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 0,
+    "in water_m": 0
+   },
+   "road": {
+    "ways": 8,
+    "length_m": 4882,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 0,
+    "in water_m": 0
+   },
+   "track": {
+    "ways": 13,
+    "length_m": 5277,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 2,
+    "in water_m": 0
+   },
+   "town path": {
+    "ways": 16,
+    "length_m": 726,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 0,
+    "in water_m": 0
+   },
+   "steps": {
+    "ways": 24,
+    "length_m": 370,
+    "too steep_m": 0,
+    "bump_m": 0,
+    "leans_m": 0,
+    "in water_m": 0
+   },
+   "lane": {
+    "ways": 997,
+    "length_m": 59664,
+    "too steep_m": 0,
+    "bump_m": 6,
+    "leans_m": 2,
+    "in water_m": 0
+   }
+  },
+  "total_km": 74.7,
+  "faults": [],
+  "fault_count": 0,
+  "ok": true
+ },
+ "ok": true
+}

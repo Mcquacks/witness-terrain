@@ -57,9 +57,9 @@
     "unreal_cm": [
      50000,
      116000,
-     120.0
+     121.3
     ],
-    "ground_seen_m2": 4749158,
+    "ground_seen_m2": 4761146,
     "longest_view_m": 3012,
     "bearing_deg": 70
    },
@@ -131,9 +131,9 @@
     "unreal_cm": [
      38000,
      149000,
-     5665.8
+     5656.7
     ],
-    "ground_seen_m2": 5702995,
+    "ground_seen_m2": 5705006,
     "longest_view_m": 3288,
     "bearing_deg": 70
    },
@@ -195,7 +195,7 @@
      11000,
      8179.3
     ],
-    "ground_seen_m2": 5481551,
+    "ground_seen_m2": 5494080,
     "longest_view_m": 3324,
     "bearing_deg": 155
    },
@@ -267,9 +267,9 @@
     "unreal_cm": [
      86000,
      20000,
-     6420.1
+     6415.2
     ],
-    "ground_seen_m2": 5234571,
+    "ground_seen_m2": 5245931,
     "longest_view_m": 3096,
     "bearing_deg": 160
    },
@@ -326,7 +326,7 @@
     "reeds": 5651,
     "thicket": 22859,
     "oak": 0,
-    "scrub": 106976,
+    "scrub": 106971,
     "shrub": 0
    },
    "viewpoint": {
@@ -339,7 +339,7 @@
      56000,
      30.4
     ],
-    "ground_seen_m2": 4479044,
+    "ground_seen_m2": 4505106,
     "longest_view_m": 2628,
     "bearing_deg": 190
    },
@@ -476,31 +476,31 @@
    "value": 7,
    "name": "Cliff-foot shore",
    "size_m2": 623334,
-   "farmed_share": 0.21,
+   "farmed_share": 0.2,
    "height_m": [
     1.2,
     74.2
    ],
    "wild_cover_m2": {
-    "rock": 90107,
+    "rock": 85451,
     "reeds": 0,
-    "thicket": 8532,
+    "thicket": 7242,
     "oak": 0,
     "scrub": 0,
-    "shrub": 396433
+    "shrub": 404817
    },
    "viewpoint": {
     "game_m": [
-     1940,
-     2630
+     1970,
+     2420
     ],
     "unreal_cm": [
-     194000,
-     263000,
-     2126.5
+     197000,
+     242000,
+     1851.4
     ],
-    "ground_seen_m2": 4433553,
-    "longest_view_m": 3204,
+    "ground_seen_m2": 4553185,
+    "longest_view_m": 2952,
     "bearing_deg": 325
    },
    "outline_game_m": [
@@ -601,7 +601,7 @@
      257000,
      9407.0
     ],
-    "ground_seen_m2": 6248753,
+    "ground_seen_m2": 6267414,
     "longest_view_m": 3252,
     "bearing_deg": 320
    },
@@ -675,7 +675,7 @@
      290000,
      1362.7
     ],
-    "ground_seen_m2": 4551325,
+    "ground_seen_m2": 4568101,
     "longest_view_m": 3348,
     "bearing_deg": 330
    },
@@ -741,7 +741,7 @@
      227000,
      7512.8
     ],
-    "ground_seen_m2": 6167298,
+    "ground_seen_m2": 6170728,
     "longest_view_m": 3588,
     "bearing_deg": 55
    },
@@ -815,7 +815,7 @@
      197000,
      7665.9
     ],
-    "ground_seen_m2": 5792405,
+    "ground_seen_m2": 5798123,
     "longest_view_m": 3588,
     "bearing_deg": 60
    },
@@ -1132,10 +1132,10 @@
    "wild_cover_m2": {
     "rock": 9677,
     "reeds": 0,
-    "thicket": 25116,
+    "thicket": 24946,
     "oak": 0,
     "scrub": 0,
-    "shrub": 995617
+    "shrub": 995787
    },
    "viewpoint": {
     "game_m": [

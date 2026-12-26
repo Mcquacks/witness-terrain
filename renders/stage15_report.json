@@ -18,8 +18,8 @@
   }
  },
  "obstacles": {
-  "boulder": 3225,
-  "thorn": 2602
+  "boulder": 3181,
+  "thorn": 2658
  },
  "core_points_left_open": 0,
  "metres_reached_outside": 0,

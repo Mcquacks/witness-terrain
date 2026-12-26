@@ -60,15 +60,15 @@
   "town_ground": [
     {
       "name": "Hippos plateau",
-      "cells_changed": 41172,
+      "cells_changed": 91810,
       "changed_box_game_xy": [
-        1903,
-        1884,
-        2286,
-        2055
+        1914,
+        1794,
+        2294,
+        2147
       ],
-      "most_raised_m": 37.86,
-      "most_lowered_m": 3.724
+      "most_raised_m": 38.859,
+      "most_lowered_m": 11.563
     },
     {
       "name": "Gamla",
