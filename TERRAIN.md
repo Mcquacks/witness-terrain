@@ -39,7 +39,7 @@ Put every value above, and every value you choose, in `params.json`. Write each 
 
 - Origin: the region's NW corner (lat 32.925, lon 35.480) in UTM. Game X = (easting − origin easting) ÷ 8. Game Y = (origin northing − northing) ÷ 8, so **+Y points south**, matching image rows and Unreal's Landscape import.
 - Game height = (real height − lake surface) ÷ 6.
-- Resample to a 1 m grid. Use a grid size Unreal accepts: **2269 × 3151 vertices** (X × Y), which is 18 × 25 components of 2 × 2 sections of 63 quads. That covers about 2.27 × 3.15 km, a little more than the region; fill the extra edge from the 1 km margin.
+- Resample to a 1 m grid. Use a grid size Unreal accepts: **3781 × 3151 vertices** (X × Y), which is 30 × 25 components of 2 × 2 sections of 63 quads. That covers about 3.78 × 3.15 km. It was 2269 wide until the map was extended east to real gorges (D90). The first 2269 columns are resampled on their own, so nothing in them changed.
 - Use bicubic resampling, then a light Gaussian smooth (sigma about 1.5 m) to remove the 30 m data's stepping. Don't add noise yet.
 - **Checks:** `renders/stage2_game.png`, a hillshade of the game grid. Report the game's lowest and highest heights.
 
@@ -88,11 +88,11 @@ Six places have moved from the map plan, so their names match the terrain: Flood
 
 ## Stage 5: Export for Unreal
 
-- `output/heightmap.png`: 16-bit grayscale PNG, 2269 × 3151, row 0 = north edge.
+- `output/heightmap.png`: 16-bit grayscale PNG, 3781 × 3151, row 0 = north edge.
 - `output/heightmap.r16`: the same data as raw 16-bit little-endian.
 - `output/lake_mask.png`: 8-bit, white = water.
 - Choose the Landscape Z scale and Z location so the game's height range fits the 16-bit range with about 5% headroom, and so the lake surface lands at Z = 0. In Unreal, a Z scale of 100 covers 512 m (−256 to +256 m), so Z scale = range in metres ÷ 512 × 100, rounded up.
-- `output/import_settings.json` and `output/README.md`: the exact Unreal import values (X/Y scale 100, Z scale, location, section size 63 quads, 2 × 2 sections per component, 18 × 25 components), and what each file is.
+- `output/import_settings.json` and `output/README.md`: the exact Unreal import values (X/Y scale 100, Z scale, location, section size 63 quads, 2 × 2 sections per component, 30 × 25 components), and what each file is.
 - **Checks:** read the PNG back and compare it to the in-memory grid (max difference under one height unit). Render `renders/stage5_check.png` from the exported file, not from memory.
 
 ## Stage 6: Look at it
@@ -103,14 +103,10 @@ Six places have moved from the map plan, so their names match the terrain: Flood
 
 ## Stage 7: The map's edges (only after the Stage 6 renders are approved)
 
-The edges keep the land's real shape: **no artificial cliffs or steepening anywhere.** In the game, the player walks up to the boundary, can't go further, and a short message says why. That's built in Unreal; this stage only supplies the data for it.
+The edges keep the land's real shape: **no artificial cliffs or steepening anywhere.** The player is never stopped by a wall, an invisible wall or a message. The world should seem to keep going.
 
-- **The boundary.** Export the playable boundary as a polygon in game metres and Unreal centimetres (`output/boundary.json`), set about 20 m inside the heightmap's edge. Split it into four edges, each with its message key and whether it joins later:
-  - north: `edge_north`, "Upper Galilee opens in Act 3", joins later
-  - west: `edge_west`, "Sepphoris and western Galilee open in Act 3", joins later
-  - south: `edge_south`, "The Jordan valley and Samaria open in Act 4", joins later
-  - east: `edge_east`, "The Golan plateau lies beyond this story", permanent
-  In the first release the joins-later messages read "in a future update" instead of the act; put both versions in the file.
+- **The playable land.** `output/playable_mask.png` and `output/boundary.json`. On the east side the line is a minimum cut: of every line that could close off the map, the one with the least open ground, with a small pull towards more land for the player. Ground steeper than 35° that climbs away from the player counts as closed. The character's walkable floor angle in Unreal has to be 35° (D90). Stage 15 closes what is left open.
+- **North, west and south** join later regions. For now the line stands 21 m inside the heightmap there. How those edges look before their regions open is not decided.
 - **Land past the edge.** Export a separate, low-detail heightmap of the land 2–3 km (game scale) beyond each edge, from the same data at the same scales, for distant scenery only (`output/far_terrain.png`, with its own import settings). It is never walkable.
 - **Arbel's face.** A heightmap can't hold a sheer cliff: steepening it to near-vertical only stretches the grid into vertical stripes. So keep Arbel's face in the heightmap as a smooth, steep slope (no steeper than about 65°, no stripes, no terraces), and export a mask of the face (`output/cliff_mask_arbel.png`) marking where rock cliff meshes go in Unreal. The sheer rock, the ledges and the caves are built from those meshes, not from the heightmap.
 - **Checks:** a render of each edge from inside the map (`renders/stage7_edges.png`), a render of Arbel's face from the valley below it (`renders/stage7_arbel.png`), and a slope map showing that no cell anywhere outside real terrain is steeper than it was in Stage 6.
@@ -142,7 +138,7 @@ Mark where crops grew round the lake, as areas to plant in Unreal. The heightmap
 
 Give the region a variety of settings, each with room to feel vast. The heightmap doesn't change here.
 
-- **Settings:** 11 outlines in `params.json` (`stage10.settings`) split the land by its real character. Every metre belongs to one.
+- **Settings:** 16 outlines in `params.json` (`stage10.settings`) split the land by its real character. Every metre belongs to one.
 - **Wild cover:** ground nobody farms gets one of six covers: rock on steep faces, reeds on the marshy shore, thicket along streams, and otherwise the setting's own cover.
 - **No obvious lines.** Settings, and whole regions when they join, bleed into each other. The masks hold hard borders only as a guide; Stage 11 makes the soft versions. See D84.
 - **Viewpoints:** for each setting, the spot that sees the most ground and water, with its longest view.
@@ -170,7 +166,7 @@ Lay out every field, so nothing in the farmland is left to be plotted in Unreal.
 
 ## Stage 13: Shape the land
 
-Cut the rivers and road beds into the heightmap, so nothing is left to sculpt in Unreal. Run it last: Stages 8 to 12 plan on the uncut land from Stage 3, and this stage sets everything they placed down on the finished ground.
+Cut the rivers and road beds into the heightmap, so nothing is left to sculpt in Unreal. Run it after Stage 12: Stages 8 to 12 plan on the uncut land from Stage 3, and this stage sets everything they placed down on the finished ground.
 
 - **Rivers:** a rounded bed below the water, and banks that rise to the real ground. The water never climbs, and the banks always hold it.
 - **Roads:** a level bed at each road's surface height, with verges that fade back to the real ground. Side roads meet main roads at the same height.
@@ -179,9 +175,23 @@ Cut the rivers and road beds into the heightmap, so nothing is left to sculpt in
 - **Outputs:** the finished `output/heightmap.png` and `.r16`, `output/river_mask.png`, and new ground heights in every file that places something.
 - **Checks:** water depth along each river, no bank below the water, each road within 3 points of its steepest grade, and the shoreline unchanged. Renders: `renders/stage13_*.png`.
 
-## Stage 14: Terraces (on trial)
+## Stage 14: Terraces
 
-Run after Stage 13. It re-plots the areas listed in `stage14` as hill terraces and steps the heightmap to match. So far that is one hill, C5, west of Capernaum (D89). To run it again, run Stages 12 and 13 first.
+Turn every steep farm hillside into real stepped terraces. Run after Stage 13. To run it again, run Stages 12 and 13 first.
+
+- **Where:** plots of 10% slope or more, joined into hills of at least 900 m². C5, west of Capernaum, was the trial hill and keeps its hand-placed paths.
+- **Walls** keep to one height round the hill, about 1.2 m high, with the soil nearly level behind them. The steps are in the heightmap.
+- **Paths** replace the lanes on each hill and join the lanes outside. Stone steps in the walls link the terraces. Any lane or gate the change cut off is joined up again.
+- **Outputs:** the finished `output/heightmap.png` and `.r16`, and new plots, walls, lanes, works and trees in `output/plots/`. Renders: `renders/stage14_*.png`.
+
+## Stage 15: Close the east edge
+
+Run it last. The land doesn't change here.
+
+- **The exact line** is found on the finished heightmap, at 1 m, within 30 m of Stage 7's line.
+- **What closes the gaps:** belts of thorn thicket and basalt boulders on the open upland, boulders in short breaks in a slope, and a rockslide on the Gorge road. Each has a core about 5 m deep that nobody fits through, and loose stones and bushes that thin out on both sides.
+- **Outputs:** `output/edge/obstacles.csv` (every boulder and bush) and `output/edge/gaps.json`.
+- **Checks:** the map is walked like a player, with slides down steep slopes allowed. Nothing outside the line can be reached, and every place the player can slide into has a way out. Renders: `renders/stage15_*.png`.
 
 ## World rules: joining future regions
 
@@ -190,7 +200,7 @@ Later regions (Samaria, Judea) will be built with copies of this spec and joined
 1. **Same scales everywhere:** 1:8 horizontal, 1:6 vertical.
 2. **One shared origin:** this region's NW corner (lat 32.925, lon 35.480) in UTM 36N is the origin for the whole country. Record its exact easting and northing in `params.json` as `world_origin`. Future regions use it too, even if their coordinates come out negative.
 3. **One fixed height zero:** record the lake surface height found in Stage 1 in `params.json` as `world_height_zero_m`, as a fixed number. Every future region uses that same number rather than measuring its own.
-4. **Temporary edges:** mark each edge in `params.json` as `permanent` (east) or `joins_later` (north, west, south). When a region joins on, that edge's boundary and message are removed and the land simply continues.
+4. **Temporary edges:** mark each edge in `params.json` as `permanent` (east) or `joins_later` (north, west, south). When a region joins on, that edge's boundary is removed and the land simply continues.
 5. **Towns:** buildings and streets are full size; only a town's footprint shrinks.
    - Towns shrink most along the shore, where they sit close together, and less inland.
    - Houses are packed wall to wall along narrow 2–3 m lanes; only the main streets are wide.

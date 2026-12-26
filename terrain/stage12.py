@@ -318,6 +318,7 @@ def run():
     lost = sum(w is None for w in ways)
     links = [smooth(LineString(w), 3, 1.2) for w in ways if w is not None and len(w) > 1]
     links = [g for g in links if g.length > 1]
+    links += [LineString(w["path"]) for w in cfg["works_by_hand"]]
     paths = lines_of(unary_union(links)) if links else []
 
     # Cut the lanes and paths out of the plots
@@ -327,6 +328,10 @@ def run():
 
     # 6a. Threshing floors, winepresses and towers take their ground before the plots are final
     works, taken = place_works(cfg, areas, polys, plot_area, lanes, links, h, slope, roads, params, rng)
+    for w in cfg["works_by_hand"]:                               # places the plan itself fixes
+        for x, y in w["at"]:
+            taken.append(Point(x, y).buffer(w["radius_m"] + 0.8))
+            works.append({"kind": w["kind"], "area": w["area"], "x": x, "y": y, "radius_m": w["radius_m"]})
     cut = shapely.union_all([ways_all, road_shape, *taken])
     shapely.prepare(cut)
     final, keep = [], []

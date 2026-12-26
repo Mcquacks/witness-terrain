@@ -27,7 +27,7 @@
   "world_height_zero_m": -214.5,
   "_world_height_zero_comment": "World rule 3: the lake surface found in Stage 1 (Copernicus GLO-30, EGM2008 heights), fixed. Game height = (real height - world_height_zero_m) / 6 in every region.",
   "edges": {
-    "_comment": "World rule 4. joins_later = a future region attaches here and Stage 7's steepening is rebuilt away; permanent = outer border for good. Real cliffs (e.g. Arbel) stay either way.",
+    "_comment": "World rule 4. joins_later = a future region attaches here; permanent = outer border for good. Real cliffs (e.g. Arbel) stay either way.",
     "north": "joins_later",
     "east": "permanent",
     "south": "joins_later",
@@ -40,6 +40,7 @@
     "dem_size_bytes": 44324196,
     "dem_sha256": "5b088dc8b6d9fab50873ea6daf7459141b4ee2e52cdd23b73297adf6bf602d22",
     "margin_m": 1000,
+    "extra_east_m": 12300,
     "utm_epsg": 32636,
     "utm_resolution_m": 30,
     "reproject_resampling": "bilinear",
@@ -53,9 +54,9 @@
   },
   "stage2": {
     "lake_surface_real_m": -214.5,
-    "grid_vertices_x": 2269,
+    "grid_vertices_x": 3781,
     "grid_vertices_y": 3151,
-    "components_x": 18,
+    "components_x": 30,
     "components_y": 25,
     "component_sections": 2,
     "section_quads": 63,
@@ -93,27 +94,15 @@
       {
         "name": "Hippos plateau",
         "_comment": "The town plan asks for a plateau about 200 by 70 m at about 55 m for the city, falling away steeply on the north, south and west, with the saddle on the east. It is laid along the real ridge (west-north-west to east-south-east) so it changes as little ground as it can. A narrow ramp runs down from the west end toward the harbor, for the stair.",
-        "axis_from": [
-          2062,
-          1962
-        ],
-        "axis_to": [
-          2253,
-          2020
-        ],
+        "axis_from": [2062, 1962],
+        "axis_to": [2253, 2020],
         "width_m": 70,
         "corner_radius_m": 15,
         "height_m": 55.0,
         "fall_per_m": 0.9,
         "edge_smooth_sigma_m": 3.0,
-        "ramp_from": [
-          2070,
-          1975
-        ],
-        "ramp_to": [
-          1912,
-          2028
-        ],
+        "ramp_from": [2070, 1975],
+        "ramp_to": [1912, 2028],
         "ramp_half_width_m": 6,
         "ramp_fall_per_m": 0.33
       }
@@ -155,7 +144,7 @@
       },
       {
         "name": "Toll post at the Jordan",
-        "lat": 32.8950,
+        "lat": 32.895,
         "lon": 35.6096
       },
       {
@@ -232,7 +221,7 @@
       {
         "name": "Jordan outlet (south edge)",
         "lat": 32.7219,
-        "lon": 35.5700,
+        "lon": 35.57,
         "map_plan_lat": 32.708,
         "map_plan_lon": 35.572
       },
@@ -250,16 +239,9 @@
       }
     ],
     "distance_from": "Capernaum",
-    "distance_to": [
-      "Tiberias",
-      "Magdala",
-      "Hippos"
-    ],
+    "distance_to": ["Tiberias", "Magdala", "Hippos"],
     "label_offsets": {
-      "Tombs and olive groves": [
-        -6,
-        6
-      ]
+      "Tombs and olive groves": [-6, 6]
     }
   },
   "stage5": {
@@ -293,118 +275,45 @@
         "yaw_deg": 180,
         "eye_height_m": 1.7,
         "pitch_deg": -4,
-        "stand_at": [
-          2068,
-          1975
-        ],
+        "stand_at": [2068, 1975],
         "_comment": "Stands at the west end of the Hippos plateau (D71): from the middle of the flat top the plateau hides the water."
       }
     ],
-    "image_size": [
-      1600,
-      800
-    ],
+    "image_size": [1600, 800],
     "fov_deg": 70,
     "near_m": 0.5,
     "far_m": 4500,
     "step_base_m": 0.1,
     "step_growth": 0.001,
     "haze_m": 5000,
-    "sky_horizon": [
-      0.84,
-      0.88,
-      0.92
-    ],
-    "sky_top": [
-      0.45,
-      0.62,
-      0.85
-    ],
+    "sky_horizon": [0.84, 0.88, 0.92],
+    "sky_top": [0.45, 0.62, 0.85],
     "sun_azimuth_deg": 250,
     "sun_altitude_deg": 35,
     "land_colours": [
-      [
-        0.55,
-        0.58,
-        0.36
-      ],
-      [
-        0.66,
-        0.62,
-        0.42
-      ],
-      [
-        0.72,
-        0.64,
-        0.5
-      ],
-      [
-        0.62,
-        0.55,
-        0.47
-      ],
-      [
-        0.8,
-        0.77,
-        0.72
-      ]
+      [0.55, 0.58, 0.36],
+      [0.66, 0.62, 0.42],
+      [0.72, 0.64, 0.5],
+      [0.62, 0.55, 0.47],
+      [0.8, 0.77, 0.72]
     ],
     "land_colour_top_m": 100,
-    "water_shallow": [
-      0.36,
-      0.58,
-      0.62
-    ],
-    "water_deep": [
-      0.16,
-      0.33,
-      0.5
-    ],
+    "water_shallow": [0.36, 0.58, 0.62],
+    "water_deep": [0.16, 0.33, 0.5],
     "arbel_search_m": 200,
     "arbel_profile_half_m": 120,
     "spike_threshold_m": 0.5
   },
   "stage7": {
-    "_comment": "Stage 7 (rewritten): real land at the edges, a boundary with messages, Arbel's cliff mask, far terrain. See DECISIONS.md D57 onward.",
+    "_comment": "Stage 7 (rewritten twice): real land at the edges, the playable land, Arbel's cliff mask, far terrain. See DECISIONS.md D57 and D90.",
     "boundary": {
-      "inset_m": 20,
-      "edges": {
-        "north": {
-          "message_key": "edge_north",
-          "story": "Upper Galilee opens in Act 3",
-          "first_release": "Upper Galilee opens in a future update"
-        },
-        "west": {
-          "message_key": "edge_west",
-          "story": "Sepphoris and western Galilee open in Act 3",
-          "first_release": "Sepphoris and western Galilee open in a future update"
-        },
-        "south": {
-          "message_key": "edge_south",
-          "story": "The Jordan valley and Samaria open in Act 4",
-          "first_release": "The Jordan valley and Samaria open in a future update"
-        },
-        "east": {
-          "message_key": "edge_east",
-          "story": "The Golan plateau lies beyond this story",
-          "first_release": "The Golan plateau lies beyond this story"
-        }
-      }
+      "inset_m": 21
     },
     "cliff_mask_arbel": {
       "_comment": "The face = vertices steeper than min_slope_deg in the box, in groups touching the Stage 6 steepest cell.",
-      "box_x_m": [
-        0,
-        420
-      ],
-      "box_y_m": [
-        1250,
-        1560
-      ],
-      "seed_xy": [
-        261,
-        1378
-      ],
+      "box_x_m": [0, 420],
+      "box_y_m": [1250, 1560],
+      "seed_xy": [261, 1378],
       "seed_radius_m": 3,
       "min_slope_deg": 45,
       "closing_m": 3,
@@ -415,7 +324,7 @@
       "spacing_game_m": 16,
       "section_quads": 63,
       "components": {
-        "x": 8,
+        "x": 10,
         "y": 9
       },
       "prefilter_fraction": 0.5,
@@ -429,28 +338,29 @@
           "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E035_00_DEM/Copernicus_DSM_COG_10_N33_00_E035_00_DEM.tif",
           "dem_size_bytes": 29293414,
           "dem_sha256": null
+        },
+        {
+          "dem_file": "Copernicus_DSM_COG_10_N32_00_E036_00_DEM.tif",
+          "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E036_00_DEM/Copernicus_DSM_COG_10_N32_00_E036_00_DEM.tif",
+          "dem_size_bytes": 38293559,
+          "dem_sha256": "b7d7292fa9bf4ea56c763101b7fc02420e1b8616e8229c8ba22e2a231482d8d0"
+        },
+        {
+          "dem_file": "Copernicus_DSM_COG_10_N33_00_E036_00_DEM.tif",
+          "dem_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E036_00_DEM/Copernicus_DSM_COG_10_N33_00_E036_00_DEM.tif",
+          "dem_size_bytes": 38971002,
+          "dem_sha256": "3b48f2bd7017b53c5ff3d267a24f09a4e61eb2a1fc73ea0e72dea70838e16dd8"
         }
       ]
     },
     "view_settings": {
       "far_m": 6000,
       "haze_m": 6000,
-      "image_size": [
-        1200,
-        600
-      ]
+      "image_size": [1200, 600]
     },
     "boundary_line_width_m": 2.0,
-    "boundary_colour": [
-      0.85,
-      0.12,
-      0.1
-    ],
-    "cliff_mask_colour": [
-      0.95,
-      0.45,
-      0.05
-    ],
+    "boundary_colour": [0.85, 0.12, 0.1],
+    "cliff_mask_colour": [0.95, 0.45, 0.05],
     "edge_views": [
       {
         "edge": "north",
@@ -463,9 +373,9 @@
       },
       {
         "edge": "east",
-        "title": "70 m west of the boundary, east of Hippos, looking east",
-        "x": 2178,
-        "y": 1977,
+        "title": "on the high grassland, looking east over the gorge",
+        "x": 3380,
+        "y": 1800,
         "yaw_deg": 0,
         "eye_height_m": 1.7,
         "pitch_deg": -3
@@ -492,17 +402,20 @@
     "arbel_view": {
       "x": 250,
       "y": 1290,
-      "look_at": [
-        262,
-        1390
-      ],
+      "look_at": [262, 1390],
       "eye_height_m": 1.7,
       "pitch_deg": 14,
       "fov_deg": 75,
-      "image_size": [
-        1600,
-        800
-      ]
+      "image_size": [1600, 800]
+    },
+    "playable": {
+      "_comment": "Finding the east edge (edges.py). Ground at or over steepest_walk_deg can't be walked up.",
+      "steepest_walk_deg": 35,
+      "cell_m": 3,
+      "search_from_x_m": 1890,
+      "always_in_to_x_m": 2150,
+      "slope_cost": 0.03,
+      "reward": 0.0003
     }
   },
   "stage8": {
@@ -538,70 +451,25 @@
         "name": "Shore road",
         "kind": "main",
         "waypoints": [
-          [
-            1692,
-            306
-          ],
-          [
-            1240,
-            500
-          ],
-          [
-            1126,
-            565
-          ],
-          [
-            975,
-            598
-          ],
-          [
-            530,
-            1060
-          ],
-          [
-            468,
-            1215
-          ],
-          [
-            430,
-            1330
-          ],
-          [
-            790,
-            1960
-          ],
-          [
-            815,
-            2130
-          ],
-          [
-            865,
-            2165
-          ],
-          [
-            1151,
-            2858
-          ],
-          [
-            1207,
-            2942
-          ]
+          [1692, 306],
+          [1240, 500],
+          [1126, 565],
+          [975, 598],
+          [530, 1060],
+          [468, 1215],
+          [430, 1330],
+          [790, 1960],
+          [815, 2130],
+          [865, 2165],
+          [1151, 2858],
+          [1207, 2942]
         ],
         "note": "Jordan crossing toll post, through Capernaum, Tabgha, the Gennesaret plain, through Magdala, past the inn and the hill of the crucified, Tiberias and its south gate, Hammath, Tel Bet Yerah, the Jordan outlet. Crosses the Jordan by the ford at the toll post.",
         "shift": {
           "_comment": "Capernaum stands 8 m inland (D74): the road moves with the houses. Game metres.",
-          "by_m": [
-            -3.7,
-            -7.1
-          ],
-          "from": [
-            1279,
-            488
-          ],
-          "to": [
-            960,
-            614
-          ],
+          "by_m": [-3.7, -7.1],
+          "from": [1279, 488],
+          "to": [960, 614],
           "ramp_m": 70
         }
       },
@@ -609,18 +477,9 @@
         "name": "Chorazin road",
         "kind": "road",
         "waypoints": [
-          [
-            1106,
-            461
-          ],
-          [
-            1061,
-            398
-          ],
-          [
-            1050,
-            140
-          ]
+          [1106, 461],
+          [1061, 398],
+          [1050, 140]
         ],
         "note": "Capernaum's north edge, the terebinth fork, up into Chorazin."
       },
@@ -628,14 +487,8 @@
         "name": "Bethsaida road",
         "kind": "road",
         "waypoints": [
-          [
-            1692,
-            306
-          ],
-          [
-            1790,
-            110
-          ]
+          [1692, 306],
+          [1790, 110]
         ],
         "note": "From the toll post to the mound."
       },
@@ -643,14 +496,8 @@
         "name": "Bethsaida landing road",
         "kind": "road",
         "waypoints": [
-          [
-            1790,
-            150
-          ],
-          [
-            1765,
-            580
-          ]
+          [1790, 150],
+          [1765, 580]
         ],
         "note": "From the mound down to the jetty."
       },
@@ -658,14 +505,8 @@
         "name": "East shore road",
         "kind": "road",
         "waypoints": [
-          [
-            1765,
-            580
-          ],
-          [
-            1905,
-            2030
-          ]
+          [1765, 580],
+          [1905, 2030]
         ],
         "note": "Along the east shore from the Bethsaida landing to the Hippos harbor."
       },
@@ -673,70 +514,40 @@
         "name": "Tombs track",
         "kind": "track",
         "waypoints": [
-          [
-            1061,
-            398
-          ],
-          [
-            1086,
-            418
-          ]
+          [1061, 398],
+          [1086, 418]
         ]
       },
       {
         "name": "Chorazin hill track",
         "kind": "track",
         "waypoints": [
-          [
-            1050,
-            140
-          ],
-          [
-            922,
-            45
-          ]
+          [1050, 140],
+          [922, 45]
         ]
       },
       {
         "name": "Shepherds' track",
         "kind": "track",
         "waypoints": [
-          [
-            826,
-            697
-          ],
-          [
-            651,
-            331
-          ]
+          [826, 697],
+          [651, 331]
         ]
       },
       {
         "name": "Farmsteads track",
         "kind": "track",
         "waypoints": [
-          [
-            574,
-            1027
-          ],
-          [
-            249,
-            618
-          ]
+          [574, 1027],
+          [249, 618]
         ]
       },
       {
         "name": "Arbel track",
         "kind": "track",
         "waypoints": [
-          [
-            455,
-            1360
-          ],
-          [
-            300,
-            1385
-          ]
+          [455, 1360],
+          [300, 1385]
         ],
         "note": "From Magdala up Wady el Hamam (the road on the 1880 survey) to the foot of the cliffs. The cliff path itself is built with the cliff meshes."
       },
@@ -744,14 +555,8 @@
         "name": "Hippos stair",
         "kind": "track",
         "waypoints": [
-          [
-            1905,
-            2030
-          ],
-          [
-            2075,
-            1968
-          ]
+          [1905, 2030],
+          [2075, 1968]
         ],
         "note": "From the harbor up the west end of the ridge."
       },
@@ -759,18 +564,9 @@
         "name": "Hippos main street",
         "kind": "road",
         "waypoints": [
-          [
-            2075,
-            1968
-          ],
-          [
-            2157,
-            1992
-          ],
-          [
-            2240,
-            2016
-          ]
+          [2075, 1968],
+          [2157, 1992],
+          [2240, 2016]
         ],
         "note": "Along the plateau from the west end, where the stair arrives, to the east end by the saddle."
       },
@@ -778,14 +574,8 @@
         "name": "Inn lane",
         "kind": "track",
         "waypoints": [
-          [
-            603,
-            1720
-          ],
-          [
-            641,
-            1689
-          ]
+          [603, 1720],
+          [641, 1689]
         ],
         "note": "From the shore road up to the inn's yard."
       },
@@ -793,24 +583,31 @@
         "name": "Centurion's lane",
         "kind": "road",
         "waypoints": [
-          [
-            1102,
-            446
-          ],
-          [
-            1124,
-            424
-          ],
-          [
-            1140,
-            428
-          ],
-          [
-            1148,
-            421
-          ]
+          [1102, 446],
+          [1124, 424],
+          [1140, 428],
+          [1148, 421]
         ],
         "note": "From the Chorazin road above Capernaum to the south door of the centurion's house."
+      },
+      {
+        "name": "Hippos east road",
+        "kind": "road",
+        "waypoints": [
+          [2240, 2016],
+          [2633, 1950],
+          [3360, 1790]
+        ],
+        "note": "From Hippos's east gate over the saddle and across the grassland to the rim of the last gorge."
+      },
+      {
+        "name": "Gorge road",
+        "kind": "track",
+        "waypoints": [
+          [3360, 1790],
+          [3462, 1780]
+        ],
+        "note": "Down into the gorge, where a rockslide buries the way up the far side."
       }
     ],
     "surface_smooth_points": 2,
@@ -845,14 +642,16 @@
         "grows": "Barley and wheat, with about half the ground resting each year"
       },
       "garden": {
-        "value": 2, "setback": 0.4,
+        "value": 2,
+        "setback": 0.4,
         "name": "Vegetable gardens",
         "max_slope_pct": 10,
         "color": "#3fa66b",
         "grows": "Watered beds of onions, leeks, garlic, cucumbers, melons, lentils and beans"
       },
       "flax": {
-        "value": 3, "setback": 0.5,
+        "value": 3,
+        "setback": 0.5,
         "name": "Flax",
         "max_slope_pct": 12,
         "color": "#6f8fd6",
@@ -880,7 +679,8 @@
         "grows": "Olives, on terraces where it's steep"
       },
       "pasture": {
-        "value": 7, "setback": 0,
+        "value": 7,
+        "setback": 0,
         "name": "Grazing",
         "max_slope_pct": 60,
         "color": "#b9c98f",
@@ -978,7 +778,25 @@
         "crossing": "ford",
         "ford_depth_m": 0.3,
         "points": [
-          [2200, 0], [2183, 39], [2160, 66], [2133, 91], [2095, 109], [2058, 122], [2028, 148], [2001, 171], [1972, 184], [1956, 199], [1942, 224], [1945, 252], [1938, 280], [1931, 314], [1914, 338], [1896, 354], [1874, 367], [1838, 373], [1800, 381],
+          [2200, 0],
+          [2183, 39],
+          [2160, 66],
+          [2133, 91],
+          [2095, 109],
+          [2058, 122],
+          [2028, 148],
+          [2001, 171],
+          [1972, 184],
+          [1956, 199],
+          [1942, 224],
+          [1945, 252],
+          [1938, 280],
+          [1931, 314],
+          [1914, 338],
+          [1896, 354],
+          [1874, 367],
+          [1838, 373],
+          [1800, 381],
           [1765, 376],
           [1724, 378],
           [1711, 392],
@@ -989,7 +807,64 @@
           [1655, 474],
           [1668, 486],
           [1688, 492],
-          [1695, 507], [1691, 522]
+          [1695, 507],
+          [1691, 522]
+        ]
+      },
+      {
+        "name": "Yarmuk",
+        "flows": "west to the Jordan, south of this map",
+        "ends": "crosses the map",
+        "source": "strong",
+        "width_m": 12,
+        "depth_m": 1.1,
+        "bank_m": 0.4,
+        "half_width_m": 12,
+        "crossing": "ford",
+        "ford_depth_m": 0.5,
+        "points": [
+          [3780, 2260],
+          [3729, 2260],
+          [3681, 2300],
+          [3657, 2340],
+          [3613, 2370],
+          [3565, 2368],
+          [3517, 2376],
+          [3469, 2392],
+          [3421, 2388],
+          [3373, 2380],
+          [3325, 2396],
+          [3277, 2420],
+          [3245, 2464],
+          [3233, 2504],
+          [3201, 2552],
+          [3153, 2590],
+          [3105, 2586],
+          [3069, 2600],
+          [3063, 2644],
+          [3045, 2688],
+          [3005, 2722],
+          [2973, 2684],
+          [2933, 2700],
+          [2901, 2730],
+          [2859, 2740],
+          [2857, 2784],
+          [2835, 2828],
+          [2789, 2798],
+          [2753, 2826],
+          [2705, 2836],
+          [2657, 2856],
+          [2621, 2888],
+          [2577, 2918],
+          [2529, 2935],
+          [2481, 2944],
+          [2433, 2962],
+          [2385, 2976],
+          [2359, 3000],
+          [2379, 3048],
+          [2365, 3096],
+          [2330, 3130],
+          [2322, 3150]
         ]
       }
     ],
@@ -1142,7 +1017,7 @@
     "points": [
       {
         "name": "Threshing floors, Chorazin",
-        "at": [1070, 60],
+        "at": [1034, 29],
         "status": "already in the plan"
       },
       {
@@ -2283,8 +2158,16 @@
         "wild_cover": "oak",
         "outline": [
           [1870, 0],
-          [2269, 0],
-          [2269, 1190],
+          [2430, 0],
+          [2400, 90],
+          [2330, 190],
+          [2420, 270],
+          [2470, 400],
+          [2470, 560],
+          [2550, 700],
+          [2560, 850],
+          [2330, 1040],
+          [2230, 1140],
           [2060, 1190],
           [2010, 870],
           [2060, 600],
@@ -2300,8 +2183,14 @@
           [1880, 860],
           [2010, 870],
           [2060, 1190],
-          [2269, 1190],
-          [2269, 2080],
+          [2150, 1190],
+          [2250, 1270],
+          [2330, 1360],
+          [2340, 1480],
+          [2240, 1570],
+          [2250, 1750],
+          [2330, 1890],
+          [2300, 2060],
           [2150, 2150],
           [2060, 2640],
           [2070, 3151],
@@ -2318,8 +2207,13 @@
         "wild_cover": "oak",
         "outline": [
           [2150, 2150],
-          [2269, 2080],
-          [2269, 3151],
+          [2300, 2060],
+          [2480, 2170],
+          [2560, 2350],
+          [2600, 2560],
+          [2610, 2760],
+          [2400, 2900],
+          [2230, 3151],
           [2070, 3151],
           [2060, 2640]
         ]
@@ -2373,6 +2267,121 @@
           [950, 2900],
           [930, 3151],
           [0, 3151]
+        ]
+      },
+      {
+        "value": 12,
+        "name": "Gamla's gorges",
+        "color": "#7b6ba8",
+        "wild_cover": "oak",
+        "outline": [
+          [2400, 90],
+          [2430, 0],
+          [3781, 0],
+          [3781, 330],
+          [3400, 400],
+          [3050, 420],
+          [2780, 440],
+          [2470, 400],
+          [2420, 270],
+          [2330, 190]
+        ]
+      },
+      {
+        "value": 13,
+        "name": "Dolmen upland",
+        "color": "#a7b06a",
+        "wild_cover": "scrub",
+        "outline": [
+          [2470, 400],
+          [2780, 440],
+          [3050, 420],
+          [3400, 400],
+          [3781, 330],
+          [3781, 1080],
+          [3440, 1160],
+          [3180, 1100],
+          [3190, 720],
+          [3060, 680],
+          [2880, 820],
+          [2560, 850],
+          [2550, 700],
+          [2470, 560]
+        ]
+      },
+      {
+        "value": 14,
+        "name": "Samakh canyon",
+        "color": "#2f7f8f",
+        "wild_cover": "oak",
+        "outline": [
+          [2150, 1190],
+          [2230, 1140],
+          [2330, 1040],
+          [2560, 850],
+          [2880, 820],
+          [3060, 680],
+          [3190, 720],
+          [3180, 1100],
+          [3440, 1160],
+          [3260, 1420],
+          [3160, 1580],
+          [3040, 1520],
+          [2850, 1440],
+          [2640, 1370],
+          [2330, 1360],
+          [2250, 1270]
+        ]
+      },
+      {
+        "value": 15,
+        "name": "Golan grassland",
+        "color": "#e8c94f",
+        "wild_cover": "shrub",
+        "outline": [
+          [2330, 1360],
+          [2640, 1370],
+          [2850, 1440],
+          [3040, 1520],
+          [3160, 1580],
+          [3260, 1420],
+          [3440, 1160],
+          [3781, 1080],
+          [3781, 1640],
+          [3500, 1670],
+          [3410, 1760],
+          [3400, 1960],
+          [3240, 2110],
+          [3000, 2240],
+          [2700, 2210],
+          [2480, 2170],
+          [2300, 2060],
+          [2330, 1890],
+          [2250, 1750],
+          [2240, 1570],
+          [2340, 1480]
+        ]
+      },
+      {
+        "value": 16,
+        "name": "Yarmuk ravines",
+        "color": "#c98b5a",
+        "wild_cover": "shrub",
+        "outline": [
+          [2480, 2170],
+          [2700, 2210],
+          [3000, 2240],
+          [3240, 2110],
+          [3400, 1960],
+          [3410, 1760],
+          [3500, 1670],
+          [3781, 1640],
+          [3781, 3151],
+          [2230, 3151],
+          [2400, 2900],
+          [2610, 2760],
+          [2600, 2560],
+          [2560, 2350]
         ]
       }
     ]
@@ -2532,17 +2541,50 @@
         [0, 500, 1450, 1900],
         "Plots in the Arbel valley"
       ],
-      ["stage12_jordan_in.png", [1480, 1900, 180, 600], "The Jordan and the Meshushim stream enter the lake"],
-      ["stage12_jordan_out.png", [960, 1330, 2690, 3151], "The Jordan leaves the lake round Tel Bet Yerah"]
+      [
+        "stage12_jordan_in.png",
+        [1480, 1900, 180, 600],
+        "The Jordan and the Meshushim stream enter the lake"
+      ],
+      [
+        "stage12_jordan_out.png",
+        [960, 1330, 2690, 3151],
+        "The Jordan leaves the lake round Tel Bet Yerah"
+      ]
+    ],
+    "works_by_hand": [
+      {
+        "_comment": "The village's shared floors on the ridge above Chorazin, as the plan has them",
+        "kind": "threshing_floor",
+        "area": "Z1",
+        "radius_m": 6,
+        "at": [
+          [1016, 29],
+          [1034, 29],
+          [1052, 29]
+        ],
+        "path": [
+          [1008, 38],
+          [1035, 38],
+          [1062, 38],
+          [1078, 44],
+          [1090, 60],
+          [1103.3, 84.8]
+        ]
+      }
     ]
   },
   "stage13": {
     "_comment": "Stage 13: the rivers and road beds cut into the land. See DECISIONS.md D88.",
-    "bank_reach_m": 16, "bank_slope": 0.45, "bank_lip_m": 0.12, "bank_top_m": 3,
-    "verge_reach_m": 10, "verge_slope": 0.7
+    "bank_reach_m": 16,
+    "bank_slope": 0.45,
+    "bank_lip_m": 0.12,
+    "bank_top_m": 3,
+    "verge_reach_m": 10,
+    "verge_slope": 0.7
   },
   "stage14": {
-    "_comment": "Stage 14: real terraces, on trial on one hill. See DECISIONS.md D89.",
+    "_comment": "Stage 14: real terraces on every steep farm hillside. See DECISIONS.md D89 and D91.",
     "seed": 5,
     "fine": 4,
     "calm_m": 5,
@@ -2562,21 +2604,97 @@
     "tree_gap_m": 7.5,
     "tree_from_wall_m": 1.6,
     "steps_every_m": 35,
-    "areas": {
+    "by_hand": {
       "C5": {
         "paths": [
-          [[874, 612], [922, 556]],
-          [[922, 556], [926, 424]],
-          [[922, 556], [856, 504]],
-          [[922, 556], [854, 544]],
-          [[922, 556], [984, 486]]
+          [
+            [874, 612],
+            [922, 556]
+          ],
+          [
+            [922, 556],
+            [926, 424]
+          ],
+          [
+            [922, 556],
+            [856, 504]
+          ],
+          [
+            [922, 556],
+            [854, 544]
+          ],
+          [
+            [922, 556],
+            [984, 486]
+          ]
         ],
         "holding_lines": [
-          [[927, 541], [946, 561], [958, 584], [968, 612]],
-          [[876, 398], [884, 440], [889, 475], [892, 516]],
-          [[964, 426], [955, 460], [947, 514]]
+          [
+            [927, 541],
+            [946, 561],
+            [958, 584],
+            [968, 612]
+          ],
+          [
+            [876, 398],
+            [884, 440],
+            [889, 475],
+            [892, 516]
+          ],
+          [
+            [964, 426],
+            [955, 460],
+            [947, 514]
+          ]
         ]
       }
-    }
+    },
+    "steep_pct": 10,
+    "smallest_hill_m2": 900,
+    "entry_gap_m": 60,
+    "path_reach_m": 38,
+    "holding_m": 48,
+    "pictures": ["C5", "Z1", "C6", "G6"]
+  },
+  "stage15": {
+    "_comment": "Stage 15: the gaps in the east edge. Sizes in game metres. See DECISIONS.md D90.",
+    "seed": 15,
+    "join_m": 3,
+    "core_m": 5,
+    "thicket_from_m": 70,
+    "slide_reach_m": 45,
+    "lowest_core_m": 2.2,
+    "smallest_pit_m2": 12,
+    "height": {
+      "boulder": [1.3, 1.8],
+      "thorn": [1.4, 2.0]
+    },
+    "kinds": {
+      "thicket": {
+        "core_radius_m": [1.3, 2.4],
+        "loose_radius_m": [0.5, 2.2],
+        "thorn_share": 0.7,
+        "density": 0.05,
+        "inward": 2.2,
+        "scatter_m": 45
+      },
+      "outcrop": {
+        "core_radius_m": [1.2, 2.8],
+        "loose_radius_m": [0.3, 1.4],
+        "thorn_share": 0.12,
+        "density": 0.04,
+        "inward": 2.5,
+        "scatter_m": 14
+      },
+      "rockslide": {
+        "core_radius_m": [1.5, 3.4],
+        "loose_radius_m": [0.25, 1.8],
+        "thorn_share": 0,
+        "density": 0.12,
+        "inward": 1.6,
+        "scatter_m": 26
+      }
+    },
+    "band_m": 30
   }
 }

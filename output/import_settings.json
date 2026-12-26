@@ -2,19 +2,19 @@
   "unreal_version": "5.9",
   "heightmap": "heightmap.png (or heightmap.r16: the same values)",
   "resolution": {
-    "x": 2269,
+    "x": 3781,
     "y": 3151
   },
   "section_size_quads": 63,
   "sections_per_component": "2 x 2",
   "number_of_components": {
-    "x": 18,
+    "x": 30,
     "y": 25
   },
   "location_cm": {
     "x": 0.0,
     "y": 0.0,
-    "z": 4517.734375
+    "z": 5838.328125
   },
   "rotation_deg": {
     "pitch": 0.0,
@@ -24,24 +24,24 @@
   "scale": {
     "x": 100,
     "y": 100,
-    "z": 22
+    "z": 27
   },
   "encoding": {
     "formula": "world Z (cm) = location Z + (value - 32768) * Z scale / 128",
-    "cm_per_value": 0.171875,
-    "lake_surface_value": 6483,
+    "cm_per_value": 0.2109375,
+    "lake_surface_value": 5090,
     "lake_surface_world_z_cm": 0.0,
     "value_range": [
-      2313,
-      63222
+      1692,
+      63844
     ],
     "game_height_range_m": [
       -7.1667,
-      97.5197
+      123.9336
     ],
     "covered_range_m": [
-      -11.143,
-      101.496
+      -10.737,
+      127.501
     ]
   },
   "lake_mask": "lake_mask.png: 8-bit, same size, 255 = water. Water surface at world Z = 0.",

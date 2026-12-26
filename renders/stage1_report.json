@@ -3,17 +3,17 @@
   "dem_size_bytes": 44324196,
   "dem_sha256": "5b088dc8b6d9fab50873ea6daf7459141b4ee2e52cdd23b73297adf6bf602d22",
   "cropped_grid": {
-    "width": 681,
+    "width": 1091,
     "height": 914,
     "resolution_m": 30,
     "west": 730890.0,
-    "east": 751320.0,
+    "east": 763620.0,
     "south": 3619740.0,
     "north": 3647160.0
   },
   "heights_whole_crop_m": {
     "min": -229.8944549560547,
-    "max": 503.13043212890625
+    "max": 585.1878051757812
   },
   "heights_region_only_m": {
     "min": -216.90887451171875,

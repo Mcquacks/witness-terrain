@@ -60,11 +60,11 @@
   "town_ground": [
     {
       "name": "Hippos plateau",
-      "cells_changed": 40705,
+      "cells_changed": 41172,
       "changed_box_game_xy": [
         1903,
         1884,
-        2268,
+        2286,
         2055
       ],
       "most_raised_m": 37.86,
@@ -73,6 +73,6 @@
   ],
   "carved_height_range_m": {
     "min": -7.166666263005158,
-    "max": 97.51972198486328
+    "max": 123.93364715576172
   }
 }

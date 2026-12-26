@@ -462,10 +462,28 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 
 ## Stage 14: terraces
 
-**D89. The steps of the terraces are cut into the heightmap (trial on area C5).** Matt: "lets try it. i would like the terraced land to look realistic." It is tried on the olive hill west of Capernaum first.
+**D89. The steps of the terraces are cut into the heightmap (tried on area C5, approved).** Matt: "lets try it. i would like the terraced land to look realistic." It is tried on the olive hill west of Capernaum first.
 
 - The plots of D86 were blocks with straight sides, which is not how terraces look. Here each wall keeps to one height round the hill, so walls curve with the ground, crowd together where it is steep and spread out where it is gentle. Walls stop at paths, at boundary walls and where the hill flattens.
 - Terraces with dry stone walls and levelled soil behind them are well attested in the hills of Israel. Many walls standing today were rebuilt later, and we found no published plan or measurements for a first-century terrace near Capernaum. Wall heights (about 1.2 m, 1.5 m at most), spacing and the slight fall of the soil are picks.
 - On a 1 m grid a step takes about 1 m, not zero. The step is set back 0.4 m so that a wall 0.8 m thick covers most of it. Checked in 3D at eye level.
 - About 0.9 m is the most ground cut or filled, and the two nearly balance.
 - Lanes that zigzagged along plot edges on this hill are replaced by paths that take the easiest way up. Stone steps in the walls let people climb between terraces.
+
+## The east edge, and terraces everywhere
+
+**D90. The map runs further east, and real hillsides close it (plan approved by Matt).** Matt wants the player kept in bounds with no walls, invisible walls or messages: "i want it to appear as though the world just keeps going." On the plan: "Try and give the player as much area as possible to explore and use as much natural obstacles, meaning real unclimbable hillsides as possible", "including impassable gorges". This replaces the edge messages of Stage 7.
+
+- **Size.** The heightmap grew from 2269 to 3781 columns, all on the east. The new land comes from the same elevation data at the same scales. The old part is resampled on its own, so its heights, roads and places did not move. The new land reaches higher, so the Z scale is now 27 (was 22) and the Z location 5838.328125 cm.
+- **The rule.** Ground steeper than 35° that climbs away from the player can't be climbed. The angle is a pick. Unreal's usual walkable angle is about 45°, so the character has to be set to 35°. A steep slope that falls away doesn't count as closed, because a player can slide down it.
+- **The line.** A minimum cut finds the line with the least open ground, with a small pull towards more land. 76% of its 5.0 km is real slope. It adds about 325 hectares of game land and follows the walls of four real gorges.
+- **What is added, not real.** On two flat necks between gorge heads (about 730 m together) nothing in the land stops anyone. Belts of thorn thicket and basalt boulders close them. Loose basalt really does cover much of the Golan, but thicket this dense is invented. Shorter breaks get boulders. The road out of the gorge is buried by an invented rockslide.
+- **Settings.** Five new ones (12 to 16): Gamla's gorges, dolmen upland, Samakh canyon, Golan grassland and Yarmuk ravines. The plants follow the [Gamla reserve leaflet](https://static-en.parks.org.il/wp-content/uploads/2019/09/gamla_eng-for-internet.pdf).
+- **Water and roads.** The Yarmuk now crosses the south-east corner. "Hippos east road" runs from the city's east gate over the plateau. The [paved Roman road there](https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/the-golans-roman-road/) is later than our story, so ours is a plain road, and its line is a pick. The small streams of the other gorges are marked as thicket, with no water cut.
+- **Gamla.** The hill of Gamla, a walled Jewish town in AD 30, stands inside the new land at about game (3055, 236). Nothing is built there yet. Whether to build it is Matt's choice.
+- **Not decided:** the north, west and south edges, until their regions open.
+- Plots east of area E6 in the build order were divided again with new random numbers, by the same rules, so some fields differ from D86.
+
+**D91. Every steep farm hillside is terraced (asked for by Matt).** "Go ahead and do farm terraces everywhere that away as well. It looks good." The method of D89 now runs on every group of plots of 10% slope or more and at least 900 m²: 70 hills, 56 hectares, 42 km of wall. The 10% and the 900 m² are picks. Paths are found by the build, and lanes or gates the change cut off are joined up again. Flatter plots keep the layout of D86.
+
+**D92. Chorazin's threshing floors.** The plan has the village's floors on the ridge above it, but Stage 12 skipped them, because it took the plan's marker for floors already built. Three shared floors now stand on the level crest at game (1016, 29), (1034, 29) and (1052, 29), with a lane down to the fields. The marker moved from (1070, 60), which is inside the village outline and on a 15% slope. The floors are about 10 m from the village outline, not the 25 m of the Mishnah, because the crest is only that wide.

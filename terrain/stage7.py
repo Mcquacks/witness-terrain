@@ -1,14 +1,13 @@
 """Stage 7: the map's edges.
 
 The land keeps its real shape everywhere: no artificial cliffs, no
-steepening. In the game the player walks up to the boundary, can't go on,
-and a short message says why; that is built in Unreal. This stage supplies
-the data for it:
+steepening. No message and no invisible wall is used on the east side. There
+the player is stopped by real hillsides and gorges (edges.py), and Stage 15
+closes the gaps between them with rock and thicket. North, west and south
+join later regions and still need their own answer.
 
-1. The boundary: a polygon about 20 m inside the heightmap's edge, split
-   into four edges, each with its message key, its message text (story and
-   first-release versions) and whether a later region joins there
-   (output/boundary.json).
+1. The playable land: output/playable_mask.png, and its outline in
+   output/boundary.json, split into four edges.
 2. Arbel's face: left as the real, smooth slope in the heightmap (it is
    already under about 65 degrees), plus a mask of the face marking where
    rock cliff meshes go in Unreal (output/cliff_mask_arbel.png). The sheer
@@ -28,6 +27,8 @@ import numpy as np
 from scipy import ndimage
 
 from .common import DATA, OUTPUT, RENDERS, load_params
+from .edges import find_playable
+
 
 def border_distance(shape):
     """Distance (m) from each vertex to the nearest map border."""
@@ -270,40 +271,43 @@ def render_world(h, water, rgb, far, frgb, fmeta, cam, pv):
 # The boundary
 # ---------------------------------------------------------------------------
 
-def boundary(params, shape):
-    """The playable boundary: a rectangle inset_m inside the heightmap's edge."""
-    pb = params["stage7"]["boundary"]
-    ny, nx = shape
-    d = float(pb["inset_m"])
-    W, H = nx - 1.0, ny - 1.0
-    corners = {"nw": (d, d), "ne": (W - d, d), "se": (W - d, H - d), "sw": (d, H - d)}
-    spans = {"north": ("nw", "ne"), "east": ("ne", "se"), "south": ("se", "sw"), "west": ("sw", "nw")}
+def boundary(params, playable):
+    """The outline of the playable land, split into its four edges."""
+    import contourpy
 
-    def pt(p):
-        return {"game_x_m": p[0], "game_y_m": p[1], "unreal_x_cm": p[0] * 100, "unreal_y_cm": p[1] * 100}
-
+    from .stage9 import rdp
+    d = params["stage7"]["boundary"]["inset_m"]
+    ny, nx = playable.shape
+    ring = max(contourpy.contour_generator(z=playable.astype(float)).lines(0.5), key=len)
+    corners = [(d, d), (nx - 1, d), (nx - 1, ny - 1 - d), (d, ny - 1 - d)]
+    corners[1] = tuple(ring[np.abs(ring[:, 1] - d) < 1][:, 0].max(keepdims=True)) + (d,)
+    corners[2] = tuple(ring[np.abs(ring[:, 1] - (ny - 1 - d)) < 1][:, 0].max(keepdims=True)) + (ny - 1 - d,)
+    ring = ring[:-1]
+    at = [int(np.hypot(*(ring - c).T).argmin()) for c in corners]
+    ring = np.roll(ring, -at[0], axis=0)
+    at = [(i - at[0]) % len(ring) for i in at]
+    if at[1] > at[2]:                                              # make it run clockwise from the north-west
+        ring = np.vstack([ring[:1], ring[:0:-1]])
+        at = [(-i) % len(ring) for i in at]
+    ring = np.vstack([ring, ring[:1]])
     edges = []
-    for name in ("north", "east", "south", "west"):
-        m = pb["edges"][name]
-        a, b = spans[name]
-        edges.append({"edge": name, "message_key": m["message_key"], "status": params["edges"][name],
-                      "from": pt(corners[a]), "to": pt(corners[b]), "length_m": round(math.dist(corners[a], corners[b]), 1),
-                      "messages": {"story": m["story"], "first_release": m["first_release"]}})
+    for name, a, b in zip(("north", "east", "south", "west"), at, [*at[1:], len(ring) - 1]):
+        line = rdp(ring[a:b + 1], 0.8)
+        edges.append({"edge": name, "status": params["edges"][name],
+                      "stopped_by": "real slopes and gorges, with the gaps closed in output/edge/" if name == "east" else "not decided yet",
+                      "length_m": round(float(np.hypot(*np.diff(line, axis=0).T).sum()), 1),
+                      "points_game_m": [[round(float(x), 1), round(float(y), 1)] for x, y in line],
+                      "points_unreal_cm": [[round(float(x) * 100), round(float(y) * 100)] for x, y in line]})
     return {
         "units": "game metres (1 game m = 100 Unreal cm); Unreal X/Y in cm with the main landscape at location X 0, Y 0. "
-                 "+X = east, +Y = south.",
+                 "+X = east, +Y = south. The edges run clockwise from the north-west corner.",
         "inset_from_heightmap_edge_m": d,
-        "polygon_clockwise": [pt(corners[k]) for k in ("nw", "ne", "se", "sw")],
+        "steepest_walk_deg": params["stage7"]["playable"]["steepest_walk_deg"],
         "edges": edges,
-        "messages_note": "'story' names the act in which the land beyond opens; 'first_release' is the text to use "
-                         "until then. A 'joins_later' edge and its message are removed when the next region joins; "
-                         "the land simply continues.",
+        "note": "Show no message and use no invisible wall on the east edge: the ground stops the player. "
+                "The outline is for checks and for keeping people and animals inside. "
+                "A joins_later edge goes when the next region joins; the land simply continues.",
     }
-
-
-def inside_boundary(b, x, y):
-    p = b["polygon_clockwise"]
-    return p[0]["game_x_m"] <= x <= p[1]["game_x_m"] and p[0]["game_y_m"] <= y <= p[2]["game_y_m"]
 
 
 # ---------------------------------------------------------------------------
@@ -346,15 +350,12 @@ def cliff_mask(h, pc):
 # Renders
 # ---------------------------------------------------------------------------
 
-def paint_boundary(rgb, b, width_m, colour):
-    """Colour the land along the boundary line, so it shows in the views."""
-    ny, nx = rgb.shape[:2]
-    yy, xx = np.mgrid[0:ny, 0:nx]
-    d = b["inset_from_heightmap_edge_m"]
-    dist = np.minimum.reduce([np.abs(xx - d), np.abs(xx - (nx - 1 - d)), np.abs(yy - d), np.abs(yy - (ny - 1 - d))])
-    inside = (xx >= d - width_m) & (xx <= nx - 1 - d + width_m) & (yy >= d - width_m) & (yy <= ny - 1 - d + width_m)
+def paint_boundary(rgb, playable, width_m, colour):
+    """Colour the land along the edge of the playable part, so it shows in the views."""
+    r = int(np.ceil(width_m))
+    line = ndimage.binary_dilation(playable, iterations=r) & ~ndimage.binary_erosion(playable, iterations=r)
     out = rgb.copy()
-    out[(dist <= width_m) & inside] = colour
+    out[line] = colour
     return out
 
 
@@ -371,14 +372,14 @@ def camera(v, places, ground):
     return cam
 
 
-def render_edges(h, water, far, fmeta, places, b, params, path):
+def render_edges(h, water, far, fmeta, places, b, playable, params, path):
     """One view of each edge from inside the map, boundary in red."""
     from matplotlib import pyplot as plt
 
     from .stage6 import heading, surface_colours
     p6, p7 = params["stage6"], params["stage7"]
     pv = dict(p6, **p7["view_settings"])
-    rgb = paint_boundary(surface_colours(h, water, p6), b, p7["boundary_line_width_m"], p7["boundary_colour"])
+    rgb = paint_boundary(surface_colours(h, water, p6), playable, p7["boundary_line_width_m"], p7["boundary_colour"])
     frgb = far_colours(far, fmeta["spacing"], p6)
     ground = np.where(water, 0.0, h)
     views = p7["edge_views"]
@@ -389,19 +390,20 @@ def render_edges(h, water, far, fmeta, places, b, params, path):
         cam = camera(v, places, ground)
         img = render_world(h, water, rgb, far, frgb, fmeta, cam, pv)
         e = next(x for x in b["edges"] if x["edge"] == v["edge"])
-        dist = {"north": cam["y"] - b["inset_from_heightmap_edge_m"],
-                "south": (h.shape[0] - 1 - b["inset_from_heightmap_edge_m"]) - cam["y"],
-                "west": cam["x"] - b["inset_from_heightmap_edge_m"],
-                "east": (h.shape[1] - 1 - b["inset_from_heightmap_edge_m"]) - cam["x"]}[v["edge"]]
+        ahead = np.arange(1, 1500)
+        yaw = math.radians(cam["yaw_deg"])
+        cells = np.rint([cam["y"] + ahead * math.sin(yaw), cam["x"] + ahead * math.cos(yaw)]).astype(int)
+        on = (cells[0] >= 0) & (cells[1] >= 0) & (cells[0] < h.shape[0]) & (cells[1] < h.shape[1])
+        dist = int(np.argmin(playable[cells[0][on], cells[1][on]]))
         ax.imshow(img)
         ax.set_axis_off()
         ax.set_title(f"{v['edge'].capitalize()} edge ({e['status']}): {v['title']}\n"
                      f"eye at game ({cam['x']:.0f}, {cam['y']:.0f}), {cam['eye_z']:.1f} m, heading {heading(cam['yaw_deg'])}; "
-                     f"boundary {dist:.0f} m ahead; message \"{e['messages']['story']}\"", fontsize=10)
+                     f"edge {dist:.0f} m ahead", fontsize=10)
         out.append({"edge": v["edge"], "eye_game_xyz": [round(cam["x"], 1), round(cam["y"], 1), round(cam["eye_z"], 2)],
                     "heading": heading(cam["yaw_deg"]), "boundary_ahead_m": round(dist, 1)})
     fig.suptitle("Stage 7: each edge from inside the map, read from output/heightmap.png and far_terrain.png. "
-                 "Red line = the playable boundary (about 20 m inside the heightmap's edge); beyond the heightmap: far terrain",
+                 "Red line = the edge of the playable land; beyond the heightmap: far terrain",
                  fontsize=12)
     fig.tight_layout()
     fig.savefig(path)
@@ -451,9 +453,7 @@ def render_slope(h, base, mask, b, places, path):
     worse = ndimage.maximum_filter(inc > 0.01, size=2)[::2, ::2]
     ax.imshow(np.where(worse, 1.0, np.nan), cmap=ListedColormap(["red"]), extent=[0, nx, ny, 0], interpolation="nearest")
     ax.contour(np.arange(nx + 1), np.arange(ny + 1), mask.astype(float), levels=[0.5], colors="darkorange", linewidths=1.2)
-    p = b["polygon_clockwise"]
-    xs = [q["game_x_m"] for q in p] + [p[0]["game_x_m"]]
-    ys = [q["game_y_m"] for q in p] + [p[0]["game_y_m"]]
+    xs, ys = np.vstack([e["points_game_m"] for e in b["edges"]]).T
     ax.plot(xs, ys, color="crimson", lw=1, ls="--")
     for q in places.values():
         ax.plot(q["game_x_m"], q["game_y_m"], "o", color="gold", mec="k", ms=3.5)
@@ -483,23 +483,17 @@ def write_readme(main_s, far_s, b, mask_info, path):
     text = text.replace(
         "| `import_settings.json` | The values below, in machine-readable form |",
         "| `import_settings.json` | The values below, in machine-readable form |\n"
-        "| `boundary.json` | The playable boundary (four edges) and each edge's message |\n"
+        "| `boundary.json` | The outline of the playable land, split into four edges |\n"
+        "| `playable_mask.png` | 8-bit, same size as the heightmap. White = the player can get there |\n"
         "| `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |\n"
         "| `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |\n"
         "| `far_terrain_import_settings.json` | Import values for the far terrain |")
-    rows = "\n".join(f"| {e['edge']} | `{e['message_key']}` | {e['status']} | {e['messages']['story']} | {e['messages']['first_release']} |"
-                     for e in b["edges"])
-    p = b["polygon_clockwise"]
     fs = far_s
-    text = text.replace("## Coordinates", f"""## The boundary
+    text = text.replace("## Coordinates", f"""## The edges of the playable land
 
-The land at the edges keeps its real shape. The player can walk to the boundary but no further, and a short message says why (built in Unreal). The boundary is a rectangle {b['inset_from_heightmap_edge_m']:.0f} m inside the heightmap's edge: Unreal X {p[0]['unreal_x_cm']:.0f} to {p[1]['unreal_x_cm']:.0f} cm, Y {p[0]['unreal_y_cm']:.0f} to {p[2]['unreal_y_cm']:.0f} cm. `boundary.json` gives its corners and the four edges:
+The land keeps its real shape everywhere. **East:** no message and no invisible wall. Hillsides steeper than {b['steepest_walk_deg']}° stop the player, so set the character's walkable floor angle to {b['steepest_walk_deg']}°, and Stage 15 closes the gaps between them (see `edge/`). **North, west and south** join later regions; what stops the player there until then is not decided yet.
 
-| Edge | Message key | Status | Story text | First-release text |
-| --- | --- | --- | --- | --- |
-{rows}
-
-When a later region joins an edge marked `joins_later`, that edge and its message are removed and the land simply continues.
+`playable_mask.png` is the same size as the heightmap: white = the player can get there. `boundary.json` holds its outline, split into the four edges.
 
 ## Arbel's cliff
 
@@ -566,21 +560,19 @@ def run():
                                   "steepest_anywhere_deg": round(float(st.max()), 2),
                                   "ok": bool(inc.max() <= 0.01)}
 
-    # 1. Boundary.
-    b = boundary(params, h.shape)
+    # 1. The playable land and its outline.
+    playable = find_playable(h, p7["playable"], p7["boundary"]["inset_m"])
+    Image.fromarray(np.where(playable, 255, 0).astype(np.uint8)).save(OUTPUT / "playable_mask.png", optimize=True)
+    b = boundary(params, playable)
     with open(OUTPUT / "boundary.json", "w", encoding="utf-8") as f:
-        json.dump(b, f, indent=2, ensure_ascii=False)
-    d = b["inset_from_heightmap_edge_m"]
-    pin = [{"name": p["name"], "inside": inside_boundary(b, p["game_x_m"], p["game_y_m"]),
-            "to_boundary_m": round(min(p["game_x_m"] - d, (h.shape[1] - 1 - d) - p["game_x_m"],
-                                       p["game_y_m"] - d, (h.shape[0] - 1 - d) - p["game_y_m"]), 1)} for p in places_list]
-    yy, xx = np.nonzero(water)
-    checks["boundary"] = {"all_places_inside": all(q["inside"] for q in pin),
-                          "closest_place": min(pin, key=lambda q: q["to_boundary_m"]),
-                          "lake_inside": bool(xx.min() > d and xx.max() < h.shape[1] - 1 - d
-                                              and yy.min() > d and yy.max() < h.shape[0] - 1 - d),
-                          "lake_to_boundary_m": round(float(min(xx.min() - d, (h.shape[1] - 1 - d) - xx.max(),
-                                                               yy.min() - d, (h.shape[0] - 1 - d) - yy.max())), 1)}
+        json.dump(b, f, indent=1, ensure_ascii=False)
+    room = ndimage.distance_transform_edt(playable)
+    pin = [{"name": p["name"], "to_edge_m": round(float(room[int(p["game_y_m"]), int(p["game_x_m"])]), 1)} for p in places_list]
+    checks["boundary"] = {"all_places_inside": all(q["to_edge_m"] > 0 for q in pin),
+                          "closest_place": min(pin, key=lambda q: q["to_edge_m"]),
+                          "lake_inside": bool(playable[water].all()),
+                          "playable_land_m2": int((playable & ~water).sum())}
+    print(json.dumps(checks["boundary"], indent=1), [(e["edge"], e["length_m"]) for e in b["edges"]])
 
     # 2. Arbel's face and its cliff mask.
     pc = p7["cliff_mask_arbel"]
@@ -647,12 +639,12 @@ def run():
     print(f"Far terrain exported ({time.time() - t0:.0f} s)")
 
     # 4. Renders, from the exported files.
-    views = render_edges(h, water, fd, fm, places, b, params, RENDERS / "stage7_edges.png")
+    views = render_edges(h, water, fd, fm, places, b, playable, params, RENDERS / "stage7_edges.png")
     av = render_arbel(h, water, fd, fm, places, mask_back, params, RENDERS / "stage7_arbel.png")
     render_slope(h, stage6, mask_back, b, places, RENDERS / "stage7_slope.png")
     print(f"Rendered ({time.time() - t0:.0f} s)")
 
-    report = {"boundary": b, "checks": checks, "places": pin, "edge_views": views, "arbel_view": av}
+    report = {"edges_m": {e["edge"]: e["length_m"] for e in b["edges"]}, "checks": checks, "places": pin, "edge_views": views, "arbel_view": av}
     with open(RENDERS / "stage7_report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
     print(json.dumps(checks, indent=2, ensure_ascii=False))

@@ -4,7 +4,7 @@
    Game X = (easting - origin easting) / 8   (+X east)
    Game Y = (origin northing - northing) / 8 (+Y south, matching image rows)
 2. Game height = (real height - lake surface) / 6.
-3. Sample the cropped DEM at every game vertex (1 m apart, 2269 x 3151) with
+3. Sample the cropped DEM at every game vertex (1 m apart, 3781 x 3151) with
    bicubic interpolation, then a light Gaussian smooth to remove the 30 m
    data's stepping. No noise.
 4. Checks: a hillshade of the game grid, and its lowest and highest heights.
@@ -24,7 +24,7 @@ from matplotlib.path import Path as MplPath
 from pyproj import Transformer
 from scipy import ndimage
 
-from .common import DATA, RENDERS, load_params
+from .common import DATA, FIRST_WIDTH, RENDERS, load_params
 from .stage1 import find_lake_surface, region_outline_utm
 
 
@@ -94,12 +94,19 @@ def run():
         raise SystemExit("The game grid reaches outside the cropped DEM: the margin is too small.")
     rr, cc = np.meshgrid(rows, cols, indexing="ij")
 
-    # Bicubic resample of the real heights (cubic spline, order 3).
-    real = ndimage.map_coordinates(dem, [rr, cc], order=p2["resample_order"], mode="nearest")
-    # Convert to game height, then smooth (sigma in game metres = cells).
-    game = (real - surface) / vscale
-    game = ndimage.gaussian_filter(game, sigma=p2["smooth_sigma_game_m"] / spacing, mode="nearest")
-    game = game.astype(np.float32)
+    # Bicubic resample of the real heights (cubic spline, order 3), converted
+    # to game height and then smoothed (sigma in game metres = cells).
+    def resample(dem_part, columns):
+        real = ndimage.map_coordinates(dem_part, [rr[:, :columns], cc[:, :columns]], order=p2["resample_order"], mode="nearest")
+        part = ndimage.gaussian_filter((real - surface) / vscale, sigma=p2["smooth_sigma_game_m"] / spacing, mode="nearest")
+        return part.astype(np.float32)
+
+    # The first part of the map is worked out alone, so that widening the map
+    # (D90) does not move it by even a rounding error. The last few columns
+    # come from the wide pass, where the smoothing sees the land beyond.
+    game = resample(dem, nx)
+    first = resample(dem[:, :dem.shape[1] - int(round(p1["extra_east_m"] / res))], FIRST_WIDTH)
+    game[:, :FIRST_WIDTH - 12] = first[:, :-12]
     np.save(DATA / p2["game_height_file"], game)
 
     # Stage 1's lake, carried onto the game grid (nearest cell), for the render only.

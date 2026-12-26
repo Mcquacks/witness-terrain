@@ -1,7 +1,7 @@
 # Downloads and intermediate rasters: fetched/rebuilt by build_terrain.py
 data/
-# Unreal import files over 20 MB go here (they are rebuilt by build_terrain.py).
-# None: checked at Stage 5. The largest is heightmap.r16 at 14.3 MB (13.6 MiB), so all of output/ is in Git.
+# All of output/ is in Git, so Unreal can take it from there. The largest is heightmap.r16 at 23.8 MB, a little over
+# the 20 MB guide since the map was extended east.
 # Python caches and the virtual environment
 __pycache__/
 *.pyc

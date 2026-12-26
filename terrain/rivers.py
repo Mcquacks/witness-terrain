@@ -62,6 +62,8 @@ def build(cfg, h, lake, roads):
         level = np.where(wet, 0.0, low - v["bank_m"])
         if v["ends"] == "lake":                        # falls to the lake and never rises on the way
             level = np.maximum(np.minimum.accumulate(level), 0.0)
+        elif v["ends"] == "crosses the map":
+            level = np.minimum.accumulate(level)
         else:                                          # leaves the lake, so it can't stand above it
             level = np.minimum.accumulate(np.minimum(level, 0.0))
         level = ndimage.gaussian_filter1d(level, 3, mode="nearest")

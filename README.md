@@ -12,7 +12,7 @@ This project only makes files. It never touches the Unreal project. The files to
 | Horizontal scale | 1:8 (8 m of real land = 1 game m) |
 | Vertical scale | 1:6 (6 m of real height = 1 game m) |
 | Height zero | the lake surface, −214.5 m real |
-| Landscape | 2269 × 3151 vertices, 1 m apart (Unreal X/Y scale 100) |
+| Landscape | 3781 × 3151 vertices, 1 m apart (Unreal X/Y scale 100) |
 
 ## Setup
 
@@ -37,14 +37,17 @@ Run the stages in order. Each one reads `params.json`, can be re-run on its own,
 | 4 | Converts the map's 23 places to game metres and Unreal centimetres | `output/locations.json`, `renders/stage4_locations.png` |
 | 5 | Exports the 16-bit heightmap, the lake mask and the Unreal import settings | `output/heightmap.png` / `.r16`, `output/lake_mask.png`, `output/import_settings.json` |
 | 6 | Renders views from the exported heightmap and checks for artefacts | `renders/stage6_*.png` |
-| 7 | Exports the playable boundary and its edge messages, Arbel's cliff mask and the far terrain. The land itself is left as it is | `output/boundary.json`, `output/cliff_mask_arbel.png`, `output/far_terrain.png` |
+| 7 | Finds the playable land, and exports it with Arbel's cliff mask and the far terrain. The land itself is left as it is | `output/boundary.json`, `output/playable_mask.png`, `output/cliff_mask_arbel.png`, `output/far_terrain.png` |
 | 8 | Lays out the roads as Landscape Spline points | `output/roads.json`, `renders/stage8_*.png` |
 | 9 | Marks the farmland, by crop, and lays out the Jordan | `output/farmland.json`, `output/rivers.json`, `output/farmland_mask.png`, `renders/stage9_*.png` |
 | 10 | Splits the land into settings, fills in wild ground and finds viewpoints | `output/settings_mask.png`, `output/wild_cover_mask.png`, `renders/stage10_*.png` |
+| 11 | Softens the borders between settings | `output/blend/`, `renders/stage11_*.png` |
 | 12 | Divides the farmland into plots with walls, gates, lanes, works and trees | `output/plots/`, `renders/stage12_*.png` |
-| 13 | Cuts the rivers and road beds into the land. Always run it last | `output/heightmap.png`, `output/river_mask.png`, `renders/stage13_*.png` |
+| 13 | Cuts the rivers and road beds into the land | `output/heightmap.png`, `output/river_mask.png`, `renders/stage13_*.png` |
+| 14 | Terraces every steep farm hillside. Run Stages 12 and 13 again before running it a second time | `output/heightmap.png`, `output/plots/`, `renders/stage14_*.png` |
+| 15 | Closes the gaps in the east edge and tests that nobody can walk out. Run it last | `output/edge/`, `renders/stage15_*.png` |
 
-The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/`, and Stage 7 downloads the tile north of it (29 MB) for the far terrain. Both are checked against the size and checksum in `params.json` on every run.
+The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/`, and Stage 7 downloads three neighbouring tiles (106 MB) for the far terrain. Both are checked against the size and checksum in `params.json` on every run.
 
 ## Folders
 
@@ -57,7 +60,7 @@ The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/
 
 ## Status
 
-Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stages 11 (soft blends), 12 (plots) and 13 (shaped land) and the course of the Jordan are approved. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
+Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stages 11 (soft blends), 12 (plots) and 13 (shaped land) and the course of the Jordan are approved. Matt approved the look of the terraces (Stage 14) and the plan for the east edge (Stage 15). Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
 
 ## Credit
 

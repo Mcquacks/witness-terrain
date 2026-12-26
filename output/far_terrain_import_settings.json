@@ -2,19 +2,19 @@
   "unreal_version": "5.9",
   "heightmap": "far_terrain.png (or far_terrain.r16: the same values)",
   "resolution": {
-    "x": 505,
+    "x": 631,
     "y": 568
   },
   "section_size_quads": 63,
   "sections_per_component": "1 x 1",
   "number_of_components": {
-    "x": 8,
+    "x": 10,
     "y": 9
   },
   "location_cm": {
-    "x": -289800.0,
+    "x": -315000.0,
     "y": -296100.0,
-    "z": 9828.4375
+    "z": 9824.5
   },
   "rotation_deg": {
     "pitch": 0.0,
@@ -28,8 +28,8 @@
   },
   "spacing_game_m": 16,
   "reach_beyond_border_m": {
-    "min": 2898.0,
-    "max": 2961.0
+    "min": 2961.0,
+    "max": 3150.0
   },
   "sink_under_map_m": 30,
   "seam_keep_m": 16,
@@ -45,25 +45,35 @@
       "file": "Copernicus_DSM_COG_10_N33_00_E035_00_DEM.tif",
       "size_bytes": 29293414,
       "sha256": "5c354a55aa89f068d837d5cdbae342702b35c2735866ff7f16873b2fe0e85b37"
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N32_00_E036_00_DEM.tif",
+      "size_bytes": 38293559,
+      "sha256": "b7d7292fa9bf4ea56c763101b7fc02420e1b8616e8229c8ba22e2a231482d8d0"
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N33_00_E036_00_DEM.tif",
+      "size_bytes": 38971002,
+      "sha256": "3b48f2bd7017b53c5ff3d267a24f09a4e61eb2a1fc73ea0e72dea70838e16dd8"
     }
   ],
   "coordinates": "Vertex (i, j) is at world X = location X + i * spacing * 100 cm, Y = location Y + j * spacing * 100 cm, in the same frame as the main landscape (game (0, 0) = its NW corner).",
   "encoding": {
     "formula": "world Z (cm) = location Z + (value - 32768) * Z scale / 128",
     "cm_per_value": 0.4375,
-    "height_zero_value": 10303,
+    "height_zero_value": 10312,
     "height_zero_world_z_cm": 0.0,
     "value_range": [
-      1808,
-      63729
+      1817,
+      63719
     ],
     "game_height_range_m": [
-      -37.1672,
-      233.7396
+      -37.1677,
+      233.6549
     ],
     "covered_range_m": [
-      -45.076,
-      241.64
+      -45.115,
+      241.601
     ]
   }
 }

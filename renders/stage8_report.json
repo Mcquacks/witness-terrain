@@ -237,6 +237,40 @@
    "stretches_over_limit_m": 0.0,
    "nearest_water_m": 127.3,
    "points_on_water": 0
+  },
+  {
+   "name": "Hippos east road",
+   "kind": "road",
+   "width_m": 4,
+   "length_m": 1381.6,
+   "points": 143,
+   "steepest_grade_pct": 16.1,
+   "graded_stretches_m": 13.9,
+   "steepest_ground_grade_pct": 28.5,
+   "most_cut_or_fill_m": 0.68,
+   "on_surveyed_road_pct": 0.0,
+   "mean_grade_pct": 3.4,
+   "grade_limit_pct": 20.0,
+   "stretches_over_limit_m": 0.0,
+   "nearest_water_m": 330.6,
+   "points_on_water": 0
+  },
+  {
+   "name": "Gorge road",
+   "kind": "track",
+   "width_m": 2.5,
+   "length_m": 180.4,
+   "points": 23,
+   "steepest_grade_pct": 35.0,
+   "graded_stretches_m": 12.1,
+   "steepest_ground_grade_pct": 57.6,
+   "most_cut_or_fill_m": 1.24,
+   "on_surveyed_road_pct": 0.0,
+   "mean_grade_pct": 18.8,
+   "grade_limit_pct": 35.0,
+   "stretches_over_limit_m": 5.7,
+   "nearest_water_m": 1426.4,
+   "points_on_water": 0
   }
  ]
 }

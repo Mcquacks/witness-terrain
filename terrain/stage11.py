@@ -67,7 +67,7 @@ README_SECTION = """## Soft blends
 
 Use the images in `blend/` to paint and plant, so that no setting ends at a visible line. Use `settings_mask.png` and `wild_cover_mask.png` only where one clear answer is needed, such as which sound or weather area the player is in.
 
-- The 11 `setting_*` weights add up to 255 everywhere on land. Use them to mix ground colour, grass, light and haze.
+- The 16 `setting_*` weights add up to 255 everywhere on land. Use them to mix ground colour, grass, light and haze.
 - The 6 `wild_*` weights add up to 255 on wild ground, and are 0 on fields and in the lake. Use them as Landscape layer weights or as foliage density.
 - Fields keep the sharp edges in `farmland_mask.png`, because walls and terraces are sharp in life too.
 """

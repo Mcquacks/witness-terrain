@@ -31,6 +31,7 @@ from PIL import Image
 from scipy import ndimage
 
 from .common import OUTPUT, RENDERS, load_params
+from .edges import load_playable
 from .rivers import course
 from .stage8 import load_heights
 from .stage9 import fill, near_lines
@@ -93,7 +94,7 @@ README_SECTION = """## Settings and wild ground
 
 Together `farmland_mask.png` and `wild_cover_mask.png` cover every metre of land exactly once. Wild cover values are 1 cliff and bare rock, 2 reeds and marsh, 3 streamside thicket, 4 open oak woodland, 5 thorny scrub and spring grass, 6 dry grass and low shrubs. The plants that belong to each are in the plan doc.
 
-`settings_mask.png` gives the 11 settings, for choosing foliage, sound, light and weather. Its borders are hard lines: blend over about 40 to 60 m.
+`settings_mask.png` gives the 16 settings, for choosing foliage, sound, light and weather. Its borders are hard lines: blend over about 40 to 60 m.
 
 Each viewpoint in `settings.json` was found on the bare terrain, without trees or buildings. Keep tall things out of its longest view.
 """
@@ -120,6 +121,7 @@ def run():
     farm = np.asarray(Image.open(OUTPUT / "farmland_mask.png"))
     grazing = params["stage9"]["crops"]["pasture"]["value"]
     surface = np.where(lake, 0.0, h)
+    playable = load_playable()
 
     setting = np.zeros(shape, np.uint8)
     for s in cfg["settings"]:
@@ -158,7 +160,7 @@ def run():
     for s in cfg["settings"]:
         here = setting == s["value"]
         spots = [(x, y) for y in range(20, shape[0] - 20, step) for x in range(20, shape[1] - 20, step)
-                 if here[y, x] and slope[y, x] < 35 and h[y, x] <= s.get("view_max_height_m", 1e9)]
+                 if here[y, x] and playable[y, x] and slope[y, x] < 35 and h[y, x] <= s.get("view_max_height_m", 1e9)]
         seen, far, bearing, x, y = max((*look_out(surface, x, y, cfg["view_eye_m"], cfg["view_rays"]), x, y) for x, y in spots)
         found.append({
             "value": s["value"], "name": s["name"], "size_m2": int(here.sum()),
@@ -221,10 +223,10 @@ def render(h, lake, setting, cover, farm, params, found):
                 ax.annotate("", (x + 130 * np.sin(t), y - 130 * np.cos(t)), (x, y), arrowprops={"arrowstyle": "->", "lw": 2, "color": "#111111"})
                 ax.plot(x, y, "o", ms=8, color="#111111", mec="white")
             ax.plot([], [], "o-", color="#111111", label="Viewpoint and its longest view")
-            ax.legend(loc="center", bbox_to_anchor=(0.6, 0.5), fontsize=11)
+            ax.legend(loc="center", bbox_to_anchor=(0.36, 0.5), fontsize=11)
         else:
             ax.legend(handles=[Patch(color=c["color"], label=c["name"]) for c in [*crops.values(), *covers.values()]],
-                      loc="center", bbox_to_anchor=(0.6, 0.48), fontsize=11)
+                      loc="center", bbox_to_anchor=(0.36, 0.48), fontsize=11)
         ax.set_xlabel("game metres east")
         ax.set_ylabel("game metres south")
         ax.set_title(title)

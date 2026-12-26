@@ -38,7 +38,7 @@ from scipy import ndimage
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
-from .common import DATA, OUTPUT, RENDERS, load_params
+from .common import DATA, FIRST_WIDTH, FIRST_Z, OUTPUT, RENDERS, load_params
 from .stage5 import decode, encode
 
 
@@ -52,8 +52,13 @@ def load_heights():
         raise SystemExit(f"{path} is missing: run --stage 1, 2 and 3 first.")
     with open(OUTPUT / "import_settings.json", encoding="utf-8") as f:
         imp = json.load(f)
-    values = encode(np.load(path).astype(np.float64), imp["scale"]["z"], imp["location_cm"]["z"])
-    return decode(values, imp["scale"]["z"], imp["location_cm"]["z"])
+    def rounded(part, z_scale, location):
+        return decode(encode(part, z_scale, location), z_scale, location)
+
+    # Plans depend on the last millimetre, so the land the map had before it was
+    # widened (D90) is still rounded the way that heightmap was.
+    h = np.load(path).astype(np.float64)
+    return np.concatenate([rounded(h[:, :FIRST_WIDTH], *FIRST_Z), rounded(h[:, FIRST_WIDTH:], imp["scale"]["z"], imp["location_cm"]["z"])], axis=1)
 
 
 def survey_corridor(params, shape, step, width_m):
@@ -229,15 +234,19 @@ def run():
     roads_out, report = [], {"roads": []}
     for road in p["roads"]:
         kind = p["kinds"][road["kind"]]
-        if road["kind"] not in graphs:
-            graphs[road["kind"]] = build_graph(
-                h_c, blocked_c, near_water_c, corridor_c, step,
+        # A road that stays on the land the map had before it was widened (D90) is
+        # planned on that land alone, so it comes out exactly as it did then.
+        cx = nx // step if max(x for x, _ in road["waypoints"]) >= FIRST_WIDTH else FIRST_WIDTH // step
+        blocked_r = blocked_c[:, :cx]
+        if (road["kind"], cx) not in graphs:
+            graphs[road["kind"], cx] = build_graph(
+                h_c[:, :cx], blocked_r, near_water_c[:, :cx], corridor_c[:, :cx], step,
                 kind["max_grade"], kind["soft_grade"], p["shore_penalty"], p["survey_cost_factor"])
-        g = graphs[road["kind"]]
+        g = graphs[road["kind"], cx]
         cells = []
         wps = road["waypoints"]
         for a, b in zip(wps[:-1], wps[1:]):
-            seg = route(g, snap(a, blocked_c, step), snap(b, blocked_c, step))
+            seg = route(g, snap(a, blocked_r, step), snap(b, blocked_r, step))
             cells += seg if not cells else seg[1:]
         cells = np.array(cells)
         xy = np.column_stack([(cells % cx) * step, (cells // cx) * step]).astype(np.float64)

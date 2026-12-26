@@ -1,25 +1,26 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground), `--stage 11` (soft blends), `--stage 12` (plots) and `--stage 13` (rivers and road beds cut into the land; always run it last). Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground), `--stage 11` (soft blends), `--stage 12` (plots), `--stage 13` (rivers and road beds), `--stage 14` (terraces) and `--stage 15` (east edge). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `heightmap.png` | Landscape heightmap. 16-bit grayscale PNG, 2269 × 3151. Row 0 is the north edge |
+| `heightmap.png` | Landscape heightmap. 16-bit grayscale PNG, 3781 × 3151. Row 0 is the north edge |
 | `heightmap.r16` | The same heights as raw 16-bit little-endian, for importers that want `.r16` |
 | `lake_mask.png` | 8-bit, same size. White (255) = water, black = land. Use as a weight-map or mask for the lake area |
 | `shoreline.geojson` | The lake's shoreline as one closed line, in game metres (×100 for Unreal cm). Use it for the Water Body Lake spline. Water surface at Z = 0 |
 | `locations.json` | Every named place in game metres and Unreal cm (X, Y and ground Z) |
 | `import_settings.json` | The values below, in machine-readable form |
-| `boundary.json` | The playable boundary (four edges) and each edge's message |
+| `boundary.json` | The outline of the playable land, split into four edges |
+| `playable_mask.png` | 8-bit, same size as the heightmap. White = the player can get there |
+| `edge/obstacles.csv` | Every boulder and thorn bush that closes a gap in the east edge: a Data Table with position, radius, height and turn |
+| `edge/gaps.json` | Each closed gap, and the ways out of ground that can be slid into but not walked out of |
 | `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |
 | `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
 | `far_terrain_import_settings.json` | Import values for the far terrain |
 | `roads.json` | Every road as Landscape Spline points every 10 m: game metres and Unreal cm (X, Y, road surface Z), plus each road's kind and width and the ground height under each point |
 | `roads.geojson` | The same roads as lines in game metres (×100 for Unreal cm), for viewing or other tools |
-| `rivers.json` | The Jordan above and below the lake, and the Meshushim stream: water surface, bed, width and road crossings |
-| `river_mask.png` | 8-bit, same size as the heightmap. White (255) = river water, black = everything else. The lake is in `lake_mask.png` |
 | `farmland.json` | Every farm area: crop, who farms it, how strong the evidence is, and its outline in game metres and Unreal cm |
 | `farmland.geojson` | The same outlines in game metres, for viewing or other tools |
 | `farmland_mask.png` | 8-bit, same size as the heightmap. Each pixel is a crop number, 0 = not farmed (see Farmland below). It looks almost black in an image viewer |
@@ -34,6 +35,8 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `plots/features.json` | Threshing floors, winepresses, watchtowers and stone heaps |
 | `plots/trees.csv` | Every olive and fruit tree: kind, position, scale and turn |
 | `plots/plots_mask.png` | 16-bit, same size as the heightmap. Each pixel is a plot's place in `plots.json`, counted from 1, 0 = none |
+| `rivers.json` | The Jordan above and below the lake, and the Meshushim stream: water surface, bed, width and road crossings |
+| `river_mask.png` | 8-bit, same size as the heightmap. White (255) = river water, black = everything else. The lake is in `lake_mask.png` |
 
 ## Landscape import (New Landscape → Import from File)
 
@@ -42,37 +45,30 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | Heightmap file | `heightmap.png` |
 | Section size | 63 × 63 quads |
 | Sections per component | 2 x 2 |
-| Number of components | 18 × 25 |
-| Overall resolution | 2269 × 3151 |
-| Location (cm) | X 0, Y 0, Z 4517.734375 |
+| Number of components | 30 × 25 |
+| Overall resolution | 3781 × 3151 |
+| Location (cm) | X 0, Y 0, Z 5838.328125 |
 | Rotation | 0, 0, 0 |
-| Scale | X 100, Y 100, Z 22 |
+| Scale | X 100, Y 100, Z 27 |
 
 Use these exact values. The Z location is the only one that isn't round: it puts the lake surface exactly at world Z = 0.
 
 ## How heights are stored
 
-- world Z (cm) = Z location + (value − 32768) × 22 ÷ 128, so each step is 0.171875 cm.
-- The lake surface is value 6483, which is world Z = 0. Put the Water Body Lake at Z = 0.
-- The file's heights run from -7.1667 m (deepest lake bed) to 97.5197 m, as values 2313–63222.
-- These settings could hold anything from -11.143 m to 101.496 m, which leaves room to sculpt.
+- world Z (cm) = Z location + (value − 32768) × 27 ÷ 128, so each step is 0.2109375 cm.
+- The lake surface is value 5090, which is world Z = 0. Put the Water Body Lake at Z = 0.
+- The file's heights run from -7.1667 m (deepest lake bed) to 123.9336 m, as values 1692–63844.
+- These settings could hold anything from -10.737 m to 127.501 m, which leaves room to sculpt.
 
-## The boundary
+## The edges of the playable land
 
-The land at the edges keeps its real shape. The player can walk to the boundary but no further, and a short message says why (built in Unreal). The boundary is a rectangle 20 m inside the heightmap's edge: Unreal X 2000 to 224800 cm, Y 2000 to 313000 cm. `boundary.json` gives its corners and the four edges:
+The land keeps its real shape everywhere. **East:** no message and no invisible wall. Hillsides steeper than 35° stop the player, so set the character's walkable floor angle to 35°, and Stage 15 closes the gaps between them (see `edge/`). **North, west and south** join later regions; what stops the player there until then is not decided yet.
 
-| Edge | Message key | Status | Story text | First-release text |
-| --- | --- | --- | --- | --- |
-| north | `edge_north` | joins_later | Upper Galilee opens in Act 3 | Upper Galilee opens in a future update |
-| east | `edge_east` | permanent | The Golan plateau lies beyond this story | The Golan plateau lies beyond this story |
-| south | `edge_south` | joins_later | The Jordan valley and Samaria open in Act 4 | The Jordan valley and Samaria open in a future update |
-| west | `edge_west` | joins_later | Sepphoris and western Galilee open in Act 3 | Sepphoris and western Galilee open in a future update |
-
-When a later region joins an edge marked `joins_later`, that edge and its message are removed and the land simply continues.
+`playable_mask.png` is the same size as the heightmap: white = the player can get there. `boundary.json` holds its outline, split into the four edges.
 
 ## Arbel's cliff
 
-The heightmap keeps Arbel's face as the real, smooth slope (steepest 64.2°). `cliff_mask_arbel.png` marks the face (4,356 m², game x 87–306, y 1363–1470): place rock cliff meshes there for the sheer rock, the ledges and the caves. It is the same size and orientation as the heightmap, so it can be imported as a landscape layer or read as a placement mask.
+The heightmap keeps Arbel's face as the real, smooth slope (steepest 64.2°). `cliff_mask_arbel.png` marks the face (4,355 m², game x 88–306, y 1363–1470): place rock cliff meshes there for the sheer rock, the ledges and the caves. It is the same size and orientation as the heightmap, so it can be imported as a landscape layer or read as a placement mask.
 
 ## Far terrain (distant scenery)
 
@@ -83,13 +79,13 @@ A second, separate Landscape (or a static mesh made from it), imported with thes
 | Heightmap file | `far_terrain.png` |
 | Section size | 63 × 63 quads |
 | Sections per component | 1 x 1 |
-| Number of components | 8 × 9 |
-| Overall resolution | 505 × 568 |
-| Location (cm) | X -289800, Y -296100, Z 9828.437500 |
+| Number of components | 10 × 9 |
+| Overall resolution | 631 × 568 |
+| Location (cm) | X -315000, Y -296100, Z 9824.500000 |
 | Rotation | 0, 0, 0 |
 | Scale | X 1600, Y 1600, Z 56 |
 
-It is 16 m between vertices and reaches about 2898–2961 m beyond each edge of the heightmap. Under the main map it sits below the main ground everywhere (sunk 30 m out of sight away from the edges), so it never shows through. Give it no collision.
+It is 16 m between vertices and reaches about 2961–3150 m beyond each edge of the heightmap. Under the main map it sits below the main ground everywhere (sunk 30 m out of sight away from the edges), so it never shows through. Give it no collision.
 
 ## Coordinates
 
@@ -103,6 +99,10 @@ Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space G
 
 `roads.json` holds one entry per road: `name`, `kind` (main, road or track), `width_m` (6, 4 or 2.5) and `points_unreal_cm`, a list of [X, Y, Z] control points 10 m apart along the road. Z is the road surface: the ground, smoothed along the road and cut or filled to keep within the road's steepest grade (15%, 20% or 35%), never by more than about 1.8 m. The heightmap already has every road bed and verge shaped in it, so use the points to place the road's surface only, and turn off anything that raises or lowers the terrain. `planned_surface_m` is the height each road was planned at, before it was joined to its neighbours and brought down to the fords.
 
+## Rivers
+
+`rivers.json` holds each river as spline points about 5 m apart, in Unreal centimetres, in the direction the water flows. Z is the water surface, `bed_z_cm` the planned river bed and `ground_z_cm` the finished ground, which is higher at the fords. The heightmap already has the channels, banks and fords cut in it, so lay the water with `width_m` and turn off anything that carves the ground. `river_mask.png` marks the water. `crossings` gives the place and depth of each ford.
+
 ## Farmland
 
 `farmland_mask.png` lines up with the heightmap pixel for pixel. Its values are 1 wheat and barley, 2 vegetable gardens, 3 flax, 4 fruit orchards, 5 vineyards, 6 olive groves, 7 grazing. Split it into one mask per value to paint Landscape layers or to drive foliage (PCG).
@@ -113,7 +113,7 @@ Copernicus GLO-30 DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space G
 
 Together `farmland_mask.png` and `wild_cover_mask.png` cover every metre of land exactly once. Wild cover values are 1 cliff and bare rock, 2 reeds and marsh, 3 streamside thicket, 4 open oak woodland, 5 thorny scrub and spring grass, 6 dry grass and low shrubs. The plants that belong to each are in the plan doc.
 
-`settings_mask.png` gives the 11 settings, for choosing foliage, sound, light and weather. Its borders are hard lines. The soft version is in `blend/` (see Soft blends below).
+`settings_mask.png` gives the 16 settings, for choosing foliage, sound, light and weather. Its borders are hard lines. The soft version is in `blend/` (see Soft blends below).
 
 Each viewpoint in `settings.json` was found on the bare terrain, without trees or buildings. Keep tall things out of its longest view.
 
@@ -121,7 +121,7 @@ Each viewpoint in `settings.json` was found on the bare terrain, without trees o
 
 Use the images in `blend/` to paint and plant, so that no setting ends at a visible line. Use `settings_mask.png` and `wild_cover_mask.png` only where one clear answer is needed, such as which sound or weather area the player is in.
 
-- The 11 `setting_*` weights add up to 255 everywhere on land. Use them to mix ground colour, grass, light and haze.
+- The 16 `setting_*` weights add up to 255 everywhere on land. Use them to mix ground colour, grass, light and haze.
 - The 6 `wild_*` weights add up to 255 on wild ground, and are 0 on fields and in the lake. Use them as Landscape layer weights or as foliage density.
 - Fields keep the sharp edges in `farmland_mask.png`, because walls and terraces are sharp in life too.
 
@@ -129,13 +129,14 @@ Use the images in `blend/` to paint and plant, so that no setting ends at a visi
 
 `plots/` holds the finished layout of the farmland, so nothing needs laying out by hand. Everything is in Unreal centimetres with the ground height as Z.
 
-- **Walls** are centre lines, meant for a spline mesh. `height_m` is how tall to build each one. A terrace wall holds up the ground on its uphill side. In the areas listed under `stage14` (so far only C5) the ground is stepped to match: `points_unreal_cm` is the foot of the wall and `top_unreal_z_cm` its top at each point. Build those about 0.8 m thick, centred on the line, to cover the short slope in the heightmap. Elsewhere the ground is not stepped yet.
-- **Steps** (`terrace_steps` in `features.json`) are long stones set into a terrace wall. `climb_m` is how high they go and `uphill_deg` which way, from east (X) toward south (Y).
+- **Walls** are centre lines, meant for a spline mesh. `height_m` is how tall to build each one. A terrace wall holds up the ground on its uphill side. The steps are cut into the heightmap. `points_unreal_cm` is the foot of the wall and `top_unreal_z_cm` its top at each point; build it 0.8 m thick, so it covers the short slope behind it. `terrace_steps` in `features.json` are stone steps to set into a wall, climbing toward `uphill_deg`.
 - **Lanes** are 2 m wide centre lines. The plots and walls already stand back from them.
 - **Trees** can be read as a data table, or by a script that places foliage. X, Y and Z are the foot of the trunk.
 - **Rows**: `row_direction_deg` is the way furrows and vines run, measured from east (X) toward south (Y).
 - **This year's use** is for the spring of Act 1. Fallow plots are plowed earth or weeds.
 
-## Rivers
+## The east edge
 
-`rivers.json` holds each river as spline points about 5 m apart, in Unreal centimetres, in the direction the water flows. Z is the water surface, `bed_z_cm` the planned river bed and `ground_z_cm` the finished ground, which is higher at the fords. The heightmap already has the channels, banks and fords cut in it, so lay the water with `width_m` and turn off anything that carves the ground. `river_mask.png` marks the water. `crossings` gives the place and depth of each ford.
+Nothing invisible stops the player on the east side. Slopes over 35° can't be climbed, and `edge/obstacles.csv` closes every gap between them. Sizes and positions are in Unreal centimetres. `Radius` is half the width of a boulder or bush. Rows with `Core` = 1 have to stay where they are and need solid collision; the others are loose dressing. `Gap` is the number of the gap in `edge/gaps.json`.
+
+`ways_out` in `gaps.json` are lines from the bottom of a gorge or hollow up to ground the player can walk away from. Set rough stone steps along each one, which the player can climb.

@@ -1,0 +1,33 @@
+{
+ "east_edge_m": 5019,
+ "stopped_by_real_slopes_m": 3820,
+ "closed_gaps_m": 1199,
+ "real_share": 0.76,
+ "gaps": {
+  "thicket": {
+   "count": 2,
+   "width_m": 729
+  },
+  "outcrop": {
+   "count": 35,
+   "width_m": 455
+  },
+  "rockslide": {
+   "count": 1,
+   "width_m": 14
+  }
+ },
+ "obstacles": {
+  "boulder": 3208,
+  "thorn": 2376
+ },
+ "core_points_left_open": 0,
+ "metres_reached_outside": 0,
+ "playable_land_m2": 7658094,
+ "playable_reached_share": 0.993,
+ "can_slide_in_but_not_walk_out_m2": 358,
+ "ways_out": 3,
+ "longest_way_out_m": 1,
+ "pits_without_a_way_out": 0,
+ "ok": true
+}

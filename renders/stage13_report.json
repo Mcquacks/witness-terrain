@@ -1,7 +1,7 @@
 {
- "ground_changed_m2": 80129,
- "most_cut_m": 5.57,
- "cut_over_2_5_m_m2": 7648,
+ "ground_changed_m2": 129613,
+ "most_cut_m": 12.8,
+ "cut_over_2_5_m_m2": 13850,
  "most_raised_m": 1.78,
  "lake_shore_changed": false,
  "rivers": [
@@ -25,6 +25,14 @@
    "name": "Meshushim stream",
    "shallowest_on_centre_line_m": 0.29,
    "deepest_m": 0.61,
+   "bank_cells_below_the_water": 0,
+   "water_drops_all_the_way": true,
+   "ok": true
+  },
+  {
+   "name": "Yarmuk",
+   "shallowest_on_centre_line_m": 1.09,
+   "deepest_m": 1.11,
    "bank_cells_below_the_water": 0,
    "water_drops_all_the_way": true,
    "ok": true
@@ -54,7 +62,7 @@
   },
   {
    "name": "Bethsaida landing road",
-   "steepest_pct": 15.9,
+   "steepest_pct": 16.0,
    "limit_pct": 20,
    "side_tilt_pct_p95": 1.2,
    "furthest_from_plan_m": 0.03
@@ -85,7 +93,7 @@
    "steepest_pct": 24.0,
    "limit_pct": 35,
    "side_tilt_pct_p95": 4.6,
-   "furthest_from_plan_m": 0.6
+   "furthest_from_plan_m": 0.59
   },
   {
    "name": "Farmsteads track",
@@ -110,10 +118,10 @@
   },
   {
    "name": "Hippos main street",
-   "steepest_pct": 0.0,
+   "steepest_pct": 3.1,
    "limit_pct": 20,
    "side_tilt_pct_p95": 0.0,
-   "furthest_from_plan_m": 0.0
+   "furthest_from_plan_m": 0.06
   },
   {
    "name": "Inn lane",
@@ -128,6 +136,20 @@
    "limit_pct": 20,
    "side_tilt_pct_p95": 2.3,
    "furthest_from_plan_m": 0.04
+  },
+  {
+   "name": "Hippos east road",
+   "steepest_pct": 16.8,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 1.7,
+   "furthest_from_plan_m": 0.03
+  },
+  {
+   "name": "Gorge road",
+   "steepest_pct": 37.4,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 7.0,
+   "furthest_from_plan_m": 0.08
   }
  ],
  "ok": true

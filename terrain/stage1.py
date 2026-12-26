@@ -105,20 +105,28 @@ def crop_and_reproject(dem_path, params):
     height = int(round((north - south) / res))
     dst_transform = from_origin(west, north, res, res)
 
-    with rasterio.open(dem_path) as src:
-        src_nodata = src.nodata
-        dst = np.full((height, width), np.nan, dtype=np.float32)
-        reproject(
-            source=rasterio.band(src, 1),
-            destination=dst,
-            src_transform=src.transform,
-            src_crs=src.crs,
-            src_nodata=src_nodata,
-            dst_transform=dst_transform,
-            dst_crs=f"EPSG:{p1['utm_epsg']}",
-            dst_nodata=np.nan,
-            resampling=Resampling[p1["reproject_resampling"]],
-        )
+    def warp(first_column, columns):
+        part = np.full((height, columns), np.nan, dtype=np.float32)
+        with rasterio.open(dem_path) as src:
+            reproject(
+                source=rasterio.band(src, 1),
+                destination=part,
+                src_transform=src.transform,
+                src_crs=src.crs,
+                src_nodata=src.nodata,
+                dst_transform=from_origin(west + first_column * res, north, res, res),
+                dst_crs=f"EPSG:{p1['utm_epsg']}",
+                dst_nodata=np.nan,
+                resampling=Resampling[p1["reproject_resampling"]],
+            )
+        return part
+
+    # The land added east of the region (D90) is warped on its own: GDAL's
+    # result depends slightly on the size of the output, and the first part
+    # must come out exactly as before.
+    more = int(round(p1["extra_east_m"] / res))
+    dst = np.concatenate([warp(0, width), warp(width, more)], axis=1)
+    width, east = width + more, east + more * res
 
     if np.isnan(dst).any():
         raise SystemExit(f"Cropped DEM has {int(np.isnan(dst).sum())} empty cells: "

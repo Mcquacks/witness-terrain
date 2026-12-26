@@ -1,154 +1,38 @@
 {
-  "boundary": {
-    "units": "game metres (1 game m = 100 Unreal cm); Unreal X/Y in cm with the main landscape at location X 0, Y 0. +X = east, +Y = south.",
-    "inset_from_heightmap_edge_m": 20.0,
-    "polygon_clockwise": [
-      {
-        "game_x_m": 20.0,
-        "game_y_m": 20.0,
-        "unreal_x_cm": 2000.0,
-        "unreal_y_cm": 2000.0
-      },
-      {
-        "game_x_m": 2248.0,
-        "game_y_m": 20.0,
-        "unreal_x_cm": 224800.0,
-        "unreal_y_cm": 2000.0
-      },
-      {
-        "game_x_m": 2248.0,
-        "game_y_m": 3130.0,
-        "unreal_x_cm": 224800.0,
-        "unreal_y_cm": 313000.0
-      },
-      {
-        "game_x_m": 20.0,
-        "game_y_m": 3130.0,
-        "unreal_x_cm": 2000.0,
-        "unreal_y_cm": 313000.0
-      }
-    ],
-    "edges": [
-      {
-        "edge": "north",
-        "message_key": "edge_north",
-        "status": "joins_later",
-        "from": {
-          "game_x_m": 20.0,
-          "game_y_m": 20.0,
-          "unreal_x_cm": 2000.0,
-          "unreal_y_cm": 2000.0
-        },
-        "to": {
-          "game_x_m": 2248.0,
-          "game_y_m": 20.0,
-          "unreal_x_cm": 224800.0,
-          "unreal_y_cm": 2000.0
-        },
-        "length_m": 2228.0,
-        "messages": {
-          "story": "Upper Galilee opens in Act 3",
-          "first_release": "Upper Galilee opens in a future update"
-        }
-      },
-      {
-        "edge": "east",
-        "message_key": "edge_east",
-        "status": "permanent",
-        "from": {
-          "game_x_m": 2248.0,
-          "game_y_m": 20.0,
-          "unreal_x_cm": 224800.0,
-          "unreal_y_cm": 2000.0
-        },
-        "to": {
-          "game_x_m": 2248.0,
-          "game_y_m": 3130.0,
-          "unreal_x_cm": 224800.0,
-          "unreal_y_cm": 313000.0
-        },
-        "length_m": 3110.0,
-        "messages": {
-          "story": "The Golan plateau lies beyond this story",
-          "first_release": "The Golan plateau lies beyond this story"
-        }
-      },
-      {
-        "edge": "south",
-        "message_key": "edge_south",
-        "status": "joins_later",
-        "from": {
-          "game_x_m": 2248.0,
-          "game_y_m": 3130.0,
-          "unreal_x_cm": 224800.0,
-          "unreal_y_cm": 313000.0
-        },
-        "to": {
-          "game_x_m": 20.0,
-          "game_y_m": 3130.0,
-          "unreal_x_cm": 2000.0,
-          "unreal_y_cm": 313000.0
-        },
-        "length_m": 2228.0,
-        "messages": {
-          "story": "The Jordan valley and Samaria open in Act 4",
-          "first_release": "The Jordan valley and Samaria open in a future update"
-        }
-      },
-      {
-        "edge": "west",
-        "message_key": "edge_west",
-        "status": "joins_later",
-        "from": {
-          "game_x_m": 20.0,
-          "game_y_m": 3130.0,
-          "unreal_x_cm": 2000.0,
-          "unreal_y_cm": 313000.0
-        },
-        "to": {
-          "game_x_m": 20.0,
-          "game_y_m": 20.0,
-          "unreal_x_cm": 2000.0,
-          "unreal_y_cm": 2000.0
-        },
-        "length_m": 3110.0,
-        "messages": {
-          "story": "Sepphoris and western Galilee open in Act 3",
-          "first_release": "Sepphoris and western Galilee open in a future update"
-        }
-      }
-    ],
-    "messages_note": "'story' names the act in which the land beyond opens; 'first_release' is the text to use until then. A 'joins_later' edge and its message are removed when the next region joins; the land simply continues."
+  "edges_m": {
+    "north": 3084.0,
+    "east": 4902.5,
+    "south": 3569.5,
+    "west": 3108.5
   },
   "checks": {
     "heightmap_unchanged": {
-      "max_difference_from_stage3_m": 0.000859,
-      "height_unit_m": 0.00171875,
+      "max_difference_from_stage3_m": 0.001055,
+      "height_unit_m": 0.002109375,
       "ok": true
     },
     "slopes_vs_stage6": {
       "quads_steeper_than_stage6": 0,
       "largest_increase_deg": 0.0,
-      "steepest_anywhere_deg": 73.95,
+      "steepest_anywhere_deg": 73.96,
       "ok": true
     },
     "boundary": {
       "all_places_inside": true,
       "closest_place": {
-        "name": "Hippos",
-        "inside": true,
-        "to_boundary_m": 107.6
+        "name": "Chorazin",
+        "to_edge_m": 145.0
       },
       "lake_inside": true,
-      "lake_to_boundary_m": 133.0
+      "playable_land_m2": 7658094
     },
     "arbel": {
       "groups_in_box": 7,
       "groups_kept": 1,
-      "area_m2": 4356,
+      "area_m2": 4355,
       "bbox_game_m": {
         "x": [
-          87,
+          88,
           306
         ],
         "y": [
@@ -156,10 +40,10 @@
           1470
         ]
       },
-      "steepest_deg": 64.15,
+      "steepest_deg": 64.17,
       "mean_slope_deg": 51.1,
       "png": {
-        "width": 2269,
+        "width": 3781,
         "height": 3151,
         "bit_depth": 8,
         "colour_type": 0,
@@ -170,13 +54,13 @@
     },
     "artefacts": {
       "spike_threshold_m": 0.5,
-      "max_deviation_from_neighbours_m": 0.602,
-      "land_spike_cells": 3,
-      "height_histogram_peak_ratio": 3.431,
+      "max_deviation_from_neighbours_m": 0.664,
+      "land_spike_cells": 6,
+      "height_histogram_peak_ratio": 3.083,
       "shore_land_below_water_cells": 0,
       "shore_land_min_m": 0.021,
       "water_bodies": 1,
-      "max_land_slope_deg": 66.7
+      "max_land_slope_deg": 67.7
     },
     "far_terrain": {
       "png_header_ok": true,
@@ -187,136 +71,113 @@
       "error_under_one_unit": true,
       "kept_earlier_z_settings": false,
       "size": [
-        505,
+        631,
         568
       ],
       "origin_game_m": [
-        -2898.0,
+        -3150.0,
         -2961.0
       ],
       "height_range_m": [
         -37.17,
-        233.74
+        233.66
       ],
-      "far_minus_main_max_m": -0.029,
+      "far_minus_main_max_m": -0.031,
       "vertices_where_far_is_above_main": 0
     }
   },
   "places": [
     {
       "name": "Capernaum",
-      "inside": true,
-      "to_boundary_m": 568.9
+      "to_edge_m": 568.0
     },
     {
       "name": "Tombs and olive groves",
-      "inside": true,
-      "to_boundary_m": 397.8
+      "to_edge_m": 397.0
     },
     {
       "name": "Warm springs (Tabgha)",
-      "inside": true,
-      "to_boundary_m": 677.4
+      "to_edge_m": 677.0
     },
     {
       "name": "Chorazin",
-      "inside": true,
-      "to_boundary_m": 145.1
+      "to_edge_m": 145.0
     },
     {
       "name": "Shepherds' hills",
-      "inside": true,
-      "to_boundary_m": 311.3
+      "to_edge_m": 311.0
     },
     {
       "name": "Lepers' camp",
-      "inside": true,
-      "to_boundary_m": 416.1
+      "to_edge_m": 400.0
     },
     {
       "name": "Toll post at the Jordan",
-      "inside": true,
-      "to_boundary_m": 285.8
+      "to_edge_m": 359.0
     },
     {
       "name": "Bethsaida",
-      "inside": true,
-      "to_boundary_m": 145.2
+      "to_edge_m": 145.0
     },
     {
       "name": "Reeds of the inlet",
-      "inside": true,
-      "to_boundary_m": 379.3
+      "to_edge_m": 379.0
     },
     {
       "name": "Old Malluch's wreck (lake bed)",
-      "inside": true,
-      "to_boundary_m": 823.9
+      "to_edge_m": 823.0
     },
     {
       "name": "Gennesaret plain",
-      "inside": true,
-      "to_boundary_m": 554.4
+      "to_edge_m": 554.0
     },
     {
       "name": "Flooding wadi (mouth)",
-      "inside": true,
-      "to_boundary_m": 458.7
+      "to_edge_m": 458.0
     },
     {
       "name": "Farmsteads",
-      "inside": true,
-      "to_boundary_m": 228.6
+      "to_edge_m": 228.0
     },
     {
       "name": "Magdala",
-      "inside": true,
-      "to_boundary_m": 429.3
+      "to_edge_m": 429.0
     },
     {
       "name": "Arbel cliffs and caves",
-      "inside": true,
-      "to_boundary_m": 236.7
+      "to_edge_m": 236.0
     },
     {
       "name": "Inn on the Tiberias road",
-      "inside": true,
-      "to_boundary_m": 582.7
+      "to_edge_m": 582.0
     },
     {
       "name": "Hill of the crucified",
-      "inside": true,
-      "to_boundary_m": 644.9
+      "to_edge_m": 644.0
     },
     {
       "name": "Tiberias",
-      "inside": true,
-      "to_boundary_m": 789.8
+      "to_edge_m": 789.0
     },
     {
       "name": "Hot springs (Hammat)",
-      "inside": true,
-      "to_boundary_m": 849.0
+      "to_edge_m": 848.0
     },
     {
       "name": "Hippos",
-      "inside": true,
-      "to_boundary_m": 107.6
+      "to_edge_m": 1085.5
     },
     {
       "name": "Jordan outlet (south edge)",
-      "inside": true,
-      "to_boundary_m": 187.8
+      "to_edge_m": 340.0
     },
     {
       "name": "Tel Kinrot (ruin mound)",
-      "inside": true,
-      "to_boundary_m": 700.2
+      "to_edge_m": 700.0
     },
     {
       "name": "Tel Bet Yerah (ruin mound)",
-      "inside": true,
-      "to_boundary_m": 272.4
+      "to_edge_m": 273.0
     }
   ],
   "edge_views": [
@@ -328,17 +189,17 @@
         54.79
       ],
       "heading": "N (0°)",
-      "boundary_ahead_m": 70.0
+      "boundary_ahead_m": 69
     },
     {
       "edge": "east",
       "eye_game_xyz": [
-        2178,
-        1977,
-        56.7
+        3380,
+        1800,
+        100.32
       ],
       "heading": "E (90°)",
-      "boundary_ahead_m": 70.0
+      "boundary_ahead_m": 122
     },
     {
       "edge": "south",
@@ -348,7 +209,7 @@
         4.58
       ],
       "heading": "S (180°)",
-      "boundary_ahead_m": 70.0
+      "boundary_ahead_m": 69
     },
     {
       "edge": "west",
@@ -358,7 +219,7 @@
         31.88
       ],
       "heading": "W (270°)",
-      "boundary_ahead_m": 70.0
+      "boundary_ahead_m": 69
     }
   ],
   "arbel_view": {
