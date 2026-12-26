@@ -60,7 +60,7 @@ The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/
 
 ## Status
 
-Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stages 11 (soft blends), 12 (plots) and 13 (shaped land) and the course of the Jordan are approved. Matt approved the look of the terraces (Stage 14) and the plan for the east edge (Stage 15). Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
+Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stages 11 (soft blends), 12 (plots) and 13 (shaped land) and the course of the Jordan are approved. Stages 14 (terraces) and 15 (east edge) are approved and merged. Stage 16 adds the hill towns, Gamla and Arbel village, which Matt asked for. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
 
 ## Credit
 

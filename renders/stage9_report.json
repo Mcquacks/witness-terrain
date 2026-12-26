@@ -1,15 +1,15 @@
 {
  "land_m2": 9399237,
  "crops_m2": {
-  "grain": 1150836,
-  "garden": 30337,
+  "grain": 1158486,
+  "garden": 30255,
   "flax": 23309,
   "orchard": 36849,
-  "vine": 155147,
-  "olive": 394445,
-  "pasture": 222968
+  "vine": 158532,
+  "olive": 400216,
+  "pasture": 234260
  },
- "farmed_share_of_land": 0.191,
+ "farmed_share_of_land": 0.192,
  "areas": [
   {
    "id": "G1",
@@ -305,7 +305,7 @@
     1934,
     77
    ],
-   "size_m2": 24379,
+   "size_m2": 23991,
    "slope_pct": {
     "mean": 11.3,
     "p95": 16.3
@@ -320,10 +320,10 @@
     1968,
     371
    ],
-   "size_m2": 53399,
+   "size_m2": 50903,
    "slope_pct": {
     "mean": 3.6,
-    "p95": 9.6
+    "p95": 9.4
    }
   },
   {
@@ -350,9 +350,9 @@
     1938,
     606
    ],
-   "size_m2": 63032,
+   "size_m2": 60393,
    "slope_pct": {
-    "mean": 1.8,
+    "mean": 1.9,
     "p95": 4.2
    }
   },
@@ -365,7 +365,7 @@
     1817,
     475
    ],
-   "size_m2": 13417,
+   "size_m2": 13335,
    "slope_pct": {
     "mean": 1.8,
     "p95": 5.6
@@ -470,7 +470,7 @@
     223,
     1632
    ],
-   "size_m2": 55044,
+   "size_m2": 54896,
    "slope_pct": {
     "mean": 5.5,
     "p95": 10.1
@@ -500,10 +500,10 @@
     263,
     1478
    ],
-   "size_m2": 35631,
+   "size_m2": 34520,
    "slope_pct": {
-    "mean": 11.4,
-    "p95": 23.1
+    "mean": 11.3,
+    "p95": 22.9
    }
   },
   {
@@ -650,10 +650,10 @@
     2112,
     511
    ],
-   "size_m2": 32976,
+   "size_m2": 31190,
    "slope_pct": {
-    "mean": 8.1,
-    "p95": 18.5
+    "mean": 7.9,
+    "p95": 18.8
    }
   },
   {
@@ -804,6 +804,81 @@
    "slope_pct": {
     "mean": 12.8,
     "p95": 19.6
+   }
+  },
+  {
+   "id": "L1",
+   "name": "Gamla olive terraces",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    2995,
+    370
+   ],
+   "size_m2": 4956,
+   "slope_pct": {
+    "mean": 31.1,
+    "p95": 46.7
+   }
+  },
+  {
+   "id": "L2",
+   "name": "Gamla rim olives",
+   "crop": "olive",
+   "source_strength": "likely",
+   "centre_game_m": [
+    3168,
+    113
+   ],
+   "size_m2": 3712,
+   "slope_pct": {
+    "mean": 5.3,
+    "p95": 8.9
+   }
+  },
+  {
+   "id": "L3",
+   "name": "Gamla plateau grain",
+   "crop": "grain",
+   "source_strength": "guess",
+   "centre_game_m": [
+    3026,
+    102
+   ],
+   "size_m2": 12933,
+   "slope_pct": {
+    "mean": 2.7,
+    "p95": 5.0
+   }
+  },
+  {
+   "id": "L4",
+   "name": "Gamla vineyard",
+   "crop": "vine",
+   "source_strength": "guess",
+   "centre_game_m": [
+    2858,
+    122
+   ],
+   "size_m2": 3773,
+   "slope_pct": {
+    "mean": 4.7,
+    "p95": 12.2
+   }
+  },
+  {
+   "id": "L5",
+   "name": "Gamla sheep grazing",
+   "crop": "pasture",
+   "source_strength": "guess",
+   "centre_game_m": [
+    2839,
+    47
+   ],
+   "size_m2": 11292,
+   "slope_pct": {
+    "mean": 10.3,
+    "p95": 34.2
    }
   }
  ]

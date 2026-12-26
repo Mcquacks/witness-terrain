@@ -7,8 +7,8 @@
         588.9,
         3.34
       ],
-      "heading": "S (178\u00b0)",
-      "heading_deg_from_north": 178.0
+      "heading": "S (180\u00b0)",
+      "heading_deg_from_north": 180.1
     },
     {
       "file": "stage6_lake_to_arbel.png",
@@ -33,37 +33,37 @@
   ],
   "arbel_cliff": {
     "steepest_cell_game_xy": [
-      261,
-      1378
+      105,
+      1354
     ],
     "downhill_direction_xy": [
-      -0.166,
-      -0.986
+      0.702,
+      -0.713
     ],
-    "faces": "north",
+    "faces": "north-east",
     "top_game_xy": [
-      262.7,
-      1388.1
+      88.3,
+      1370.9
     ],
-    "top_m": 64.42,
+    "top_m": 50.9,
     "foot_game_xy": [
-      250.2,
-      1313.9
+      129.6,
+      1329.1
     ],
-    "foot_m": 7.16,
-    "drop_m": 57.26,
-    "horizontal_m": 75.2,
-    "mean_slope_deg": 37.3,
-    "steepest_slope_deg": 63.8
+    "foot_m": 15.79,
+    "drop_m": 35.1,
+    "horizontal_m": 58.8,
+    "mean_slope_deg": 30.9,
+    "steepest_slope_deg": 83.3
   },
   "checks": {
     "spike_threshold_m": 0.5,
-    "max_deviation_from_neighbours_m": 0.602,
-    "land_spike_cells": 3,
-    "height_histogram_peak_ratio": 3.431,
+    "max_deviation_from_neighbours_m": 7.265,
+    "land_spike_cells": 311,
+    "height_histogram_peak_ratio": 3.083,
     "shore_land_below_water_cells": 0,
     "shore_land_min_m": 0.021,
     "water_bodies": 1,
-    "max_land_slope_deg": 66.7
+    "max_land_slope_deg": 82.0
   }
 }

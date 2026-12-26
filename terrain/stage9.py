@@ -180,7 +180,7 @@ def run():
     for i, (a, core, limit) in enumerate(zip(cfg["areas"], cores, limits), 1):
         crop = crops[a["crop"]]
         room = core | ((nearest == i) & ~edge & ~blocked & (distance <= a.get("grow_m", cfg["grow_m"]) * uneven))
-        room &= from_open > setback * crop.get("setback", 1)
+        room &= from_open > setback * a.get("setback", crop.get("setback", 1))
         cells = tidy((core & room) | (room & (slope <= limit)), room, cfg["round_sigma_m"], cfg["smallest_patch_m2"], cfg["smallest_hole_m2"])
         mask[cells] = crop["value"]
         # The label point is the spot deepest inside the area

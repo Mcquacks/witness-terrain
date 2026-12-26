@@ -116,11 +116,11 @@
     58.5
    ],
    "wild_cover_m2": {
-    "rock": 26934,
+    "rock": 26785,
     "reeds": 0,
     "thicket": 5600,
     "oak": 0,
-    "scrub": 152320,
+    "scrub": 153728,
     "shrub": 0
    },
    "viewpoint": {
@@ -133,7 +133,7 @@
      149000,
      5665.8
     ],
-    "ground_seen_m2": 5706162,
+    "ground_seen_m2": 5706150,
     "longest_view_m": 3288,
     "bearing_deg": 70
    },
@@ -316,7 +316,7 @@
    "value": 5,
    "name": "Jordan delta",
    "size_m2": 310724,
-   "farmed_share": 0.53,
+   "farmed_share": 0.52,
    "height_m": [
     0.5,
     12.6
@@ -326,7 +326,7 @@
     "reeds": 5651,
     "thicket": 22859,
     "oak": 0,
-    "scrub": 101726,
+    "scrub": 106978,
     "shrub": 0
    },
    "viewpoint": {
@@ -391,7 +391,7 @@
     "rock": 15486,
     "reeds": 0,
     "thicket": 20528,
-    "oak": 360312,
+    "oak": 362451,
     "scrub": 0,
     "shrub": 0
    },
@@ -862,16 +862,16 @@
    "value": 12,
    "name": "Gamla's gorges",
    "size_m2": 555661,
-   "farmed_share": 0.0,
+   "farmed_share": 0.05,
    "height_m": [
     38.0,
     118.9
    ],
    "wild_cover_m2": {
-    "rock": 63813,
+    "rock": 63380,
     "reeds": 0,
-    "thicket": 15984,
-    "oak": 475864,
+    "thicket": 15986,
+    "oak": 439629,
     "scrub": 0,
     "shrub": 0
    },

@@ -4,7 +4,8 @@ The land keeps its real shape everywhere: no artificial cliffs, no
 steepening. No message and no invisible wall is used on the east side. There
 the player is stopped by real hillsides and gorges (edges.py), and Stage 15
 closes the gaps between them with rock and thicket. North, west and south
-join later regions and still need their own answer.
+join later regions; until then the player stops at the line and a message
+says when the land beyond opens (Matt, D93).
 
 1. The playable land: output/playable_mask.png, and its outline in
    output/boundary.json, split into four edges.
@@ -291,10 +292,12 @@ def boundary(params, playable):
         at = [(-i) % len(ring) for i in at]
     ring = np.vstack([ring, ring[:1]])
     edges = []
+    says = params["stage7"]["edge_messages"]
     for name, a, b in zip(("north", "east", "south", "west"), at, [*at[1:], len(ring) - 1]):
         line = rdp(ring[a:b + 1], 0.8)
         edges.append({"edge": name, "status": params["edges"][name],
-                      "stopped_by": "real slopes and gorges, with the gaps closed in output/edge/" if name == "east" else "not decided yet",
+                      "stopped_by": "real slopes and gorges, with the gaps closed in output/edge/" if name == "east" else "this line, with a message",
+                      **({"message_key": says[name]["message_key"], "messages": {k: says[name][k] for k in ("story", "first_release")}} if name in says else {}),
                       "length_m": round(float(np.hypot(*np.diff(line, axis=0).T).sum()), 1),
                       "points_game_m": [[round(float(x), 1), round(float(y), 1)] for x, y in line],
                       "points_unreal_cm": [[round(float(x) * 100), round(float(y) * 100)] for x, y in line]})
@@ -306,6 +309,7 @@ def boundary(params, playable):
         "edges": edges,
         "note": "Show no message and use no invisible wall on the east edge: the ground stops the player. "
                 "The outline is for checks and for keeping people and animals inside. "
+                "The north, west and south edges stop the player at the line and show their message: 'story' names the act in which the land beyond opens, and 'first_release' is the text until then. "
                 "A joins_later edge goes when the next region joins; the land simply continues.",
     }
 
@@ -491,7 +495,7 @@ def write_readme(main_s, far_s, b, mask_info, path):
     fs = far_s
     text = text.replace("## Coordinates", f"""## The edges of the playable land
 
-The land keeps its real shape everywhere. **East:** no message and no invisible wall. Hillsides steeper than {b['steepest_walk_deg']}° stop the player, so set the character's walkable floor angle to {b['steepest_walk_deg']}°, and Stage 15 closes the gaps between them (see `edge/`). **North, west and south** join later regions; what stops the player there until then is not decided yet.
+The land keeps its real shape everywhere. **East:** no message and no invisible wall. Hillsides steeper than {b['steepest_walk_deg']}° stop the player, so set the character's walkable floor angle to {b['steepest_walk_deg']}°, and Stage 15 closes the gaps between them (see `edge/`). **North, west and south** join later regions. Until then the player stops at the line and sees the message in `boundary.json`: use `first_release` in the first release and `story` once the acts are in. When a region joins, take its line and message away.
 
 `playable_mask.png` is the same size as the heightmap: white = the player can get there. `boundary.json` holds its outline, split into the four edges.
 

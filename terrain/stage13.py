@@ -32,6 +32,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 from .common import OUTPUT, RENDERS, load_params
+from .hilltowns import cells, layout
 from .stage5 import decode, encode
 from .stage8 import load_heights
 
@@ -245,6 +246,11 @@ def run():
     for verge in (True, False):                                        # beds after every verge, so no verge cuts into one
         for n in order:
             lay_road(h, lake, beds[n], kinds[n]["width_m"], p, steep, verge)
+    for cfg in params["hill_towns"].values():                          # no road's verge may cut into a house floor
+        for b in layout(cfg)[1]:
+            for f in b["floors"] if b.get("floor") is not False else []:
+                yy, xx = cells(h.shape, f)
+                h[yy, xx] = base[yy, xx]
 
     # Write the finished heightmap with the import values it already has
     imp = read("import_settings.json")

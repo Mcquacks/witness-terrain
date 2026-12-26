@@ -32,6 +32,9 @@ from PIL import Image
 from scipy import ndimage, sparse
 from scipy.sparse.csgraph import breadth_first_order, dijkstra
 from scipy.spatial import cKDTree
+from shapely import buffer, intersects, points, prepare
+from shapely.geometry import LineString
+from shapely.ops import unary_union
 
 from .common import OUTPUT, RENDERS, load_params, noise
 from .edges import load_playable, too_steep
@@ -118,6 +121,12 @@ def run():
     x0 = params["stage7"]["playable"]["search_from_x_m"]
     roads = {r["name"]: np.asarray(r["points_game_m"])[:, :2] for r in read("roads.json")["roads"]}
 
+    road_beds = unary_union([LineString(np.asarray(r["points_game_m"])[:, :2]).buffer(r["width_m"] / 2) for r in read("roads.json")["roads"]
+                             if r["name"] != "Gorge road"])
+    lanes = [LineString(np.asarray(k["points_unreal_cm"])[:, :2] / 100).buffer(1) for k in read("plots/lanes.json")["lanes"]]
+    ways_clear = unary_union([road_beds, *lanes])
+    prepare(ways_clear)
+
     # Only the east side matters here. Everything is worked out on x >= x0.
     part = np.s_[:, x0:]
     H, inside = h[part], playable[part]
@@ -176,6 +185,8 @@ def run():
         loose = np.column_stack([lx + box[1].start + rng.uniform(-0.5, 0.5, len(lx)), ly + box[0].start + rng.uniform(-0.5, 0.5, len(lx)), rng.uniform(*c["loose_radius_m"], len(lx))])
         if kind == "rockslide" and len(loose):                   # leave the road down to the slide clear
             loose = loose[cKDTree(roads["Gorge road"][:-3] - [x0, 0]).query(loose[:, :2])[0] > 5]
+        if kind != "rockslide" and len(loose):                   # and every other road and field lane
+            loose = loose[~intersects(ways_clear, buffer(points(loose[:, 0] + x0, loose[:, 1]), loose[:, 2]))]
         solid[box] |= core
         front[box] |= ~inside[box] & (out_of[box] <= shift + 1.5) & (near <= shift + cfg["core_m"] + 6)
         for part_, tall in ((discs, True), (loose, False)):
@@ -259,9 +270,9 @@ def run():
               "obstacles": {k: sum(i[0] == k for i in items) for k in ("boulder", "thorn")},
               "core_points_left_open": sum(g["core_points_left_open"] for g in gaps),
               "metres_reached_outside": int(escaped.sum()), "playable_land_m2": int((playable & ~lake).sum()), "playable_reached_share": round(float((got & inside & ~frame).sum() / (inside & ~frame).sum()), 3),
-              "can_slide_in_but_not_walk_out_m2": int(stuck.sum()), "ways_out": len(ways), "longest_way_out_m": max([o["length_m"] for o in ways], default=0),
+              "can_slide_in_but_not_walk_out_m2": int(stuck.sum()), "ways_out": len(ways), "obstacles_on_a_road": int(intersects(road_beds, buffer(points([i[1] for i in items], [i[2] for i in items]), [i[3] for i in items])).sum()), "longest_way_out_m": max([o["length_m"] for o in ways], default=0),
               "pits_without_a_way_out": sum(o.get("points_unreal_cm") is None for o in outs)}
-    report["ok"] = report["metres_reached_outside"] == 0 and report["core_points_left_open"] == 0 and report["pits_without_a_way_out"] == 0
+    report["ok"] = report["metres_reached_outside"] == 0 and report["core_points_left_open"] == 0 and report["pits_without_a_way_out"] == 0 and report["obstacles_on_a_road"] == 0
     with open(RENDERS / "stage15_report.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=1)
     print(json.dumps(report, indent=1))

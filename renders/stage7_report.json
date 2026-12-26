@@ -1,7 +1,7 @@
 {
   "edges_m": {
-    "north": 3084.0,
-    "east": 4902.5,
+    "north": 3189.0,
+    "east": 4789.7,
     "south": 3569.5,
     "west": 3108.5
   },
@@ -14,20 +14,20 @@
     "slopes_vs_stage6": {
       "quads_steeper_than_stage6": 0,
       "largest_increase_deg": 0.0,
-      "steepest_anywhere_deg": 73.96,
+      "steepest_anywhere_deg": 85.77,
       "ok": true
     },
     "boundary": {
       "all_places_inside": true,
       "closest_place": {
-        "name": "Chorazin",
-        "to_edge_m": 145.0
+        "name": "Gamla",
+        "to_edge_m": 102.9
       },
       "lake_inside": true,
-      "playable_land_m2": 7658094
+      "playable_land_m2": 7677632
     },
     "arbel": {
-      "groups_in_box": 7,
+      "groups_in_box": 18,
       "groups_kept": 1,
       "area_m2": 4355,
       "bbox_game_m": {
@@ -54,13 +54,13 @@
     },
     "artefacts": {
       "spike_threshold_m": 0.5,
-      "max_deviation_from_neighbours_m": 0.664,
-      "land_spike_cells": 6,
+      "max_deviation_from_neighbours_m": 7.265,
+      "land_spike_cells": 311,
       "height_histogram_peak_ratio": 3.083,
       "shore_land_below_water_cells": 0,
       "shore_land_min_m": 0.021,
       "water_bodies": 1,
-      "max_land_slope_deg": 67.7
+      "max_land_slope_deg": 82.0
     },
     "far_terrain": {
       "png_header_ok": true,
@@ -178,6 +178,14 @@
     {
       "name": "Tel Bet Yerah (ruin mound)",
       "to_edge_m": 273.0
+    },
+    {
+      "name": "Gamla",
+      "to_edge_m": 102.9
+    },
+    {
+      "name": "Arbel village",
+      "to_edge_m": 121.0
     }
   ],
   "edge_views": [

@@ -1,6 +1,6 @@
 # Unreal import files: lake region
 
-Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground), `--stage 11` (soft blends), `--stage 12` (plots), `--stage 13` (rivers and road beds), `--stage 14` (terraces) and `--stage 15` (east edge). Don't edit these files by hand: re-run the stage.
+Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (boundary, cliff mask, far terrain), `--stage 8` (roads), `--stage 9` (farmland), `--stage 10` (settings, wild ground), `--stage 11` (soft blends) and `--stage 12` (plots). Don't edit these files by hand: re-run the stage.
 
 ## Files
 
@@ -16,6 +16,7 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `playable_mask.png` | 8-bit, same size as the heightmap. White = the player can get there |
 | `edge/obstacles.csv` | Every boulder and thorn bush that closes a gap in the east edge: a Data Table with position, radius, height and turn |
 | `edge/gaps.json` | Each closed gap, and the ways out of ground that can be slid into but not walked out of |
+| `towns/gamla.json`, `towns/arbel_village.json` | Every house, public building, lane and stair of the two hill towns, with corners and floor heights |
 | `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |
 | `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
 | `far_terrain_import_settings.json` | Import values for the far terrain |
@@ -62,7 +63,7 @@ Use these exact values. The Z location is the only one that isn't round: it puts
 
 ## The edges of the playable land
 
-The land keeps its real shape everywhere. **East:** no message and no invisible wall. Hillsides steeper than 35° stop the player, so set the character's walkable floor angle to 35°, and Stage 15 closes the gaps between them (see `edge/`). **North, west and south** join later regions; what stops the player there until then is not decided yet.
+The land keeps its real shape everywhere. **East:** no message and no invisible wall. Hillsides steeper than 35° stop the player, so set the character's walkable floor angle to 35°, and Stage 15 closes the gaps between them (see `edge/`). **North, west and south** join later regions. Until then the player stops at the line and sees the message in `boundary.json`: use `first_release` in the first release and `story` once the acts are in. When a region joins, take its line and message away.
 
 `playable_mask.png` is the same size as the heightmap: white = the player can get there. `boundary.json` holds its outline, split into the four edges.
 
@@ -140,3 +141,7 @@ Use the images in `blend/` to paint and plant, so that no setting ends at a visi
 Nothing invisible stops the player on the east side. Slopes over 35° can't be climbed, and `edge/obstacles.csv` closes every gap between them. Sizes and positions are in Unreal centimetres. `Radius` is half the width of a boulder or bush. Rows with `Core` = 1 have to stay where they are and need solid collision; the others are loose dressing. `Gap` is the number of the gap in `edge/gaps.json`.
 
 `ways_out` in `gaps.json` are lines from the bottom of a gorge or hollow up to ground the player can walk away from. Set rough stone steps along each one, which the player can climb.
+
+## Hill towns
+
+`towns/gamla.json` and `towns/arbel_village.json` say where everything stands. The heightmap already has a level floor cut for every building with `ground_is_level`, so set each house at its `floor_z_cm`. A building over two or three levels has one entry in `floors` for each. The back wall of a house stands against the cut hillside, and the roof is about level with the ground behind it. Build stone steps along every line in `stairs`: the ground under them is a plain slope. `lane_walls` are dry stone walls beside the lanes, each with a bottom line and a top line. Each floor's `foundation_bottom_z_cm` says how far down its walls must go so they meet the ground on the downhill side. `code` matches the household lists in the plan doc.

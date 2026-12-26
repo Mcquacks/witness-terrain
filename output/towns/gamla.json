@@ -1,0 +1,6237 @@
+{
+ "town": "Gamla",
+ "units": "Unreal centimetres unless a name says metres. X = east, Y = south, yaw 0 = +X, turning toward +Y",
+ "corners": "back left, back right, front right, front left, seen from behind; the front is the downhill or lane side",
+ "buildings": [
+  {
+   "code": "HALL",
+   "name": "Public hall",
+   "type": "public building",
+   "size_m": [
+    16,
+    15.0
+   ],
+   "center_game_m": [
+    3013.3,
+    279.3
+   ],
+   "center_unreal_cm": [
+    301330,
+    27933
+   ],
+   "front_faces_yaw_deg": 75.1,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3005.4,
+    280.7
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       300364,
+       27415,
+       7220
+      ],
+      [
+       301910,
+       27003,
+       7220
+      ],
+      [
+       302296,
+       28452,
+       7220
+      ],
+      [
+       300750,
+       28864,
+       7220
+      ]
+     ],
+     "foundation_bottom_z_cm": 6625,
+     "floor_z_cm": 7220
+    }
+   ]
+  },
+  {
+   "code": "W3",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    16,
+    7.0
+   ],
+   "center_game_m": [
+    3010.4,
+    264.9
+   ],
+   "center_unreal_cm": [
+    301039,
+    26489
+   ],
+   "front_faces_yaw_deg": 74.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3016.7,
+    266.7
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       300174,
+       26372,
+       7923
+      ],
+      [
+       301712,
+       25932,
+       7923
+      ],
+      [
+       301905,
+       26605,
+       7923
+      ],
+      [
+       300366,
+       27045,
+       7923
+      ]
+     ],
+     "foundation_bottom_z_cm": 7832,
+     "floor_z_cm": 7923
+    }
+   ]
+  },
+  {
+   "code": "MILL",
+   "name": "Flour mill, with a grain cave behind it",
+   "type": "work place",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3028.3,
+    256.7
+   ],
+   "center_unreal_cm": [
+    302833,
+    25669
+   ],
+   "front_faces_yaw_deg": 59.9,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3027.7,
+    261.1
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       302311,
+       25566,
+       7909
+      ],
+      [
+       303003,
+       25165,
+       7909
+      ],
+      [
+       303354,
+       25771,
+       7909
+      ],
+      [
+       302662,
+       26172,
+       7909
+      ]
+     ],
+     "foundation_bottom_z_cm": 7792,
+     "floor_z_cm": 7909
+    }
+   ]
+  },
+  {
+   "code": "W5",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3035.6,
+    252.5
+   ],
+   "center_unreal_cm": [
+    303557,
+    25246
+   ],
+   "front_faces_yaw_deg": 59.7,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3034.9,
+    256.9
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       303035,
+       25146,
+       7827
+      ],
+      [
+       303726,
+       24742,
+       7827
+      ],
+      [
+       304079,
+       25347,
+       7827
+      ],
+      [
+       303388,
+       25750,
+       7827
+      ]
+     ],
+     "foundation_bottom_z_cm": 7720,
+     "floor_z_cm": 7827
+    }
+   ]
+  },
+  {
+   "code": "W6",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3042.9,
+    248.2
+   ],
+   "center_unreal_cm": [
+    304292,
+    24822
+   ],
+   "front_faces_yaw_deg": 60.8,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3042.2,
+    252.6
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       303772,
+       24712,
+       7768
+      ],
+      [
+       304470,
+       24321,
+       7768
+      ],
+      [
+       304812,
+       24932,
+       7768
+      ],
+      [
+       304114,
+       25322,
+       7768
+      ]
+     ],
+     "foundation_bottom_z_cm": 7682,
+     "floor_z_cm": 7768
+    }
+   ]
+  },
+  {
+   "code": "SQUARE",
+   "name": "Square",
+   "type": "open square",
+   "size_m": [
+    13.6,
+    7.0
+   ],
+   "center_game_m": [
+    3032.9,
+    265.6
+   ],
+   "center_unreal_cm": [
+    303290,
+    26560
+   ],
+   "front_faces_yaw_deg": 60.0,
+   "ground_is_level": true,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       302526,
+       26596,
+       7849
+      ],
+      [
+       303704,
+       25917,
+       7849
+      ],
+      [
+       304054,
+       26523,
+       7849
+      ],
+      [
+       302876,
+       27203,
+       7849
+      ]
+     ],
+     "foundation_bottom_z_cm": 7063,
+     "floor_z_cm": 7849
+    }
+   ]
+  },
+  {
+   "code": "PRESS",
+   "name": "Big olive press",
+   "type": "work place",
+   "size_m": [
+    11,
+    5.5
+   ],
+   "center_game_m": [
+    3035.5,
+    271.9
+   ],
+   "center_unreal_cm": [
+    303554,
+    27187
+   ],
+   "front_faces_yaw_deg": 60.2,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3030.4,
+    273.9
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       302940,
+       27221,
+       7174
+      ],
+      [
+       303895,
+       26675,
+       7174
+      ],
+      [
+       304168,
+       27152,
+       7174
+      ],
+      [
+       303214,
+       27699,
+       7174
+      ]
+     ],
+     "foundation_bottom_z_cm": 6519,
+     "floor_z_cm": 7174
+    }
+   ]
+  },
+  {
+   "code": "BATH2",
+   "name": "Press workers' ritual bath",
+   "type": "public building",
+   "size_m": [
+    4,
+    4.0
+   ],
+   "center_game_m": [
+    3042.3,
+    267.3
+   ],
+   "center_unreal_cm": [
+    304226,
+    26731
+   ],
+   "front_faces_yaw_deg": 59.7,
+   "ground_is_level": true,
+   "way_in": "roof",
+   "way_in_game_m": [
+    3040.7,
+    264.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       303953,
+       26659,
+       7093
+      ],
+      [
+       304298,
+       26458,
+       7093
+      ],
+      [
+       304500,
+       26803,
+       7093
+      ],
+      [
+       304154,
+       27005,
+       7093
+      ]
+     ],
+     "foundation_bottom_z_cm": 6590,
+     "floor_z_cm": 7093
+    }
+   ]
+  },
+  {
+   "code": "W4",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3042.9,
+    259.8
+   ],
+   "center_unreal_cm": [
+    304285,
+    25979
+   ],
+   "front_faces_yaw_deg": 59.8,
+   "ground_is_level": true,
+   "way_in": "right",
+   "way_in_game_m": [
+    3045.8,
+    256.9
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       303763,
+       25878,
+       7456
+      ],
+      [
+       304454,
+       25475,
+       7456
+      ],
+      [
+       304807,
+       26080,
+       7456
+      ],
+      [
+       304116,
+       26483,
+       7456
+      ]
+     ],
+     "foundation_bottom_z_cm": 6590,
+     "floor_z_cm": 7456
+    }
+   ]
+  },
+  {
+   "code": "M6",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    6,
+    7.0
+   ],
+   "center_game_m": [
+    3047.8,
+    265.0
+   ],
+   "center_unreal_cm": [
+    304782,
+    26500
+   ],
+   "front_faces_yaw_deg": 59.9,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3051.4,
+    267.0
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       304347,
+       26347,
+       6620
+      ],
+      [
+       304866,
+       26047,
+       6620
+      ],
+      [
+       305217,
+       26652,
+       6620
+      ],
+      [
+       304698,
+       26953,
+       6620
+      ]
+     ],
+     "foundation_bottom_z_cm": 6512,
+     "floor_z_cm": 6620
+    }
+   ]
+  },
+  {
+   "code": "W1",
+   "name": null,
+   "type": "house F",
+   "size_m": [
+    20,
+    14.0
+   ],
+   "center_game_m": [
+    3060.6,
+    254.3
+   ],
+   "center_unreal_cm": [
+    306062,
+    25426
+   ],
+   "front_faces_yaw_deg": 65.5,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3068.1,
+    258.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       304861,
+       25204,
+       7173
+      ],
+      [
+       306680,
+       24373,
+       7173
+      ],
+      [
+       306971,
+       25010,
+       7173
+      ],
+      [
+       305152,
+       25841,
+       7173
+      ]
+     ],
+     "foundation_bottom_z_cm": 6843,
+     "floor_z_cm": 7173
+    },
+    {
+     "corners_unreal_cm": [
+      [
+       305152,
+       25841,
+       6873
+      ],
+      [
+       306971,
+       25010,
+       6873
+      ],
+      [
+       307262,
+       25647,
+       6873
+      ],
+      [
+       305443,
+       26478,
+       6873
+      ]
+     ],
+     "foundation_bottom_z_cm": 6593,
+     "floor_z_cm": 6873
+    }
+   ]
+  },
+  {
+   "code": "W2",
+   "name": null,
+   "type": "house F",
+   "size_m": [
+    19,
+    14.0
+   ],
+   "center_game_m": [
+    3084.1,
+    247.7
+   ],
+   "center_unreal_cm": [
+    308409,
+    24768
+   ],
+   "front_faces_yaw_deg": 82.5,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3080.3,
+    255.2
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       307375,
+       24199,
+       6998
+      ],
+      [
+       309259,
+       23950,
+       6998
+      ],
+      [
+       309350,
+       24644,
+       6998
+      ],
+      [
+       307467,
+       24893,
+       6998
+      ]
+     ],
+     "foundation_bottom_z_cm": 6669,
+     "floor_z_cm": 6998
+    },
+    {
+     "corners_unreal_cm": [
+      [
+       307467,
+       24893,
+       6699
+      ],
+      [
+       309350,
+       24644,
+       6699
+      ],
+      [
+       309442,
+       25338,
+       6699
+      ],
+      [
+       307558,
+       25587,
+       6699
+      ]
+     ],
+     "foundation_bottom_z_cm": 6558,
+     "floor_z_cm": 6699
+    }
+   ]
+  },
+  {
+   "code": "W7",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3036.8,
+    281.8
+   ],
+   "center_unreal_cm": [
+    303679,
+    28177
+   ],
+   "front_faces_yaw_deg": 61.7,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3033.1,
+    283.4
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       303161,
+       28058,
+       6337
+      ],
+      [
+       303865,
+       27679,
+       6337
+      ],
+      [
+       304197,
+       28295,
+       6337
+      ],
+      [
+       303493,
+       28674,
+       6337
+      ]
+     ],
+     "foundation_bottom_z_cm": 5803,
+     "floor_z_cm": 6337
+    }
+   ]
+  },
+  {
+   "code": "M5",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3050.5,
+    244.2
+   ],
+   "center_unreal_cm": [
+    305051,
+    24416
+   ],
+   "front_faces_yaw_deg": 63.1,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3049.6,
+    248.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       304536,
+       24285,
+       7733
+      ],
+      [
+       305249,
+       23923,
+       7733
+      ],
+      [
+       305566,
+       24547,
+       7733
+      ],
+      [
+       304852,
+       24909,
+       7733
+      ]
+     ],
+     "foundation_bottom_z_cm": 7634,
+     "floor_z_cm": 7733
+    }
+   ]
+  },
+  {
+   "code": "M1",
+   "name": null,
+   "type": "house F",
+   "size_m": [
+    10,
+    14.6
+   ],
+   "center_game_m": [
+    3059.4,
+    235.8
+   ],
+   "center_unreal_cm": [
+    305942,
+    23579
+   ],
+   "front_faces_yaw_deg": 69.2,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3058.7,
+    243.9
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       305564,
+       23991,
+       7637
+      ],
+      [
+       306498,
+       23635,
+       7637
+      ],
+      [
+       306669,
+       24084,
+       7637
+      ],
+      [
+       305734,
+       24439,
+       7637
+      ]
+     ],
+     "foundation_bottom_z_cm": 7500,
+     "floor_z_cm": 7637
+    },
+    {
+     "corners_unreal_cm": [
+      [
+       305386,
+       23523,
+       7937
+      ],
+      [
+       306321,
+       23168,
+       7937
+      ],
+      [
+       306498,
+       23635,
+       7937
+      ],
+      [
+       305564,
+       23991,
+       7937
+      ]
+     ],
+     "foundation_bottom_z_cm": 7607,
+     "floor_z_cm": 7937
+    },
+    {
+     "corners_unreal_cm": [
+      [
+       305215,
+       23075,
+       8237
+      ],
+      [
+       306150,
+       22719,
+       8237
+      ],
+      [
+       306321,
+       23168,
+       8237
+      ],
+      [
+       305386,
+       23523,
+       8237
+      ]
+     ],
+     "foundation_bottom_z_cm": 7907,
+     "floor_z_cm": 8237
+    }
+   ]
+  },
+  {
+   "code": "M9",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3074.1,
+    235.6
+   ],
+   "center_unreal_cm": [
+    307406,
+    23565
+   ],
+   "front_faces_yaw_deg": 78.3,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3077.5,
+    238.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       306944,
+       23303,
+       7537
+      ],
+      [
+       307727,
+       23141,
+       7537
+      ],
+      [
+       307869,
+       23827,
+       7537
+      ],
+      [
+       307086,
+       23989,
+       7537
+      ]
+     ],
+     "foundation_bottom_z_cm": 7466,
+     "floor_z_cm": 7537
+    }
+   ]
+  },
+  {
+   "code": "M10",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3082.7,
+    234.2
+   ],
+   "center_unreal_cm": [
+    308273,
+    23425
+   ],
+   "front_faces_yaw_deg": 82.6,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3084.4,
+    237.6
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       307831,
+       23129,
+       7552
+      ],
+      [
+       308625,
+       23026,
+       7552
+      ],
+      [
+       308714,
+       23720,
+       7552
+      ],
+      [
+       307921,
+       23823,
+       7552
+      ]
+     ],
+     "foundation_bottom_z_cm": 7475,
+     "floor_z_cm": 7552
+    }
+   ]
+  },
+  {
+   "code": "M2",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3048.2,
+    275.2
+   ],
+   "center_unreal_cm": [
+    304824,
+    27517
+   ],
+   "front_faces_yaw_deg": 59.7,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3043.9,
+    275.7
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       304302,
+       27417,
+       6239
+      ],
+      [
+       304993,
+       27013,
+       6239
+      ],
+      [
+       305346,
+       27618,
+       6239
+      ],
+      [
+       304655,
+       28021,
+       6239
+      ]
+     ],
+     "foundation_bottom_z_cm": 5855,
+     "floor_z_cm": 6239
+    }
+   ]
+  },
+  {
+   "code": "M3",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3056.0,
+    270.7
+   ],
+   "center_unreal_cm": [
+    305601,
+    27068
+   ],
+   "front_faces_yaw_deg": 60.9,
+   "ground_is_level": true,
+   "way_in": "roof",
+   "way_in_game_m": [
+    3053.7,
+    266.6
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       305082,
+       26957,
+       6319
+      ],
+      [
+       305781,
+       26568,
+       6319
+      ],
+      [
+       306121,
+       27179,
+       6319
+      ],
+      [
+       305422,
+       27569,
+       6319
+      ]
+     ],
+     "foundation_bottom_z_cm": 5972,
+     "floor_z_cm": 6319
+    }
+   ]
+  },
+  {
+   "code": "M4",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3063.4,
+    266.8
+   ],
+   "center_unreal_cm": [
+    306341,
+    26677
+   ],
+   "front_faces_yaw_deg": 63.7,
+   "ground_is_level": true,
+   "way_in": "right",
+   "way_in_game_m": [
+    3067.8,
+    266.6
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       305827,
+       26541,
+       6476
+      ],
+      [
+       306545,
+       26186,
+       6476
+      ],
+      [
+       306855,
+       26814,
+       6476
+      ],
+      [
+       306137,
+       27168,
+       6476
+      ]
+     ],
+     "foundation_bottom_z_cm": 6120,
+     "floor_z_cm": 6476
+    }
+   ]
+  },
+  {
+   "code": "R1",
+   "name": "Empty house",
+   "type": "empty house",
+   "size_m": [
+    7.6,
+    7.0
+   ],
+   "center_game_m": [
+    3072.6,
+    228.8
+   ],
+   "center_unreal_cm": [
+    307265,
+    22880
+   ],
+   "front_faces_yaw_deg": 78.3,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3069.4,
+    232.0
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       306821,
+       22614,
+       7837
+      ],
+      [
+       307566,
+       22460,
+       7837
+      ],
+      [
+       307708,
+       23145,
+       7837
+      ],
+      [
+       306963,
+       23299,
+       7837
+      ]
+     ],
+     "foundation_bottom_z_cm": 7507,
+     "floor_z_cm": 7837
+    }
+   ]
+  },
+  {
+   "code": "R2",
+   "name": "Empty house",
+   "type": "empty house",
+   "size_m": [
+    7.6,
+    7.0
+   ],
+   "center_game_m": [
+    3081.8,
+    227.3
+   ],
+   "center_unreal_cm": [
+    308183,
+    22730
+   ],
+   "front_faces_yaw_deg": 82.6,
+   "ground_is_level": true,
+   "way_in": "right",
+   "way_in_game_m": [
+    3085.6,
+    227.2
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       307761,
+       22432,
+       7958
+      ],
+      [
+       308515,
+       22335,
+       7958
+      ],
+      [
+       308605,
+       23029,
+       7958
+      ],
+      [
+       307851,
+       23126,
+       7958
+      ]
+     ],
+     "foundation_bottom_z_cm": 7513,
+     "floor_z_cm": 7958
+    }
+   ]
+  },
+  {
+   "code": "R3",
+   "name": "Empty house",
+   "type": "empty house",
+   "size_m": [
+    7.6,
+    7.0
+   ],
+   "center_game_m": [
+    3087.0,
+    217.7
+   ],
+   "center_unreal_cm": [
+    308704,
+    21768
+   ],
+   "front_faces_yaw_deg": 84.8,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3088.5,
+    221.1
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       308294,
+       21453,
+       8673
+      ],
+      [
+       309051,
+       21385,
+       8673
+      ],
+      [
+       309114,
+       22082,
+       8673
+      ],
+      [
+       308357,
+       22151,
+       8673
+      ]
+     ],
+     "foundation_bottom_z_cm": 8552,
+     "floor_z_cm": 8673
+    }
+   ]
+  },
+  {
+   "code": "R4",
+   "name": "Empty house",
+   "type": "empty house",
+   "size_m": [
+    7.6,
+    7.0
+   ],
+   "center_game_m": [
+    3096.5,
+    217.1
+   ],
+   "center_unreal_cm": [
+    309653,
+    21710
+   ],
+   "front_faces_yaw_deg": 88.1,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3094.0,
+    220.7
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       309262,
+       21373,
+       8683
+      ],
+      [
+       310022,
+       21348,
+       8683
+      ],
+      [
+       310045,
+       22048,
+       8683
+      ],
+      [
+       309285,
+       22072,
+       8683
+      ]
+     ],
+     "foundation_bottom_z_cm": 8562,
+     "floor_z_cm": 8683
+    }
+   ]
+  },
+  {
+   "code": "M7",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3090.9,
+    226.4
+   ],
+   "center_unreal_cm": [
+    309089,
+    22640
+   ],
+   "front_faces_yaw_deg": 86.0,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3087.0,
+    228.4
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       308665,
+       22319,
+       8024
+      ],
+      [
+       309463,
+       22263,
+       8024
+      ],
+      [
+       309512,
+       22961,
+       8024
+      ],
+      [
+       308714,
+       23017,
+       8024
+      ]
+     ],
+     "foundation_bottom_z_cm": 7513,
+     "floor_z_cm": 8024
+    }
+   ]
+  },
+  {
+   "code": "TOWER",
+   "name": "Round tower",
+   "type": "public building",
+   "size_m": [
+    9,
+    8.5
+   ],
+   "center_game_m": [
+    3077.2,
+    217.6
+   ],
+   "center_unreal_cm": [
+    307721,
+    21760
+   ],
+   "front_faces_yaw_deg": 81.5,
+   "ground_is_level": true,
+   "way_in": "right",
+   "way_in_game_m": [
+    3081.5,
+    215.7
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       307213,
+       21406,
+       8734
+      ],
+      [
+       308103,
+       21273,
+       8734
+      ],
+      [
+       308229,
+       22114,
+       8734
+      ],
+      [
+       307339,
+       22247,
+       8734
+      ]
+     ],
+     "foundation_bottom_z_cm": 8341,
+     "floor_z_cm": 8734
+    }
+   ]
+  },
+  {
+   "code": "E2",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3091.4,
+    233.4
+   ],
+   "center_unreal_cm": [
+    309138,
+    23338
+   ],
+   "front_faces_yaw_deg": 86.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3088.8,
+    237.1
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       308714,
+       23017,
+       7543
+      ],
+      [
+       309512,
+       22961,
+       7543
+      ],
+      [
+       309561,
+       23659,
+       7543
+      ],
+      [
+       308763,
+       23715,
+       7543
+      ]
+     ],
+     "foundation_bottom_z_cm": 7468,
+     "floor_z_cm": 7543
+    }
+   ]
+  },
+  {
+   "code": "BATH",
+   "name": "Ritual bath",
+   "type": "public building",
+   "size_m": [
+    4.5,
+    4
+   ],
+   "center_game_m": [
+    3098.4,
+    234.1
+   ],
+   "center_unreal_cm": [
+    309842,
+    23405
+   ],
+   "front_faces_yaw_deg": 88.6,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3100.0,
+    236.0
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       309612,
+       23211,
+       7541
+      ],
+      [
+       310062,
+       23200,
+       7541
+      ],
+      [
+       310072,
+       23600,
+       7541
+      ],
+      [
+       309622,
+       23611,
+       7541
+      ]
+     ],
+     "foundation_bottom_z_cm": 7468,
+     "floor_z_cm": 7541
+    }
+   ]
+  },
+  {
+   "code": "SYNAGOGUE",
+   "name": "Synagogue",
+   "type": "public building",
+   "size_m": [
+    25.5,
+    16.8
+   ],
+   "center_game_m": [
+    3115.5,
+    228.5
+   ],
+   "center_unreal_cm": [
+    311548,
+    22848
+   ],
+   "front_faces_yaw_deg": 96.1,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3102.7,
+    228.0
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       310369,
+       21878,
+       8154
+      ],
+      [
+       312905,
+       22149,
+       8154
+      ],
+      [
+       312726,
+       23819,
+       8154
+      ],
+      [
+       310191,
+       23548,
+       8154
+      ]
+     ],
+     "foundation_bottom_z_cm": 7479,
+     "floor_z_cm": 8154
+    }
+   ]
+  },
+  {
+   "code": "E1",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3135.8,
+    237.8
+   ],
+   "center_unreal_cm": [
+    313583,
+    23779
+   ],
+   "front_faces_yaw_deg": 105.8,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3136.0,
+    241.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       313293,
+       23334,
+       7840
+      ],
+      [
+       314063,
+       23551,
+       7840
+      ],
+      [
+       313873,
+       24225,
+       7840
+      ],
+      [
+       313103,
+       24007,
+       7840
+      ]
+     ],
+     "foundation_bottom_z_cm": 7760,
+     "floor_z_cm": 7840
+    }
+   ]
+  },
+  {
+   "code": "E5",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7
+   ],
+   "center_game_m": [
+    3106.6,
+    213.6
+   ],
+   "center_unreal_cm": [
+    310662,
+    21355
+   ],
+   "front_faces_yaw_deg": 91.7,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3106.1,
+    217.0
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       310273,
+       20994,
+       8743
+      ],
+      [
+       311072,
+       21017,
+       8743
+      ],
+      [
+       311052,
+       21717,
+       8743
+      ],
+      [
+       310252,
+       21694,
+       8743
+      ]
+     ],
+     "foundation_bottom_z_cm": 8648,
+     "floor_z_cm": 8743
+    }
+   ]
+  },
+  {
+   "code": "N1",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7
+   ],
+   "center_game_m": [
+    3117.0,
+    214.3
+   ],
+   "center_unreal_cm": [
+    311700,
+    21426
+   ],
+   "front_faces_yaw_deg": 96.1,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3113.8,
+    217.4
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       311339,
+       21036,
+       8698
+      ],
+      [
+       312135,
+       21121,
+       8698
+      ],
+      [
+       312060,
+       21817,
+       8698
+      ],
+      [
+       311265,
+       21732,
+       8698
+      ]
+     ],
+     "foundation_bottom_z_cm": 8628,
+     "floor_z_cm": 8698
+    }
+   ]
+  },
+  {
+   "code": "N2",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7
+   ],
+   "center_game_m": [
+    3127.1,
+    215.7
+   ],
+   "center_unreal_cm": [
+    312707,
+    21569
+   ],
+   "front_faces_yaw_deg": 100.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3129.2,
+    219.6
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       312374,
+       21155,
+       8724
+      ],
+      [
+       313161,
+       21294,
+       8724
+      ],
+      [
+       313040,
+       21983,
+       8724
+      ],
+      [
+       312252,
+       21844,
+       8724
+      ]
+     ],
+     "foundation_bottom_z_cm": 8636,
+     "floor_z_cm": 8724
+    }
+   ]
+  },
+  {
+   "code": "N3",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7
+   ],
+   "center_game_m": [
+    3137.4,
+    218.0
+   ],
+   "center_unreal_cm": [
+    313744,
+    21800
+   ],
+   "front_faces_yaw_deg": 105.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3139.2,
+    222.1
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       313448,
+       21358,
+       8845
+      ],
+      [
+       314221,
+       21565,
+       8845
+      ],
+      [
+       314040,
+       22241,
+       8845
+      ],
+      [
+       313267,
+       22034,
+       8845
+      ]
+     ],
+     "foundation_bottom_z_cm": 8699,
+     "floor_z_cm": 8845
+    }
+   ]
+  },
+  {
+   "code": "E6",
+   "name": null,
+   "type": "house D-small",
+   "size_m": [
+    7.4,
+    7.0
+   ],
+   "center_game_m": [
+    3102.9,
+    243.0
+   ],
+   "center_unreal_cm": [
+    310290,
+    24300
+   ],
+   "front_faces_yaw_deg": 90.2,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3099.2,
+    242.6
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       309921,
+       23949,
+       7222
+      ],
+      [
+       310661,
+       23951,
+       7222
+      ],
+      [
+       310659,
+       24651,
+       7222
+      ],
+      [
+       309919,
+       24649,
+       7222
+      ]
+     ],
+     "foundation_bottom_z_cm": 6648,
+     "floor_z_cm": 7222
+    }
+   ]
+  },
+  {
+   "code": "E7",
+   "name": null,
+   "type": "house D-small",
+   "size_m": [
+    7.4,
+    7.0
+   ],
+   "center_game_m": [
+    3110.5,
+    243.3
+   ],
+   "center_unreal_cm": [
+    311053,
+    24329
+   ],
+   "front_faces_yaw_deg": 94.3,
+   "ground_is_level": true,
+   "way_in": "roof",
+   "way_in_game_m": [
+    3110.9,
+    238.6
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       310711,
+       23952,
+       7315
+      ],
+      [
+       311449,
+       24008,
+       7315
+      ],
+      [
+       311395,
+       24706,
+       7315
+      ],
+      [
+       310658,
+       24650,
+       7315
+      ]
+     ],
+     "foundation_bottom_z_cm": 6648,
+     "floor_z_cm": 7315
+    }
+   ]
+  },
+  {
+   "code": "E8",
+   "name": null,
+   "type": "house D-small",
+   "size_m": [
+    7.4,
+    7.0
+   ],
+   "center_game_m": [
+    3118.2,
+    244.1
+   ],
+   "center_unreal_cm": [
+    311815,
+    24414
+   ],
+   "front_faces_yaw_deg": 98.1,
+   "ground_is_level": true,
+   "way_in": "right",
+   "way_in_game_m": [
+    3121.8,
+    245.0
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       311498,
+       24015,
+       7416
+      ],
+      [
+       312231,
+       24120,
+       7416
+      ],
+      [
+       312132,
+       24813,
+       7416
+      ],
+      [
+       311399,
+       24708,
+       7416
+      ]
+     ],
+     "foundation_bottom_z_cm": 6694,
+     "floor_z_cm": 7416
+    }
+   ]
+  },
+  {
+   "code": "E9",
+   "name": null,
+   "type": "house D-small",
+   "size_m": [
+    7.2,
+    7.0
+   ],
+   "center_game_m": [
+    3103.1,
+    250.0
+   ],
+   "center_unreal_cm": [
+    310306,
+    25000
+   ],
+   "front_faces_yaw_deg": 90.3,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3105.6,
+    253.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       309948,
+       24648,
+       6678
+      ],
+      [
+       310668,
+       24652,
+       6678
+      ],
+      [
+       310665,
+       25352,
+       6678
+      ],
+      [
+       309945,
+       25348,
+       6678
+      ]
+     ],
+     "foundation_bottom_z_cm": 6573,
+     "floor_z_cm": 6678
+    }
+   ]
+  },
+  {
+   "code": "N4",
+   "name": null,
+   "type": "house D-small",
+   "size_m": [
+    7.2,
+    7.0
+   ],
+   "center_game_m": [
+    3110.5,
+    250.3
+   ],
+   "center_unreal_cm": [
+    311054,
+    25031
+   ],
+   "front_faces_yaw_deg": 94.6,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3112.8,
+    254.0
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       310723,
+       24653,
+       6724
+      ],
+      [
+       311441,
+       24712,
+       6724
+      ],
+      [
+       311384,
+       25409,
+       6724
+      ],
+      [
+       310666,
+       25351,
+       6724
+      ]
+     ],
+     "foundation_bottom_z_cm": 6613,
+     "floor_z_cm": 6724
+    }
+   ]
+  },
+  {
+   "code": "N5",
+   "name": null,
+   "type": "house D-small",
+   "size_m": [
+    7.2,
+    7.0
+   ],
+   "center_game_m": [
+    3117.9,
+    251.2
+   ],
+   "center_unreal_cm": [
+    311788,
+    25117
+   ],
+   "front_faces_yaw_deg": 98.5,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3119.9,
+    255.0
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       311483,
+       24718,
+       6781
+      ],
+      [
+       312196,
+       24824,
+       6781
+      ],
+      [
+       312092,
+       25516,
+       6781
+      ],
+      [
+       311380,
+       25410,
+       6781
+      ]
+     ],
+     "foundation_bottom_z_cm": 6672,
+     "floor_z_cm": 6781
+    }
+   ]
+  },
+  {
+   "code": "E3",
+   "name": null,
+   "type": "house D-small",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3128.7,
+    246.2
+   ],
+   "center_unreal_cm": [
+    312870,
+    24619
+   ],
+   "front_faces_yaw_deg": 104.5,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3124.9,
+    244.9
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       312570,
+       24181,
+       7490
+      ],
+      [
+       313344,
+       24380,
+       7490
+      ],
+      [
+       313170,
+       25058,
+       7490
+      ],
+      [
+       312395,
+       24858,
+       7490
+      ]
+     ],
+     "foundation_bottom_z_cm": 6925,
+     "floor_z_cm": 7490
+    }
+   ]
+  },
+  {
+   "code": "E4",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3136.9,
+    248.5
+   ],
+   "center_unreal_cm": [
+    313692,
+    24851
+   ],
+   "front_faces_yaw_deg": 106.3,
+   "ground_is_level": true,
+   "way_in": "right",
+   "way_in_game_m": [
+    3140.3,
+    251.3
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       313406,
+       24402,
+       7498
+      ],
+      [
+       314174,
+       24627,
+       7498
+      ],
+      [
+       313977,
+       25299,
+       7498
+      ],
+      [
+       313209,
+       25074,
+       7498
+      ]
+     ],
+     "foundation_bottom_z_cm": 6925,
+     "floor_z_cm": 7498
+    }
+   ]
+  },
+  {
+   "code": "PRESS2",
+   "name": "Small olive press",
+   "type": "work place",
+   "size_m": [
+    8,
+    5.5
+   ],
+   "center_game_m": [
+    3128.7,
+    253.2
+   ],
+   "center_unreal_cm": [
+    312869,
+    25319
+   ],
+   "front_faces_yaw_deg": 105.2,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3130.7,
+    256.6
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       312555,
+       24948,
+       6955
+      ],
+      [
+       313327,
+       25159,
+       6955
+      ],
+      [
+       313182,
+       25689,
+       6955
+      ],
+      [
+       312411,
+       25479,
+       6955
+      ]
+     ],
+     "foundation_bottom_z_cm": 6789,
+     "floor_z_cm": 6955
+    }
+   ]
+  },
+  {
+   "code": "M8",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    7.6,
+    7.0
+   ],
+   "center_game_m": [
+    3136.4,
+    255.7
+   ],
+   "center_unreal_cm": [
+    313645,
+    25566
+   ],
+   "front_faces_yaw_deg": 106.5,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3138.0,
+    259.8
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       313380,
+       25123,
+       7003
+      ],
+      [
+       314109,
+       25339,
+       7003
+      ],
+      [
+       313910,
+       26010,
+       7003
+      ],
+      [
+       313181,
+       25794,
+       7003
+      ]
+     ],
+     "foundation_bottom_z_cm": 6875,
+     "floor_z_cm": 7003
+    }
+   ]
+  },
+  {
+   "code": "N6",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3137.7,
+    231.1
+   ],
+   "center_unreal_cm": [
+    313773,
+    23105
+   ],
+   "front_faces_yaw_deg": 105.8,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3133.2,
+    232.3
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       313484,
+       22660,
+       8140
+      ],
+      [
+       314253,
+       22877,
+       8140
+      ],
+      [
+       314063,
+       23551,
+       8140
+      ],
+      [
+       313293,
+       23334,
+       8140
+      ]
+     ],
+     "foundation_bottom_z_cm": 7795,
+     "floor_z_cm": 8140
+    }
+   ]
+  },
+  {
+   "code": "N7",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3144.2,
+    240.2
+   ],
+   "center_unreal_cm": [
+    314416,
+    24023
+   ],
+   "front_faces_yaw_deg": 106.7,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3140.5,
+    242.8
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       314134,
+       23573,
+       7825
+      ],
+      [
+       314900,
+       23802,
+       7825
+      ],
+      [
+       314699,
+       24473,
+       7825
+      ],
+      [
+       313933,
+       24243,
+       7825
+      ]
+     ],
+     "foundation_bottom_z_cm": 7735,
+     "floor_z_cm": 7825
+    }
+   ]
+  },
+  {
+   "code": "N8",
+   "name": null,
+   "type": "house E",
+   "size_m": [
+    8,
+    7.0
+   ],
+   "center_game_m": [
+    3146.2,
+    233.5
+   ],
+   "center_unreal_cm": [
+    314617,
+    23352
+   ],
+   "front_faces_yaw_deg": 106.7,
+   "ground_is_level": true,
+   "way_in": "right",
+   "way_in_game_m": [
+    3149.7,
+    235.7
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       314335,
+       22902,
+       8125
+      ],
+      [
+       315101,
+       23132,
+       8125
+      ],
+      [
+       314900,
+       23802,
+       8125
+      ],
+      [
+       314134,
+       23573,
+       8125
+      ]
+     ],
+     "foundation_bottom_z_cm": 7795,
+     "floor_z_cm": 8125
+    }
+   ]
+  },
+  {
+   "code": "X1",
+   "name": "Olive farmer's house",
+   "type": "house E",
+   "size_m": [
+    8,
+    7
+   ],
+   "center_game_m": [
+    3178.0,
+    236.0
+   ],
+   "center_unreal_cm": [
+    317800,
+    23600
+   ],
+   "front_faces_yaw_deg": 90.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3180.8,
+    239.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       317400,
+       23250,
+       8784
+      ],
+      [
+       318200,
+       23250,
+       8784
+      ],
+      [
+       318200,
+       23950,
+       8784
+      ],
+      [
+       317400,
+       23950,
+       8784
+      ]
+     ],
+     "foundation_bottom_z_cm": 8534,
+     "floor_z_cm": 8784
+    }
+   ]
+  },
+  {
+   "code": "X2",
+   "name": "Olive farmers' house",
+   "type": "house E",
+   "size_m": [
+    8,
+    7
+   ],
+   "center_game_m": [
+    3208.0,
+    247.0
+   ],
+   "center_unreal_cm": [
+    320800,
+    24700
+   ],
+   "front_faces_yaw_deg": 90.0,
+   "ground_is_level": true,
+   "way_in": "left",
+   "way_in_game_m": [
+    3204.0,
+    245.9
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       320400,
+       24350,
+       8691
+      ],
+      [
+       321200,
+       24350,
+       8691
+      ],
+      [
+       321200,
+       25050,
+       8691
+      ],
+      [
+       320400,
+       25050,
+       8691
+      ]
+     ],
+     "foundation_bottom_z_cm": 8319,
+     "floor_z_cm": 8691
+    }
+   ]
+  },
+  {
+   "code": "X3",
+   "name": "Shepherd's hut",
+   "type": "house D-small",
+   "size_m": [
+    8,
+    7
+   ],
+   "center_game_m": [
+    2996.0,
+    72.0
+   ],
+   "center_unreal_cm": [
+    299600,
+    7200
+   ],
+   "front_faces_yaw_deg": 90.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    2997.2,
+    75.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       299200,
+       6850,
+       10332
+      ],
+      [
+       300000,
+       6850,
+       10332
+      ],
+      [
+       300000,
+       7550,
+       10332
+      ],
+      [
+       299200,
+       7550,
+       10332
+      ]
+     ],
+     "foundation_bottom_z_cm": 10289,
+     "floor_z_cm": 10332
+    }
+   ]
+  },
+  {
+   "code": "FOLD1",
+   "name": "Sheepfold",
+   "type": "work place",
+   "size_m": [
+    14,
+    11
+   ],
+   "center_game_m": [
+    2997.0,
+    60.6
+   ],
+   "center_unreal_cm": [
+    299700,
+    6060
+   ],
+   "front_faces_yaw_deg": 90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       299000,
+       5510,
+       10345
+      ],
+      [
+       300400,
+       5510,
+       10352
+      ],
+      [
+       300400,
+       6610,
+       10346
+      ],
+      [
+       299000,
+       6610,
+       10323
+      ]
+     ],
+     "foundation_bottom_z_cm": 10291,
+     "floor_z_cm": 10339
+    }
+   ]
+  },
+  {
+   "code": "X4",
+   "name": "Farm on the plateau",
+   "type": "house D",
+   "size_m": [
+    15,
+    17
+   ],
+   "center_game_m": [
+    3074.0,
+    92.0
+   ],
+   "center_unreal_cm": [
+    307400,
+    9200
+   ],
+   "front_faces_yaw_deg": -90.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    3079.2,
+    83.5
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       308150,
+       10050,
+       10395
+      ],
+      [
+       306650,
+       10050,
+       10395
+      ],
+      [
+       306650,
+       8350,
+       10395
+      ],
+      [
+       308150,
+       8350,
+       10395
+      ]
+     ],
+     "foundation_bottom_z_cm": 10291,
+     "floor_z_cm": 10395
+    }
+   ]
+  },
+  {
+   "code": "X5",
+   "name": "Goatherd's hut",
+   "type": "house D-small",
+   "size_m": [
+    7,
+    8
+   ],
+   "center_game_m": [
+    2912.0,
+    150.0
+   ],
+   "center_unreal_cm": [
+    291200,
+    15000
+   ],
+   "front_faces_yaw_deg": 0.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    2916.0,
+    148.2
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       290800,
+       15350,
+       10144
+      ],
+      [
+       290800,
+       14650,
+       10144
+      ],
+      [
+       291600,
+       14650,
+       10144
+      ],
+      [
+       291600,
+       15350,
+       10144
+      ]
+     ],
+     "foundation_bottom_z_cm": 10103,
+     "floor_z_cm": 10144
+    }
+   ]
+  },
+  {
+   "code": "FOLD2",
+   "name": "Goat pen",
+   "type": "work place",
+   "size_m": [
+    12,
+    12
+   ],
+   "center_game_m": [
+    2900.0,
+    150.0
+   ],
+   "center_unreal_cm": [
+    290000,
+    15000
+   ],
+   "front_faces_yaw_deg": 0.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       289400,
+       15600,
+       10144
+      ],
+      [
+       289400,
+       14400,
+       10171
+      ],
+      [
+       290600,
+       14400,
+       10161
+      ],
+      [
+       290600,
+       15600,
+       10138
+      ]
+     ],
+     "foundation_bottom_z_cm": 10108,
+     "floor_z_cm": 10153
+    }
+   ]
+  },
+  {
+   "code": "X6",
+   "name": "Winegrower's house",
+   "type": "house D-small",
+   "size_m": [
+    8,
+    7
+   ],
+   "center_game_m": [
+    2888.0,
+    112.0
+   ],
+   "center_unreal_cm": [
+    288800,
+    11200
+   ],
+   "front_faces_yaw_deg": 180.0,
+   "ground_is_level": true,
+   "way_in": "front",
+   "way_in_game_m": [
+    2884.5,
+    114.8
+   ],
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       289150,
+       10800,
+       10199
+      ],
+      [
+       289150,
+       11600,
+       10199
+      ],
+      [
+       288450,
+       11600,
+       10199
+      ],
+      [
+       288450,
+       10800,
+       10199
+      ]
+     ],
+     "foundation_bottom_z_cm": 10156,
+     "floor_z_cm": 10199
+    }
+   ]
+  },
+  {
+   "code": "DOLMEN1",
+   "name": "Old stone table",
+   "type": "ancient stones",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    2934.0,
+    146.0
+   ],
+   "center_unreal_cm": [
+    293400,
+    14600
+   ],
+   "front_faces_yaw_deg": 20.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       293161,
+       14673,
+       10135
+      ],
+      [
+       293263,
+       14391,
+       10137
+      ],
+      [
+       293639,
+       14527,
+       10137
+      ],
+      [
+       293537,
+       14809,
+       10133
+      ]
+     ],
+     "foundation_bottom_z_cm": 10102,
+     "floor_z_cm": 10136
+    }
+   ]
+  },
+  {
+   "code": "DOLMEN2",
+   "name": "Old stone table",
+   "type": "ancient stones",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    2947.0,
+    152.0
+   ],
+   "center_unreal_cm": [
+    294700,
+    15200
+   ],
+   "front_faces_yaw_deg": 70.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       294491,
+       15063,
+       10157
+      ],
+      [
+       294773,
+       14961,
+       10166
+      ],
+      [
+       294909,
+       15337,
+       10171
+      ],
+      [
+       294627,
+       15439,
+       10162
+      ]
+     ],
+     "foundation_bottom_z_cm": 10124,
+     "floor_z_cm": 10164
+    }
+   ]
+  },
+  {
+   "code": "DOLMEN3",
+   "name": "Old stone table",
+   "type": "ancient stones",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    2960.0,
+    143.0
+   ],
+   "center_unreal_cm": [
+    296000,
+    14300
+   ],
+   "front_faces_yaw_deg": 110.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       295927,
+       14061,
+       10200
+      ],
+      [
+       296209,
+       14163,
+       10205
+      ],
+      [
+       296073,
+       14539,
+       10199
+      ],
+      [
+       295791,
+       14437,
+       10193
+      ]
+     ],
+     "foundation_bottom_z_cm": 10160,
+     "floor_z_cm": 10199
+    }
+   ]
+  },
+  {
+   "code": "DOLMEN4",
+   "name": "Old stone table",
+   "type": "ancient stones",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    2974.0,
+    152.0
+   ],
+   "center_unreal_cm": [
+    297400,
+    15200
+   ],
+   "front_faces_yaw_deg": 45.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       297153,
+       15165,
+       10218
+      ],
+      [
+       297365,
+       14953,
+       10227
+      ],
+      [
+       297647,
+       15235,
+       10230
+      ],
+      [
+       297435,
+       15447,
+       10221
+      ]
+     ],
+     "foundation_bottom_z_cm": 10187,
+     "floor_z_cm": 10225
+    }
+   ]
+  },
+  {
+   "code": "DOLMEN5",
+   "name": "Old stone table",
+   "type": "ancient stones",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    2990.0,
+    146.0
+   ],
+   "center_unreal_cm": [
+    299000,
+    14600
+   ],
+   "front_faces_yaw_deg": 90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       298850,
+       14400,
+       10268
+      ],
+      [
+       299150,
+       14400,
+       10274
+      ],
+      [
+       299150,
+       14800,
+       10270
+      ],
+      [
+       298850,
+       14800,
+       10265
+      ]
+     ],
+     "foundation_bottom_z_cm": 10234,
+     "floor_z_cm": 10269
+    }
+   ]
+  },
+  {
+   "code": "DOLMEN6",
+   "name": "Old stone table",
+   "type": "ancient stones",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    3006.0,
+    152.0
+   ],
+   "center_unreal_cm": [
+    300600,
+    15200
+   ],
+   "front_faces_yaw_deg": 10.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       300377,
+       15313,
+       10293
+      ],
+      [
+       300429,
+       15018,
+       10295
+      ],
+      [
+       300823,
+       15087,
+       10300
+      ],
+      [
+       300771,
+       15382,
+       10293
+      ]
+     ],
+     "foundation_bottom_z_cm": 10261,
+     "floor_z_cm": 10296
+    }
+   ]
+  },
+  {
+   "code": "TOMB1",
+   "name": "Rock-cut tomb",
+   "type": "tomb",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    3060.0,
+    303.0
+   ],
+   "center_unreal_cm": [
+    306000,
+    30300
+   ],
+   "front_faces_yaw_deg": -90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       306150,
+       30500,
+       7716
+      ],
+      [
+       305850,
+       30500,
+       7549
+      ],
+      [
+       305850,
+       30100,
+       7334
+      ],
+      [
+       306150,
+       30100,
+       7489
+      ]
+     ],
+     "foundation_bottom_z_cm": 7276,
+     "floor_z_cm": 7532
+    }
+   ]
+  },
+  {
+   "code": "TOMB2",
+   "name": "Rock-cut tomb",
+   "type": "tomb",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    3076.0,
+    304.0
+   ],
+   "center_unreal_cm": [
+    307600,
+    30400
+   ],
+   "front_faces_yaw_deg": -90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       307750,
+       30600,
+       8238
+      ],
+      [
+       307450,
+       30600,
+       8127
+      ],
+      [
+       307450,
+       30200,
+       7966
+      ],
+      [
+       307750,
+       30200,
+       8062
+      ]
+     ],
+     "foundation_bottom_z_cm": 7920,
+     "floor_z_cm": 8097
+    }
+   ]
+  },
+  {
+   "code": "TOMB3",
+   "name": "Rock-cut tomb",
+   "type": "tomb",
+   "size_m": [
+    3,
+    4
+   ],
+   "center_game_m": [
+    3092.0,
+    301.0
+   ],
+   "center_unreal_cm": [
+    309200,
+    30100
+   ],
+   "front_faces_yaw_deg": -90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       309350,
+       30300,
+       8820
+      ],
+      [
+       309050,
+       30300,
+       8791
+      ],
+      [
+       309050,
+       29900,
+       8514
+      ],
+      [
+       309350,
+       29900,
+       8568
+      ]
+     ],
+     "foundation_bottom_z_cm": 8469,
+     "floor_z_cm": 8683
+    }
+   ]
+  },
+  {
+   "code": "GRAVES",
+   "name": "Plain graves",
+   "type": "tomb",
+   "size_m": [
+    16,
+    8
+   ],
+   "center_game_m": [
+    3116.0,
+    304.0
+   ],
+   "center_unreal_cm": [
+    311600,
+    30400
+   ],
+   "front_faces_yaw_deg": -90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       312400,
+       30800,
+       9056
+      ],
+      [
+       310800,
+       30800,
+       9057
+      ],
+      [
+       310800,
+       30000,
+       8717
+      ],
+      [
+       312400,
+       30000,
+       8852
+      ]
+     ],
+     "foundation_bottom_z_cm": 8687,
+     "floor_z_cm": 8992
+    }
+   ]
+  },
+  {
+   "code": "CISTERN",
+   "name": "Cistern by the way in",
+   "type": "water",
+   "size_m": [
+    4,
+    4
+   ],
+   "center_game_m": [
+    3121.0,
+    190.0
+   ],
+   "center_unreal_cm": [
+    312100,
+    19000
+   ],
+   "front_faces_yaw_deg": 90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       311900,
+       18800,
+       10318
+      ],
+      [
+       312300,
+       18800,
+       10314
+      ],
+      [
+       312300,
+       19200,
+       10277
+      ],
+      [
+       311900,
+       19200,
+       10267
+      ]
+     ],
+     "foundation_bottom_z_cm": 10237,
+     "floor_z_cm": 10300
+    }
+   ]
+  },
+  {
+   "code": "SPRING",
+   "name": "Spring",
+   "type": "water",
+   "size_m": [
+    3,
+    3
+   ],
+   "center_game_m": [
+    3021.0,
+    295.0
+   ],
+   "center_unreal_cm": [
+    302100,
+    29500
+   ],
+   "front_faces_yaw_deg": 90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       301950,
+       29350,
+       6244
+      ],
+      [
+       302250,
+       29350,
+       6119
+      ],
+      [
+       302250,
+       29650,
+       5882
+      ],
+      [
+       301950,
+       29650,
+       6018
+      ]
+     ],
+     "foundation_bottom_z_cm": 5796,
+     "floor_z_cm": 6067
+    }
+   ]
+  },
+  {
+   "code": "FIELD TOWER",
+   "name": "Field tower",
+   "type": "work place",
+   "size_m": [
+    4,
+    4
+   ],
+   "center_game_m": [
+    3232.0,
+    232.0
+   ],
+   "center_unreal_cm": [
+    323200,
+    23200
+   ],
+   "front_faces_yaw_deg": 90.0,
+   "ground_is_level": false,
+   "way_in": null,
+   "way_in_game_m": null,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       323000,
+       23000,
+       10390
+      ],
+      [
+       323400,
+       23000,
+       10439
+      ],
+      [
+       323400,
+       23400,
+       10165
+      ],
+      [
+       323000,
+       23400,
+       10097
+      ]
+     ],
+     "foundation_bottom_z_cm": 10067,
+     "floor_z_cm": 10286
+    }
+   ]
+  }
+ ],
+ "lanes": [
+  {
+   "name": "Main street",
+   "width_m": 3,
+   "points_unreal_cm": [
+    [
+     300099,
+     27184,
+     7867
+    ],
+    [
+     300295,
+     27151,
+     7862
+    ],
+    [
+     300491,
+     27118,
+     7864
+    ],
+    [
+     300687,
+     27085,
+     7866
+    ],
+    [
+     300881,
+     27045,
+     7870
+    ],
+    [
+     301074,
+     26998,
+     7876
+    ],
+    [
+     301265,
+     26943,
+     7883
+    ],
+    [
+     301454,
+     26882,
+     7892
+    ],
+    [
+     301641,
+     26814,
+     7900
+    ],
+    [
+     301825,
+     26739,
+     7909
+    ],
+    [
+     302008,
+     26661,
+     7916
+    ],
+    [
+     302188,
+     26578,
+     7919
+    ],
+    [
+     302367,
+     26491,
+     7918
+    ],
+    [
+     302544,
+     26401,
+     7913
+    ],
+    [
+     302720,
+     26308,
+     7902
+    ],
+    [
+     302894,
+     26211,
+     7887
+    ],
+    [
+     303065,
+     26112,
+     7869
+    ],
+    [
+     303237,
+     26012,
+     7848
+    ],
+    [
+     303409,
+     25912,
+     7827
+    ],
+    [
+     303580,
+     25811,
+     7806
+    ],
+    [
+     303752,
+     25711,
+     7787
+    ],
+    [
+     303924,
+     25611,
+     7770
+    ],
+    [
+     304095,
+     25511,
+     7756
+    ],
+    [
+     304267,
+     25411,
+     7745
+    ],
+    [
+     304440,
+     25312,
+     7736
+    ],
+    [
+     304613,
+     25215,
+     7728
+    ],
+    [
+     304787,
+     25120,
+     7720
+    ],
+    [
+     304962,
+     25026,
+     7712
+    ],
+    [
+     305138,
+     24933,
+     7704
+    ],
+    [
+     305315,
+     24843,
+     7693
+    ],
+    [
+     305493,
+     24754,
+     7680
+    ],
+    [
+     305672,
+     24669,
+     7664
+    ],
+    [
+     305854,
+     24587,
+     7644
+    ],
+    [
+     306037,
+     24510,
+     7622
+    ],
+    [
+     306221,
+     24436,
+     7597
+    ],
+    [
+     306407,
+     24367,
+     7571
+    ],
+    [
+     306595,
+     24302,
+     7547
+    ],
+    [
+     306784,
+     24241,
+     7526
+    ],
+    [
+     306975,
+     24185,
+     7511
+    ],
+    [
+     307167,
+     24133,
+     7501
+    ],
+    [
+     307360,
+     24087,
+     7497
+    ],
+    [
+     307554,
+     24045,
+     7497
+    ],
+    [
+     307750,
+     24009,
+     7501
+    ],
+    [
+     307946,
+     23976,
+     7505
+    ],
+    [
+     308142,
+     23947,
+     7509
+    ],
+    [
+     308339,
+     23920,
+     7511
+    ],
+    [
+     308536,
+     23896,
+     7512
+    ],
+    [
+     308734,
+     23875,
+     7510
+    ],
+    [
+     308932,
+     23856,
+     7507
+    ],
+    [
+     309130,
+     23840,
+     7503
+    ],
+    [
+     309328,
+     23827,
+     7500
+    ],
+    [
+     309527,
+     23817,
+     7498
+    ],
+    [
+     309725,
+     23809,
+     7498
+    ],
+    [
+     309924,
+     23804,
+     7502
+    ],
+    [
+     310123,
+     23801,
+     7510
+    ],
+    [
+     310321,
+     23800,
+     7522
+    ],
+    [
+     310520,
+     23802,
+     7540
+    ],
+    [
+     310719,
+     23809,
+     7562
+    ],
+    [
+     310917,
+     23819,
+     7587
+    ],
+    [
+     311115,
+     23833,
+     7615
+    ],
+    [
+     311313,
+     23850,
+     7643
+    ],
+    [
+     311511,
+     23870,
+     7670
+    ],
+    [
+     311708,
+     23894,
+     7694
+    ],
+    [
+     311905,
+     23921,
+     7715
+    ],
+    [
+     312101,
+     23951,
+     7734
+    ],
+    [
+     312297,
+     23984,
+     7749
+    ],
+    [
+     312493,
+     24021,
+     7761
+    ],
+    [
+     312687,
+     24061,
+     7773
+    ],
+    [
+     312881,
+     24106,
+     7782
+    ],
+    [
+     313073,
+     24156,
+     7790
+    ],
+    [
+     313265,
+     24209,
+     7796
+    ],
+    [
+     313456,
+     24263,
+     7799
+    ],
+    [
+     313647,
+     24317,
+     7800
+    ],
+    [
+     313838,
+     24372,
+     7798
+    ],
+    [
+     314029,
+     24429,
+     7793
+    ],
+    [
+     314219,
+     24486,
+     7785
+    ],
+    [
+     314409,
+     24543,
+     7777
+    ],
+    [
+     314600,
+     24600,
+     7768
+    ],
+    [
+     314790,
+     24657,
+     7769
+    ]
+   ]
+  },
+  {
+   "name": "Lower lane",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     302852,
+     28089,
+     6738
+    ],
+    [
+     303064,
+     27987,
+     6682
+    ],
+    [
+     303273,
+     27882,
+     6661
+    ],
+    [
+     303478,
+     27774,
+     6637
+    ],
+    [
+     303679,
+     27663,
+     6612
+    ],
+    [
+     303868,
+     27554,
+     6589
+    ],
+    [
+     304048,
+     27449,
+     6568
+    ],
+    [
+     304222,
+     27348,
+     6553
+    ],
+    [
+     304395,
+     27246,
+     6543
+    ],
+    [
+     304568,
+     27145,
+     6539
+    ],
+    [
+     304742,
+     27044,
+     6543
+    ],
+    [
+     304914,
+     26944,
+     6553
+    ],
+    [
+     305082,
+     26846,
+     6570
+    ],
+    [
+     305246,
+     26752,
+     6593
+    ],
+    [
+     305407,
+     26661,
+     6619
+    ],
+    [
+     305570,
+     26572,
+     6649
+    ],
+    [
+     305733,
+     26485,
+     6681
+    ],
+    [
+     305897,
+     26399,
+     6714
+    ],
+    [
+     306058,
+     26316,
+     6746
+    ],
+    [
+     306215,
+     26238,
+     6776
+    ],
+    [
+     306368,
+     26165,
+     6802
+    ],
+    [
+     306519,
+     26097,
+     6824
+    ],
+    [
+     306672,
+     26033,
+     6838
+    ],
+    [
+     306824,
+     25972,
+     6846
+    ],
+    [
+     306977,
+     25916,
+     6846
+    ],
+    [
+     307129,
+     25863,
+     6838
+    ],
+    [
+     307283,
+     25814,
+     6823
+    ],
+    [
+     307436,
+     25769,
+     6803
+    ],
+    [
+     307591,
+     25728,
+     6779
+    ],
+    [
+     307745,
+     25691,
+     6752
+    ],
+    [
+     307899,
+     25659,
+     6724
+    ],
+    [
+     308060,
+     25629,
+     6698
+    ],
+    [
+     308229,
+     25602,
+     6672
+    ],
+    [
+     308404,
+     25576,
+     6649
+    ],
+    [
+     308581,
+     25553,
+     6629
+    ],
+    [
+     308758,
+     25532,
+     6613
+    ],
+    [
+     308935,
+     25513,
+     6600
+    ],
+    [
+     309111,
+     25496,
+     6592
+    ],
+    [
+     309288,
+     25483,
+     6588
+    ],
+    [
+     309464,
+     25472,
+     6589
+    ],
+    [
+     309643,
+     25463,
+     6593
+    ],
+    [
+     309823,
+     25457,
+     6599
+    ],
+    [
+     310004,
+     25453,
+     6608
+    ],
+    [
+     310184,
+     25450,
+     6617
+    ],
+    [
+     310360,
+     25450,
+     6628
+    ],
+    [
+     310532,
+     25453,
+     6639
+    ],
+    [
+     310700,
+     25460,
+     6650
+    ],
+    [
+     310870,
+     25469,
+     6662
+    ],
+    [
+     311040,
+     25482,
+     6674
+    ],
+    [
+     311211,
+     25498,
+     6687
+    ],
+    [
+     311384,
+     25517,
+     6701
+    ],
+    [
+     311557,
+     25539,
+     6716
+    ],
+    [
+     311730,
+     25564,
+     6732
+    ],
+    [
+     311903,
+     25591,
+     6748
+    ],
+    [
+     312071,
+     25620,
+     6767
+    ],
+    [
+     312235,
+     25652,
+     6786
+    ],
+    [
+     312394,
+     25686,
+     6807
+    ],
+    [
+     312554,
+     25725,
+     6830
+    ],
+    [
+     312722,
+     25771,
+     6855
+    ],
+    [
+     312903,
+     25821,
+     6880
+    ],
+    [
+     313089,
+     25874,
+     6906
+    ],
+    [
+     313275,
+     25927,
+     6931
+    ],
+    [
+     313460,
+     25981,
+     6953
+    ],
+    [
+     313647,
+     26037,
+     6972
+    ],
+    [
+     313837,
+     26094,
+     7002
+    ]
+   ]
+  },
+  {
+   "name": "Upper lane",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     306354,
+     22647,
+     8217
+    ],
+    [
+     306588,
+     22580,
+     8247
+    ],
+    [
+     306826,
+     22518,
+     8260
+    ],
+    [
+     307066,
+     22462,
+     8322
+    ],
+    [
+     307306,
+     22412,
+     8364
+    ],
+    [
+     307542,
+     22370,
+     8419
+    ],
+    [
+     307771,
+     22334,
+     8471
+    ],
+    [
+     307995,
+     22302,
+     8521
+    ],
+    [
+     308219,
+     22272,
+     8567
+    ],
+    [
+     308443,
+     22246,
+     8604
+    ],
+    [
+     308668,
+     22223,
+     8632
+    ],
+    [
+     308895,
+     22203,
+     8650
+    ],
+    [
+     309121,
+     22186,
+     8656
+    ],
+    [
+     309348,
+     22173,
+     8653
+    ],
+    [
+     309573,
+     22163,
+     8643
+    ],
+    [
+     309796,
+     22156,
+     8630
+    ],
+    [
+     310019,
+     22152,
+     8605
+    ]
+   ]
+  },
+  {
+   "name": "Tower lane",
+   "width_m": 1.8,
+   "points_unreal_cm": [
+    [
+     310070,
+     21811,
+     8735
+    ],
+    [
+     310291,
+     21810,
+     8741
+    ],
+    [
+     310517,
+     21812,
+     8665
+    ],
+    [
+     310748,
+     21818,
+     8703
+    ],
+    [
+     310979,
+     21829,
+     8686
+    ],
+    [
+     311209,
+     21844,
+     8672
+    ],
+    [
+     311437,
+     21863,
+     8663
+    ],
+    [
+     311664,
+     21885,
+     8658
+    ],
+    [
+     311888,
+     21911,
+     8658
+    ],
+    [
+     312111,
+     21941,
+     8663
+    ],
+    [
+     312333,
+     21973,
+     8672
+    ],
+    [
+     312556,
+     22009,
+     8684
+    ],
+    [
+     312782,
+     22050,
+     8699
+    ],
+    [
+     313013,
+     22096,
+     8717
+    ],
+    [
+     313247,
+     22148,
+     8736
+    ],
+    [
+     313476,
+     22204,
+     8754
+    ],
+    [
+     313692,
+     22262,
+     8772
+    ],
+    [
+     313893,
+     22318,
+     8788
+    ],
+    [
+     314089,
+     22374,
+     8789
+    ]
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "width_m": 2.4,
+   "points_unreal_cm": [
+    [
+     302210,
+     26733,
+     7914
+    ],
+    [
+     302294,
+     26915,
+     7720
+    ],
+    [
+     302378,
+     27096,
+     7575
+    ],
+    [
+     302463,
+     27277,
+     7423
+    ],
+    [
+     302547,
+     27459,
+     7272
+    ],
+    [
+     302631,
+     27640,
+     7126
+    ],
+    [
+     302715,
+     27822,
+     6983
+    ],
+    [
+     302800,
+     28003,
+     6839
+    ]
+   ]
+  },
+  {
+   "width_m": 2.4,
+   "points_unreal_cm": [
+    [
+     304713,
+     25331,
+     7719
+    ],
+    [
+     304810,
+     25506,
+     7477
+    ],
+    [
+     304907,
+     25681,
+     7342
+    ],
+    [
+     305004,
+     25856,
+     7214
+    ],
+    [
+     305100,
+     26031,
+     7086
+    ],
+    [
+     305197,
+     26206,
+     6956
+    ],
+    [
+     305294,
+     26381,
+     6823
+    ],
+    [
+     305391,
+     26556,
+     6630
+    ]
+   ]
+  },
+  {
+   "width_m": 2.4,
+   "points_unreal_cm": [
+    [
+     307118,
+     24301,
+     7503
+    ],
+    [
+     307170,
+     24494,
+     7266
+    ],
+    [
+     307221,
+     24687,
+     7166
+    ],
+    [
+     307273,
+     24881,
+     7079
+    ],
+    [
+     307324,
+     25074,
+     7010
+    ],
+    [
+     307376,
+     25267,
+     6958
+    ],
+    [
+     307427,
+     25461,
+     6862
+    ],
+    [
+     307479,
+     25654,
+     6803
+    ]
+   ]
+  },
+  {
+   "width_m": 2.4,
+   "points_unreal_cm": [
+    [
+     309558,
+     23965,
+     7498
+    ],
+    [
+     309567,
+     24165,
+     7268
+    ],
+    [
+     309576,
+     24365,
+     7147
+    ],
+    [
+     309585,
+     24565,
+     7026
+    ],
+    [
+     309593,
+     24765,
+     6905
+    ],
+    [
+     309602,
+     24964,
+     6789
+    ],
+    [
+     309611,
+     25164,
+     6685
+    ],
+    [
+     309619,
+     25364,
+     6604
+    ]
+   ]
+  },
+  {
+   "width_m": 2.4,
+   "points_unreal_cm": [
+    [
+     312420,
+     24159,
+     7759
+    ],
+    [
+     312382,
+     24356,
+     7536
+    ],
+    [
+     312344,
+     24552,
+     7415
+    ],
+    [
+     312306,
+     24749,
+     7292
+    ],
+    [
+     312268,
+     24945,
+     7046
+    ],
+    [
+     312230,
+     25141,
+     6925
+    ],
+    [
+     312192,
+     25338,
+     6908
+    ],
+    [
+     312154,
+     25534,
+     6774
+    ]
+   ]
+  },
+  {
+   "width_m": 2.4,
+   "points_unreal_cm": [
+    [
+     306884,
+     24055,
+     7516
+    ],
+    [
+     306829,
+     23862,
+     7585
+    ],
+    [
+     306773,
+     23670,
+     7668
+    ],
+    [
+     306718,
+     23478,
+     7759
+    ],
+    [
+     306663,
+     23286,
+     7860
+    ],
+    [
+     306608,
+     23094,
+     7969
+    ],
+    [
+     306552,
+     22901,
+     8082
+    ],
+    [
+     306497,
+     22709,
+     8225
+    ]
+   ]
+  },
+  {
+   "width_m": 2.4,
+   "points_unreal_cm": [
+    [
+     312924,
+     23962,
+     7794
+    ],
+    [
+     312983,
+     23720,
+     7996
+    ],
+    [
+     313043,
+     23477,
+     8088
+    ],
+    [
+     313103,
+     23234,
+     8166
+    ],
+    [
+     313163,
+     22991,
+     8255
+    ],
+    [
+     313223,
+     22749,
+     8369
+    ],
+    [
+     313282,
+     22506,
+     8507
+    ],
+    [
+     313342,
+     22263,
+     8745
+    ]
+   ]
+  },
+  {
+   "width_m": 2.4,
+   "points_unreal_cm": [
+    [
+     304138,
+     27512,
+     6553
+    ],
+    [
+     304206,
+     27630,
+     6293
+    ],
+    [
+     304274,
+     27747,
+     6163
+    ],
+    [
+     304343,
+     27864,
+     6049
+    ],
+    [
+     304411,
+     27981,
+     5961
+    ],
+    [
+     304480,
+     28098,
+     5903
+    ],
+    [
+     304548,
+     28216,
+     5876
+    ],
+    [
+     304616,
+     28333,
+     5879
+    ]
+   ]
+  }
+ ],
+ "lane_walls": [
+  {
+   "lane": "Main street",
+   "holds_up": "the bank above the lane",
+   "tallest_m": 2.5,
+   "bottom_unreal_cm": [
+    [
+     300062,
+     26967,
+     7867
+    ],
+    [
+     300161,
+     26950,
+     7862
+    ],
+    [
+     300260,
+     26934,
+     7862
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     300062,
+     26967,
+     8110
+    ],
+    [
+     300161,
+     26950,
+     8116
+    ],
+    [
+     300260,
+     26934,
+     8060
+    ]
+   ]
+  },
+  {
+   "lane": "Main street",
+   "holds_up": "the bank above the lane",
+   "tallest_m": 2.9,
+   "bottom_unreal_cm": [
+    [
+     301929,
+     26454,
+     7916
+    ],
+    [
+     302019,
+     26413,
+     7918
+    ],
+    [
+     302107,
+     26373,
+     7919
+    ],
+    [
+     302196,
+     26330,
+     7919
+    ],
+    [
+     302283,
+     26288,
+     7918
+    ],
+    [
+     302371,
+     26243,
+     7915
+    ],
+    [
+     302457,
+     26199,
+     7912
+    ],
+    [
+     302544,
+     26152,
+     7907
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     301929,
+     26454,
+     8099
+    ],
+    [
+     302019,
+     26413,
+     8197
+    ],
+    [
+     302107,
+     26373,
+     8202
+    ],
+    [
+     302196,
+     26330,
+     8204
+    ],
+    [
+     302283,
+     26288,
+     8205
+    ],
+    [
+     302371,
+     26243,
+     8202
+    ],
+    [
+     302457,
+     26199,
+     8198
+    ],
+    [
+     302544,
+     26152,
+     8191
+    ]
+   ]
+  },
+  {
+   "lane": "Main street",
+   "holds_up": "the lane",
+   "tallest_m": 2.0,
+   "bottom_unreal_cm": [
+    [
+     302387,
+     26726,
+     7716
+    ],
+    [
+     302479,
+     26681,
+     7719
+    ],
+    [
+     302570,
+     26635,
+     7791
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     302387,
+     26726,
+     7919
+    ],
+    [
+     302479,
+     26681,
+     7918
+    ],
+    [
+     302570,
+     26635,
+     7915
+    ]
+   ]
+  },
+  {
+   "lane": "Main street",
+   "holds_up": "the lane",
+   "tallest_m": 0.9,
+   "bottom_unreal_cm": [
+    [
+     314248,
+     24724,
+     7689
+    ],
+    [
+     314344,
+     24753,
+     7689
+    ],
+    [
+     314440,
+     24782,
+     7687
+    ],
+    [
+     314535,
+     24810,
+     7683
+    ],
+    [
+     314631,
+     24839,
+     7677
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     314248,
+     24724,
+     7781
+    ],
+    [
+     314344,
+     24753,
+     7777
+    ],
+    [
+     314440,
+     24782,
+     7772
+    ],
+    [
+     314535,
+     24810,
+     7768
+    ],
+    [
+     314631,
+     24839,
+     7763
+    ]
+   ]
+  },
+  {
+   "lane": "Lower lane",
+   "holds_up": "the bank above the lane",
+   "tallest_m": 3.0,
+   "bottom_unreal_cm": [
+    [
+     302959,
+     27849,
+     6685
+    ],
+    [
+     303046,
+     27806,
+     6677
+    ],
+    [
+     303135,
+     27761,
+     6662
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     302959,
+     27849,
+     6985
+    ],
+    [
+     303046,
+     27806,
+     6977
+    ],
+    [
+     303135,
+     27761,
+     6962
+    ]
+   ]
+  },
+  {
+   "lane": "Lower lane",
+   "holds_up": "the bank above the lane",
+   "tallest_m": 3.0,
+   "bottom_unreal_cm": [
+    [
+     304259,
+     27129,
+     6545
+    ],
+    [
+     304345,
+     27079,
+     6541
+    ],
+    [
+     304432,
+     27028,
+     6540
+    ],
+    [
+     304518,
+     26978,
+     6537
+    ],
+    [
+     304604,
+     26927,
+     6541
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     304259,
+     27129,
+     6791
+    ],
+    [
+     304345,
+     27079,
+     6841
+    ],
+    [
+     304432,
+     27028,
+     6840
+    ],
+    [
+     304518,
+     26978,
+     6837
+    ],
+    [
+     304604,
+     26927,
+     6727
+    ]
+   ]
+  },
+  {
+   "lane": "Lower lane",
+   "holds_up": "the lane",
+   "tallest_m": 2.6,
+   "bottom_unreal_cm": [
+    [
+     302926,
+     28242,
+     6492
+    ],
+    [
+     303016,
+     28199,
+     6458
+    ],
+    [
+     303107,
+     28155,
+     6429
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     302926,
+     28242,
+     6738
+    ],
+    [
+     303016,
+     28199,
+     6693
+    ],
+    [
+     303107,
+     28155,
+     6685
+    ]
+   ]
+  },
+  {
+   "lane": "Lower lane",
+   "holds_up": "the lane",
+   "tallest_m": 2.4,
+   "bottom_unreal_cm": [
+    [
+     306655,
+     26224,
+     6593
+    ],
+    [
+     306745,
+     26187,
+     6725
+    ],
+    [
+     306836,
+     26150,
+     6745
+    ],
+    [
+     306926,
+     26116,
+     6758
+    ],
+    [
+     307019,
+     26081,
+     6764
+    ],
+    [
+     307110,
+     26049,
+     6760
+    ],
+    [
+     307202,
+     26018,
+     6747
+    ],
+    [
+     307296,
+     25988,
+     6727
+    ],
+    [
+     307388,
+     25960,
+     6703
+    ],
+    [
+     307482,
+     25933,
+     6674
+    ],
+    [
+     307577,
+     25908,
+     6644
+    ],
+    [
+     307670,
+     25884,
+     6616
+    ],
+    [
+     307765,
+     25861,
+     6589
+    ],
+    [
+     307860,
+     25841,
+     6564
+    ],
+    [
+     307955,
+     25821,
+     6541
+    ],
+    [
+     308052,
+     25804,
+     6519
+    ],
+    [
+     308147,
+     25788,
+     6500
+    ],
+    [
+     308245,
+     25772,
+     6483
+    ],
+    [
+     308343,
+     25757,
+     6467
+    ],
+    [
+     308440,
+     25743,
+     6454
+    ],
+    [
+     308538,
+     25730,
+     6442
+    ],
+    [
+     308636,
+     25717,
+     6431
+    ],
+    [
+     308734,
+     25706,
+     6423
+    ],
+    [
+     308832,
+     25695,
+     6415
+    ],
+    [
+     308930,
+     25684,
+     6411
+    ],
+    [
+     309028,
+     25675,
+     6408
+    ],
+    [
+     309127,
+     25666,
+     6409
+    ],
+    [
+     309225,
+     25658,
+     6413
+    ],
+    [
+     309323,
+     25651,
+     6418
+    ],
+    [
+     309422,
+     25645,
+     6425
+    ],
+    [
+     309520,
+     25639,
+     6434
+    ],
+    [
+     309619,
+     25634,
+     6443
+    ],
+    [
+     309717,
+     25631,
+     6453
+    ],
+    [
+     309816,
+     25627,
+     6464
+    ],
+    [
+     309915,
+     25625,
+     6473
+    ],
+    [
+     310014,
+     25622,
+     6482
+    ],
+    [
+     310113,
+     25621,
+     6489
+    ],
+    [
+     310212,
+     25620,
+     6495
+    ],
+    [
+     310311,
+     25620,
+     6500
+    ],
+    [
+     310408,
+     25621,
+     6505
+    ],
+    [
+     310507,
+     25623,
+     6511
+    ],
+    [
+     310605,
+     25626,
+     6517
+    ],
+    [
+     310703,
+     25630,
+     6524
+    ],
+    [
+     310801,
+     25635,
+     6531
+    ],
+    [
+     310898,
+     25642,
+     6538
+    ],
+    [
+     310997,
+     25649,
+     6545
+    ],
+    [
+     311094,
+     25658,
+     6553
+    ],
+    [
+     311192,
+     25667,
+     6560
+    ],
+    [
+     311290,
+     25678,
+     6566
+    ],
+    [
+     311387,
+     25689,
+     6573
+    ],
+    [
+     311486,
+     25701,
+     6579
+    ],
+    [
+     311583,
+     25714,
+     6585
+    ],
+    [
+     311681,
+     25728,
+     6590
+    ],
+    [
+     311778,
+     25743,
+     6594
+    ],
+    [
+     311875,
+     25758,
+     6597
+    ],
+    [
+     311972,
+     25775,
+     6597
+    ],
+    [
+     312068,
+     25793,
+     6597
+    ],
+    [
+     312165,
+     25812,
+     6597
+    ],
+    [
+     312260,
+     25831,
+     6596
+    ],
+    [
+     312356,
+     25852,
+     6597
+    ],
+    [
+     312451,
+     25875,
+     6602
+    ],
+    [
+     312544,
+     25899,
+     6611
+    ],
+    [
+     312640,
+     25925,
+     6625
+    ],
+    [
+     312735,
+     25951,
+     6641
+    ],
+    [
+     312832,
+     25978,
+     6665
+    ],
+    [
+     312927,
+     26005,
+     6693
+    ],
+    [
+     313023,
+     26032,
+     6722
+    ],
+    [
+     313119,
+     26059,
+     6751
+    ],
+    [
+     313215,
+     26087,
+     6779
+    ],
+    [
+     313310,
+     26114,
+     6803
+    ],
+    [
+     313406,
+     26142,
+     6822
+    ],
+    [
+     313501,
+     26171,
+     6837
+    ],
+    [
+     313597,
+     26199,
+     6848
+    ],
+    [
+     313693,
+     26228,
+     6855
+    ],
+    [
+     313788,
+     26257,
+     6859
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     306655,
+     26224,
+     6831
+    ],
+    [
+     306745,
+     26187,
+     6839
+    ],
+    [
+     306836,
+     26150,
+     6845
+    ],
+    [
+     306926,
+     26116,
+     6846
+    ],
+    [
+     307019,
+     26081,
+     6846
+    ],
+    [
+     307110,
+     26049,
+     6842
+    ],
+    [
+     307202,
+     26018,
+     6836
+    ],
+    [
+     307296,
+     25988,
+     6827
+    ],
+    [
+     307388,
+     25960,
+     6816
+    ],
+    [
+     307482,
+     25933,
+     6803
+    ],
+    [
+     307577,
+     25908,
+     6788
+    ],
+    [
+     307670,
+     25884,
+     6772
+    ],
+    [
+     307765,
+     25861,
+     6755
+    ],
+    [
+     307860,
+     25841,
+     6738
+    ],
+    [
+     307955,
+     25821,
+     6720
+    ],
+    [
+     308052,
+     25804,
+     6704
+    ],
+    [
+     308147,
+     25788,
+     6688
+    ],
+    [
+     308245,
+     25772,
+     6673
+    ],
+    [
+     308343,
+     25757,
+     6660
+    ],
+    [
+     308440,
+     25743,
+     6647
+    ],
+    [
+     308538,
+     25730,
+     6636
+    ],
+    [
+     308636,
+     25717,
+     6625
+    ],
+    [
+     308734,
+     25706,
+     6616
+    ],
+    [
+     308832,
+     25695,
+     6608
+    ],
+    [
+     308930,
+     25684,
+     6602
+    ],
+    [
+     309028,
+     25675,
+     6596
+    ],
+    [
+     309127,
+     25666,
+     6592
+    ],
+    [
+     309225,
+     25658,
+     6590
+    ],
+    [
+     309323,
+     25651,
+     6588
+    ],
+    [
+     309422,
+     25645,
+     6589
+    ],
+    [
+     309520,
+     25639,
+     6590
+    ],
+    [
+     309619,
+     25634,
+     6592
+    ],
+    [
+     309717,
+     25631,
+     6595
+    ],
+    [
+     309816,
+     25627,
+     6599
+    ],
+    [
+     309915,
+     25625,
+     6603
+    ],
+    [
+     310014,
+     25622,
+     6608
+    ],
+    [
+     310113,
+     25621,
+     6613
+    ],
+    [
+     310212,
+     25620,
+     6619
+    ],
+    [
+     310311,
+     25620,
+     6625
+    ],
+    [
+     310408,
+     25621,
+     6631
+    ],
+    [
+     310507,
+     25623,
+     6637
+    ],
+    [
+     310605,
+     25626,
+     6644
+    ],
+    [
+     310703,
+     25630,
+     6651
+    ],
+    [
+     310801,
+     25635,
+     6657
+    ],
+    [
+     310898,
+     25642,
+     6665
+    ],
+    [
+     310997,
+     25649,
+     6672
+    ],
+    [
+     311094,
+     25658,
+     6679
+    ],
+    [
+     311192,
+     25667,
+     6687
+    ],
+    [
+     311290,
+     25678,
+     6695
+    ],
+    [
+     311387,
+     25689,
+     6703
+    ],
+    [
+     311486,
+     25701,
+     6712
+    ],
+    [
+     311583,
+     25714,
+     6720
+    ],
+    [
+     311681,
+     25728,
+     6729
+    ],
+    [
+     311778,
+     25743,
+     6739
+    ],
+    [
+     311875,
+     25758,
+     6749
+    ],
+    [
+     311972,
+     25775,
+     6759
+    ],
+    [
+     312068,
+     25793,
+     6770
+    ],
+    [
+     312165,
+     25812,
+     6782
+    ],
+    [
+     312260,
+     25831,
+     6794
+    ],
+    [
+     312356,
+     25852,
+     6807
+    ],
+    [
+     312451,
+     25875,
+     6821
+    ],
+    [
+     312544,
+     25899,
+     6835
+    ],
+    [
+     312640,
+     25925,
+     6849
+    ],
+    [
+     312735,
+     25951,
+     6863
+    ],
+    [
+     312832,
+     25978,
+     6877
+    ],
+    [
+     312927,
+     26005,
+     6890
+    ],
+    [
+     313023,
+     26032,
+     6903
+    ],
+    [
+     313119,
+     26059,
+     6916
+    ],
+    [
+     313215,
+     26087,
+     6929
+    ],
+    [
+     313310,
+     26114,
+     6941
+    ],
+    [
+     313406,
+     26142,
+     6952
+    ],
+    [
+     313501,
+     26171,
+     6962
+    ],
+    [
+     313597,
+     26199,
+     6972
+    ],
+    [
+     313693,
+     26228,
+     6980
+    ],
+    [
+     313788,
+     26257,
+     7002
+    ]
+   ]
+  },
+  {
+   "lane": "Upper lane",
+   "holds_up": "the bank above the lane",
+   "tallest_m": 1.2,
+   "bottom_unreal_cm": [
+    [
+     306796,
+     22350,
+     8257
+    ],
+    [
+     306895,
+     22327,
+     8299
+    ],
+    [
+     306993,
+     22304,
+     8315
+    ],
+    [
+     307094,
+     22282,
+     8333
+    ],
+    [
+     307192,
+     22262,
+     8352
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     306796,
+     22350,
+     8364
+    ],
+    [
+     306895,
+     22327,
+     8400
+    ],
+    [
+     306993,
+     22304,
+     8416
+    ],
+    [
+     307094,
+     22282,
+     8443
+    ],
+    [
+     307192,
+     22262,
+     8468
+    ]
+   ]
+  },
+  {
+   "lane": "Upper lane",
+   "holds_up": "the lane",
+   "tallest_m": 3.0,
+   "bottom_unreal_cm": [
+    [
+     309566,
+     22334,
+     8344
+    ],
+    [
+     309665,
+     22330,
+     8392
+    ],
+    [
+     309764,
+     22327,
+     8381
+    ],
+    [
+     309862,
+     22325,
+     8365
+    ],
+    [
+     309962,
+     22323,
+     8349
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     309566,
+     22334,
+     8644
+    ],
+    [
+     309665,
+     22330,
+     8638
+    ],
+    [
+     309764,
+     22327,
+     8632
+    ],
+    [
+     309862,
+     22325,
+     8626
+    ],
+    [
+     309962,
+     22323,
+     8619
+    ]
+   ]
+  },
+  {
+   "lane": "Tower lane",
+   "holds_up": "the lane",
+   "tallest_m": 3.0,
+   "bottom_unreal_cm": [
+    [
+     312968,
+     22250,
+     8416
+    ],
+    [
+     313064,
+     22271,
+     8506
+    ],
+    [
+     313162,
+     22293,
+     8513
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     312968,
+     22250,
+     8716
+    ],
+    [
+     313064,
+     22271,
+     8724
+    ],
+    [
+     313162,
+     22293,
+     8731
+    ]
+   ]
+  },
+  {
+   "lane": "Tower lane",
+   "holds_up": "the lane",
+   "tallest_m": 2.6,
+   "bottom_unreal_cm": [
+    [
+     313494,
+     22375,
+     8537
+    ],
+    [
+     313591,
+     22401,
+     8542
+    ],
+    [
+     313686,
+     22427,
+     8546
+    ],
+    [
+     313782,
+     22454,
+     8549
+    ],
+    [
+     313878,
+     22480,
+     8528
+    ],
+    [
+     313974,
+     22508,
+     8552
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     313494,
+     22375,
+     8759
+    ],
+    [
+     313591,
+     22401,
+     8767
+    ],
+    [
+     313686,
+     22427,
+     8775
+    ],
+    [
+     313782,
+     22454,
+     8783
+    ],
+    [
+     313878,
+     22480,
+     8790
+    ],
+    [
+     313974,
+     22508,
+     8794
+    ]
+   ]
+  }
+ ]
+}

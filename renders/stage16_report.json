@@ -1,0 +1,27 @@
+{
+ "Gamla": {
+  "buildings": 68,
+  "homes": 40,
+  "floors_not_level": [],
+  "overlaps": [],
+  "standing_on_a_road": [],
+  "no_way_in": [],
+  "cannot_be_reached": [],
+  "lane_walls": 12,
+  "lane_walls_m": 111,
+  "ok": true
+ },
+ "Arbel village": {
+  "buildings": 24,
+  "homes": 13,
+  "floors_not_level": [],
+  "overlaps": [],
+  "standing_on_a_road": [],
+  "no_way_in": [],
+  "cannot_be_reached": [],
+  "lane_walls": 11,
+  "lane_walls_m": 70,
+  "ok": true
+ },
+ "ok": true
+}

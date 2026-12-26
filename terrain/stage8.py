@@ -39,6 +39,8 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
 from .common import DATA, FIRST_WIDTH, FIRST_Z, OUTPUT, RENDERS, load_params
+from .hilltowns import cells as town_cells
+from .hilltowns import layout
 from .stage5 import decode, encode
 
 
@@ -227,6 +229,11 @@ def run():
     h_s = ndimage.gaussian_filter(h, p["plan_smooth_sigma_m"])
     h_c = h_s[: cy * step : step, : cx * step : step][:cy, :cx]
     blocked_c = coarse_any(lake | cliff)
+    town = np.zeros(h.shape, bool)
+    for place in params["hill_towns"].values():                  # roads go round these houses, not through them
+        for b in layout(place)[1]:
+            town[town_cells(h.shape, b["corners"], place["road_gap_m"])] = True
+    blocked_c |= coarse_any(town)
     near_water_c = coarse_any(water_dist < p["shore_buffer_m"]) & ~blocked_c
     corridor_c, survey_lines = survey_corridor(params, blocked_c.shape, step, p["survey_corridor_m"])
 

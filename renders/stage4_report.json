@@ -1,5 +1,5 @@
 {
-  "places": 23,
+  "places": 25,
   "moves": [],
   "distances_game_m": {
     "Capernaum to Tiberias": 1492.4,
@@ -29,6 +29,8 @@
     "Hippos": 55.0,
     "Jordan outlet (south edge)": 0.799,
     "Tel Kinrot (ruin mound)": 10.888,
-    "Tel Bet Yerah (ruin mound)": 4.414
+    "Tel Bet Yerah (ruin mound)": 4.414,
+    "Gamla": 82.371,
+    "Arbel village": 17.553
   }
 }

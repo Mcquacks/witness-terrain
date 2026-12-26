@@ -103,10 +103,10 @@ Six places have moved from the map plan, so their names match the terrain: Flood
 
 ## Stage 7: The map's edges (only after the Stage 6 renders are approved)
 
-The edges keep the land's real shape: **no artificial cliffs or steepening anywhere.** The player is never stopped by a wall, an invisible wall or a message. The world should seem to keep going.
+The edges keep the land's real shape: **no artificial cliffs or steepening anywhere.** On the east, which never opens, the player is not stopped by a wall, an invisible wall or a message: the world should seem to keep going. North, west and south use a message until their regions join (D93).
 
 - **The playable land.** `output/playable_mask.png` and `output/boundary.json`. On the east side the line is a minimum cut: of every line that could close off the map, the one with the least open ground, with a small pull towards more land for the player. Ground steeper than 35° that climbs away from the player counts as closed. The character's walkable floor angle in Unreal has to be 35° (D90). Stage 15 closes what is left open.
-- **North, west and south** join later regions. For now the line stands 21 m inside the heightmap there. How those edges look before their regions open is not decided.
+- **North, west and south** join later regions. For now the line stands 21 m inside the heightmap there. The player stops at the line and sees its message from `boundary.json`: `story` names the act in which the land beyond opens, and `first_release` is the text until then. The game never turns the player around.
 - **Land past the edge.** Export a separate, low-detail heightmap of the land 2–3 km (game scale) beyond each edge, from the same data at the same scales, for distant scenery only (`output/far_terrain.png`, with its own import settings). It is never walkable.
 - **Arbel's face.** A heightmap can't hold a sheer cliff: steepening it to near-vertical only stretches the grid into vertical stripes. So keep Arbel's face in the heightmap as a smooth, steep slope (no steeper than about 65°, no stripes, no terraces), and export a mask of the face (`output/cliff_mask_arbel.png`) marking where rock cliff meshes go in Unreal. The sheer rock, the ledges and the caves are built from those meshes, not from the heightmap.
 - **Checks:** a render of each edge from inside the map (`renders/stage7_edges.png`), a render of Arbel's face from the valley below it (`renders/stage7_arbel.png`), and a slope map showing that no cell anywhere outside real terrain is steeper than it was in Stage 6.
@@ -186,12 +186,20 @@ Turn every steep farm hillside into real stepped terraces. Run after Stage 13. T
 
 ## Stage 15: Close the east edge
 
-Run it last. The land doesn't change here.
+Run it after every stage that shapes the land. The land doesn't change here.
 
 - **The exact line** is found on the finished heightmap, at 1 m, within 30 m of Stage 7's line.
 - **What closes the gaps:** belts of thorn thicket and basalt boulders on the open upland, boulders in short breaks in a slope, and a rockslide on the Gorge road. Each has a core about 5 m deep that nobody fits through, and loose stones and bushes that thin out on both sides.
 - **Outputs:** `output/edge/obstacles.csv` (every boulder and bush) and `output/edge/gaps.json`.
 - **Checks:** the map is walked like a player, with slides down steep slopes allowed. Nothing outside the line can be reached, and every place the player can slide into has a way out. Renders: `renders/stage15_*.png`.
+
+## Stage 16: The hill towns
+
+Gamla and Arbel village stand on real slopes, so their ground is part of the terrain.
+
+- **The layout** is in `params.json` (`hill_towns`): a main street along the slope, rows of houses parallel to it, lanes and stairs. Stage 3 cuts one level floor for every building and levels each lane across; everything between keeps the real slope. Stage 8 leads the roads round the houses.
+- **Outputs:** `output/towns/gamla.json` and `output/towns/arbel_village.json`, with every building's corners, floor heights, how deep its walls go and which side its door can be on, plus dry stone walls where the ground steps beside a lane.
+- **Checks:** floors are level, nothing overlaps, every building has a side (or roof) level with the ground for a way in, and a walker from the nearest road gets to every building. Renders: `renders/stage16_*.png`.
 
 ## World rules: joining future regions
 
@@ -200,7 +208,7 @@ Later regions (Samaria, Judea) will be built with copies of this spec and joined
 1. **Same scales everywhere:** 1:8 horizontal, 1:6 vertical.
 2. **One shared origin:** this region's NW corner (lat 32.925, lon 35.480) in UTM 36N is the origin for the whole country. Record its exact easting and northing in `params.json` as `world_origin`. Future regions use it too, even if their coordinates come out negative.
 3. **One fixed height zero:** record the lake surface height found in Stage 1 in `params.json` as `world_height_zero_m`, as a fixed number. Every future region uses that same number rather than measuring its own.
-4. **Temporary edges:** mark each edge in `params.json` as `permanent` (east) or `joins_later` (north, west, south). When a region joins on, that edge's boundary is removed and the land simply continues.
+4. **Temporary edges:** mark each edge in `params.json` as `permanent` (east) or `joins_later` (north, west, south). When a region joins on, that edge's boundary and its message are removed and the land simply continues.
 5. **Towns:** buildings and streets are full size; only a town's footprint shrinks.
    - Towns shrink most along the shore, where they sit close together, and less inland.
    - Houses are packed wall to wall along narrow 2–3 m lanes; only the main streets are wide.

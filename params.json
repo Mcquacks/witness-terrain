@@ -236,6 +236,16 @@
         "lon": 35.5724,
         "map_plan_lat": 32.7186,
         "map_plan_lon": 35.5728
+      },
+      {
+        "name": "Gamla",
+        "lat": 32.90278,
+        "lon": 35.74056
+      },
+      {
+        "name": "Arbel village",
+        "lat": 32.827286,
+        "lon": 35.489326
       }
     ],
     "distance_from": "Capernaum",
@@ -409,13 +419,52 @@
       "image_size": [1600, 800]
     },
     "playable": {
-      "_comment": "Finding the east edge (edges.py). Ground at or over steepest_walk_deg can't be walked up.",
+      "_comment": "Finding the east edge (edges.py). Ground at or over steepest_walk_deg can't be walked up. always_in is a line of points that must be inside: the way over the plateau to Gamla.",
       "steepest_walk_deg": 35,
       "cell_m": 3,
       "search_from_x_m": 1890,
       "always_in_to_x_m": 2150,
       "slope_cost": 0.03,
-      "reward": 0.0003
+      "reward": 0.0003,
+      "always_in": [
+        [3095, 45],
+        [3115, 50],
+        [3130, 55],
+        [3142, 65],
+        [3142, 85],
+        [3140, 105],
+        [3140, 125],
+        [3140, 145],
+        [3140, 165],
+        [3135, 185],
+        [3125, 200],
+        [3110, 215],
+        [3150, 204],
+        [3168, 208],
+        [3180, 218],
+        [3190, 230],
+        [3188, 242],
+        [3185, 252]
+      ],
+      "always_in_reach_m": 15
+    },
+    "edge_messages": {
+      "_comment": "For edges that join a later region. `story` names the act in which the land beyond opens; `first_release` is the text to use until then. Removed when that region joins.",
+      "north": {
+        "message_key": "edge_north",
+        "story": "Upper Galilee opens in Act 3",
+        "first_release": "Upper Galilee opens in a future update"
+      },
+      "west": {
+        "message_key": "edge_west",
+        "story": "Sepphoris and western Galilee open in Act 3",
+        "first_release": "Sepphoris and western Galilee open in a future update"
+      },
+      "south": {
+        "message_key": "edge_south",
+        "story": "The Jordan valley and Samaria open in Act 4",
+        "first_release": "The Jordan valley and Samaria open in a future update"
+      }
     }
   },
   "stage8": {
@@ -608,6 +657,69 @@
           [3462, 1780]
         ],
         "note": "Down into the gorge, where a rockslide buries the way up the far side."
+      },
+      {
+        "name": "Gamla road",
+        "kind": "road",
+        "waypoints": [
+          [1790, 110],
+          [2340, 250]
+        ],
+        "note": "From Bethsaida across the plain to the foot of the climb."
+      },
+      {
+        "name": "Gamla hill track",
+        "kind": "track",
+        "waypoints": [
+          [2340, 250],
+          [2608, 58],
+          [3095, 45],
+          [3140, 62],
+          [3140, 180]
+        ],
+        "note": "Up onto the plateau, then level, round the head of the Gamla gorge to the rim above the town. For people and donkeys: too steep for carts."
+      },
+      {
+        "name": "Gamla approach",
+        "kind": "track",
+        "waypoints": [
+          [3140, 180],
+          [3150, 204],
+          [3183, 250],
+          [3149, 247]
+        ],
+        "note": "The winding way down from the plateau, past the houses at the east end, into the main street."
+      },
+      {
+        "name": "Daliyot path",
+        "kind": "track",
+        "waypoints": [
+          [3044, 285],
+          [2900, 295],
+          [1765, 580]
+        ],
+        "note": "From the foot of Gamla down the Daliyot stream to the Bethsaida landing. The dig report suggests a western way in along the stream."
+      },
+      {
+        "name": "Arbel village track",
+        "kind": "track",
+        "waypoints": [
+          [337, 1336],
+          [200, 1335],
+          [152, 1343]
+        ],
+        "note": "From the Arbel track along Wady el Hamam to Arbel village, wide enough for loaded donkeys."
+      },
+      {
+        "name": "Arbel donkey path",
+        "kind": "track",
+        "waypoints": [
+          [152, 1343],
+          [118, 1424],
+          [125, 1470],
+          [200, 1545]
+        ],
+        "note": "From Arbel village up the gorge and the slope to fields A1 to A3 on the high ground."
       }
     ],
     "surface_smooth_points": 2,
@@ -1000,6 +1112,87 @@
         "name": "Hippos harbor",
         "at": [1905, 2030],
         "radius_m": 30
+      },
+      {
+        "name": "Gamla",
+        "outline": [
+          [2994, 262],
+          [3048, 232],
+          [3064, 212],
+          [3102, 205],
+          [3148, 214],
+          [3156, 232],
+          [3152, 252],
+          [3140, 266],
+          [3100, 260],
+          [3076, 262],
+          [3040, 290],
+          [3004, 292],
+          [2994, 276]
+        ]
+      },
+      {
+        "name": "Gamla olive farmer",
+        "at": [3178, 236],
+        "radius_m": 6
+      },
+      {
+        "name": "Gamla olive farmers",
+        "at": [3208, 247],
+        "radius_m": 6
+      },
+      {
+        "name": "Gamla shepherd",
+        "at": [2996, 65],
+        "radius_m": 13
+      },
+      {
+        "name": "Gamla plateau farm",
+        "at": [3074, 92],
+        "radius_m": 13
+      },
+      {
+        "name": "Gamla goatherd",
+        "at": [2906, 150],
+        "radius_m": 13
+      },
+      {
+        "name": "Gamla winegrower",
+        "at": [2888, 112],
+        "radius_m": 6
+      },
+      {
+        "name": "Gamla cistern",
+        "at": [3121, 190],
+        "radius_m": 4
+      },
+      {
+        "name": "Gamla field tower",
+        "at": [3232, 232],
+        "radius_m": 4
+      },
+      {
+        "name": "Old stone tables, west",
+        "at": [2947, 148],
+        "radius_m": 18
+      },
+      {
+        "name": "Old stone tables, east",
+        "at": [2990, 149],
+        "radius_m": 20
+      },
+      {
+        "name": "Arbel village",
+        "outline": [
+          [98, 1300],
+          [225, 1284],
+          [228, 1312],
+          [190, 1332],
+          [178, 1360],
+          [140, 1372],
+          [112, 1368],
+          [96, 1345]
+        ]
       }
     ],
     "must_be_in": [
@@ -2012,6 +2205,86 @@
         "who": "Shepherds of the uplands",
         "why": "Sloping, dry and stony",
         "grow_m": 0
+      },
+      {
+        "id": "L1",
+        "name": "Gamla olive terraces",
+        "crop": "olive",
+        "evidence": "likely",
+        "envelope": [
+          [2945, 340],
+          [3010, 322],
+          [3072, 318],
+          [3074, 345],
+          [3030, 384],
+          [2955, 390]
+        ],
+        "who": "Elishama and Amminadab (Gamla X1, X2)",
+        "why": "Gamla lived on olive oil. The gentlest slope near the town, across the stream, in terraces",
+        "grow_m": 6,
+        "max_slope_pct": 50,
+        "setback": 0.2
+      },
+      {
+        "id": "L2",
+        "name": "Gamla rim olives",
+        "crop": "olive",
+        "evidence": "likely",
+        "envelope": [
+          [3118, 88],
+          [3168, 88],
+          [3168, 192],
+          [3120, 186]
+        ],
+        "who": "Hananiah (Gamla W1)",
+        "why": "Level ground right above the town",
+        "grow_m": 6
+      },
+      {
+        "id": "L3",
+        "name": "Gamla plateau grain",
+        "crop": "grain",
+        "evidence": "guess",
+        "envelope": [
+          [2925, 34],
+          [3090, 34],
+          [3086, 120],
+          [3040, 140],
+          [2925, 132]
+        ],
+        "who": "Shelumiel (Gamla X4) and Boaz (M7)",
+        "why": "Flat basalt soil on the plateau",
+        "grow_m": 6
+      },
+      {
+        "id": "L4",
+        "name": "Gamla vineyard",
+        "crop": "vine",
+        "evidence": "guess",
+        "envelope": [
+          [2790, 104],
+          [2884, 96],
+          [2884, 150],
+          [2800, 146]
+        ],
+        "who": "Immer (Gamla X6)",
+        "why": "Near the rim, with a winepress",
+        "grow_m": 6
+      },
+      {
+        "id": "L5",
+        "name": "Gamla sheep grazing",
+        "crop": "pasture",
+        "evidence": "guess",
+        "envelope": [
+          [2780, 24],
+          [2920, 24],
+          [2920, 84],
+          [2790, 92]
+        ],
+        "who": "Enan (Gamla X3)",
+        "why": "Stony ground at the plateau's edge",
+        "grow_m": 6
       }
     ]
   },
@@ -2571,6 +2844,19 @@
           [1090, 60],
           [1103.3, 84.8]
         ]
+      },
+      {
+        "_comment": "Gamla's second floor, on the windy rim above the town",
+        "kind": "threshing_floor",
+        "area": "L2",
+        "radius_m": 6,
+        "at": [
+          [3126, 176]
+        ],
+        "path": [
+          [3126, 169],
+          [3140, 166]
+        ]
       }
     ]
   },
@@ -2696,5 +2982,1024 @@
       }
     },
     "band_m": 30
+  },
+  "hill_towns": {
+    "Gamla": {
+      "_comment": "Gamla (D94). `street` is the main street in game metres. `s` = metres along it from the west, `t` = metres from it, positive downhill. Codes match the Gamla tab of the plan doc; N = homes with no family named yet.",
+      "sits": {
+        "U1": ["Main street", 0.4],
+        "U2": ["Main street", 3.4],
+        "D2": ["Lower lane", 0.5],
+        "D1": ["Main street", -3.0],
+        "D3": ["Lower lane", -3.0],
+        "U3": ["Upper lane", 0.4],
+        "U5": ["Tower lane", 0.4]
+      },
+      "deepest_cut_m": 3.4,
+      "highest_fill_m": 1.5,
+      "street": [
+        [3000, 272],
+        [3012, 270],
+        [3024, 265],
+        [3036, 258],
+        [3048, 251],
+        [3060, 245],
+        [3072, 241],
+        [3084, 239],
+        [3096, 238],
+        [3110, 238],
+        [3125, 240],
+        [3136, 243],
+        [3146, 246]
+      ],
+      "rows": {
+        "U5": [-28, -21],
+        "U4": [-31.5, -24.5],
+        "U3": [-24.5, -17.5],
+        "U2": [-15.5, -8.5],
+        "U1": [-8.5, -1.5],
+        "D1": [1.5, 8.5],
+        "D2": [8.5, 15.5],
+        "D3": [17.5, 24.5]
+      },
+      "smooth_sigma_m": 3,
+      "stair_width_m": 2.4,
+      "lanes": [
+        {
+          "name": "Main street",
+          "width_m": 3,
+          "t": 0,
+          "from_s": 1,
+          "to_s": 156
+        },
+        {
+          "name": "Lower lane",
+          "width_m": 2,
+          "t": 16.5,
+          "from_s": 22.5,
+          "to_s": 151
+        },
+        {
+          "name": "Upper lane",
+          "width_m": 2,
+          "t": -16.5,
+          "from_s": 75,
+          "to_s": 107.5
+        },
+        {
+          "name": "Tower lane",
+          "width_m": 1.8,
+          "t": -19.9,
+          "from_s": 108,
+          "to_s": 143
+        }
+      ],
+      "stairs": [
+        {
+          "s": 22.4,
+          "from_t": 1.5,
+          "to_t": 15.5
+        },
+        {
+          "s": 51,
+          "from_t": 1.5,
+          "to_t": 15.5
+        },
+        {
+          "s": 77.6,
+          "from_t": 1.5,
+          "to_t": 15.5
+        },
+        {
+          "s": 102.6,
+          "from_t": 1.5,
+          "to_t": 15.5
+        },
+        {
+          "s": 131.7,
+          "from_t": 1.5,
+          "to_t": 15.5
+        },
+        {
+          "s": 76,
+          "from_t": -1.5,
+          "to_t": -15.5
+        },
+        {
+          "s": 136.2,
+          "from_t": -1.5,
+          "to_t": -19
+        },
+        {
+          "s": 35,
+          "from_t": 17.5,
+          "to_t": 27
+        }
+      ],
+      "buildings": [
+        {
+          "code": "HALL",
+          "kind": "public",
+          "s": 11,
+          "width_m": 16,
+          "floors_t": [
+            [2.2, 17.2]
+          ],
+          "name": "Public hall"
+        },
+        {
+          "code": "W3",
+          "kind": "E",
+          "s": 12,
+          "width_m": 16,
+          "rows": ["U1"]
+        },
+        {
+          "code": "MILL",
+          "kind": "work",
+          "s": 33,
+          "width_m": 8,
+          "rows": ["U1"],
+          "name": "Flour mill, with a grain cave behind it"
+        },
+        {
+          "code": "W5",
+          "kind": "E",
+          "s": 41.4,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "W6",
+          "kind": "E",
+          "s": 49.8,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "SQUARE",
+          "kind": "open",
+          "s": 32.5,
+          "width_m": 13.6,
+          "rows": ["D1"],
+          "name": "Square",
+          "sits": [
+            ["Main street", -0.2]
+          ],
+          "highest_fill_m": 4.0
+        },
+        {
+          "code": "PRESS",
+          "kind": "work",
+          "s": 31.7,
+          "width_m": 11,
+          "floors_t": [
+            [9, 14.5]
+          ],
+          "name": "Big olive press",
+          "sits": [
+            ["Main street", -3.5]
+          ]
+        },
+        {
+          "code": "BATH2",
+          "kind": "public",
+          "s": 39.7,
+          "width_m": 4,
+          "floors_t": [
+            [9.2, 13.2]
+          ],
+          "name": "Press workers' ritual bath",
+          "sits": [
+            ["Main street", -3.5]
+          ]
+        },
+        {
+          "code": "W4",
+          "kind": "E",
+          "s": 44,
+          "width_m": 8,
+          "rows": ["D1"]
+        },
+        {
+          "code": "M6",
+          "kind": "E",
+          "s": 45.7,
+          "width_m": 6,
+          "rows": ["D2"]
+        },
+        {
+          "code": "W1",
+          "kind": "F",
+          "s": 63,
+          "width_m": 20,
+          "rows": ["D1", "D2"],
+          "sits": [
+            ["Lower lane", 3.7],
+            ["Lower lane", 0.7]
+          ]
+        },
+        {
+          "code": "W2",
+          "kind": "F",
+          "s": 90,
+          "width_m": 19,
+          "rows": ["D1", "D2"],
+          "sits": [
+            ["Lower lane", 3.7],
+            ["Lower lane", 0.7]
+          ]
+        },
+        {
+          "code": "W7",
+          "kind": "E",
+          "s": 28.4,
+          "width_m": 8,
+          "rows": ["D3"]
+        },
+        {
+          "code": "M5",
+          "kind": "E",
+          "s": 58.2,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "M1",
+          "kind": "F",
+          "s": 69,
+          "width_m": 10,
+          "floors_t": [
+            [-6.5, -1.7],
+            [-11.5, -6.5],
+            [-16.3, -11.5]
+          ],
+          "sits": [
+            ["Main street", 0.4],
+            ["Main street", 3.4],
+            ["Main street", 6.4]
+          ]
+        },
+        {
+          "code": "M9",
+          "kind": "E",
+          "s": 82,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "M10",
+          "kind": "E",
+          "s": 90.4,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "M2",
+          "kind": "E",
+          "s": 40.9,
+          "width_m": 8,
+          "rows": ["D3"]
+        },
+        {
+          "code": "M3",
+          "kind": "E",
+          "s": 50.3,
+          "width_m": 8,
+          "rows": ["D3"]
+        },
+        {
+          "code": "M4",
+          "kind": "E",
+          "s": 59.7,
+          "width_m": 8,
+          "rows": ["D3"]
+        },
+        {
+          "code": "R1",
+          "kind": "ruin",
+          "s": 82,
+          "width_m": 7.6,
+          "rows": ["U2"],
+          "name": "Empty house"
+        },
+        {
+          "code": "R2",
+          "kind": "ruin",
+          "s": 90.4,
+          "width_m": 7.6,
+          "rows": ["U2"],
+          "name": "Empty house"
+        },
+        {
+          "code": "R3",
+          "kind": "ruin",
+          "s": 96,
+          "width_m": 7.6,
+          "rows": ["U3"],
+          "name": "Empty house"
+        },
+        {
+          "code": "R4",
+          "kind": "ruin",
+          "s": 104.3,
+          "width_m": 7.6,
+          "rows": ["U3"],
+          "name": "Empty house"
+        },
+        {
+          "code": "M7",
+          "kind": "E",
+          "s": 98.8,
+          "width_m": 8,
+          "rows": ["U2"]
+        },
+        {
+          "code": "TOWER",
+          "kind": "public",
+          "s": 87.5,
+          "width_m": 9,
+          "floors_t": [
+            [-26.5, -18]
+          ],
+          "name": "Round tower"
+        },
+        {
+          "code": "E2",
+          "kind": "E",
+          "s": 98.8,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "BATH",
+          "kind": "public",
+          "s": 105.6,
+          "width_m": 4.5,
+          "floors_t": [
+            [-6, -2]
+          ],
+          "name": "Ritual bath",
+          "sits": [
+            ["Main street", 0.4]
+          ]
+        },
+        {
+          "code": "SYNAGOGUE",
+          "kind": "public",
+          "s": 121.5,
+          "width_m": 25.5,
+          "floors_t": [
+            [-18.6, -1.8]
+          ],
+          "name": "Synagogue"
+        },
+        {
+          "code": "E1",
+          "kind": "E",
+          "s": 142,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "E5",
+          "kind": "E",
+          "s": 113,
+          "width_m": 8,
+          "rows": ["U5"]
+        },
+        {
+          "code": "N1",
+          "kind": "E",
+          "s": 121.5,
+          "width_m": 8,
+          "rows": ["U5"]
+        },
+        {
+          "code": "N2",
+          "kind": "E",
+          "s": 130,
+          "width_m": 8,
+          "rows": ["U5"]
+        },
+        {
+          "code": "N3",
+          "kind": "E",
+          "s": 138.5,
+          "width_m": 8,
+          "rows": ["U5"]
+        },
+        {
+          "code": "E6",
+          "kind": "D-small",
+          "s": 110,
+          "width_m": 7.4,
+          "rows": ["D1"]
+        },
+        {
+          "code": "E7",
+          "kind": "D-small",
+          "s": 118,
+          "width_m": 7.4,
+          "rows": ["D1"]
+        },
+        {
+          "code": "E8",
+          "kind": "D-small",
+          "s": 126,
+          "width_m": 7.4,
+          "rows": ["D1"]
+        },
+        {
+          "code": "E9",
+          "kind": "D-small",
+          "s": 110.2,
+          "width_m": 7.2,
+          "rows": ["D2"]
+        },
+        {
+          "code": "N4",
+          "kind": "D-small",
+          "s": 118.6,
+          "width_m": 7.2,
+          "rows": ["D2"]
+        },
+        {
+          "code": "N5",
+          "kind": "D-small",
+          "s": 126.8,
+          "width_m": 7.2,
+          "rows": ["D2"]
+        },
+        {
+          "code": "E3",
+          "kind": "D-small",
+          "s": 137.3,
+          "width_m": 8,
+          "rows": ["D1"]
+        },
+        {
+          "code": "E4",
+          "kind": "E",
+          "s": 146,
+          "width_m": 8,
+          "rows": ["D1"]
+        },
+        {
+          "code": "PRESS2",
+          "kind": "work",
+          "s": 139.2,
+          "width_m": 8,
+          "floors_t": [
+            [9, 14.5]
+          ],
+          "name": "Small olive press",
+          "sits": [
+            ["Lower lane", 1]
+          ]
+        },
+        {
+          "code": "M8",
+          "kind": "E",
+          "s": 147.6,
+          "width_m": 7.6,
+          "rows": ["D2"]
+        },
+        {
+          "code": "N6",
+          "kind": "E",
+          "s": 142,
+          "width_m": 8,
+          "rows": ["U2"]
+        },
+        {
+          "code": "N7",
+          "kind": "E",
+          "s": 150.6,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "N8",
+          "kind": "E",
+          "s": 150.6,
+          "width_m": 8,
+          "rows": ["U2"]
+        },
+        {
+          "code": "X1",
+          "kind": "E",
+          "at": [3178, 236],
+          "faces_deg": 90,
+          "width_m": 8,
+          "depth_m": 7,
+          "name": "Olive farmer's house",
+          "floor": true
+        },
+        {
+          "code": "X2",
+          "kind": "E",
+          "at": [3208, 247],
+          "faces_deg": 90,
+          "width_m": 8,
+          "depth_m": 7,
+          "name": "Olive farmers' house",
+          "floor": true
+        },
+        {
+          "code": "X3",
+          "kind": "D-small",
+          "at": [2996, 72],
+          "faces_deg": 90,
+          "width_m": 8,
+          "depth_m": 7,
+          "name": "Shepherd's hut",
+          "floor": true
+        },
+        {
+          "code": "FOLD1",
+          "kind": "work",
+          "at": [2997, 60.6],
+          "faces_deg": 90,
+          "width_m": 14,
+          "depth_m": 11,
+          "name": "Sheepfold",
+          "floor": false
+        },
+        {
+          "code": "X4",
+          "kind": "D",
+          "at": [3074, 92],
+          "faces_deg": -90,
+          "width_m": 15,
+          "depth_m": 17,
+          "name": "Farm on the plateau",
+          "floor": true
+        },
+        {
+          "code": "X5",
+          "kind": "D-small",
+          "at": [2912, 150],
+          "faces_deg": 0,
+          "width_m": 7,
+          "depth_m": 8,
+          "name": "Goatherd's hut",
+          "floor": true
+        },
+        {
+          "code": "FOLD2",
+          "kind": "work",
+          "at": [2900, 150],
+          "faces_deg": 0,
+          "width_m": 12,
+          "depth_m": 12,
+          "name": "Goat pen",
+          "floor": false
+        },
+        {
+          "code": "X6",
+          "kind": "D-small",
+          "at": [2888, 112],
+          "faces_deg": 180,
+          "width_m": 8,
+          "depth_m": 7,
+          "name": "Winegrower's house",
+          "floor": true
+        },
+        {
+          "code": "DOLMEN1",
+          "kind": "old",
+          "at": [2934, 146],
+          "faces_deg": 20,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Old stone table",
+          "floor": false
+        },
+        {
+          "code": "DOLMEN2",
+          "kind": "old",
+          "at": [2947, 152],
+          "faces_deg": 70,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Old stone table",
+          "floor": false
+        },
+        {
+          "code": "DOLMEN3",
+          "kind": "old",
+          "at": [2960, 143],
+          "faces_deg": 110,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Old stone table",
+          "floor": false
+        },
+        {
+          "code": "DOLMEN4",
+          "kind": "old",
+          "at": [2974, 152],
+          "faces_deg": 45,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Old stone table",
+          "floor": false
+        },
+        {
+          "code": "DOLMEN5",
+          "kind": "old",
+          "at": [2990, 146],
+          "faces_deg": 90,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Old stone table",
+          "floor": false
+        },
+        {
+          "code": "DOLMEN6",
+          "kind": "old",
+          "at": [3006, 152],
+          "faces_deg": 10,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Old stone table",
+          "floor": false
+        },
+        {
+          "code": "TOMB1",
+          "kind": "tomb",
+          "at": [3060, 303],
+          "faces_deg": -90,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Rock-cut tomb",
+          "floor": false
+        },
+        {
+          "code": "TOMB2",
+          "kind": "tomb",
+          "at": [3076, 304],
+          "faces_deg": -90,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Rock-cut tomb",
+          "floor": false
+        },
+        {
+          "code": "TOMB3",
+          "kind": "tomb",
+          "at": [3092, 301],
+          "faces_deg": -90,
+          "width_m": 3,
+          "depth_m": 4,
+          "name": "Rock-cut tomb",
+          "floor": false
+        },
+        {
+          "code": "GRAVES",
+          "kind": "tomb",
+          "at": [3116, 304],
+          "faces_deg": -90,
+          "width_m": 16,
+          "depth_m": 8,
+          "name": "Plain graves",
+          "floor": false
+        },
+        {
+          "code": "CISTERN",
+          "kind": "water",
+          "at": [3121, 190],
+          "faces_deg": 90,
+          "width_m": 4,
+          "depth_m": 4,
+          "name": "Cistern by the way in",
+          "floor": false
+        },
+        {
+          "code": "SPRING",
+          "kind": "water",
+          "at": [3021, 295],
+          "faces_deg": 90,
+          "width_m": 3,
+          "depth_m": 3,
+          "name": "Spring",
+          "floor": false
+        },
+        {
+          "code": "FIELD TOWER",
+          "kind": "work",
+          "at": [3232, 232],
+          "faces_deg": 90,
+          "width_m": 4,
+          "depth_m": 4,
+          "name": "Field tower",
+          "floor": false
+        }
+      ],
+      "road_gap_m": 1.5
+    },
+    "Arbel village": {
+      "_comment": "Arbel village at the Wadi Hamam dig (D95). Codes match the plan doc.",
+      "street": [
+        [142, 1366],
+        [139, 1360],
+        [134, 1353],
+        [127, 1346],
+        [118, 1340],
+        [108, 1335]
+      ],
+      "rows": {
+        "U2": [-17.5, -10.5],
+        "U1": [-8.3, -1.3],
+        "D1": [1.3, 8.3]
+      },
+      "sits": {
+        "U1": ["Street", 0.4],
+        "D1": ["Street", -2.4],
+        "U2": ["Upper lane", 0.4]
+      },
+      "deepest_cut_m": 3.0,
+      "highest_fill_m": 1.5,
+      "smooth_sigma_m": 2.5,
+      "stair_width_m": 1.7,
+      "road_gap_m": 1.5,
+      "lanes": [
+        {
+          "name": "Street",
+          "width_m": 2.2,
+          "t": 0,
+          "from_s": 0,
+          "to_s": 46
+        },
+        {
+          "name": "Upper lane",
+          "width_m": 2,
+          "t": -9.4,
+          "from_s": 9,
+          "to_s": 43
+        },
+        {
+          "name": "North lane",
+          "width_m": 2,
+          "points": [
+            [157.5, 1343],
+            [152, 1331],
+            [150, 1318],
+            [155, 1304],
+            [176, 1299],
+            [197, 1297]
+          ]
+        },
+        {
+          "name": "Spring lane",
+          "width_m": 2,
+          "points": [
+            [152, 1331],
+            [138, 1329.6],
+            [122, 1324],
+            [108, 1326],
+            [105, 1332],
+            [108.5, 1335.5]
+          ]
+        },
+        {
+          "name": "Press lane",
+          "width_m": 2,
+          "points": [
+            [150.5, 1316],
+            [136, 1309],
+            [122, 1306],
+            [108, 1306]
+          ]
+        }
+      ],
+      "stairs": [
+        {
+          "s": 33.1,
+          "from_t": -1.3,
+          "to_t": -8.6
+        },
+        {
+          "s": 22.2,
+          "from_t": 1.3,
+          "to_t": 14
+        }
+      ],
+      "buildings": [
+        {
+          "code": "SYNAGOGUE",
+          "kind": "public",
+          "s": 29.5,
+          "width_m": 13,
+          "floors_t": [
+            [1.6, 12.6]
+          ],
+          "name": "Synagogue"
+        },
+        {
+          "code": "V8",
+          "kind": "E",
+          "s": 9.5,
+          "width_m": 8,
+          "rows": ["D1"]
+        },
+        {
+          "code": "V9",
+          "kind": "E",
+          "s": 17.8,
+          "width_m": 8,
+          "rows": ["D1"]
+        },
+        {
+          "code": "V2",
+          "kind": "E",
+          "s": 41.5,
+          "width_m": 8,
+          "rows": ["D1"]
+        },
+        {
+          "code": "V7",
+          "kind": "E",
+          "s": 14,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "OVEN",
+          "kind": "work",
+          "s": 21.2,
+          "width_m": 4,
+          "floors_t": [
+            [-5.3, -1.3]
+          ],
+          "name": "Shared oven"
+        },
+        {
+          "code": "V6",
+          "kind": "E",
+          "s": 28,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "V3",
+          "kind": "E",
+          "s": 38,
+          "width_m": 8,
+          "rows": ["U1"]
+        },
+        {
+          "code": "V4",
+          "kind": "E",
+          "s": 28,
+          "width_m": 8,
+          "rows": ["U2"]
+        },
+        {
+          "code": "PRESS",
+          "kind": "work",
+          "s": 15.4,
+          "width_m": 8,
+          "floors_t": [
+            [-17, -10.5]
+          ],
+          "name": "Olive press"
+        },
+        {
+          "code": "V5",
+          "kind": "E",
+          "s": 38,
+          "width_m": 8,
+          "rows": ["U2"]
+        },
+        {
+          "code": "V1",
+          "kind": "A",
+          "at": [172, 1316],
+          "faces_deg": 150,
+          "width_m": 20,
+          "depth_m": 22,
+          "floor": true,
+          "raise_m": -1.2
+        },
+        {
+          "code": "V10",
+          "kind": "D-small",
+          "at": [141, 1322],
+          "faces_deg": 120,
+          "width_m": 8,
+          "depth_m": 7,
+          "floor": true
+        },
+        {
+          "code": "X1",
+          "kind": "D-small",
+          "at": [200, 1305],
+          "faces_deg": 150,
+          "width_m": 8,
+          "depth_m": 7,
+          "floor": true
+        },
+        {
+          "code": "FOLD",
+          "kind": "work",
+          "at": [212, 1300],
+          "faces_deg": 150,
+          "width_m": 12,
+          "depth_m": 12,
+          "floor": false,
+          "name": "Sheepfold"
+        },
+        {
+          "code": "X2",
+          "kind": "D-small",
+          "at": [150, 1296],
+          "faces_deg": 90,
+          "width_m": 8,
+          "depth_m": 7,
+          "floor": true
+        },
+        {
+          "code": "FLOOR",
+          "kind": "work",
+          "at": [164, 1291],
+          "faces_deg": 90,
+          "width_m": 12,
+          "depth_m": 12,
+          "floor": true,
+          "name": "Threshing floor"
+        },
+        {
+          "code": "X3",
+          "kind": "D-small",
+          "at": [118, 1312],
+          "faces_deg": 90,
+          "width_m": 8,
+          "depth_m": 7,
+          "floor": true
+        },
+        {
+          "code": "PRESS2",
+          "kind": "work",
+          "at": [108, 1311],
+          "faces_deg": 90,
+          "width_m": 8,
+          "depth_m": 6,
+          "floor": true,
+          "name": "Small olive press"
+        },
+        {
+          "code": "SPRING",
+          "kind": "water",
+          "at": [139, 1334],
+          "faces_deg": 60,
+          "width_m": 3,
+          "depth_m": 3,
+          "floor": false,
+          "name": "Spring"
+        },
+        {
+          "code": "FLAX YARD",
+          "kind": "work",
+          "at": [168, 1351],
+          "faces_deg": -100,
+          "width_m": 12,
+          "depth_m": 8,
+          "floor": false,
+          "name": "Flax yard, with two soaking pools"
+        },
+        {
+          "code": "TOMB1",
+          "kind": "tomb",
+          "at": [214, 1354],
+          "faces_deg": -90,
+          "width_m": 3,
+          "depth_m": 4,
+          "floor": false,
+          "name": "Rock-cut tomb"
+        },
+        {
+          "code": "TOMB2",
+          "kind": "tomb",
+          "at": [223, 1352],
+          "faces_deg": -90,
+          "width_m": 3,
+          "depth_m": 4,
+          "floor": false,
+          "name": "Rock-cut tomb"
+        },
+        {
+          "code": "TOMB3",
+          "kind": "tomb",
+          "at": [232, 1351],
+          "faces_deg": -90,
+          "width_m": 3,
+          "depth_m": 4,
+          "floor": false,
+          "name": "Rock-cut tomb"
+        }
+      ]
+    }
   }
 }

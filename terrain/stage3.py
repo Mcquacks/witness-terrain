@@ -28,6 +28,7 @@ from matplotlib.colors import LightSource, ListedColormap, Normalize
 from scipy import ndimage
 
 from .common import DATA, OUTPUT, RENDERS, load_params
+from .hilltowns import shape_ground
 from .stage1 import find_lake_surface
 from .stage2 import game_transform, load_cropped_dem
 
@@ -283,7 +284,13 @@ def run():
     if shore_land_min < 0:
         raise SystemExit(f"Land beside the shore dips to {shore_land_min:.2f} m, below the water.")
 
-    carved, ground_log = town_ground(carved, mask, p3.get("town_ground", []))
+    carved, ground_log = town_ground(carved, mask, p3["town_ground"])
+    for name, town in params["hill_towns"].items():                  # towns built in rows on a slope
+        before = carved
+        carved, _ = shape_ground(before, town)
+        moved = carved - before
+        ground_log.append({"name": name, "cells_changed": int((np.abs(moved) > 1e-6).sum()),
+                           "most_raised_m": round(float(moved.max()), 3), "most_lowered_m": round(float(-moved.min()), 3)})
 
     np.save(DATA / p3["carved_height_file"], carved.astype(np.float32))
     np.save(DATA / p3["mask_file"], mask)

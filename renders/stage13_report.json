@@ -1,8 +1,8 @@
 {
- "ground_changed_m2": 129613,
+ "ground_changed_m2": 143641,
  "most_cut_m": 12.8,
- "cut_over_2_5_m_m2": 13850,
- "most_raised_m": 1.78,
+ "cut_over_2_5_m_m2": 13855,
+ "most_raised_m": 4.04,
  "lake_shore_changed": false,
  "rivers": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "name": "Meshushim stream",
-   "shallowest_on_centre_line_m": 0.29,
+   "shallowest_on_centre_line_m": 0.26,
    "deepest_m": 0.61,
    "bank_cells_below_the_water": 0,
    "water_drops_all_the_way": true,
@@ -55,7 +55,7 @@
   },
   {
    "name": "Bethsaida road",
-   "steepest_pct": 7.6,
+   "steepest_pct": 10.7,
    "limit_pct": 20,
    "side_tilt_pct_p95": 2.2,
    "furthest_from_plan_m": 0.11
@@ -104,9 +104,9 @@
   },
   {
    "name": "Arbel track",
-   "steepest_pct": 36.9,
+   "steepest_pct": 37.0,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 9.1,
+   "side_tilt_pct_p95": 9.0,
    "furthest_from_plan_m": 0.1
   },
   {
@@ -150,6 +150,48 @@
    "limit_pct": 35,
    "side_tilt_pct_p95": 7.0,
    "furthest_from_plan_m": 0.08
+  },
+  {
+   "name": "Gamla road",
+   "steepest_pct": 16.1,
+   "limit_pct": 20,
+   "side_tilt_pct_p95": 1.8,
+   "furthest_from_plan_m": 0.04
+  },
+  {
+   "name": "Gamla hill track",
+   "steepest_pct": 36.8,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 3.9,
+   "furthest_from_plan_m": 0.08
+  },
+  {
+   "name": "Gamla approach",
+   "steepest_pct": 37.5,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 6.6,
+   "furthest_from_plan_m": 0.1
+  },
+  {
+   "name": "Daliyot path",
+   "steepest_pct": 9.3,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 3.0,
+   "furthest_from_plan_m": 0.08
+  },
+  {
+   "name": "Arbel village track",
+   "steepest_pct": 14.1,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 5.6,
+   "furthest_from_plan_m": 0.06
+  },
+  {
+   "name": "Arbel donkey path",
+   "steepest_pct": 36.9,
+   "limit_pct": 35,
+   "side_tilt_pct_p95": 7.3,
+   "furthest_from_plan_m": 0.09
   }
  ],
  "ok": true

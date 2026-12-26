@@ -46,6 +46,10 @@ def find_playable(h, cfg, inset):
     inside = np.full((ny, nx), cfg["reward"] * k * k)
     outside = np.zeros((ny, nx))
     inside[:, :(cfg["always_in_to_x_m"] - x0) // k] = 1e6
+    reach = cfg.get("always_in_reach_m", 0) // k
+    for x, y in cfg.get("always_in", []):
+        r, c = y // k, (x - x0) // k
+        inside[r - reach:r + reach + 1, c - reach:c + reach + 1] = 1e6
     inside[:, -(inset // k):], outside[:, -(inset // k):] = 0, 1e6
     graph.add_grid_tedges(ids, inside, outside)
     graph.maxflow()

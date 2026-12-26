@@ -6,15 +6,20 @@
   {
    "edge": "north",
    "status": "joins_later",
-   "stopped_by": "not decided yet",
-   "length_m": 3084.0,
+   "stopped_by": "this line, with a message",
+   "message_key": "edge_north",
+   "messages": {
+    "story": "Upper Galilee opens in Act 3",
+    "first_release": "Upper Galilee opens in a future update"
+   },
+   "length_m": 3189.0,
    "points_game_m": [
     [
      20.5,
      21.0
     ],
     [
-     3104.5,
+     3209.5,
      21.0
     ]
    ],
@@ -24,7 +29,7 @@
      2100
     ],
     [
-     310450,
+     320950,
      2100
     ]
    ]
@@ -33,111 +38,15 @@
    "edge": "east",
    "status": "permanent",
    "stopped_by": "real slopes and gorges, with the gaps closed in output/edge/",
-   "length_m": 4902.5,
+   "length_m": 4789.7,
    "points_game_m": [
     [
-     3104.5,
+     3209.5,
      21.0
     ],
     [
-     3104.5,
-     82.0
-    ],
-    [
-     3113.5,
-     91.0
-    ],
-    [
-     3113.5,
-     160.0
-    ],
-    [
-     3110.5,
-     163.0
-    ],
-    [
-     3110.5,
-     166.0
-    ],
-    [
-     3107.5,
-     169.0
-    ],
-    [
-     3107.5,
-     175.0
-    ],
-    [
-     3104.5,
-     178.0
-    ],
-    [
-     3104.5,
-     181.0
-    ],
-    [
-     3101.5,
-     184.0
-    ],
-    [
-     3101.5,
-     187.0
-    ],
-    [
-     3093.5,
-     195.0
-    ],
-    [
-     3093.5,
-     197.0
-    ],
-    [
-     3097.0,
-     200.5
-    ],
-    [
-     3127.0,
-     200.5
-    ],
-    [
-     3130.0,
-     203.5
-    ],
-    [
-     3133.0,
-     203.5
-    ],
-    [
-     3142.0,
-     212.5
-    ],
-    [
-     3145.0,
-     212.5
-    ],
-    [
-     3148.0,
-     215.5
-    ],
-    [
-     3184.0,
-     215.5
-    ],
-    [
-     3190.0,
-     221.5
-    ],
-    [
-     3196.0,
-     221.5
-    ],
-    [
-     3199.0,
-     224.5
-    ],
-    [
-     3211.0,
-     224.5
+     3209.5,
+     223.0
     ],
     [
      3214.0,
@@ -1270,108 +1179,12 @@
    ],
    "points_unreal_cm": [
     [
-     310450,
+     320950,
      2100
     ],
     [
-     310450,
-     8200
-    ],
-    [
-     311350,
-     9100
-    ],
-    [
-     311350,
-     16000
-    ],
-    [
-     311050,
-     16300
-    ],
-    [
-     311050,
-     16600
-    ],
-    [
-     310750,
-     16900
-    ],
-    [
-     310750,
-     17500
-    ],
-    [
-     310450,
-     17800
-    ],
-    [
-     310450,
-     18100
-    ],
-    [
-     310150,
-     18400
-    ],
-    [
-     310150,
-     18700
-    ],
-    [
-     309350,
-     19500
-    ],
-    [
-     309350,
-     19700
-    ],
-    [
-     309700,
-     20050
-    ],
-    [
-     312700,
-     20050
-    ],
-    [
-     313000,
-     20350
-    ],
-    [
-     313300,
-     20350
-    ],
-    [
-     314200,
-     21250
-    ],
-    [
-     314500,
-     21250
-    ],
-    [
-     314800,
-     21550
-    ],
-    [
-     318400,
-     21550
-    ],
-    [
-     319000,
-     22150
-    ],
-    [
-     319600,
-     22150
-    ],
-    [
-     319900,
-     22450
-    ],
-    [
-     321100,
-     22450
+     320950,
+     22300
     ],
     [
      321400,
@@ -2506,7 +2319,12 @@
   {
    "edge": "south",
    "status": "joins_later",
-   "stopped_by": "not decided yet",
+   "stopped_by": "this line, with a message",
+   "message_key": "edge_south",
+   "messages": {
+    "story": "The Jordan valley and Samaria open in Act 4",
+    "first_release": "The Jordan valley and Samaria open in a future update"
+   },
    "length_m": 3569.5,
    "points_game_m": [
     [
@@ -2532,7 +2350,12 @@
   {
    "edge": "west",
    "status": "joins_later",
-   "stopped_by": "not decided yet",
+   "stopped_by": "this line, with a message",
+   "message_key": "edge_west",
+   "messages": {
+    "story": "Sepphoris and western Galilee open in Act 3",
+    "first_release": "Sepphoris and western Galilee open in a future update"
+   },
    "length_m": 3108.5,
    "points_game_m": [
     [
@@ -2556,5 +2379,5 @@
    ]
   }
  ],
- "note": "Show no message and use no invisible wall on the east edge: the ground stops the player. The outline is for checks and for keeping people and animals inside. A joins_later edge goes when the next region joins; the land simply continues."
+ "note": "Show no message and use no invisible wall on the east edge: the ground stops the player. The outline is for checks and for keeping people and animals inside. The north, west and south edges stop the player at the line and show their message: 'story' names the act in which the land beyond opens, and 'first_release' is the text until then. A joins_later edge goes when the next region joins; the land simply continues."
 }
