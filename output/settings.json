@@ -116,11 +116,11 @@
     58.5
    ],
    "wild_cover_m2": {
-    "rock": 26785,
+    "rock": 26762,
     "reeds": 0,
-    "thicket": 5600,
+    "thicket": 5603,
     "oak": 0,
-    "scrub": 153728,
+    "scrub": 153748,
     "shrub": 0
    },
    "viewpoint": {
@@ -133,7 +133,7 @@
      149000,
      5665.8
     ],
-    "ground_seen_m2": 5706150,
+    "ground_seen_m2": 5702995,
     "longest_view_m": 3288,
     "bearing_deg": 70
    },
@@ -326,7 +326,7 @@
     "reeds": 5651,
     "thicket": 22859,
     "oak": 0,
-    "scrub": 106978,
+    "scrub": 106976,
     "shrub": 0
    },
    "viewpoint": {
@@ -391,7 +391,7 @@
     "rock": 15486,
     "reeds": 0,
     "thicket": 20528,
-    "oak": 362451,
+    "oak": 362449,
     "scrub": 0,
     "shrub": 0
    },
@@ -868,10 +868,10 @@
     118.9
    ],
    "wild_cover_m2": {
-    "rock": 63380,
+    "rock": 63282,
     "reeds": 0,
-    "thicket": 15986,
-    "oak": 439629,
+    "thicket": 16007,
+    "oak": 439703,
     "scrub": 0,
     "shrub": 0
    },

@@ -72,15 +72,15 @@
     },
     {
       "name": "Gamla",
-      "cells_changed": 5578,
-      "most_raised_m": 6.799,
-      "most_lowered_m": 8.703
+      "cells_changed": 6806,
+      "most_raised_m": 6.474,
+      "most_lowered_m": 9.494
     },
     {
       "name": "Arbel village",
-      "cells_changed": 2395,
-      "most_raised_m": 3.217,
-      "most_lowered_m": 7.291
+      "cells_changed": 2676,
+      "most_raised_m": 2.854,
+      "most_lowered_m": 7.529
     }
   ],
   "carved_height_range_m": {

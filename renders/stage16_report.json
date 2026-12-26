@@ -7,8 +7,9 @@
   "standing_on_a_road": [],
   "no_way_in": [],
   "cannot_be_reached": [],
-  "lane_walls": 12,
-  "lane_walls_m": 111,
+  "loose_path_ends": [],
+  "lane_walls": 61,
+  "lane_walls_m": 704,
   "ok": true
  },
  "Arbel village": {
@@ -19,8 +20,9 @@
   "standing_on_a_road": [],
   "no_way_in": [],
   "cannot_be_reached": [],
-  "lane_walls": 11,
-  "lane_walls_m": 70,
+  "loose_path_ends": [],
+  "lane_walls": 21,
+  "lane_walls_m": 207,
   "ok": true
  },
  "ok": true

@@ -500,3 +500,12 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **The east edge moved** up to about 70 m east beside Gamla, so the player can come in by the real approach with room to spare. That stretch is flat, so a third belt of thicket and boulders, about 160 m long, closes it. 74% of the whole east edge is real slope now (it was 76%).
 
 **D95. Arbel village (approved by Matt).** Asked "Should I plan a small village of 12 to 15 households there, and shape level ground and a path for it?", he said yes. It stands at the Wadi Hamam dig, game (141, 1352): rows on the hill's foot, with the synagogue on its own level terrace, and the larger house, folds and floor on the gentle ground across the little stream. A track comes in along the stream from the plain, and a donkey path climbs the gorge to fields A1 to A3. Positions are picks; the households are The Witness plan doc's.
+
+**D96. Terraced rows and joined paths in both towns (asked for by Matt).** "Looks like both will need terraced buildings", "Arbel has some terrain errors under the path and Gamla has roads that aren't connected."
+- **Rows.** The strips between neighbours in a row used to keep the old hillside, which stood up as spikes. Each row is now one terrace, with a wall across the front of every strip.
+- **Drops.** The grid needs about a metre for a sharp step. That metre is now always covered: by a 0.9 m wall in the strip between a path and the house below it, or by the floor of a house on its downhill side. The rows below a lane moved about a metre downhill to make room for the wall.
+- **Gamla's paths.** The upper lane and the tower lane are one lane. New steps join the lower lane to the main street at the east end, and the west end of the main street to the spring and the Daliyot path. Footpaths lead to the tombs, the cistern and both olive farms. R3, R4 and the tower moved about 3 to 4 m uphill, behind the joined lane.
+- **Arbel village's paths.** Steps join the street to the donkey path and to the spring lane, and a footpath leads to the tombs. The houses beside the steps moved up to about a metre.
+- **New check.** Stage 16 fails if a path in a town ends anywhere but on another path, on a road or at a building.
+- The plateau farms, huts and folds have no footpath of their own: the ground there is open and nearly level.
+- **The way in** makes a wider bend below the rim, past the first olive farm. The straighter line came out steeper than the 35% limit for tracks once the main street reached out to meet it.

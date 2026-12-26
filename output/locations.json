@@ -298,10 +298,10 @@
       "kind": "land",
       "game_x_m": 3054.44,
       "game_y_m": 232.56,
-      "ground_height_m": 82.371,
+      "ground_height_m": 82.304,
       "unreal_x_cm": 305444.2,
       "unreal_y_cm": 23256.4,
-      "unreal_z_cm": 8237.1
+      "unreal_z_cm": 8230.4
     },
     {
       "name": "Arbel village",
@@ -310,10 +310,10 @@
       "kind": "land",
       "game_x_m": 141.0,
       "game_y_m": 1352.0,
-      "ground_height_m": 17.554,
+      "ground_height_m": 17.341,
       "unreal_x_cm": 14100.1,
       "unreal_y_cm": 135200.3,
-      "unreal_z_cm": 1755.4
+      "unreal_z_cm": 1734.1
     }
   ]
 }

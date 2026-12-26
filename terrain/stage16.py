@@ -5,7 +5,8 @@ finished heightmap and writes where everything stands: every house, public
 building, lane, stair, spring, fold and tomb, with its corners and floor
 heights in Unreal centimetres.
 
-Checks: every floor is level, nothing overlaps, and a walker who starts on the
+Checks: every floor is level, nothing overlaps, every path joins another or
+ends at a building, and a walker who starts on the
 nearest road reaches the side of every building without a slope over the
 climbing limit. A stair counts as walkable, since steps are built on it.
 
@@ -21,12 +22,12 @@ from matplotlib.colors import LightSource
 from PIL import Image
 from scipy import ndimage
 from shapely import contains_xy
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 from .common import OUTPUT, RENDERS, load_params
 from .edges import too_steep
-from .hilltowns import cells, layout
+from .hilltowns import FLOOR_EDGE_M, cells, gaps, layout
 from .stage13 import read, sample
 from .stage15 import moves, reach
 from .stage5 import decode
@@ -37,6 +38,7 @@ KINDS = {"public": "public building", "work": "work place", "ruin": "empty house
          "tomb": "tomb", "water": "water"}
 
 
+WALL_M = 0.9                                                           # how thick the wall beside a path is: it fills the strip between path and house
 HOMES = ("A", "D", "D-small", "E", "F")
 
 
@@ -47,7 +49,7 @@ def cm(points, z):
 def way_in(h, b, others, height=3.0):
     """Where the door can go: the first side whose ground is level with the floor, or the roof."""
     c, top = b["corners"], b["floors"][-1]
-    level = {id(f): float(np.median(h[cells(h.shape, f)])) for f in b["floors"]}
+    level = {id(f): float(np.median(h[cells(h.shape, f, -FLOOR_EDGE_M)])) for f in b["floors"]}
     sides = [("front", c[2], c[3]), ("left", c[3], c[0]), ("right", c[1], c[2]), ("back", c[0], c[1])]
     best = []
     for name, p, q in sides:
@@ -69,42 +71,117 @@ def way_in(h, b, others, height=3.0):
 
 
 def lane_walls(h, buildings, lanes, stairs, roads):
-    """Dry stone walls where the ground drops or climbs sharply beside a lane.
+    """Dry stone walls where the ground drops or climbs sharply beside a lane or a flight of steps.
 
-    A house beside the lane does the job itself, so the wall stops there. It
-    also leaves a gap for every stair and for every lane or road that joins.
+    A house above the path holds up its own ground, so the wall stops there. A
+    house below it does not: the wall stands in the strip between the two. It
+    leaves a gap for every other path that joins.
     """
-    houses = [Polygon(b["corners"]).buffer(0.6) for b in buildings if b["kind"] not in ("open", "water", "tomb", "old")]
-    paths = [LineString(k["points"]).buffer(k["width_m"] / 2 + 0.4) for k in stairs]
+    houses = unary_union([Polygon(b["corners"]).buffer(0.6) for b in buildings if b["kind"] not in ("open", "water", "tomb", "old")])
+    every = lanes + stairs
     walls = []
-    for i, k in enumerate(lanes):
-        others = [LineString(q["points"]).buffer(q["width_m"] / 2 + 0.4) for j, q in enumerate(lanes) if j != i]
-        others += [LineString(np.array(r["points_game_m"])[:, :2]).buffer(r["width_m"] / 2 + 0.4) for r in roads]
-        closed = unary_union(houses + paths + others)
+    for i, k in enumerate(every):
+        closed = unary_union([LineString(q["points"]).buffer(q["width_m"] / 2 + 0.3) for j, q in enumerate(every) if j != i] +
+                             [LineString(np.array(r["points_game_m"])[:, :2]).buffer(r["width_m"] / 2 + 0.4) for r in roads])
         line = LineString(k["points"])
         s = np.arange(0, line.length, 0.5)
         mid = np.array([line.interpolate(v).coords[0] for v in s])
         d = np.gradient(mid, axis=0)
         d /= np.hypot(*d.T)[:, None]
+        n0 = np.column_stack([-d[:, 1], d[:, 0]])
         lane_z = sample(h, mid)
         for side in (-1, 1):
-            n = np.column_stack([-d[:, 1], d[:, 0]]) * side
-            foot = mid + n * (k["width_m"] / 2 + 0.7)
-            rise = sample(h, mid + n * (k["width_m"] / 2 + 2.2)) - lane_z
-            want = (np.abs(rise) > 0.8) & ~contains_xy(closed, foot[:, 0], foot[:, 1])
-            marks = np.flatnonzero(np.diff(np.r_[False, want, False].astype(int)))
-            for a, b in zip(marks[::2], marks[1::2]):
-                if b - a < 5:                                           # shorter than 2 m
-                    continue
-                up = bool(np.median(rise[a:b]) > 0)
-                low = lane_z[a:b] if up else lane_z[a:b] + rise[a:b]
-                high = lane_z[a:b] + rise[a:b] if up else lane_z[a:b]
-                tall = np.clip(ndimage.median_filter(high - low, 5, mode="nearest"), 0.8, 3.0)
-                bottom = lane_z[a:b] if up else lane_z[a:b] - tall
-                walls.append({"lane": k["name"], "holds_up": "the bank above the lane" if up else "the lane",
-                              "tallest_m": round(float(tall.max()), 1), "points": foot[a:b:2],
-                              "bottom_z": bottom[::2], "top_z": (bottom + tall)[::2]})
+            n = n0 * side
+            foot = mid + n * (k["width_m"] / 2 + WALL_M / 2)
+            beside = np.stack([sample(h, mid + n * (k["width_m"] / 2 + q)) for q in (1.5, 2.0)]) - lane_z
+            low, high = beside.min(0), beside.max(0)
+            open_ = ~contains_xy(closed, foot[:, 0], foot[:, 1])
+            above = (high > 0.8) & (low > -0.8) & ~contains_xy(houses, foot[:, 0], foot[:, 1])
+            for up, want in ((True, above & open_), (False, (low < -0.8) & open_)):
+                want = ndimage.binary_closing(np.r_[False, want, False], iterations=2)
+                marks = np.flatnonzero(np.diff(want.astype(int)))
+                for a, b in zip(marks[::2], marks[1::2]):
+                    if b - a < 4:                                       # shorter than 1.5 m
+                        continue
+                    b = min(b, len(mid))
+                    tall = ndimage.median_filter(np.clip(high[a:b], 0.6, 3.0) if up else np.clip(-low[a:b], 0.6, None), 5, mode="nearest")
+                    bottom = lane_z[a:b] if up else lane_z[a:b] - tall
+                    walls.append({"lane": k["name"], "holds_up": "the bank above the path" if up else "the path",
+                                  "tallest_m": round(float(tall.max()), 1), "points": np.vstack([foot[a:b - 1:2], foot[b - 1:b]]),
+                                  "bottom_z": np.r_[bottom[:-1:2], bottom[-1:]], "top_z": np.r_[(bottom + tall)[:-1:2], (bottom + tall)[-1:]]})
     return walls
+
+
+def terrace_walls(h, street, buildings, cfg, levels, lanes, stairs):
+    """The wall that closes the front of a terrace between two neighbouring houses,
+    and the sides of open ground such as the square."""
+    paths = unary_union([LineString(k["points"]).buffer(k["width_m"] / 2 + 0.2) for k in lanes + stairs])
+    houses = unary_union([Polygon(b["corners"]).buffer(-0.1) for b in buildings if b["kind"] != "open"])
+    edges = []
+    for g in gaps(street, buildings, cfg, levels):
+        c = g["corners"]
+        if np.hypot(*(c[1] - c[0])) > 0.3:
+            edges.append((c[3], c[2], (c[3] - c[0]) / np.hypot(*(c[3] - c[0]))))
+    for b in buildings:
+        if b["kind"] == "open":
+            c = b["corners"]
+            for i in range(4):
+                p, q = c[i], c[(i + 1) % 4]
+                out = np.array([q[1] - p[1], p[0] - q[0]]) / np.hypot(*(q - p))
+                edges.append((p, q, out if out @ ((p + q) / 2 - c.mean(0)) > 0 else -out))
+    walls = []
+    for p, q, out in edges:
+        n = max(2, int(np.hypot(*(q - p)) / 0.5) + 1)
+        line = p + (q - p) * np.linspace(0, 1, n)[:, None]
+        top, foot = sample(h, line - out * 0.8), sample(h, line + out * 1.6)
+        want = (top - foot > 0.8) & ~contains_xy(paths, *line.T) & ~contains_xy(houses, *(line + out * 0.4).T)
+        marks = np.flatnonzero(np.diff(np.r_[False, want, False].astype(int)))
+        for a, b in zip(marks[::2], marks[1::2]):
+            if b - a >= 2:
+                walls.append({"lane": "terrace", "holds_up": "the terrace", "tallest_m": round(float((top - foot)[a:b].max()), 1),
+                              "points": (line + out * (WALL_M / 2))[a:b], "bottom_z": foot[a:b], "top_z": top[a:b]})
+    return walls
+
+
+def meet_roads(cfg, lanes, stairs, roads):
+    """Carry each path that leads to a road (params `joins`) on to the road's own line,
+    since Stage 8 finds that line after the town is laid out."""
+    lines = {r["name"]: LineString(np.array(r["points_game_m"])[:, :2]) for r in roads}
+    for k, given in zip(lanes + stairs, cfg["lanes"] + cfg["stairs"]):
+        if "joins" not in given:
+            continue
+        road, p = lines[given["joins"]], k["points"]
+        first = road.distance(Point(p[0])) < road.distance(Point(p[-1]))
+        end = Point(p[0] if first else p[-1])
+        if 0.1 < road.distance(end) < 8:
+            meet = np.array(road.interpolate(road.project(end)).coords[0])
+            k["points"] = np.vstack([meet, p]) if first else np.vstack([p, meet])
+
+
+def trim_steps(lanes, stairs, roads):
+    """Steps stop at the edge of the lane or road they meet, not in its middle."""
+    wide = unary_union([LineString(k["points"]).buffer(k["width_m"] / 2) for k in lanes] +
+                       [LineString(np.array(r["points_game_m"])[:, :2]).buffer(r["width_m"] / 2) for r in roads])
+    for k in stairs:
+        left = LineString(k["points"]).difference(wide)
+        k["points"] = np.array(max(getattr(left, "geoms", [left]), key=lambda g: g.length).coords)
+
+
+def loose_ends(buildings, lanes, stairs, roads):
+    """Every path must end on another path or road, or at the wall of a building."""
+    every = [(k["name"], k["points"], k["width_m"]) for k in lanes + stairs]
+    others = every + [(r["name"], np.array(r["points_game_m"])[:, :2], r["width_m"]) for r in roads]
+    found = []
+    for i, (name, line, _) in enumerate(every):
+        joined = any(LineString(q).distance(LineString(line)) < w / 2 for j, (_, q, w) in enumerate(others) if j != i)
+        for end in (line[0], line[-1]):
+            p = Point(end)
+            on = any(LineString(q).distance(p) < w / 2 + 0.2 for j, (_, q, w) in enumerate(others) if j != i)
+            if not on and min(Polygon(b["corners"]).distance(p) for b in buildings) > 5:
+                found.append([name, [round(float(v), 1) for v in end]])
+        if not joined:
+            found.append([name, "joins nothing"])
+    return found
 
 
 def run():
@@ -129,16 +206,18 @@ def run():
 
 def one_town(name, cfg, h, lake, roads, limit):
     street, buildings, lanes, stairs = layout(cfg)
+    meet_roads(cfg, lanes, stairs, roads)
     shapes = [Polygon(b["corners"]) for b in buildings]
     out, uneven, no_door = [], [], []
     for b, shape in zip(buildings, shapes):
         level = b.get("floor") is not False
         floors = []
         for f in b["floors"]:
-            yy, xx = cells(h.shape, f)
+            yy, xx = cells(h.shape, f, -FLOOR_EDGE_M if level else 0)
             z = h[yy, xx]
-            if level and z.max() - z.min() > 0.1:
-                uneven.append([b["code"], round(float(z.max() - z.min()), 2)])
+            top = h[cells(h.shape, f)].max()                            # nothing may stand up through the floor by the walls
+            if level and max(z.max() - z.min(), top - np.median(z)) > 0.1:
+                uneven.append([b["code"], round(float(max(z.max() - z.min(), top - np.median(z))), 2)])
             ry, rx = cells(h.shape, f, 1.0)
             floors.append({"corners_unreal_cm": cm(f, np.median(z)) if level else cm(f, sample(h, f)),
                            "foundation_bottom_z_cm": round(float(min(h[ry, rx].min(), np.median(z))) * 100) - 30,
@@ -157,7 +236,10 @@ def one_town(name, cfg, h, lake, roads, limit):
 
     on_road = [[r["name"], b["code"]] for r in roads for b, s in zip(buildings, shapes)
                if LineString(np.array(r["points_game_m"])[:, :2]).buffer(r["width_m"] / 2).intersection(s).area > 0.5]
-    walls = lane_walls(h, buildings, lanes, stairs, roads)
+    levels = [[f["floor_z_cm"] / 100 for f in b["floors"]] for b in out]
+    walls = lane_walls(h, buildings, lanes, stairs, roads) + terrace_walls(h, street, buildings, cfg, levels, lanes, stairs)
+    ends = loose_ends(buildings, lanes, stairs, roads)
+    trim_steps(lanes, stairs, roads)
 
     # Walk it: from the roads, over the ground and the stairs, to the side of every building
     x0, y0, x1, y1 = Polygon(np.vstack([b["corners"] for b in buildings])).convex_hull.buffer(40).bounds
@@ -192,14 +274,15 @@ def one_town(name, cfg, h, lake, roads, limit):
                    "corners": "back left, back right, front right, front left, seen from behind; the front is the downhill or lane side",
                    "buildings": out,
                    "lanes": [{"name": k["name"], "width_m": k["width_m"], "points_unreal_cm": cm(k["points"], sample(h, k["points"]))} for k in lanes],
-                   "stairs": [{"width_m": k["width_m"], "points_unreal_cm": cm(k["points"], sample(h, k["points"]))} for k in stairs],
+                   "stairs": [{"name": k["name"], "width_m": k["width_m"], "points_unreal_cm": cm(k["points"], sample(h, k["points"]))} for k in stairs],
+                   "lane_walls_thick_m": WALL_M,
                    "lane_walls": [{"lane": w["lane"], "holds_up": w["holds_up"], "tallest_m": w["tallest_m"],
                                    "bottom_unreal_cm": cm(w["points"], w["bottom_z"]), "top_unreal_cm": cm(w["points"], w["top_z"])} for w in walls]},
                   f, ensure_ascii=False, indent=1)
     render(name, buildings, lanes, stairs, walls, h, roads, box)
     return {"buildings": len(buildings), "homes": sum(b["kind"] in HOMES for b in buildings),
-            "floors_not_level": uneven, "overlaps": clash, "standing_on_a_road": on_road, "no_way_in": no_door, "cannot_be_reached": cut_off,
-            "lane_walls": len(walls), "lane_walls_m": round(sum(LineString(w["points"]).length for w in walls if len(w["points"]) > 1)), "ok": not (uneven or clash or on_road or cut_off or no_door)}
+            "floors_not_level": uneven, "overlaps": clash, "standing_on_a_road": on_road, "no_way_in": no_door, "cannot_be_reached": cut_off, "loose_path_ends": ends,
+            "lane_walls": len(walls), "lane_walls_m": round(sum(LineString(w["points"]).length for w in walls if len(w["points"]) > 1)), "ok": not (uneven or clash or on_road or cut_off or no_door or ends)}
 
 
 def render(name, buildings, lanes, stairs, walls, h, roads, box):
@@ -237,7 +320,7 @@ def render(name, buildings, lanes, stairs, walls, h, roads, box):
 README_ROW = "| `towns/gamla.json`, `towns/arbel_village.json` | Every house, public building, lane and stair of the two hill towns, with corners and floor heights |"
 README_SECTION = """## Hill towns
 
-`towns/gamla.json` and `towns/arbel_village.json` say where everything stands. The heightmap already has a level floor cut for every building with `ground_is_level`, so set each house at its `floor_z_cm`. A building over two or three levels has one entry in `floors` for each. The back wall of a house stands against the cut hillside, and the roof is about level with the ground behind it. Build stone steps along every line in `stairs`: the ground under them is a plain slope. `lane_walls` are dry stone walls beside the lanes, each with a bottom line and a top line. Each floor's `foundation_bottom_z_cm` says how far down its walls must go so they meet the ground on the downhill side. `code` matches the household lists in the plan doc.
+`towns/gamla.json` and `towns/arbel_village.json` say where everything stands. The heightmap already has a level floor cut for every building with `ground_is_level`, so set each house at its `floor_z_cm`. Within a metre of a downhill wall the ground drops away under the floor, so every house needs its own floor slab. A building over two or three levels has one entry in `floors` for each. The back wall of a house stands against the cut hillside, and the roof is about level with the ground behind it. Build stone steps along every line in `stairs`: the ground under them is a plain slope. `lane_walls` are dry stone walls beside the lanes and steps and along the fronts of the terraces, each with a bottom line and a top line down its middle. Build them `lane_walls_thick_m` thick: they hide the metre of slope the grid needs for every sharp step. Each floor's `foundation_bottom_z_cm` says how far down its walls must go so they meet the ground on the downhill side. `code` matches the household lists in the plan doc.
 """
 
 

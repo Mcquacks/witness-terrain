@@ -1,12 +1,12 @@
 {
- "east_edge_m": 4922,
- "stopped_by_real_slopes_m": 3623,
- "closed_gaps_m": 1299,
+ "east_edge_m": 4916,
+ "stopped_by_real_slopes_m": 3614,
+ "closed_gaps_m": 1302,
  "real_share": 0.74,
  "gaps": {
   "thicket": {
    "count": 3,
-   "width_m": 891
+   "width_m": 894
   },
   "outcrop": {
    "count": 33,
@@ -18,14 +18,14 @@
   }
  },
  "obstacles": {
-  "boulder": 3247,
-  "thorn": 2628
+  "boulder": 3225,
+  "thorn": 2602
  },
  "core_points_left_open": 0,
  "metres_reached_outside": 0,
- "playable_land_m2": 7677632,
+ "playable_land_m2": 7679486,
  "playable_reached_share": 0.994,
- "can_slide_in_but_not_walk_out_m2": 359,
+ "can_slide_in_but_not_walk_out_m2": 362,
  "ways_out": 3,
  "obstacles_on_a_road": 0,
  "longest_way_out_m": 1,

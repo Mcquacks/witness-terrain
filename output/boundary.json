@@ -12,14 +12,14 @@
     "story": "Upper Galilee opens in Act 3",
     "first_release": "Upper Galilee opens in a future update"
    },
-   "length_m": 3189.0,
+   "length_m": 3198.0,
    "points_game_m": [
     [
      20.5,
      21.0
     ],
     [
-     3209.5,
+     3218.5,
      21.0
     ]
    ],
@@ -29,7 +29,7 @@
      2100
     ],
     [
-     320950,
+     321850,
      2100
     ]
    ]
@@ -38,23 +38,15 @@
    "edge": "east",
    "status": "permanent",
    "stopped_by": "real slopes and gorges, with the gaps closed in output/edge/",
-   "length_m": 4789.7,
+   "length_m": 4782.4,
    "points_game_m": [
     [
-     3209.5,
+     3218.5,
      21.0
     ],
     [
-     3209.5,
-     223.0
-    ],
-    [
-     3214.0,
-     227.5
-    ],
-    [
-     3220.0,
-     227.5
+     3218.5,
+     226.0
     ],
     [
      3223.0,
@@ -1179,20 +1171,12 @@
    ],
    "points_unreal_cm": [
     [
-     320950,
+     321850,
      2100
     ],
     [
-     320950,
-     22300
-    ],
-    [
-     321400,
-     22750
-    ],
-    [
-     322000,
-     22750
+     321850,
+     22600
     ],
     [
      322300,

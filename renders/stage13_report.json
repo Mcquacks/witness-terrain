@@ -1,8 +1,8 @@
 {
- "ground_changed_m2": 143641,
+ "ground_changed_m2": 143774,
  "most_cut_m": 12.8,
- "cut_over_2_5_m_m2": 13855,
- "most_raised_m": 4.04,
+ "cut_over_2_5_m_m2": 13859,
+ "most_raised_m": 2.28,
  "lake_shore_changed": false,
  "rivers": [
   {
@@ -167,31 +167,31 @@
   },
   {
    "name": "Gamla approach",
-   "steepest_pct": 37.5,
+   "steepest_pct": 35.1,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 6.6,
-   "furthest_from_plan_m": 0.1
+   "side_tilt_pct_p95": 7.4,
+   "furthest_from_plan_m": 0.13
   },
   {
    "name": "Daliyot path",
-   "steepest_pct": 9.3,
+   "steepest_pct": 21.8,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 3.0,
+   "side_tilt_pct_p95": 3.2,
    "furthest_from_plan_m": 0.08
   },
   {
    "name": "Arbel village track",
-   "steepest_pct": 14.1,
+   "steepest_pct": 13.5,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 5.6,
-   "furthest_from_plan_m": 0.06
+   "side_tilt_pct_p95": 5.1,
+   "furthest_from_plan_m": 0.08
   },
   {
    "name": "Arbel donkey path",
-   "steepest_pct": 36.9,
+   "steepest_pct": 37.1,
    "limit_pct": 35,
-   "side_tilt_pct_p95": 7.3,
-   "furthest_from_plan_m": 0.09
+   "side_tilt_pct_p95": 4.5,
+   "furthest_from_plan_m": 0.08
   }
  ],
  "ok": true

@@ -249,7 +249,7 @@ def run():
     for cfg in params["hill_towns"].values():                          # no road's verge may cut into a house floor
         for b in layout(cfg)[1]:
             for f in b["floors"] if b.get("floor") is not False else []:
-                yy, xx = cells(h.shape, f)
+                yy, xx = cells(h.shape, f, 1.0)
                 h[yy, xx] = base[yy, xx]
 
     # Write the finished heightmap with the import values it already has

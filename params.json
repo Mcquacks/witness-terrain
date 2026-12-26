@@ -444,7 +444,9 @@
         [3180, 218],
         [3190, 230],
         [3188, 242],
-        [3185, 252]
+        [3185, 252],
+        [3198, 238],
+        [3200, 250]
       ],
       "always_in_reach_m": 15
     },
@@ -685,7 +687,7 @@
         "waypoints": [
           [3140, 180],
           [3150, 204],
-          [3183, 250],
+          [3198, 236],
           [3149, 247]
         ],
         "note": "The winding way down from the plateau, past the houses at the east end, into the main street."
@@ -694,7 +696,7 @@
         "name": "Daliyot path",
         "kind": "track",
         "waypoints": [
-          [3044, 285],
+          [3046, 285],
           [2900, 295],
           [1765, 580]
         ],
@@ -2993,7 +2995,7 @@
         "D1": ["Main street", -3.0],
         "D3": ["Lower lane", -3.0],
         "U3": ["Upper lane", 0.4],
-        "U5": ["Tower lane", 0.4]
+        "U5": ["Upper lane", 0.4]
       },
       "deepest_cut_m": 3.4,
       "highest_fill_m": 1.5,
@@ -3013,87 +3015,140 @@
         [3146, 246]
       ],
       "rows": {
-        "U5": [-28, -21],
-        "U4": [-31.5, -24.5],
-        "U3": [-24.5, -17.5],
+        "U5": [-28.3, -21.3],
+        "U3": [-28.3, -21.3],
         "U2": [-15.5, -8.5],
         "U1": [-8.5, -1.5],
-        "D1": [1.5, 8.5],
-        "D2": [8.5, 15.5],
-        "D3": [17.5, 24.5]
+        "D1": [2.4, 9.4],
+        "D2": [9.4, 16.4],
+        "D3": [19.3, 26.3]
       },
       "smooth_sigma_m": 3,
-      "stair_width_m": 2.4,
+      "stair_width_m": 1.8,
       "lanes": [
         {
           "name": "Main street",
+          "joins": "Gamla approach",
           "width_m": 3,
           "t": 0,
           "from_s": 1,
-          "to_s": 156
+          "to_s": 157.2
         },
         {
           "name": "Lower lane",
           "width_m": 2,
-          "t": 16.5,
-          "from_s": 22.5,
-          "to_s": 151
+          "t": 17.4,
+          "from_s": 22.4,
+          "to_s": 154.5
         },
         {
           "name": "Upper lane",
-          "width_m": 2,
-          "t": -16.5,
-          "from_s": 75,
-          "to_s": 107.5
+          "width_m": 1.8,
+          "t": -20.4,
+          "from_s": 76,
+          "to_s": 139
         },
         {
-          "name": "Tower lane",
-          "width_m": 1.8,
-          "t": -19.9,
-          "from_s": 108,
-          "to_s": 143
+          "name": "Tomb path",
+          "joins": "Daliyot path",
+          "width_m": 1.4,
+          "points": [
+            [3046.7, 284.2],
+            [3054, 297],
+            [3066, 299.5],
+            [3092, 297],
+            [3108, 298.5]
+          ]
+        },
+        {
+          "name": "Olive farm path",
+          "joins": "Gamla approach",
+          "width_m": 1.6,
+          "points": [
+            [3178, 244.4],
+            [3178, 241]
+          ]
+        },
+        {
+          "name": "Olive farm path 2",
+          "joins": "Gamla approach",
+          "width_m": 1.6,
+          "points": [
+            [3195.6, 242.4],
+            [3200, 250.5],
+            [3208, 252.5]
+          ]
+        },
+        {
+          "name": "Cistern path",
+          "joins": "Gamla approach",
+          "width_m": 1.4,
+          "points": [
+            [3142.6, 185.7],
+            [3131, 188],
+            [3124, 190]
+          ]
         }
       ],
       "stairs": [
         {
           "s": 22.4,
-          "from_t": 1.5,
-          "to_t": 15.5
+          "from_t": 0,
+          "to_t": 17.4
         },
         {
-          "s": 51,
-          "from_t": 1.5,
-          "to_t": 15.5
+          "s": 50.5,
+          "from_t": 0,
+          "to_t": 17.4
         },
         {
-          "s": 77.6,
-          "from_t": 1.5,
-          "to_t": 15.5
+          "s": 76.7,
+          "from_t": 0,
+          "to_t": 17.4
         },
         {
-          "s": 102.6,
-          "from_t": 1.5,
-          "to_t": 15.5
+          "s": 102.9,
+          "from_t": 0,
+          "to_t": 17.4
         },
         {
-          "s": 131.7,
-          "from_t": 1.5,
-          "to_t": 15.5
+          "s": 131.5,
+          "from_t": 0,
+          "to_t": 17.4
+        },
+        {
+          "s": 154.5,
+          "from_t": 0,
+          "to_t": 17.4
         },
         {
           "s": 76,
-          "from_t": -1.5,
-          "to_t": -15.5
+          "from_t": 0,
+          "to_t": -20.4
         },
         {
           "s": 136.2,
-          "from_t": -1.5,
-          "to_t": -19
+          "from_t": 0,
+          "to_t": -20.4
         },
         {
+          "joins": "Daliyot path",
           "s": 35,
-          "from_t": 17.5,
-          "to_t": 27
+          "from_t": 17.4,
+          "to_t": 28
+        },
+        {
+          "name": "Spring steps",
+          "joins": "Daliyot path",
+          "width_m": 1.6,
+          "points": [
+            [3001, 271.9],
+            [2999.5, 284],
+            [3006, 293],
+            [3015, 297.5],
+            [3024, 299.5],
+            [3033, 303.8]
+          ]
         }
       ],
       "buildings": [
@@ -3103,7 +3158,7 @@
           "s": 11,
           "width_m": 16,
           "floors_t": [
-            [2.2, 17.2]
+            [2.6, 17.6]
           ],
           "name": "Public hall"
         },
@@ -3144,7 +3199,7 @@
           "rows": ["D1"],
           "name": "Square",
           "sits": [
-            ["Main street", -0.2]
+            ["Main street", -1.0]
           ],
           "highest_fill_m": 4.0
         },
@@ -3154,7 +3209,7 @@
           "s": 31.7,
           "width_m": 11,
           "floors_t": [
-            [9, 14.5]
+            [10, 15.5]
           ],
           "name": "Big olive press",
           "sits": [
@@ -3167,7 +3222,7 @@
           "s": 39.7,
           "width_m": 4,
           "floors_t": [
-            [9.2, 13.2]
+            [10, 14]
           ],
           "name": "Press workers' ritual bath",
           "sits": [
@@ -3320,7 +3375,7 @@
           "s": 87.5,
           "width_m": 9,
           "floors_t": [
-            [-26.5, -18]
+            [-29.9, -21.4]
           ],
           "name": "Round tower"
         },
@@ -3451,7 +3506,7 @@
           "s": 139.2,
           "width_m": 8,
           "floors_t": [
-            [9, 14.5]
+            [10, 15.5]
           ],
           "name": "Small olive press",
           "sits": [
@@ -3689,7 +3744,7 @@
         {
           "code": "FIELD TOWER",
           "kind": "work",
-          "at": [3232, 232],
+          "at": [3221, 236],
           "faces_deg": 90,
           "width_m": 4,
           "depth_m": 4,
@@ -3697,7 +3752,8 @@
           "floor": false
         }
       ],
-      "road_gap_m": 1.5
+      "road_gap_m": 1.5,
+      "terrace_gap_m": 8
     },
     "Arbel village": {
       "_comment": "Arbel village at the Wadi Hamam dig (D95). Codes match the plan doc.",
@@ -3710,9 +3766,9 @@
         [108, 1335]
       ],
       "rows": {
-        "U2": [-17.5, -10.5],
+        "U2": [-18.3, -11.3],
         "U1": [-8.3, -1.3],
-        "D1": [1.3, 8.3]
+        "D1": [2.0, 9.0]
       },
       "sits": {
         "U1": ["Street", 0.4],
@@ -3722,8 +3778,9 @@
       "deepest_cut_m": 3.0,
       "highest_fill_m": 1.5,
       "smooth_sigma_m": 2.5,
-      "stair_width_m": 1.7,
+      "stair_width_m": 1.6,
       "road_gap_m": 1.5,
+      "terrace_gap_m": 8,
       "lanes": [
         {
           "name": "Street",
@@ -3735,15 +3792,16 @@
         {
           "name": "Upper lane",
           "width_m": 2,
-          "t": -9.4,
-          "from_s": 9,
-          "to_s": 43
+          "t": -10.2,
+          "from_s": 11,
+          "to_s": 41
         },
         {
           "name": "North lane",
+          "joins": "Arbel village track",
           "width_m": 2,
           "points": [
-            [157.5, 1343],
+            [157.5, 1341.8],
             [152, 1331],
             [150, 1318],
             [155, 1304],
@@ -3772,42 +3830,67 @@
             [122, 1306],
             [108, 1306]
           ]
+        },
+        {
+          "name": "Tomb path",
+          "joins": "Arbel village track",
+          "width_m": 1.4,
+          "points": [
+            [224, 1326],
+            [226, 1338],
+            [223, 1348],
+            [215, 1350.5]
+          ]
         }
       ],
       "stairs": [
         {
-          "s": 33.1,
-          "from_t": -1.3,
-          "to_t": -8.6
+          "s": 33,
+          "from_t": 0,
+          "to_t": -10.2
         },
         {
-          "s": 22.2,
-          "from_t": 1.3,
-          "to_t": 14
+          "name": "Spring steps",
+          "points": [
+            [129.0, 1348.1],
+            [138.1, 1338.1],
+            [143, 1335.5],
+            [143, 1330.2]
+          ]
+        },
+        {
+          "name": "Donkey steps",
+          "joins": "Arbel donkey path",
+          "points": [
+            [142, 1366],
+            [145.5, 1373],
+            [149.5, 1379.5],
+            [152.3, 1380]
+          ]
         }
       ],
       "buildings": [
         {
           "code": "SYNAGOGUE",
           "kind": "public",
-          "s": 29.5,
+          "s": 30.2,
           "width_m": 13,
           "floors_t": [
-            [1.6, 12.6]
+            [2.0, 13.0]
           ],
           "name": "Synagogue"
         },
         {
           "code": "V8",
           "kind": "E",
-          "s": 9.5,
+          "s": 8.7,
           "width_m": 8,
           "rows": ["D1"]
         },
         {
           "code": "V9",
           "kind": "E",
-          "s": 17.8,
+          "s": 16.9,
           "width_m": 8,
           "rows": ["D1"]
         },
@@ -3821,31 +3904,34 @@
         {
           "code": "V7",
           "kind": "E",
-          "s": 14,
+          "s": 13.7,
           "width_m": 8,
           "rows": ["U1"]
         },
         {
           "code": "OVEN",
           "kind": "work",
-          "s": 21.2,
+          "s": 20.7,
           "width_m": 4,
           "floors_t": [
             [-5.3, -1.3]
+          ],
+          "sits": [
+            ["Street", 0.3]
           ],
           "name": "Shared oven"
         },
         {
           "code": "V6",
           "kind": "E",
-          "s": 28,
+          "s": 27.3,
           "width_m": 8,
           "rows": ["U1"]
         },
         {
           "code": "V3",
           "kind": "E",
-          "s": 38,
+          "s": 38.7,
           "width_m": 8,
           "rows": ["U1"]
         },
@@ -3862,7 +3948,7 @@
           "s": 15.4,
           "width_m": 8,
           "floors_t": [
-            [-17, -10.5]
+            [-17.8, -11.3]
           ],
           "name": "Olive press"
         },

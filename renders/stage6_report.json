@@ -33,37 +33,37 @@
   ],
   "arbel_cliff": {
     "steepest_cell_game_xy": [
-      105,
-      1354
+      104,
+      1355
     ],
     "downhill_direction_xy": [
-      0.702,
+      0.701,
       -0.713
     ],
     "faces": "north-east",
     "top_game_xy": [
-      88.3,
-      1370.9
+      88.2,
+      1371.0
     ],
     "top_m": 50.9,
     "foot_game_xy": [
       129.6,
-      1329.1
+      1329.0
     ],
     "foot_m": 15.79,
-    "drop_m": 35.1,
-    "horizontal_m": 58.8,
-    "mean_slope_deg": 30.9,
-    "steepest_slope_deg": 83.3
+    "drop_m": 35.11,
+    "horizontal_m": 59.0,
+    "mean_slope_deg": 30.8,
+    "steepest_slope_deg": 84.0
   },
   "checks": {
     "spike_threshold_m": 0.5,
-    "max_deviation_from_neighbours_m": 7.265,
-    "land_spike_cells": 311,
+    "max_deviation_from_neighbours_m": 8.889,
+    "land_spike_cells": 379,
     "height_histogram_peak_ratio": 3.083,
     "shore_land_below_water_cells": 0,
     "shore_land_min_m": 0.021,
     "water_bodies": 1,
-    "max_land_slope_deg": 82.0
+    "max_land_slope_deg": 82.5
   }
 }
