@@ -1,0 +1,15 @@
+{
+ "holes": [
+  {
+   "name": "Capernaum town well",
+   "ground_rise_under_paving_m": 0.57,
+   "gap_to_nearest_way_m": 24.4,
+   "in_water": false,
+   "nearest_land_to_shaft_middle_m": 0.84,
+   "open_to_m": 0.97,
+   "collision_open_to_at_most_m": 2.12,
+   "ok": true
+  }
+ ],
+ "ok": true
+}

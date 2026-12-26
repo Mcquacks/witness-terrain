@@ -1,0 +1,45 @@
+{
+ "units": "Unreal centimetres, X east, Y south; game metres x 100",
+ "grid_points": "[column, row] in heightmap.png and holes_mask.png",
+ "holes": [
+  {
+   "name": "Capernaum town well",
+   "building": "well1",
+   "shaft_game_m": [
+    1120.5,
+    528.5
+   ],
+   "shaft_unreal_cm": [
+    112050.0,
+    52850.0,
+    607.8
+   ],
+   "building_location_unreal_cm": [
+    111860.9,
+    53560.8,
+    607.8
+   ],
+   "building_yaw_deg": -29,
+   "shaft_radius_cm": 47,
+   "hidden_by_paving_to_radius_cm": 180,
+   "grid_points": [
+    [
+     1120,
+     528
+    ],
+    [
+     1121,
+     528
+    ],
+    [
+     1120,
+     529
+    ],
+    [
+     1121,
+     529
+    ]
+   ]
+  }
+ ]
+}

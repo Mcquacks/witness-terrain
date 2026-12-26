@@ -210,6 +210,14 @@ Run it last. It turns the field lanes into ways a person can walk, then walks ev
 - **Clearing:** walls, trees, stones and field edges stand back from every way, and a wall that crosses one gets an opening.
 - **Checks:** climb, bumps, sideways lean, water, things standing in the way, and whether everything is one network. It fails on any fault. Renders: `renders/stage17_*.png`.
 
+## Stage 18: Holes under the wells
+
+Opens the land under a well so its shaft shows. It reads the heightmap but never changes it, so it can run at any time after Stage 17.
+
+- **On the grid:** a landscape opens only on its own 1 m grid. Each well is set down with its shaft in the middle of a grid square.
+- **Outputs:** `output/holes.json` (spot, turn and hole for each well) and `output/holes_mask.png`.
+- **Checks:** the whole shaft shows, the edge of the hole stays under the well's paving, and the hole is clear of ways and water.
+
 ## World rules: joining future regions
 
 Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:

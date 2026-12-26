@@ -3003,7 +3003,23 @@
     "steps_from_grade": 0.42, "wall_gap_m": 0.5, "tree_gap_m": 0.8, "bump_m": 0.12, "lean": 0.15,
     "footpaths": ["Tomb path", "Olive farm path", "Olive farm path 2", "Cistern path", "North lane", "Spring lane", "Press lane"]
   },
-  "hill_towns": {
+  "stage18": {
+  "_comment": "Stage 18: holes in the land under the wells. Sizes in game metres. Building sizes are from peters-house-capernaum, export/buildings/*.json, in that building's own x and y (Unreal axes). See DECISIONS.md D99.",
+  "holes": [
+   {
+    "name": "Capernaum town well",
+    "building": "well1",
+    "near_m": [1120.94, 528.92],
+    "yaw_deg": -29,
+    "shaft_at": [5.10, -5.30],
+    "shaft_radius": 0.47,
+    "cover_radius": 1.8
+   }
+  ],
+  "seen_open_from": 0.667,
+  "keep_off_ways_m": 1
+ },
+ "hill_towns": {
     "Gamla": {
       "_comment": "Gamla (D94). `street` is the main street in game metres. `s` = metres along it from the west, `t` = metres from it, positive downhill. Codes match the Gamla tab of the plan doc; N = homes with no family named yet.",
       "sits": {

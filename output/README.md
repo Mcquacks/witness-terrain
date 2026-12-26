@@ -38,6 +38,8 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `plots/plots_mask.png` | 16-bit, same size as the heightmap. Each pixel is a plot's place in `plots.json`, counted from 1, 0 = none |
 | `rivers.json` | The Jordan above and below the lake, and the Meshushim stream: water surface, bed, width and road crossings |
 | `river_mask.png` | 8-bit, same size as the heightmap. White (255) = river water, black = everything else. The lake is in `lake_mask.png` |
+| `holes.json` | Where the land is open under a well: the exact spot and turn of the building, and the size of the hole |
+| `holes_mask.png` | 8-bit, same size as the heightmap. White = hole, for the landscape's Visibility layer |
 
 ## Landscape import (New Landscape → Import from File)
 
@@ -145,3 +147,12 @@ Nothing invisible stops the player on the east side. Slopes over 35° can't be c
 ## Hill towns
 
 `towns/gamla.json` and `towns/arbel_village.json` say where everything stands. The heightmap already has a level floor cut for every building with `ground_is_level`, so set each house at its `floor_z_cm`. Within a metre of a downhill wall the ground drops away under the floor, so every house needs its own floor slab. A building over two or three levels has one entry in `floors` for each. The back wall of a house stands against the cut hillside, and the roof is about level with the ground behind it. Build stone steps along every line in `stairs`: the ground under them is a plain slope. `lane_walls` are dry stone walls beside the lanes and steps and along the fronts of the terraces, each with a bottom line and a top line down its middle. Build them `lane_walls_thick_m` thick: they hide the metre of slope the grid needs for every sharp step. Each floor's `foundation_bottom_z_cm` says how far down its walls must go so they meet the ground on the downhill side. `code` matches the household lists in the plan doc.
+
+## Holes under the wells
+
+`holes_mask.png` lines up with the heightmap pixel for pixel, and the heightmap itself does not change. The landscape material needs a *Landscape Visibility Mask* node wired to its Opacity Mask, or no hole shows.
+
+1. Load the mask into the landscape's Visibility layer. We found no official page on importing that layer from a file. If your import tool does not offer it, use the Visibility tool in Sculpt mode and paint the four grid points in `grid_points`: it is one small hole per well.
+2. Put every part of the building at `building_location_unreal_cm` with the yaw in `building_yaw_deg`. The shaft is then in the middle of the hole, and the paving hides the hole's edge. Do not move one without the other.
+
+The land under the wells is not level yet, so Z is only the ground's height at the shaft. Not yet tested in Unreal.
