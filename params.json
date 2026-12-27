@@ -4158,5 +4158,6 @@
         }
       ]
     }
-  }
+  },
+  "stage20": {"_comment": "Stage 20: the ground and paths for buildings placed after the towns. Sizes in game metres. The lists are in layouts/placed/. See DECISIONS.md D102.", "areas": ["capernaum_more", "magdala", "tiberias", "bethsaida", "bethsaida_landing", "chorazin", "hippos"], "margin_m": 45, "ground": {"no_window_list": []}, "leave_round_buildings_m": 3.2, "small_level_m": 0.15, "step_aside_m": 5, "stay_put": {"tiberias": ["G1", "ST1", "ST2", "ST3", "ST4", "ST5", "ST6", "ST7"], "hippos": ["G1"]}, "across_a_road": {"tiberias": ["G1"], "hippos": ["G1"]}, "road_through_m": 30, "road_grade": 0.12, "roads_relaid": [], "one_level": {"magdala": [["MK", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"]], "tiberias": [["ST1", "ST2", "ST3", "ST4", "ST5", "ST6", "ST7"]]}, "steps_from_grade": 0.36, "easy_grade": 0.15, "climbing_roads": ["Palace road"], "climbing_grade": 0.24, "path_room_m": 1.3, "round_m": 3, "set_floor_m": {"capernaum_more": {"MK1": 12.5}}}
 }

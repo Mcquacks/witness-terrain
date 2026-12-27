@@ -1,0 +1,4833 @@
+{
+ "town": "Capernaum",
+ "units": "Unreal centimetres unless a name says metres. X = east, Y = south, yaw 0 = +X, turning toward +Y",
+ "buildings": [
+  {
+   "code": "MK1",
+   "name": "Upper market, beaten earth",
+   "type": "open plot",
+   "model": "market4",
+   "title": "46d. Earth market",
+   "when": "always",
+   "location_unreal_cm": [
+    111075.4,
+    44810.7,
+    1250.0
+   ],
+   "yaw_deg": 92.86,
+   "street_door_unreal_cm": [
+    111025,
+    45810,
+    1250
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       112573,
+       46889,
+       1250
+      ],
+      [
+       112673,
+       44891,
+       1250
+      ],
+      [
+       111075,
+       44811,
+       1250
+      ],
+      [
+       110975,
+       46809,
+       1250
+      ]
+     ],
+     "floor_z_cm": 1250
+    }
+   ]
+  },
+  {
+   "code": "N1",
+   "name": "Shared net yard",
+   "type": "open plot",
+   "model": "nets1",
+   "title": "23a. Net yard",
+   "when": "always",
+   "location_unreal_cm": [
+    100533.2,
+    64401.5,
+    260.7
+   ],
+   "yaw_deg": -57.09,
+   "street_door_unreal_cm": [
+    100302,
+    64252,
+    261
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       100371,
+       62629,
+       261
+      ],
+      [
+       99610,
+       63804,
+       261
+      ],
+      [
+       100533,
+       64401,
+       261
+      ],
+      [
+       101294,
+       63226,
+       261
+      ]
+     ],
+     "floor_z_cm": 261
+    }
+   ]
+  },
+  {
+   "code": "R1",
+   "name": "Abiud's rope walk",
+   "type": "open plot",
+   "model": "rope1",
+   "title": "40a. Rope walk",
+   "when": "always",
+   "location_unreal_cm": [
+    115958.0,
+    44726.0,
+    1162.9
+   ],
+   "yaw_deg": 168.0,
+   "street_door_unreal_cm": [
+    116052,
+    45166,
+    1163
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       113442,
+       45874,
+       1163
+      ],
+      [
+       116083,
+       45313,
+       1163
+      ],
+      [
+       115958,
+       44726,
+       1163
+      ],
+      [
+       113317,
+       45287,
+       1163
+      ]
+     ],
+     "floor_z_cm": 1163
+    }
+   ]
+  },
+  {
+   "code": "SM1",
+   "name": "Small smithy",
+   "type": "building",
+   "model": "smithy2",
+   "title": "37b. Small smithy",
+   "when": "always",
+   "location_unreal_cm": [
+    109450.0,
+    49476.0,
+    1167.4
+   ],
+   "yaw_deg": -87.89,
+   "street_door_unreal_cm": [
+    109625,
+    49082,
+    1167
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       109470,
+       48947,
+       1167
+      ],
+      [
+       108980,
+       48923,
+       1167
+      ],
+      [
+       108962,
+       49442,
+       1167
+      ],
+      [
+       109450,
+       49466,
+       1167
+      ]
+     ],
+     "floor_z_cm": 1167
+    }
+   ]
+  },
+  {
+   "code": "G1",
+   "name": "Hilkiah's grain store",
+   "type": "building",
+   "model": "grain1",
+   "title": "34a. Grain store",
+   "when": "always",
+   "location_unreal_cm": [
+    102551.4,
+    56937.6,
+    649.7
+   ],
+   "yaw_deg": -116.58,
+   "street_door_unreal_cm": [
+    102502,
+    56482,
+    650
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       102006,
+       57224,
+       650
+      ],
+      [
+       102547,
+       56933,
+       650
+      ],
+      [
+       102157,
+       56144,
+       650
+      ],
+      [
+       101605,
+       56428,
+       650
+      ]
+     ],
+     "floor_z_cm": 650
+    }
+   ]
+  },
+  {
+   "code": "PN1",
+   "name": "Goats of the west side",
+   "type": "open plot",
+   "model": "pen1",
+   "title": "33a. Woven pen",
+   "when": "always",
+   "location_unreal_cm": [
+    98335.0,
+    46119.0,
+    2846.2
+   ],
+   "yaw_deg": -36.39,
+   "street_door_unreal_cm": [
+    98559,
+    45580,
+    2846
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       98665,
+       44881,
+       2846
+      ],
+      [
+       97860,
+       45475,
+       2846
+      ],
+      [
+       98335,
+       46119,
+       2846
+      ],
+      [
+       99140,
+       45525,
+       2846
+      ]
+     ],
+     "floor_z_cm": 2846
+    }
+   ]
+  },
+  {
+   "code": "PN2",
+   "name": "Donkeys for hire, by the east road",
+   "type": "open plot",
+   "model": "pen2",
+   "title": "33b. Stone pen",
+   "when": "always",
+   "location_unreal_cm": [
+    125187.0,
+    47889.0,
+    377.2
+   ],
+   "yaw_deg": -11.12,
+   "street_door_unreal_cm": [
+    125650,
+    47798,
+    377
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       126013,
+       46911,
+       377
+      ],
+      [
+       125032,
+       47104,
+       377
+      ],
+      [
+       125187,
+       47889,
+       377
+      ],
+      [
+       126168,
+       47696,
+       377
+      ]
+     ],
+     "floor_z_cm": 377
+    }
+   ]
+  },
+  {
+   "code": "PN3",
+   "name": "Yehiel's goats",
+   "type": "open plot",
+   "model": "pen3",
+   "title": "33c. Goat pen by a house",
+   "when": "always",
+   "location_unreal_cm": [
+    126023.0,
+    46115.0,
+    759.0
+   ],
+   "yaw_deg": -35.27,
+   "street_door_unreal_cm": [
+    126477,
+    45794,
+    759
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       126377,
+       44885,
+       759
+      ],
+      [
+       125561,
+       45462,
+       759
+      ],
+      [
+       126023,
+       46115,
+       759
+      ],
+      [
+       126839,
+       45538,
+       759
+      ]
+     ],
+     "floor_z_cm": 759
+    }
+   ]
+  },
+  {
+   "code": "GR1",
+   "name": "Poor people's graves",
+   "type": "open plot",
+   "model": "graves1",
+   "title": "51a. Poor people's graves",
+   "when": "always",
+   "location_unreal_cm": [
+    110466.0,
+    39355.0,
+    2004.2
+   ],
+   "yaw_deg": 34.18,
+   "street_door_unreal_cm": [
+    111782,
+    39268,
+    2004
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       111934,
+       39045,
+       2004
+      ],
+      [
+       111073,
+       38461,
+       2004
+      ],
+      [
+       110466,
+       39355,
+       2004
+      ],
+      [
+       111327,
+       39939,
+       2004
+      ]
+     ],
+     "floor_z_cm": 2004
+    }
+   ]
+  },
+  {
+   "code": "BR1",
+   "name": "Racks for nets and fish",
+   "type": "open plot",
+   "model": "nets3",
+   "title": "23c. Beach racks",
+   "when": "always",
+   "location_unreal_cm": [
+    124707.6,
+    50621.6,
+    157.9
+   ],
+   "yaw_deg": -29.0,
+   "street_door_unreal_cm": [
+    124526,
+    50294,
+    158
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       125516,
+       49602,
+       158
+      ],
+      [
+       124466,
+       50184,
+       158
+      ],
+      [
+       124708,
+       50622,
+       158
+      ],
+      [
+       125758,
+       50040,
+       158
+      ]
+     ],
+     "floor_z_cm": 158
+    }
+   ]
+  },
+  {
+   "code": "BR2",
+   "name": "Racks for nets and fish",
+   "type": "open plot",
+   "model": "nets3",
+   "title": "23c. Beach racks",
+   "when": "always",
+   "location_unreal_cm": [
+    129846.0,
+    48460.0,
+    256.3
+   ],
+   "yaw_deg": -29.0,
+   "street_door_unreal_cm": [
+    130129,
+    47731,
+    256
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       130654,
+       47440,
+       256
+      ],
+      [
+       129604,
+       48022,
+       256
+      ],
+      [
+       129846,
+       48460,
+       256
+      ],
+      [
+       130896,
+       47878,
+       256
+      ]
+     ],
+     "floor_z_cm": 256
+    }
+   ]
+  },
+  {
+   "code": "BR3",
+   "name": "Racks for nets and fish",
+   "type": "open plot",
+   "model": "nets3",
+   "title": "23c. Beach racks",
+   "when": "always",
+   "location_unreal_cm": [
+    100753.0,
+    66101.0,
+    140.8
+   ],
+   "yaw_deg": -45.0,
+   "street_door_unreal_cm": [
+    100611,
+    65535,
+    141
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       101247,
+       64899,
+       141
+      ],
+      [
+       100399,
+       65747,
+       141
+      ],
+      [
+       100753,
+       66101,
+       141
+      ],
+      [
+       101601,
+       65253,
+       141
+      ]
+     ],
+     "floor_z_cm": 141
+    }
+   ]
+  },
+  {
+   "code": "s1",
+   "name": "Brushwood for the oven",
+   "type": "small",
+   "model": "wood2",
+   "title": "83b. Brushwood",
+   "when": "always",
+   "location_unreal_cm": [
+    108486.8,
+    53423.5,
+    972.3
+   ],
+   "yaw_deg": -26.57,
+   "street_door_unreal_cm": [
+    108502,
+    53376,
+    972
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       108521,
+       53242,
+       972
+      ],
+      [
+       108679,
+       53156,
+       972
+      ],
+      [
+       108632,
+       53068,
+       972
+      ],
+      [
+       108473,
+       53154,
+       972
+      ]
+     ],
+     "floor_z_cm": 972
+    }
+   ]
+  },
+  {
+   "code": "s2",
+   "name": "Bench by the well",
+   "type": "small",
+   "model": "bench1",
+   "title": "85a. Slab bench",
+   "when": "always",
+   "location_unreal_cm": [
+    112078.5,
+    52197.5,
+    675.2
+   ],
+   "yaw_deg": -33.69,
+   "street_door_unreal_cm": [
+    112088,
+    52150,
+    675
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       112064,
+       52022,
+       675
+      ],
+      [
+       112253,
+       51892,
+       675
+      ],
+      [
+       112225,
+       51852,
+       675
+      ],
+      [
+       112036,
+       51983,
+       675
+      ]
+     ],
+     "floor_z_cm": 675
+    }
+   ]
+  },
+  {
+   "code": "s3",
+   "name": "Sitting stone by the well",
+   "type": "small",
+   "model": "bench3",
+   "title": "85c. Sitting stone",
+   "when": "always",
+   "location_unreal_cm": [
+    113177.0,
+    53182.0,
+    479.1
+   ],
+   "yaw_deg": -168.69,
+   "street_door_unreal_cm": [
+    113136,
+    53210,
+    479
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       112931,
+       53271,
+       479
+      ],
+      [
+       112906,
+       53284,
+       479
+      ],
+      [
+       112899,
+       53334,
+       479
+      ],
+      [
+       112935,
+       53371,
+       479
+      ],
+      [
+       112984,
+       53351,
+       479
+      ],
+      [
+       112991,
+       53301,
+       479
+      ],
+      [
+       112981,
+       53279,
+       479
+      ]
+     ],
+     "floor_z_cm": 479
+    }
+   ]
+  },
+  {
+   "code": "s4",
+   "name": "Rubbish heap, west edge",
+   "type": "small",
+   "model": "rubbish1",
+   "title": "82a. Rubbish heap",
+   "when": "always",
+   "location_unreal_cm": [
+    98966.5,
+    48821.8,
+    2291.6
+   ],
+   "yaw_deg": -140.19,
+   "street_door_unreal_cm": [
+    98917,
+    48827,
+    2292
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       98775,
+       48740,
+       2292
+      ],
+      [
+       98725,
+       48722,
+       2292
+      ],
+      [
+       98626,
+       48738,
+       2292
+      ],
+      [
+       98576,
+       48757,
+       2292
+      ],
+      [
+       98548,
+       48859,
+       2292
+      ],
+      [
+       98600,
+       48950,
+       2292
+      ],
+      [
+       98697,
+       48975,
+       2292
+      ],
+      [
+       98747,
+       48970,
+       2292
+      ],
+      [
+       98794,
+       48938,
+       2292
+      ],
+      [
+       98807,
+       48887,
+       2292
+      ],
+      [
+       98803,
+       48837,
+       2292
+      ],
+      [
+       98797,
+       48790,
+       2292
+      ]
+     ],
+     "floor_z_cm": 2292
+    }
+   ]
+  },
+  {
+   "code": "s5",
+   "name": "Zakkai's broken pots",
+   "type": "small",
+   "model": "rubbish2",
+   "title": "82b. Pot heap",
+   "when": "always",
+   "location_unreal_cm": [
+    117153.3,
+    43958.3,
+    1347.1
+   ],
+   "yaw_deg": -40.24,
+   "street_door_unreal_cm": [
+    117157,
+    43909,
+    1347
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       117267,
+       43730,
+       1347
+      ],
+      [
+       117280,
+       43642,
+       1347
+      ],
+      [
+       117224,
+       43581,
+       1347
+      ],
+      [
+       117184,
+       43570,
+       1347
+      ],
+      [
+       117110,
+       43598,
+       1347
+      ],
+      [
+       117079,
+       43670,
+       1347
+      ],
+      [
+       117080,
+       43707,
+       1347
+      ],
+      [
+       117136,
+       43765,
+       1347
+      ],
+      [
+       117162,
+       43775,
+       1347
+      ],
+      [
+       117201,
+       43768,
+       1347
+      ]
+     ],
+     "floor_z_cm": 1347
+    }
+   ]
+  },
+  {
+   "code": "s6",
+   "name": "Rubbish heap, east edge",
+   "type": "small",
+   "model": "rubbish1",
+   "title": "82a. Rubbish heap",
+   "when": "always",
+   "location_unreal_cm": [
+    123731.0,
+    45724.0,
+    1080.6
+   ],
+   "yaw_deg": -30.97,
+   "street_door_unreal_cm": [
+    123743,
+    45676,
+    1081
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       123872,
+       45570,
+       1081
+      ],
+      [
+       123905,
+       45528,
+       1081
+      ],
+      [
+       123923,
+       45430,
+       1081
+      ],
+      [
+       123921,
+       45377,
+       1081
+      ],
+      [
+       123834,
+       45317,
+       1081
+      ],
+      [
+       123731,
+       45336,
+       1081
+      ],
+      [
+       123676,
+       45419,
+       1081
+      ],
+      [
+       123664,
+       45467,
+       1081
+      ],
+      [
+       123678,
+       45523,
+       1081
+      ],
+      [
+       123722,
+       45551,
+       1081
+      ],
+      [
+       123771,
+       45564,
+       1081
+      ],
+      [
+       123817,
+       45574,
+       1081
+      ]
+     ],
+     "floor_z_cm": 1081
+    }
+   ]
+  },
+  {
+   "code": "s7",
+   "name": "Dung heap by the donkey pen",
+   "type": "small",
+   "model": "dung1",
+   "title": "84a. Dung heap",
+   "when": "always",
+   "location_unreal_cm": [
+    125347.0,
+    48708.0,
+    297.5
+   ],
+   "yaw_deg": 166.32,
+   "street_door_unreal_cm": [
+    125321,
+    48751,
+    298
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       125129,
+       48846,
+       298
+      ],
+      [
+       125079,
+       48933,
+       298
+      ],
+      [
+       125099,
+       49017,
+       298
+      ],
+      [
+       125136,
+       49050,
+       298
+      ],
+      [
+       125186,
+       49067,
+       298
+      ],
+      [
+       125228,
+       49065,
+       298
+      ],
+      [
+       125303,
+       49018,
+       298
+      ],
+      [
+       125320,
+       48921,
+       298
+      ],
+      [
+       125299,
+       48879,
+       298
+      ],
+      [
+       125272,
+       48853,
+       298
+      ],
+      [
+       125223,
+       48835,
+       298
+      ]
+     ],
+     "floor_z_cm": 298
+    }
+   ]
+  },
+  {
+   "code": "s8",
+   "name": "Dung cakes drying",
+   "type": "small",
+   "model": "dung2",
+   "title": "84b. Dung cakes",
+   "when": "always",
+   "location_unreal_cm": [
+    106986.0,
+    47368.0,
+    1742.1
+   ],
+   "yaw_deg": -26.57,
+   "street_door_unreal_cm": [
+    107001,
+    47321,
+    1742
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       107129,
+       47148,
+       1742
+      ],
+      [
+       107146,
+       47095,
+       1742
+      ],
+      [
+       107116,
+       47048,
+       1742
+      ],
+      [
+       107075,
+       47032,
+       1742
+      ],
+      [
+       107044,
+       47038,
+       1742
+      ],
+      [
+       107010,
+       47073,
+       1742
+      ],
+      [
+       107011,
+       47104,
+       1742
+      ],
+      [
+       107032,
+       47154,
+       1742
+      ],
+      [
+       107084,
+       47175,
+       1742
+      ]
+     ],
+     "floor_z_cm": 1742
+    }
+   ]
+  },
+  {
+   "code": "s9",
+   "name": "Hitching rail by the smithy",
+   "type": "small",
+   "model": "rail1",
+   "title": "81a. Hitching rail",
+   "when": "always",
+   "location_unreal_cm": [
+    110004.0,
+    50223.0,
+    1069.0
+   ],
+   "yaw_deg": -98.18,
+   "street_door_unreal_cm": [
+    109964,
+    50194,
+    1069
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       109819,
+       50149,
+       1069
+      ],
+      [
+       109776,
+       49852,
+       1069
+      ],
+      [
+       109768,
+       49846,
+       1069
+      ],
+      [
+       109762,
+       49854,
+       1069
+      ],
+      [
+       109805,
+       50151,
+       1069
+      ],
+      [
+       109813,
+       50157,
+       1069
+      ]
+     ],
+     "floor_z_cm": 1069
+    }
+   ]
+  },
+  {
+   "code": "s10",
+   "name": "Trough at the market",
+   "type": "small",
+   "model": "trough1",
+   "title": "79a. Stone trough",
+   "when": "always",
+   "location_unreal_cm": [
+    107241.0,
+    59070.0,
+    227.8
+   ],
+   "yaw_deg": 176.99,
+   "street_door_unreal_cm": [
+    107208,
+    59107,
+    228
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       107128,
+       59232,
+       228
+      ],
+      [
+       106969,
+       59249,
+       228
+      ],
+      [
+       106975,
+       59308,
+       228
+      ],
+      [
+       107134,
+       59292,
+       228
+      ]
+     ],
+     "floor_z_cm": 228
+    }
+   ]
+  },
+  {
+   "code": "s11",
+   "name": "Trough on the press lane",
+   "type": "small",
+   "model": "trough2",
+   "title": "79b. Long trough",
+   "when": "always",
+   "location_unreal_cm": [
+    99164.6,
+    47828.1,
+    2399.6
+   ],
+   "yaw_deg": -114.44,
+   "street_door_unreal_cm": [
+    99118,
+    47810,
+    2400
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       99002,
+       47710,
+       2400
+      ],
+      [
+       98981,
+       47665,
+       2400
+      ],
+      [
+       98876,
+       47595,
+       2400
+      ],
+      [
+       98823,
+       47623,
+       2400
+      ],
+      [
+       98943,
+       47854,
+       2400
+      ],
+      [
+       98996,
+       47826,
+       2400
+      ]
+     ],
+     "floor_z_cm": 2400
+    }
+   ]
+  },
+  {
+   "code": "s12",
+   "name": "Timber for the boatyard",
+   "type": "small",
+   "model": "wood3",
+   "title": "83c. Timber",
+   "when": "always",
+   "location_unreal_cm": [
+    121792.2,
+    51458.8,
+    187.4
+   ],
+   "yaw_deg": 136.11,
+   "street_door_unreal_cm": [
+    121791,
+    51508,
+    187
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       121869,
+       51599,
+       187
+      ],
+      [
+       121646,
+       51829,
+       187
+      ],
+      [
+       121704,
+       51885,
+       187
+      ],
+      [
+       121927,
+       51655,
+       187
+      ]
+     ],
+     "floor_z_cm": 187
+    }
+   ]
+  },
+  {
+   "code": "s13",
+   "name": "Rail at the Roman post",
+   "type": "small",
+   "model": "rail2",
+   "title": "81b. Short rail",
+   "when": "always",
+   "location_unreal_cm": [
+    128206.0,
+    47632.0,
+    390.4
+   ],
+   "yaw_deg": -15.86,
+   "street_door_unreal_cm": [
+    128230,
+    47589,
+    390
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       128255,
+       47438,
+       390
+      ],
+      [
+       128543,
+       47356,
+       390
+      ],
+      [
+       128548,
+       47348,
+       390
+      ],
+      [
+       128540,
+       47343,
+       390
+      ],
+      [
+       128251,
+       47425,
+       390
+      ],
+      [
+       128246,
+       47433,
+       390
+      ]
+     ],
+     "floor_z_cm": 390
+    }
+   ]
+  },
+  {
+   "code": "s14",
+   "name": "Bench outside the wine shop",
+   "type": "small",
+   "model": "bench2",
+   "title": "85b. Built bench",
+   "when": "always",
+   "location_unreal_cm": [
+    104329.0,
+    58466.0,
+    286.0
+   ],
+   "yaw_deg": 172.84,
+   "street_door_unreal_cm": [
+    104298,
+    58505,
+    286
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       104041,
+       58656,
+       286
+      ],
+      [
+       104046,
+       58706,
+       286
+      ],
+      [
+       104265,
+       58683,
+       286
+      ],
+      [
+       104260,
+       58633,
+       286
+      ]
+     ],
+     "floor_z_cm": 286
+    }
+   ]
+  },
+  {
+   "code": "s15",
+   "name": "Gutter beside Main street",
+   "type": "small",
+   "model": "drain1",
+   "title": "86a. Open drain",
+   "when": "always",
+   "location_unreal_cm": [
+    111041.0,
+    51782.0,
+    755.8
+   ],
+   "yaw_deg": 80.39,
+   "street_door_unreal_cm": [
+    111081,
+    51811,
+    756
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       111192,
+       51760,
+       756
+      ],
+      [
+       111261,
+       52167,
+       756
+      ],
+      [
+       111345,
+       52153,
+       756
+      ],
+      [
+       111276,
+       51746,
+       756
+      ]
+     ],
+     "floor_z_cm": 756
+    }
+   ]
+  },
+  {
+   "code": "s16",
+   "name": "Covered drain beside Main street",
+   "type": "small",
+   "model": "drain2",
+   "title": "86b. Covered drain",
+   "when": "always",
+   "location_unreal_cm": [
+    110261.0,
+    48356.0,
+    1233.4
+   ],
+   "yaw_deg": -87.89,
+   "street_door_unreal_cm": [
+    110227,
+    48320,
+    1233
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       110109,
+       48346,
+       1233
+      ],
+      [
+       110126,
+       47865,
+       1233
+      ],
+      [
+       110042,
+       47862,
+       1233
+      ],
+      [
+       110024,
+       48343,
+       1233
+      ]
+     ],
+     "floor_z_cm": 1233
+    }
+   ]
+  },
+  {
+   "code": "s17",
+   "name": "Reed shade by the market",
+   "type": "small",
+   "model": "shade2",
+   "title": "80b. Reed shade",
+   "when": "always",
+   "location_unreal_cm": [
+    106447.0,
+    58427.0,
+    267.0
+   ],
+   "yaw_deg": 179.2,
+   "street_door_unreal_cm": [
+    106412,
+    58462,
+    267
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       106348,
+       58522,
+       267
+      ],
+      [
+       106044,
+       58528,
+       267
+      ],
+      [
+       106048,
+       58777,
+       267
+      ],
+      [
+       106356,
+       58773,
+       267
+      ],
+      [
+       106354,
+       58528,
+       267
+      ]
+     ],
+     "floor_z_cm": 267
+    }
+   ]
+  },
+  {
+   "code": "s18",
+   "name": "Woodpile",
+   "type": "small",
+   "model": "wood1",
+   "title": "83a. Woodpile",
+   "when": "always",
+   "location_unreal_cm": [
+    112623.9,
+    46234.9,
+    1087.6
+   ],
+   "yaw_deg": 92.86,
+   "street_door_unreal_cm": [
+    112657,
+    46272,
+    1088
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       112780,
+       46334,
+       1088
+      ],
+      [
+       112777,
+       46554,
+       1088
+      ],
+      [
+       112847,
+       46555,
+       1088
+      ],
+      [
+       112850,
+       46335,
+       1088
+      ]
+     ],
+     "floor_z_cm": 1088
+    }
+   ]
+  },
+  {
+   "code": "s19",
+   "name": "Bench by the jetty path",
+   "type": "small",
+   "model": "bench2",
+   "title": "85b. Built bench",
+   "when": "always",
+   "location_unreal_cm": [
+    116013.7,
+    58229.3,
+    107.8
+   ],
+   "yaw_deg": -60.26,
+   "street_door_unreal_cm": [
+    116001,
+    58181,
+    108
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       116035,
+       57884,
+       108
+      ],
+      [
+       115992,
+       57859,
+       108
+      ],
+      [
+       115879,
+       58048,
+       108
+      ],
+      [
+       115922,
+       58073,
+       108
+      ]
+     ],
+     "floor_z_cm": 108
+    }
+   ]
+  },
+  {
+   "code": "B1",
+   "name": "Boundary stone, west",
+   "type": "small",
+   "model": "mark1",
+   "title": "87a. Boundary stone",
+   "when": "always",
+   "location_unreal_cm": [
+    95212.4,
+    60719.6,
+    1394.3
+   ],
+   "yaw_deg": -50.68,
+   "street_door_unreal_cm": [
+    95207,
+    60671,
+    1394
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       95196,
+       60570,
+       1394
+      ],
+      [
+       95228,
+       60453,
+       1394
+      ],
+      [
+       95216,
+       60433,
+       1394
+      ],
+      [
+       95200,
+       60441,
+       1394
+      ],
+      [
+       95171,
+       60517,
+       1394
+      ],
+      [
+       95171,
+       60575,
+       1394
+      ],
+      [
+       95185,
+       60580,
+       1394
+      ]
+     ],
+     "floor_z_cm": 1394
+    }
+   ]
+  },
+  {
+   "code": "B2",
+   "name": "Boundary stone, east",
+   "type": "small",
+   "model": "mark1",
+   "title": "87a. Boundary stone",
+   "when": "always",
+   "location_unreal_cm": [
+    127209.0,
+    47759.0,
+    424.1
+   ],
+   "yaw_deg": -3.44,
+   "street_door_unreal_cm": [
+    127242,
+    47722,
+    424
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       127308,
+       47645,
+       424
+      ],
+      [
+       127416,
+       47589,
+       424
+      ],
+      [
+       127422,
+       47567,
+       424
+      ],
+      [
+       127406,
+       47561,
+       424
+      ],
+      [
+       127330,
+       47591,
+       424
+      ],
+      [
+       127287,
+       47631,
+       424
+      ],
+      [
+       127293,
+       47645,
+       424
+      ]
+     ],
+     "floor_z_cm": 424
+    }
+   ]
+  },
+  {
+   "code": "B3",
+   "name": "Boundary stone, north",
+   "type": "small",
+   "model": "mark1",
+   "title": "87a. Boundary stone",
+   "when": "always",
+   "location_unreal_cm": [
+    110012.0,
+    44916.0,
+    1691.6
+   ],
+   "yaw_deg": -130.81,
+   "street_door_unreal_cm": [
+    109962,
+    44912,
+    1692
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       109861,
+       44906,
+       1692
+      ],
+      [
+       109752,
+       44854,
+       1692
+      ],
+      [
+       109730,
+       44863,
+       1692
+      ],
+      [
+       109736,
+       44880,
+       1692
+      ],
+      [
+       109805,
+       44921,
+       1692
+      ],
+      [
+       109862,
+       44932,
+       1692
+      ],
+      [
+       109870,
+       44918,
+       1692
+      ]
+     ],
+     "floor_z_cm": 1692
+    }
+   ]
+  },
+  {
+   "code": "C1",
+   "name": "Cairn on the road to the springs",
+   "type": "small",
+   "model": "cairn1",
+   "title": "87c. Cairn",
+   "when": "always",
+   "location_unreal_cm": [
+    98546.0,
+    62075.0,
+    801.6
+   ],
+   "yaw_deg": -171.08,
+   "street_door_unreal_cm": [
+    98506,
+    62104,
+    802
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       98384,
+       62137,
+       802
+      ],
+      [
+       98325,
+       62161,
+       802
+      ],
+      [
+       98319,
+       62191,
+       802
+      ],
+      [
+       98320,
+       62222,
+       802
+      ],
+      [
+       98364,
+       62264,
+       802
+      ],
+      [
+       98427,
+       62238,
+       802
+      ],
+      [
+       98439,
+       62210,
+       802
+      ],
+      [
+       98414,
+       62149,
+       802
+      ]
+     ],
+     "floor_z_cm": 802
+    }
+   ]
+  },
+  {
+   "code": "X20b",
+   "name": "Synagogue, finished",
+   "type": "later",
+   "model": "synhall",
+   "title": "48a. Synagogue of Capernaum, finished",
+   "when": "from Act 2, in place of X20 (same origin and yaw)",
+   "location_unreal_cm": [
+    109805.0,
+    56257.0,
+    475.0
+   ],
+   "yaw_deg": -29.0,
+   "street_door_unreal_cm": [
+    111517,
+    54622,
+    475
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": []
+  }
+ ],
+ "lanes": [
+  {
+   "name": "Shared net yard path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     100302,
+     64252,
+     261
+    ],
+    [
+     100214,
+     64299,
+     261
+    ],
+    [
+     100166,
+     64313,
+     261
+    ],
+    [
+     100066,
+     64319,
+     266
+    ],
+    [
+     99818,
+     64290,
+     297
+    ],
+    [
+     99676,
+     64246,
+     320
+    ],
+    [
+     99634,
+     64219,
+     327
+    ],
+    [
+     99599,
+     64183,
+     334
+    ],
+    [
+     99573,
+     64141,
+     340
+    ],
+    [
+     99513,
+     64004,
+     360
+    ],
+    [
+     99409,
+     63833,
+     400
+    ],
+    [
+     99370,
+     63741,
+     428
+    ],
+    [
+     99323,
+     63547,
+     487
+    ],
+    [
+     99291,
+     63511,
+     500
+    ],
+    [
+     99244,
+     63500,
+     512
+    ],
+    [
+     99000,
+     63550,
+     566
+    ],
+    [
+     98850,
+     63550,
+     586
+    ]
+   ]
+  },
+  {
+   "name": "Abiud's rope walk path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     116052,
+     45166,
+     1163
+    ],
+    [
+     116201,
+     45165,
+     1162
+    ],
+    [
+     116595,
+     45196,
+     1143
+    ],
+    [
+     117090,
+     45205,
+     1122
+    ],
+    [
+     117286,
+     45231,
+     1114
+    ],
+    [
+     117382,
+     45258,
+     1109
+    ],
+    [
+     117519,
+     45313,
+     1103
+    ],
+    [
+     117830,
+     45467,
+     1085
+    ],
+    [
+     118140,
+     45621,
+     1066
+    ]
+   ]
+  },
+  {
+   "name": "Small smithy path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     109625,
+     49082,
+     1167
+    ],
+    [
+     109868,
+     49083,
+     1149
+    ],
+    [
+     110013,
+     49062,
+     1135
+    ],
+    [
+     110153,
+     49021,
+     1120
+    ],
+    [
+     110473,
+     48903,
+     1105
+    ]
+   ]
+  },
+  {
+   "name": "Yehiel's goats path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     126477,
+     45794,
+     759
+    ],
+    [
+     126486,
+     45893,
+     753
+    ],
+    [
+     126479,
+     45942,
+     750
+    ],
+    [
+     126437,
+     46031,
+     742
+    ],
+    [
+     126376,
+     46110,
+     733
+    ],
+    [
+     126307,
+     46181,
+     725
+    ],
+    [
+     126152,
+     46305,
+     708
+    ],
+    [
+     125893,
+     46453,
+     695
+    ],
+    [
+     125509,
+     46646,
+     693
+    ],
+    [
+     125125,
+     46840,
+     661
+    ],
+    [
+     124741,
+     47033,
+     673
+    ],
+    [
+     124612,
+     47107,
+     680
+    ],
+    [
+     124446,
+     47216,
+     678
+    ]
+   ]
+  },
+  {
+   "name": "Poor people's graves path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     111782,
+     39268,
+     2004
+    ],
+    [
+     112020,
+     39432,
+     2006
+    ],
+    [
+     112144,
+     39506,
+     2006
+    ],
+    [
+     112276,
+     39565,
+     2003
+    ],
+    [
+     112461,
+     39615,
+     1999
+    ]
+   ]
+  },
+  {
+   "name": "Racks for nets and fish path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     124526,
+     50294,
+     158
+    ],
+    [
+     124385,
+     50326,
+     161
+    ],
+    [
+     124288,
+     50332,
+     177
+    ],
+    [
+     123855,
+     50309,
+     185
+    ]
+   ]
+  },
+  {
+   "name": "Racks for nets and fish path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     130129,
+     47731,
+     256
+    ],
+    [
+     129885,
+     47374,
+     281
+    ]
+   ]
+  },
+  {
+   "name": "Racks for nets and fish path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     100611,
+     65535,
+     141
+    ],
+    [
+     100423,
+     65372,
+     161
+    ],
+    [
+     100319,
+     65265,
+     180
+    ],
+    [
+     100260,
+     65185,
+     193
+    ],
+    [
+     100188,
+     65054,
+     213
+    ],
+    [
+     100138,
+     64914,
+     231
+    ],
+    [
+     100111,
+     64767,
+     244
+    ],
+    [
+     100102,
+     64618,
+     253
+    ],
+    [
+     100100,
+     64319,
+     261
+    ]
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "name": "MK1 steps",
+   "width_m": 1.6,
+   "rise_m": -2.59,
+   "points_unreal_cm": [
+    [
+     111025,
+     45810,
+     1250
+    ],
+    [
+     110794,
+     45817,
+     1509
+    ]
+   ]
+  }
+ ],
+ "lane_walls_thick_m": 0.9,
+ "lane_walls": [
+  {
+   "lane": "below MK1",
+   "holds_up": "the ground of the building",
+   "tallest_m": 4.4,
+   "bottom_unreal_cm": [
+    [
+     112664,
+     46934,
+     815
+    ],
+    [
+     112677,
+     46756,
+     1005
+    ],
+    [
+     112666,
+     46606,
+     1082
+    ],
+    [
+     112670,
+     46456,
+     1088
+    ],
+    [
+     112721,
+     46308,
+     1088
+    ],
+    [
+     112753,
+     46159,
+     1091
+    ],
+    [
+     112756,
+     46009,
+     1105
+    ],
+    [
+     112756,
+     45859,
+     1118
+    ],
+    [
+     112756,
+     45709,
+     1130
+    ],
+    [
+     112756,
+     45559,
+     1143
+    ],
+    [
+     112756,
+     45408,
+     1156
+    ],
+    [
+     112756,
+     45258,
+     1168
+    ],
+    [
+     112757,
+     45108,
+     1180
+    ],
+    [
+     112768,
+     44958,
+     1191
+    ],
+    [
+     112777,
+     44898,
+     1196
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     112664,
+     46934,
+     1250
+    ],
+    [
+     112677,
+     46756,
+     1250
+    ],
+    [
+     112666,
+     46606,
+     1250
+    ],
+    [
+     112670,
+     46456,
+     1250
+    ],
+    [
+     112721,
+     46308,
+     1250
+    ],
+    [
+     112753,
+     46159,
+     1250
+    ],
+    [
+     112756,
+     46009,
+     1250
+    ],
+    [
+     112756,
+     45859,
+     1250
+    ],
+    [
+     112756,
+     45709,
+     1250
+    ],
+    [
+     112756,
+     45559,
+     1250
+    ],
+    [
+     112756,
+     45408,
+     1250
+    ],
+    [
+     112756,
+     45258,
+     1250
+    ],
+    [
+     112757,
+     45108,
+     1250
+    ],
+    [
+     112768,
+     44958,
+     1250
+    ],
+    [
+     112777,
+     44898,
+     1250
+    ]
+   ]
+  },
+  {
+   "lane": "below MK1",
+   "holds_up": "the ground of the building",
+   "tallest_m": 3.0,
+   "bottom_unreal_cm": [
+    [
+     111018,
+     46951,
+     1159
+    ],
+    [
+     111168,
+     46956,
+     1131
+    ],
+    [
+     111318,
+     46957,
+     1108
+    ],
+    [
+     111468,
+     46957,
+     1090
+    ],
+    [
+     111618,
+     46957,
+     1072
+    ],
+    [
+     111769,
+     46959,
+     1058
+    ],
+    [
+     111919,
+     46960,
+     1058
+    ],
+    [
+     112069,
+     46964,
+     1062
+    ],
+    [
+     112219,
+     46971,
+     1064
+    ],
+    [
+     112368,
+     46981,
+     1021
+    ],
+    [
+     112518,
+     46992,
+     951
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     111018,
+     46951,
+     1250
+    ],
+    [
+     111168,
+     46956,
+     1250
+    ],
+    [
+     111318,
+     46957,
+     1250
+    ],
+    [
+     111468,
+     46957,
+     1250
+    ],
+    [
+     111618,
+     46957,
+     1250
+    ],
+    [
+     111769,
+     46959,
+     1250
+    ],
+    [
+     111919,
+     46960,
+     1250
+    ],
+    [
+     112069,
+     46964,
+     1250
+    ],
+    [
+     112219,
+     46971,
+     1250
+    ],
+    [
+     112368,
+     46981,
+     1250
+    ],
+    [
+     112518,
+     46992,
+     1250
+    ]
+   ]
+  },
+  {
+   "lane": "above MK1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 2.7,
+   "bottom_unreal_cm": [
+    [
+     111505,
+     44736,
+     1250
+    ],
+    [
+     111355,
+     44721,
+     1250
+    ],
+    [
+     111207,
+     44673,
+     1250
+    ],
+    [
+     110986,
+     44684,
+     1250
+    ],
+    [
+     110934,
+     44916,
+     1250
+    ],
+    [
+     110938,
+     45066,
+     1250
+    ],
+    [
+     110931,
+     45216,
+     1250
+    ],
+    [
+     110921,
+     45366,
+     1250
+    ],
+    [
+     110917,
+     45516,
+     1250
+    ],
+    [
+     110906,
+     45666,
+     1250
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     111505,
+     44736,
+     1324
+    ],
+    [
+     111355,
+     44721,
+     1358
+    ],
+    [
+     111207,
+     44673,
+     1400
+    ],
+    [
+     110986,
+     44684,
+     1458
+    ],
+    [
+     110934,
+     44916,
+     1456
+    ],
+    [
+     110938,
+     45066,
+     1451
+    ],
+    [
+     110931,
+     45216,
+     1455
+    ],
+    [
+     110921,
+     45366,
+     1518
+    ],
+    [
+     110917,
+     45516,
+     1519
+    ],
+    [
+     110906,
+     45666,
+     1515
+    ]
+   ]
+  },
+  {
+   "lane": "above MK1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 2.5,
+   "bottom_unreal_cm": [
+    [
+     110911,
+     45967,
+     1250
+    ],
+    [
+     110918,
+     46117,
+     1250
+    ],
+    [
+     110911,
+     46267,
+     1250
+    ],
+    [
+     110894,
+     46416,
+     1250
+    ],
+    [
+     110866,
+     46565,
+     1250
+    ],
+    [
+     110843,
+     46714,
+     1250
+    ],
+    [
+     110839,
+     46766,
+     1250
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     110911,
+     45967,
+     1498
+    ],
+    [
+     110918,
+     46117,
+     1490
+    ],
+    [
+     110911,
+     46267,
+     1470
+    ],
+    [
+     110894,
+     46416,
+     1434
+    ],
+    [
+     110866,
+     46565,
+     1392
+    ],
+    [
+     110843,
+     46714,
+     1349
+    ],
+    [
+     110839,
+     46766,
+     1334
+    ]
+   ]
+  },
+  {
+   "lane": "below N1",
+   "holds_up": "the ground of the building",
+   "tallest_m": 1.2,
+   "bottom_unreal_cm": [
+    [
+     100626,
+     64549,
+     136
+    ],
+    [
+     100747,
+     64374,
+     144
+    ],
+    [
+     100826,
+     64245,
+     146
+    ],
+    [
+     100910,
+     64119,
+     148
+    ],
+    [
+     100997,
+     63995,
+     148
+    ],
+    [
+     101080,
+     63868,
+     149
+    ],
+    [
+     101159,
+     63739,
+     151
+    ],
+    [
+     101231,
+     63605,
+     154
+    ],
+    [
+     101311,
+     63477,
+     158
+    ],
+    [
+     101400,
+     63354,
+     164
+    ],
+    [
+     101447,
+     63278,
+     172
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     100626,
+     64549,
+     261
+    ],
+    [
+     100747,
+     64374,
+     261
+    ],
+    [
+     100826,
+     64245,
+     261
+    ],
+    [
+     100910,
+     64119,
+     261
+    ],
+    [
+     100997,
+     63995,
+     261
+    ],
+    [
+     101080,
+     63868,
+     261
+    ],
+    [
+     101159,
+     63739,
+     261
+    ],
+    [
+     101231,
+     63605,
+     261
+    ],
+    [
+     101311,
+     63477,
+     261
+    ],
+    [
+     101400,
+     63354,
+     261
+    ],
+    [
+     101447,
+     63278,
+     261
+    ]
+   ]
+  },
+  {
+   "lane": "above N1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 2.2,
+   "bottom_unreal_cm": [
+    [
+     100300,
+     62519,
+     261
+    ],
+    [
+     100171,
+     62666,
+     261
+    ],
+    [
+     100080,
+     62787,
+     261
+    ],
+    [
+     99997,
+     62913,
+     261
+    ],
+    [
+     99913,
+     63040,
+     261
+    ],
+    [
+     99827,
+     63164,
+     261
+    ],
+    [
+     99742,
+     63290,
+     261
+    ],
+    [
+     99660,
+     63417,
+     261
+    ],
+    [
+     99589,
+     63551,
+     261
+    ],
+    [
+     99538,
+     63699,
+     261
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     100300,
+     62519,
+     465
+    ],
+    [
+     100171,
+     62666,
+     470
+    ],
+    [
+     100080,
+     62787,
+     476
+    ],
+    [
+     99997,
+     62913,
+     477
+    ],
+    [
+     99913,
+     63040,
+     479
+    ],
+    [
+     99827,
+     63164,
+     480
+    ],
+    [
+     99742,
+     63290,
+     481
+    ],
+    [
+     99660,
+     63417,
+     480
+    ],
+    [
+     99589,
+     63551,
+     470
+    ],
+    [
+     99538,
+     63699,
+     440
+    ]
+   ]
+  },
+  {
+   "lane": "above N1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 4.2,
+   "bottom_unreal_cm": [
+    [
+     101312,
+     63033,
+     261
+    ],
+    [
+     101179,
+     62960,
+     261
+    ],
+    [
+     101043,
+     62892,
+     261
+    ],
+    [
+     100913,
+     62813,
+     261
+    ],
+    [
+     100785,
+     62733,
+     261
+    ],
+    [
+     100655,
+     62656,
+     261
+    ],
+    [
+     100526,
+     62577,
+     261
+    ],
+    [
+     100483,
+     62549,
+     261
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     101312,
+     63033,
+     350
+    ],
+    [
+     101179,
+     62960,
+     431
+    ],
+    [
+     101043,
+     62892,
+     520
+    ],
+    [
+     100913,
+     62813,
+     665
+    ],
+    [
+     100785,
+     62733,
+     677
+    ],
+    [
+     100655,
+     62656,
+     540
+    ],
+    [
+     100526,
+     62577,
+     485
+    ],
+    [
+     100483,
+     62549,
+     481
+    ]
+   ]
+  },
+  {
+   "lane": "below R1",
+   "holds_up": "the ground of the building",
+   "tallest_m": 1.3,
+   "bottom_unreal_cm": [
+    [
+     113418,
+     45985,
+     1086
+    ],
+    [
+     113602,
+     45966,
+     1083
+    ],
+    [
+     113752,
+     45953,
+     1076
+    ],
+    [
+     113900,
+     45923,
+     1066
+    ],
+    [
+     114045,
+     45884,
+     1055
+    ],
+    [
+     114193,
+     45860,
+     1044
+    ],
+    [
+     114342,
+     45840,
+     1036
+    ],
+    [
+     114486,
+     45798,
+     1035
+    ],
+    [
+     114632,
+     45763,
+     1039
+    ],
+    [
+     114782,
+     45745,
+     1045
+    ],
+    [
+     114929,
+     45713,
+     1054
+    ],
+    [
+     115074,
+     45675,
+     1065
+    ],
+    [
+     115221,
+     45646,
+     1074
+    ],
+    [
+     115367,
+     45612,
+     1082
+    ],
+    [
+     115514,
+     45581,
+     1089
+    ],
+    [
+     115663,
+     45559,
+     1095
+    ],
+    [
+     115809,
+     45527,
+     1103
+    ],
+    [
+     115905,
+     45498,
+     1110
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     113418,
+     45985,
+     1163
+    ],
+    [
+     113602,
+     45966,
+     1163
+    ],
+    [
+     113752,
+     45953,
+     1163
+    ],
+    [
+     113900,
+     45923,
+     1163
+    ],
+    [
+     114045,
+     45884,
+     1163
+    ],
+    [
+     114193,
+     45860,
+     1163
+    ],
+    [
+     114342,
+     45840,
+     1163
+    ],
+    [
+     114486,
+     45798,
+     1163
+    ],
+    [
+     114632,
+     45763,
+     1163
+    ],
+    [
+     114782,
+     45745,
+     1163
+    ],
+    [
+     114929,
+     45713,
+     1163
+    ],
+    [
+     115074,
+     45675,
+     1163
+    ],
+    [
+     115221,
+     45646,
+     1163
+    ],
+    [
+     115367,
+     45612,
+     1163
+    ],
+    [
+     115514,
+     45581,
+     1163
+    ],
+    [
+     115663,
+     45559,
+     1163
+    ],
+    [
+     115809,
+     45527,
+     1163
+    ],
+    [
+     115905,
+     45498,
+     1163
+    ]
+   ]
+  },
+  {
+   "lane": "above R1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 1.0,
+   "bottom_unreal_cm": [
+    [
+     115380,
+     44710,
+     1163
+    ],
+    [
+     115232,
+     44735,
+     1163
+    ],
+    [
+     115082,
+     44753,
+     1163
+    ],
+    [
+     114936,
+     44786,
+     1163
+    ],
+    [
+     114789,
+     44817,
+     1163
+    ],
+    [
+     114739,
+     44824,
+     1163
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     115380,
+     44710,
+     1234
+    ],
+    [
+     115232,
+     44735,
+     1259
+    ],
+    [
+     115082,
+     44753,
+     1267
+    ],
+    [
+     114936,
+     44786,
+     1258
+    ],
+    [
+     114789,
+     44817,
+     1243
+    ],
+    [
+     114739,
+     44824,
+     1237
+    ]
+   ]
+  },
+  {
+   "lane": "below PN1",
+   "holds_up": "the ground of the building",
+   "tallest_m": 4.1,
+   "bottom_unreal_cm": [
+    [
+     98139,
+     46108,
+     2728
+    ],
+    [
+     98292,
+     46272,
+     2627
+    ],
+    [
+     98529,
+     46192,
+     2458
+    ],
+    [
+     98653,
+     46108,
+     2459
+    ],
+    [
+     98774,
+     46019,
+     2469
+    ],
+    [
+     98895,
+     45930,
+     2448
+    ],
+    [
+     99015,
+     45840,
+     2455
+    ],
+    [
+     99134,
+     45748,
+     2472
+    ],
+    [
+     99288,
+     45606,
+     2488
+    ],
+    [
+     99208,
+     45351,
+     2677
+    ],
+    [
+     99115,
+     45233,
+     2738
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     98139,
+     46108,
+     2846
+    ],
+    [
+     98292,
+     46272,
+     2846
+    ],
+    [
+     98529,
+     46192,
+     2846
+    ],
+    [
+     98653,
+     46108,
+     2846
+    ],
+    [
+     98774,
+     46019,
+     2846
+    ],
+    [
+     98895,
+     45930,
+     2846
+    ],
+    [
+     99015,
+     45840,
+     2846
+    ],
+    [
+     99134,
+     45748,
+     2846
+    ],
+    [
+     99288,
+     45606,
+     2846
+    ],
+    [
+     99208,
+     45351,
+     2846
+    ],
+    [
+     99115,
+     45233,
+     2846
+    ]
+   ]
+  },
+  {
+   "lane": "above PN1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 1.5,
+   "bottom_unreal_cm": [
+    [
+     98635,
+     44735,
+     2846
+    ],
+    [
+     98461,
+     44836,
+     2846
+    ],
+    [
+     98335,
+     44918,
+     2846
+    ],
+    [
+     98219,
+     45013,
+     2846
+    ],
+    [
+     98100,
+     45105,
+     2846
+    ],
+    [
+     97974,
+     45187,
+     2846
+    ],
+    [
+     97856,
+     45280,
+     2846
+    ],
+    [
+     97710,
+     45470,
+     2846
+    ],
+    [
+     97751,
+     45576,
+     2846
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     98635,
+     44735,
+     2959
+    ],
+    [
+     98461,
+     44836,
+     2981
+    ],
+    [
+     98335,
+     44918,
+     2987
+    ],
+    [
+     98219,
+     45013,
+     2988
+    ],
+    [
+     98100,
+     45105,
+     2989
+    ],
+    [
+     97974,
+     45187,
+     2991
+    ],
+    [
+     97856,
+     45280,
+     2991
+    ],
+    [
+     97710,
+     45470,
+     2969
+    ],
+    [
+     97751,
+     45576,
+     2922
+    ]
+   ]
+  },
+  {
+   "lane": "above PN2",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 3.1,
+   "bottom_unreal_cm": [
+    [
+     126054,
+     46747,
+     377
+    ],
+    [
+     125846,
+     46773,
+     377
+    ],
+    [
+     125700,
+     46809,
+     377
+    ],
+    [
+     125553,
+     46839,
+     377
+    ],
+    [
+     125408,
+     46877,
+     377
+    ],
+    [
+     125266,
+     46936,
+     377
+    ],
+    [
+     125124,
+     46991,
+     377
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     126054,
+     46747,
+     601
+    ],
+    [
+     125846,
+     46773,
+     644
+    ],
+    [
+     125700,
+     46809,
+     683
+    ],
+    [
+     125553,
+     46839,
+     691
+    ],
+    [
+     125408,
+     46877,
+     689
+    ],
+    [
+     125266,
+     46936,
+     676
+    ],
+    [
+     125124,
+     46991,
+     654
+    ]
+   ]
+  },
+  {
+   "lane": "above PN2",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 2.4,
+   "bottom_unreal_cm": [
+    [
+     124940,
+     47143,
+     377
+    ],
+    [
+     124940,
+     47301,
+     377
+    ],
+    [
+     124947,
+     47452,
+     377
+    ],
+    [
+     124978,
+     47599,
+     377
+    ],
+    [
+     125020,
+     47743,
+     377
+    ],
+    [
+     125051,
+     47898,
+     377
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     124940,
+     47143,
+     617
+    ],
+    [
+     124940,
+     47301,
+     581
+    ],
+    [
+     124947,
+     47452,
+     585
+    ],
+    [
+     124978,
+     47599,
+     544
+    ],
+    [
+     125020,
+     47743,
+     516
+    ],
+    [
+     125051,
+     47898,
+     476
+    ]
+   ]
+  },
+  {
+   "lane": "above PN2",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 2.1,
+   "bottom_unreal_cm": [
+    [
+     126274,
+     47624,
+     377
+    ],
+    [
+     126258,
+     47474,
+     377
+    ],
+    [
+     126248,
+     47323,
+     377
+    ],
+    [
+     126216,
+     47177,
+     377
+    ],
+    [
+     126177,
+     47032,
+     377
+    ],
+    [
+     126167,
+     46932,
+     377
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     126274,
+     47624,
+     458
+    ],
+    [
+     126258,
+     47474,
+     494
+    ],
+    [
+     126248,
+     47323,
+     530
+    ],
+    [
+     126216,
+     47177,
+     560
+    ],
+    [
+     126177,
+     47032,
+     582
+    ],
+    [
+     126167,
+     46932,
+     589
+    ]
+   ]
+  },
+  {
+   "lane": "below PN3",
+   "holds_up": "the ground of the building",
+   "tallest_m": 0.6,
+   "bottom_unreal_cm": [
+    [
+     126624,
+     45933,
+     697
+    ],
+    [
+     126740,
+     45834,
+     701
+    ],
+    [
+     126857,
+     45736,
+     705
+    ],
+    [
+     126897,
+     45705,
+     706
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     126624,
+     45933,
+     759
+    ],
+    [
+     126740,
+     45834,
+     759
+    ],
+    [
+     126857,
+     45736,
+     759
+    ],
+    [
+     126897,
+     45705,
+     759
+    ]
+   ]
+  },
+  {
+   "lane": "above PN3",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 2.4,
+   "bottom_unreal_cm": [
+    [
+     126347,
+     44727,
+     759
+    ],
+    [
+     126166,
+     44829,
+     759
+    ],
+    [
+     126039,
+     44912,
+     759
+    ],
+    [
+     125922,
+     45010,
+     759
+    ],
+    [
+     125802,
+     45104,
+     759
+    ],
+    [
+     125675,
+     45188,
+     759
+    ],
+    [
+     125550,
+     45274,
+     759
+    ],
+    [
+     125409,
+     45495,
+     759
+    ],
+    [
+     125519,
+     45665,
+     759
+    ],
+    [
+     125606,
+     45789,
+     759
+    ],
+    [
+     125690,
+     45917,
+     759
+    ],
+    [
+     125718,
+     45958,
+     759
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     126347,
+     44727,
+     996
+    ],
+    [
+     126166,
+     44829,
+     990
+    ],
+    [
+     126039,
+     44912,
+     989
+    ],
+    [
+     125922,
+     45010,
+     977
+    ],
+    [
+     125802,
+     45104,
+     972
+    ],
+    [
+     125675,
+     45188,
+     974
+    ],
+    [
+     125550,
+     45274,
+     976
+    ],
+    [
+     125409,
+     45495,
+     969
+    ],
+    [
+     125519,
+     45665,
+     934
+    ],
+    [
+     125606,
+     45789,
+     895
+    ],
+    [
+     125690,
+     45917,
+     850
+    ],
+    [
+     125718,
+     45958,
+     834
+    ]
+   ]
+  },
+  {
+   "lane": "above PN3",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 1.8,
+   "bottom_unreal_cm": [
+    [
+     126796,
+     45209,
+     759
+    ],
+    [
+     126712,
+     45083,
+     759
+    ],
+    [
+     126625,
+     44958,
+     759
+    ],
+    [
+     126537,
+     44834,
+     759
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     126796,
+     45209,
+     835
+    ],
+    [
+     126712,
+     45083,
+     869
+    ],
+    [
+     126625,
+     44958,
+     902
+    ],
+    [
+     126537,
+     44834,
+     936
+    ]
+   ]
+  },
+  {
+   "lane": "below GR1",
+   "holds_up": "the ground of the building",
+   "tallest_m": 2.2,
+   "bottom_unreal_cm": [
+    [
+     110516,
+     38992,
+     1893
+    ],
+    [
+     110433,
+     39119,
+     1847
+    ],
+    [
+     110346,
+     39254,
+     1805
+    ],
+    [
+     110434,
+     39516,
+     1793
+    ],
+    [
+     110560,
+     39600,
+     1793
+    ],
+    [
+     110684,
+     39685,
+     1792
+    ],
+    [
+     110805,
+     39778,
+     1786
+    ],
+    [
+     110922,
+     39875,
+     1780
+    ],
+    [
+     111049,
+     39957,
+     1782
+    ],
+    [
+     111182,
+     40030,
+     1789
+    ],
+    [
+     111459,
+     40019,
+     1791
+    ],
+    [
+     111561,
+     39890,
+     1848
+    ],
+    [
+     111651,
+     39768,
+     1862
+    ],
+    [
+     111707,
+     39684,
+     1897
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     110516,
+     38992,
+     2004
+    ],
+    [
+     110433,
+     39119,
+     2004
+    ],
+    [
+     110346,
+     39254,
+     2004
+    ],
+    [
+     110434,
+     39516,
+     2004
+    ],
+    [
+     110560,
+     39600,
+     2004
+    ],
+    [
+     110684,
+     39685,
+     2004
+    ],
+    [
+     110805,
+     39778,
+     2004
+    ],
+    [
+     110922,
+     39875,
+     2004
+    ],
+    [
+     111049,
+     39957,
+     2004
+    ],
+    [
+     111182,
+     40030,
+     2004
+    ],
+    [
+     111459,
+     40019,
+     2004
+    ],
+    [
+     111561,
+     39890,
+     2004
+    ],
+    [
+     111651,
+     39768,
+     2004
+    ],
+    [
+     111707,
+     39684,
+     2004
+    ]
+   ]
+  },
+  {
+   "lane": "above GR1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 1.4,
+   "bottom_unreal_cm": [
+    [
+     112067,
+     38965,
+     2004
+    ],
+    [
+     111913,
+     38829,
+     2004
+    ],
+    [
+     111801,
+     38724,
+     2004
+    ],
+    [
+     111684,
+     38626,
+     2004
+    ],
+    [
+     111559,
+     38540,
+     2004
+    ],
+    [
+     111516,
+     38514,
+     2004
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     112067,
+     38965,
+     2127
+    ],
+    [
+     111913,
+     38829,
+     2136
+    ],
+    [
+     111801,
+     38724,
+     2139
+    ],
+    [
+     111684,
+     38626,
+     2139
+    ],
+    [
+     111559,
+     38540,
+     2104
+    ],
+    [
+     111516,
+     38514,
+     2098
+    ]
+   ]
+  },
+  {
+   "lane": "below BR1",
+   "holds_up": "the ground of the building",
+   "tallest_m": 1.6,
+   "bottom_unreal_cm": [
+    [
+     124649,
+     50760,
+     40
+    ],
+    [
+     124879,
+     50699,
+     25
+    ],
+    [
+     125012,
+     50629,
+     24
+    ],
+    [
+     125146,
+     50561,
+     23
+    ],
+    [
+     125282,
+     50496,
+     21
+    ],
+    [
+     125412,
+     50422,
+     4
+    ],
+    [
+     125540,
+     50343,
+     -5
+    ],
+    [
+     125665,
+     50260,
+     10
+    ],
+    [
+     125792,
+     50174,
+     37
+    ],
+    [
+     125865,
+     50119,
+     47
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     124649,
+     50760,
+     158
+    ],
+    [
+     124879,
+     50699,
+     158
+    ],
+    [
+     125012,
+     50629,
+     158
+    ],
+    [
+     125146,
+     50561,
+     158
+    ],
+    [
+     125282,
+     50496,
+     158
+    ],
+    [
+     125412,
+     50422,
+     158
+    ],
+    [
+     125540,
+     50343,
+     158
+    ],
+    [
+     125665,
+     50260,
+     158
+    ],
+    [
+     125792,
+     50174,
+     158
+    ],
+    [
+     125865,
+     50119,
+     158
+    ]
+   ]
+  },
+  {
+   "lane": "above BR1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 1.2,
+   "bottom_unreal_cm": [
+    [
+     125505,
+     49437,
+     158
+    ],
+    [
+     125317,
+     49527,
+     158
+    ],
+    [
+     125190,
+     49607,
+     158
+    ],
+    [
+     125061,
+     49683,
+     158
+    ],
+    [
+     124927,
+     49751,
+     158
+    ],
+    [
+     124792,
+     49819,
+     158
+    ],
+    [
+     124658,
+     49886,
+     158
+    ],
+    [
+     124526,
+     49957,
+     158
+    ],
+    [
+     124377,
+     50044,
+     158
+    ],
+    [
+     124300,
+     50157,
+     158
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     125505,
+     49437,
+     264
+    ],
+    [
+     125317,
+     49527,
+     255
+    ],
+    [
+     125190,
+     49607,
+     252
+    ],
+    [
+     125061,
+     49683,
+     254
+    ],
+    [
+     124927,
+     49751,
+     261
+    ],
+    [
+     124792,
+     49819,
+     267
+    ],
+    [
+     124658,
+     49886,
+     271
+    ],
+    [
+     124526,
+     49957,
+     274
+    ],
+    [
+     124377,
+     50044,
+     275
+    ],
+    [
+     124300,
+     50157,
+     238
+    ]
+   ]
+  },
+  {
+   "lane": "below BR2",
+   "holds_up": "the ground of the building",
+   "tallest_m": 1.1,
+   "bottom_unreal_cm": [
+    [
+     129786,
+     48602,
+     145
+    ],
+    [
+     130016,
+     48535,
+     150
+    ],
+    [
+     130147,
+     48463,
+     159
+    ],
+    [
+     130283,
+     48397,
+     166
+    ],
+    [
+     130418,
+     48332,
+     172
+    ],
+    [
+     130552,
+     48263,
+     177
+    ],
+    [
+     130686,
+     48195,
+     178
+    ],
+    [
+     130816,
+     48120,
+     176
+    ],
+    [
+     130946,
+     48041,
+     172
+    ],
+    [
+     131029,
+     47975,
+     169
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     129786,
+     48602,
+     256
+    ],
+    [
+     130016,
+     48535,
+     256
+    ],
+    [
+     130147,
+     48463,
+     256
+    ],
+    [
+     130283,
+     48397,
+     256
+    ],
+    [
+     130418,
+     48332,
+     256
+    ],
+    [
+     130552,
+     48263,
+     256
+    ],
+    [
+     130686,
+     48195,
+     256
+    ],
+    [
+     130816,
+     48120,
+     256
+    ],
+    [
+     130946,
+     48041,
+     256
+    ],
+    [
+     131029,
+     47975,
+     256
+    ]
+   ]
+  },
+  {
+   "lane": "below BR3",
+   "holds_up": "the ground of the building",
+   "tallest_m": 1.0,
+   "bottom_unreal_cm": [
+    [
+     100853,
+     66211,
+     64
+    ],
+    [
+     100974,
+     66092,
+     62
+    ],
+    [
+     101080,
+     65986,
+     60
+    ],
+    [
+     101186,
+     65880,
+     57
+    ],
+    [
+     101292,
+     65774,
+     53
+    ],
+    [
+     101398,
+     65668,
+     49
+    ],
+    [
+     101504,
+     65562,
+     44
+    ],
+    [
+     101610,
+     65456,
+     39
+    ],
+    [
+     101742,
+     65303,
+     37
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     100853,
+     66211,
+     141
+    ],
+    [
+     100974,
+     66092,
+     141
+    ],
+    [
+     101080,
+     65986,
+     141
+    ],
+    [
+     101186,
+     65880,
+     141
+    ],
+    [
+     101292,
+     65774,
+     141
+    ],
+    [
+     101398,
+     65668,
+     141
+    ],
+    [
+     101504,
+     65562,
+     141
+    ],
+    [
+     101610,
+     65456,
+     141
+    ],
+    [
+     101742,
+     65303,
+     141
+    ]
+   ]
+  },
+  {
+   "lane": "Yehiel's goats path",
+   "holds_up": "the bank above the path",
+   "tallest_m": 0.9,
+   "bottom_unreal_cm": [
+    [
+     125644,
+     46416,
+     693
+    ],
+    [
+     125554,
+     46461,
+     693
+    ],
+    [
+     125465,
+     46505,
+     693
+    ],
+    [
+     125375,
+     46550,
+     692
+    ],
+    [
+     125286,
+     46595,
+     689
+    ],
+    [
+     125197,
+     46640,
+     681
+    ],
+    [
+     125107,
+     46684,
+     669
+    ],
+    [
+     125018,
+     46729,
+     655
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     125644,
+     46416,
+     773
+    ],
+    [
+     125554,
+     46461,
+     774
+    ],
+    [
+     125465,
+     46505,
+     775
+    ],
+    [
+     125375,
+     46550,
+     775
+    ],
+    [
+     125286,
+     46595,
+     773
+    ],
+    [
+     125197,
+     46640,
+     767
+    ],
+    [
+     125107,
+     46684,
+     753
+    ],
+    [
+     125018,
+     46729,
+     738
+    ]
+   ]
+  }
+ ],
+ "earth": {
+  "file": "capernaum_more_earth.glb",
+  "location_unreal_cm": [
+   110000,
+   50000,
+   0
+  ],
+  "meshes": [
+   "SM_CapernaumMore_Earth_SM1",
+   "SM_CapernaumMore_Earth_G1"
+  ]
+ }
+}

@@ -713,8 +713,8 @@ def check(h, wet, cfg, params, towns=HILL_TOWNS):
     things += [(q["kind"], Point(np.array(q["at_unreal_cm"][:2]) / 100).buffer(q["radius_m"])) for q in read("plots/features.json")["features"] if q["kind"] != "terrace_steps"]
     things += [(w["kind"], LineString(np.array(w["points_unreal_cm"])[:, :2] / 100).buffer(0.35)) for w in read("plots/walls.json")["walls"]]
     for t in towns:
-        things += [("building " + b["code"], Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100)) for b in read(f"towns/{t}.json")["buildings"] if b["type"] not in ("open square", "water", "shore", "camp") for f in b["floors"]]
-    doors = {"building " + b["code"]: Point(np.array(b["street_door_unreal_cm"][:2]) / 100) for t in towns for b in read(f"towns/{t}.json")["buildings"] if "street_door_unreal_cm" in b}
+        things += [("building " + b["code"] + " in " + t, Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100)) for b in read(f"towns/{t}.json")["buildings"] if b["type"] not in ("open square", "water", "shore", "camp") for f in b["floors"]]
+    doors = {"building " + b["code"] + " in " + t: Point(np.array(b["street_door_unreal_cm"][:2]) / 100) for t in towns for b in read(f"towns/{t}.json")["buildings"] if "street_door_unreal_cm" in b}
     a, b = tree.query([s for _, s in things], "dwithin", 3)
     blocked = {}
     for i, j in zip(a, b):

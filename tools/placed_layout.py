@@ -1,0 +1,165 @@
+"""Turn a list of placed buildings into a layout Stage 20 can shape the ground for.
+
+Usage:
+    python tools/placed_layout.py <buildings checkout> <placing list.json> <name> [--old-streets]
+
+The list says which model stands where. The drawn plans, in the `buildings`
+package of the peters-house-capernaum repo, say where each model has walls.
+Writes layouts/placed/<name>.json, everything in game metres.
+"""
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
+
+ROOT = Path(__file__).resolve().parent.parent
+ROOM = 0.75        # half the widest doorway: gaps up to 1.5 m are closed to find a building's outline
+INTO_THE_HILL = ("tomb", "oldtombs", "quarry", "limekiln", "theater", "philip", "caves", "armory", "flour")      # no windows at the back: the hill may cover it
+SOFT = ("wood", "reed", "cloth", "goods")
+YARD_M2 = 40       # a plot this big is levelled as a whole; anything smaller is a single thing
+
+
+def plan_of(plans, key):
+    """The plan and whether the model is its mirror image."""
+    if key in plans:
+        return plans[key], False
+    if key.removesuffix("_m") in plans:
+        return plans[key.removesuffix("_m")], True
+    raise SystemExit(f"No plan called {key}")
+
+
+def largest(g):
+    return max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+
+
+def outline(shapes, tall):
+    """The outside of the walled part of a plan, doorways closed."""
+    parts = [Polygon(s["pts"]).buffer(0) for s in shapes if s["z0"] < 0.4 and s["z1"] > tall and s["solid"] and s["col"] not in SOFT]
+    if not parts:
+        return None, None
+    walls = unary_union(parts)
+    closed = walls.buffer(ROOM, join_style="mitre").buffer(-ROOM, join_style="mitre")
+    whole = Polygon(largest(closed).exterior)
+    if whole.area < 0.6 * walls.convex_hull.area:
+        whole = walls.convex_hull
+    return whole, walls
+
+
+def gaps(whole, walls):
+    """Doorways and open fronts: where the outline has no wall, as (point, half width)."""
+    ring = LineString(whole.exterior.coords)
+    out = []
+    left = ring.difference(walls.buffer(0.15))
+    for g in getattr(left, "geoms", [left]):
+        if g.length < 0.5:
+            continue
+        n = max(int(math.ceil(g.length / 1.5)), 1)
+        out += [(g.interpolate((i + 0.5) / n, normalized=True).coords[0], g.length / n / 2) for i in range(n)]
+    return out
+
+
+def gates(plan, plot, way_in):
+    """Where a path can come into an open plot, as (point on its edge, way out)."""
+    fence = [Polygon(s["pts"]).buffer(0) for s in plan.shapes if s["col"] in ("wall", "thorn", "stone") and s["solid"] and s["z0"] < 0.4 and s["z1"] > 0.6]
+    fence = unary_union(fence)
+    ring = LineString(plot.exterior.coords)
+    middle = np.array(plot.centroid.coords[0])
+    if not fence.is_empty and fence.convex_hull.area > 0.5 * plot.area:
+        closed = fence.buffer(1.1).buffer(-1.1)
+        closed = Polygon(largest(closed).exterior)
+        if closed.area > 0.4 * plot.area:                              # fenced all round: only its own gate
+            doors = [p for p, w in gaps(closed, fence)]
+            if doors:
+                p = np.array(min(doors, key=lambda q: math.dist(q, way_in)))
+                edge = np.array(ring.interpolate(ring.project(Point(p))).coords[0])
+                out = edge - p if math.dist(edge, p) > 0.1 else p - middle
+                return [(edge, out / np.hypot(*out))]
+    out = []
+    corner = np.asarray(plot.exterior.coords)
+    for a, b in zip(corner[:-1], corner[1:]):
+        for t in (0.25, 0.5, 0.75):
+            p = a + (b - a) * t
+            n = np.array([(b - a)[1], -(b - a)[0]]) / np.hypot(*(b - a))
+            n = n if np.dot(p - middle, n) > 0 else -n
+            if fence.is_empty or not fence.intersects(LineString([p, p - n * 1.5]).buffer(0.6)):
+                out.append((p, n))
+    return out
+
+
+def main(checkout, source, name, old_streets=False):
+    sys.path.insert(0, checkout)
+    import buildings.plans as drawn
+    plans = {p.key: p for p in drawn.every()}
+    special = json.loads((ROOT / "layouts/placed/models.json").read_text(encoding="utf-8"))
+    data = json.loads(Path(source).read_text(encoding="utf-8"))
+    out, seen = [], set()
+    for b in data["buildings"]:
+        plan, mirror = plan_of(plans, b["model"])
+        t = math.radians(b["yaw_ue_deg"])
+        ox, oy = b["origin_game_m"]
+        width = plan.box[0] + plan.box[2]
+
+        def world(q):
+            q = np.atleast_2d(np.asarray(q, float))
+            x, y = width - q[:, 0] if mirror else q[:, 0], q[:, 1]
+            return np.column_stack([ox + x * math.cos(t) + y * math.sin(t), oy + x * math.sin(t) - y * math.cos(t)])
+
+        code = b["code"]
+        if code in seen:                                               # the lists use some codes twice
+            code += "-2"
+            print(f"{b['code']} is used twice: {b['who']} becomes {code}")
+        seen.add(code)
+
+        def drawn_at(q):
+            d = np.asarray(q, float) - (ox, oy)
+            x, y = d[:, 0] * math.cos(t) + d[:, 1] * math.sin(t), d[:, 0] * math.sin(t) - d[:, 1] * math.cos(t)
+            return np.column_stack([width - x if mirror else x, y])
+
+        plot = Polygon(drawn_at(b["outline_game_m"])).buffer(0)
+        more = special.get(plan.key, {})
+        whole, walls = outline(plan.shapes, 1.9)
+        solid = [Polygon(s["pts"]).buffer(0) for s in plan.shapes if s["z0"] < 0.4 and s["z1"] > 0.05 and s["col"] != "ground"]
+        walled = whole is not None and whole.area > 5 and whole.area > 0.12 * plot.area
+        if b["when"] != "always" and "in place of" in b["when"]:
+            kind = "none"
+        elif "lie" in more:
+            kind = "shore" if more["water"] is not None else "slope"
+        else:
+            kind = "walled" if walled else "small" if plot.area < YARD_M2 else "yard"
+        foot = whole if kind == "walled" else unary_union(solid).convex_hull if kind == "small" else plot
+        tall = [s["z1"] for s in plan.shapes if s["z0"] < 0.4 and s["z1"] > 1.9 and s["solid"] and s["col"] not in SOFT]
+        entry = {"code": code, **{k: b[k] for k in ("who", "model", "title", "when", "origin_game_m", "yaw_ue_deg", "way_in_game_m")}, "mirrored": mirror, "plan_width_m": round(float(width), 3), "kind": kind,
+                 "plot_game_m": np.round(world(plot.exterior.coords)[:-1], 2).tolist(), "footprint_game_m": np.round(world(foot.simplify(0.05).exterior.coords)[:-1], 2).tolist()}
+        t_out = lambda n: np.round(world(n)[0] - world((0, 0))[0], 3).tolist()  # noqa: E731
+        if kind == "walled" and plan.key.startswith(INTO_THE_HILL):
+            entry["buried_to_m"] = round(min(float(np.median(tall)) - 0.3, 5), 2)
+        way_in = plan.walk[0] if plan.walk else None
+        if way_in and kind == "walled":
+            doors = gaps(whole, walls)
+            entry["openings"] = [{"at": np.round(world(p)[0], 2).tolist(), "half_width_m": round(w, 2)} for p, w in doors]
+            ring = whole.exterior
+            edge = np.array(ring.interpolate(ring.project(Point(way_in))).coords[0])
+            n = np.array(way_in) - edge
+            if whole.contains(Point(way_in)) or np.hypot(*n) < 0.1:
+                n = edge - np.array(whole.centroid.coords[0])
+            entry["gates"] = [{"at": np.round(world(way_in)[0], 2).tolist(), "out": t_out(n / np.hypot(*n))}]
+        elif way_in and kind in ("yard", "shore", "slope"):
+            entry["gates"] = [{"at": np.round(world(p)[0], 2).tolist(), "out": t_out(n)} for p, n in gates(plan, plot, way_in)]
+        out.append(entry)
+        if not box(*plan.box).buffer(0.6).contains(plot):
+            print(code, b["model"], "the list has another size for this plan")
+    result = {"area": data["area"], "units": "game metres, x east, y south", "buildings": out,
+              "streets": [] if old_streets else data.get("streets", []),
+              "paths": [{"name": p["name"].split(":")[0], "from": p["points_game_m"][0], "to": p["points_game_m"][-1], "width_m": p["width_m"]} for p in data["paths_wanted"]]}
+    path = ROOT / f"layouts/placed/{name}.json"
+    path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(name, {k: [b["code"] for b in out if b["kind"] == k] for k in ("walled", "yard", "shore", "slope", "small", "none")})
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4], old_streets="--old-streets" in sys.argv)

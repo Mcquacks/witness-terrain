@@ -45,5 +45,14 @@
     ]
   },
   "lake_mask": "lake_mask.png: 8-bit, same size, 255 = water. Water surface at world Z = 0.",
-  "coordinates": "Vertex (col i, row j) is at world X = i * 100 cm, Y = j * 100 cm. +Y is south. Game (0, 0) is the region's NW corner (lat 32.925, lon 35.480)."
+  "coordinates": "Vertex (col i, row j) is at world X = i * 100 cm, Y = j * 100 cm. +Y is south. Game (0, 0) is the region's NW corner (lat 32.925, lon 35.480).",
+  "placed_after": [
+    "towns/capernaum_more.json",
+    "towns/magdala.json",
+    "towns/tiberias.json",
+    "towns/bethsaida.json",
+    "towns/bethsaida_landing.json",
+    "towns/chorazin.json",
+    "towns/hippos.json"
+  ]
 }

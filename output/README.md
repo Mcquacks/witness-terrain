@@ -18,6 +18,7 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `edge/gaps.json` | Each closed gap, and the ways out of ground that can be slid into but not walked out of |
 | `towns/gamla.json`, `towns/arbel_village.json` | Every house, public building, lane and stair of the two hill towns, with corners and floor heights |
 | `towns/capernaum.json` | Where every building of Capernaum stands: model, location, turn and floor height, with the lanes, doorsteps and stone walls |
+| `towns/*_more.json`, `towns/<area>.json` | The other buildings and small things, area by area: model, location, turn, with their paths and walls |
 | `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |
 | `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
 | `far_terrain_import_settings.json` | Import values for the far terrain |
@@ -163,3 +164,7 @@ Nothing invisible stops the player on the east side. Slopes over 35° can't be c
 2. Put every part of the building at `building_location_unreal_cm` with the yaw in `building_yaw_deg`. The shaft is then in the middle of the hole, and the paving hides the hole's edge. Do not move one without the other.
 
 The land around the well is level. Not yet tested in Unreal.
+
+## Buildings placed after the towns
+
+Each file in `towns/` listed under `placed_after` in `import_settings.json` covers one part of the map. Put every part of a `model` at `location_unreal_cm`, turned by `yaw_deg`. `when` says if a building only stands for part of the story. The land is already shaped for each one. An `earth` file goes in as described under Capernaum. `type` `small` is a single thing such as a bench or a trough.

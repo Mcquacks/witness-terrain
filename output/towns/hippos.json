@@ -1,0 +1,4097 @@
+{
+ "town": "Hippos",
+ "units": "Unreal centimetres unless a name says metres. X = east, Y = south, yaw 0 = +X, turning toward +Y",
+ "buildings": [
+  {
+   "code": "G1",
+   "name": "East gate of Hippos",
+   "type": "building",
+   "model": "gate2",
+   "title": "58b. East gate of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    224000.0,
+    201600.0,
+    5507.7
+   ],
+   "yaw_deg": -45.14,
+   "street_door_unreal_cm": [
+    224354,
+    201953,
+    5508
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       223876,
+       202296,
+       5508
+      ],
+      [
+       224650,
+       201301,
+       5508
+      ],
+      [
+       224295,
+       200949,
+       5508
+      ],
+      [
+       223609,
+       200887,
+       5508
+      ],
+      [
+       222756,
+       201744,
+       5508
+      ],
+      [
+       223333,
+       202324,
+       5508
+      ],
+      [
+       223437,
+       202382,
+       5508
+      ],
+      [
+       223611,
+       202415,
+       5508
+      ],
+      [
+       223780,
+       202365,
+       5508
+      ],
+      [
+       223831,
+       202335,
+       5508
+      ]
+     ],
+     "floor_z_cm": 5508
+    }
+   ]
+  },
+  {
+   "code": "TE",
+   "name": "Greek temple of Hippos",
+   "type": "building",
+   "model": "temple1",
+   "title": "54. Greek temple of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    218807.0,
+    198190.0,
+    5500.0
+   ],
+   "yaw_deg": -90.0,
+   "street_door_unreal_cm": [
+    218947,
+    196990,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       218807,
+       198190,
+       5500
+      ],
+      [
+       218807,
+       195790,
+       5500
+      ],
+      [
+       215177,
+       195790,
+       5500
+      ],
+      [
+       215177,
+       198190,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "MK",
+   "name": "Market square of Hippos",
+   "type": "building",
+   "model": "market3",
+   "title": "46c. Market square of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    217595.0,
+    199638.0,
+    5500.0
+   ],
+   "yaw_deg": -180.0,
+   "street_door_unreal_cm": [
+    217495,
+    199738,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       217275,
+       200650,
+       5500
+      ],
+      [
+       215415,
+       200650,
+       5500
+      ],
+      [
+       215395,
+       200658,
+       5500
+      ],
+      [
+       215135,
+       200948,
+       5500
+      ],
+      [
+       215135,
+       201008,
+       5500
+      ],
+      [
+       217555,
+       201008,
+       5500
+      ],
+      [
+       217555,
+       200948,
+       5500
+      ],
+      [
+       217295,
+       200658,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "A1",
+   "name": "Food shop",
+   "type": "building",
+   "model": "shop3",
+   "title": "45c. Food shop",
+   "when": "always",
+   "location_unreal_cm": [
+    217564.0,
+    201238.0,
+    5500.0
+   ],
+   "yaw_deg": -180.0,
+   "street_door_unreal_cm": [
+    217274,
+    201108,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       217564,
+       201243,
+       5500
+      ],
+      [
+       217164,
+       201243,
+       5500
+      ],
+      [
+       217164,
+       201753,
+       5500
+      ],
+      [
+       217564,
+       201753,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "A2",
+   "name": "Craft shop",
+   "type": "building",
+   "model": "shop4",
+   "title": "45d. Craft shop",
+   "when": "always",
+   "location_unreal_cm": [
+    217214.0,
+    201238.0,
+    5500.0
+   ],
+   "yaw_deg": -180.0,
+   "street_door_unreal_cm": [
+    216924,
+    201108,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       217214,
+       201243,
+       5500
+      ],
+      [
+       216814,
+       201243,
+       5500
+      ],
+      [
+       216814,
+       201753,
+       5500
+      ],
+      [
+       217214,
+       201753,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "A3",
+   "name": "Craft shop",
+   "type": "building",
+   "model": "shop4",
+   "title": "45d. Craft shop",
+   "when": "always",
+   "location_unreal_cm": [
+    216864.0,
+    201238.0,
+    5500.0
+   ],
+   "yaw_deg": -180.0,
+   "street_door_unreal_cm": [
+    216574,
+    201108,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       216864,
+       201243,
+       5500
+      ],
+      [
+       216464,
+       201243,
+       5500
+      ],
+      [
+       216464,
+       201753,
+       5500
+      ],
+      [
+       216864,
+       201753,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "A4",
+   "name": "Shut shop",
+   "type": "building",
+   "model": "shop5",
+   "title": "45e. Shut shop",
+   "when": "always",
+   "location_unreal_cm": [
+    216514.0,
+    201238.0,
+    5500.0
+   ],
+   "yaw_deg": -180.0,
+   "street_door_unreal_cm": [
+    216224,
+    201108,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       216114,
+       201243,
+       5500
+      ],
+      [
+       216109,
+       201750,
+       5500
+      ],
+      [
+       216517,
+       201751,
+       5500
+      ],
+      [
+       216514,
+       201243,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "A5",
+   "name": "Food shop",
+   "type": "building",
+   "model": "shop3",
+   "title": "45c. Food shop",
+   "when": "always",
+   "location_unreal_cm": [
+    216164.0,
+    201238.0,
+    5500.0
+   ],
+   "yaw_deg": -180.0,
+   "street_door_unreal_cm": [
+    215874,
+    201108,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       216164,
+       201243,
+       5500
+      ],
+      [
+       215764,
+       201243,
+       5500
+      ],
+      [
+       215764,
+       201753,
+       5500
+      ],
+      [
+       216164,
+       201753,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "A6",
+   "name": "Craft shop",
+   "type": "building",
+   "model": "shop4",
+   "title": "45d. Craft shop",
+   "when": "always",
+   "location_unreal_cm": [
+    215814.0,
+    201238.0,
+    5500.0
+   ],
+   "yaw_deg": -180.0,
+   "street_door_unreal_cm": [
+    215524,
+    201108,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       215814,
+       201243,
+       5500
+      ],
+      [
+       215414,
+       201243,
+       5500
+      ],
+      [
+       215414,
+       201753,
+       5500
+      ],
+      [
+       215814,
+       201753,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "A7",
+   "name": "Food shop",
+   "type": "building",
+   "model": "shop3",
+   "title": "45c. Food shop",
+   "when": "always",
+   "location_unreal_cm": [
+    215464.0,
+    201238.0,
+    5500.0
+   ],
+   "yaw_deg": -180.0,
+   "street_door_unreal_cm": [
+    215174,
+    201108,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       215464,
+       201243,
+       5500
+      ],
+      [
+       215064,
+       201243,
+       5500
+      ],
+      [
+       215064,
+       201753,
+       5500
+      ],
+      [
+       215464,
+       201753,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "B1",
+   "name": "Craft shop",
+   "type": "building",
+   "model": "shop4",
+   "title": "45d. Craft shop",
+   "when": "always",
+   "location_unreal_cm": [
+    217905.0,
+    199683.0,
+    5500.0
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    217775,
+    199973,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       217910,
+       199683,
+       5500
+      ],
+      [
+       217910,
+       200083,
+       5500
+      ],
+      [
+       218420,
+       200083,
+       5500
+      ],
+      [
+       218420,
+       199683,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "B2",
+   "name": "Food shop",
+   "type": "building",
+   "model": "shop3",
+   "title": "45c. Food shop",
+   "when": "always",
+   "location_unreal_cm": [
+    217905.0,
+    200033.0,
+    5500.0
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    217775,
+    200323,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       217910,
+       200033,
+       5500
+      ],
+      [
+       217910,
+       200433,
+       5500
+      ],
+      [
+       218420,
+       200433,
+       5500
+      ],
+      [
+       218420,
+       200033,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "B3",
+   "name": "Shut shop",
+   "type": "building",
+   "model": "shop5",
+   "title": "45e. Shut shop",
+   "when": "always",
+   "location_unreal_cm": [
+    217905.0,
+    200383.0,
+    5500.0
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    217775,
+    200673,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       217910,
+       200783,
+       5500
+      ],
+      [
+       218417,
+       200788,
+       5500
+      ],
+      [
+       218418,
+       200380,
+       5500
+      ],
+      [
+       217910,
+       200383,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "G2",
+   "name": "Gymnasium of Hippos",
+   "type": "building",
+   "model": "gym",
+   "title": "66. Gymnasium of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    221078.0,
+    198786.0,
+    5500.0
+   ],
+   "yaw_deg": 10.0,
+   "street_door_unreal_cm": [
+    222296,
+    199133,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       221078,
+       198786,
+       5500
+      ],
+      [
+       223560,
+       199224,
+       5500
+      ],
+      [
+       223997,
+       196742,
+       5500
+      ],
+      [
+       221516,
+       196304,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "G3",
+   "name": "Caravan inn",
+   "type": "building",
+   "model": "inn3",
+   "title": "47c. Caravan inn",
+   "when": "always",
+   "location_unreal_cm": [
+    222675.0,
+    200884.0,
+    5500.0
+   ],
+   "yaw_deg": -170.0,
+   "street_door_unreal_cm": [
+    221348,
+    200518,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       222675,
+       200884,
+       5500
+      ],
+      [
+       219918,
+       200398,
+       5500
+      ],
+      [
+       219463,
+       202978,
+       5500
+      ],
+      [
+       222220,
+       203464,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "E1",
+   "name": "City smithy",
+   "type": "building",
+   "model": "smithy3",
+   "title": "37c. City smithy",
+   "when": "always",
+   "location_unreal_cm": [
+    219070.0,
+    198774.0,
+    5500.0
+   ],
+   "yaw_deg": 0.36,
+   "street_door_unreal_cm": [
+    219609,
+    198937,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       219080,
+       198774,
+       5500
+      ],
+      [
+       219740,
+       198778,
+       5500
+      ],
+      [
+       219744,
+       198188,
+       5500
+      ],
+      [
+       219084,
+       198184,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "E2",
+   "name": "Wine shop of Hippos",
+   "type": "building",
+   "model": "wine4",
+   "title": "47d. Wine shop of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    213537.0,
+    200737.0,
+    5500.0
+   ],
+   "yaw_deg": -90.0,
+   "street_door_unreal_cm": [
+    213697,
+    200337,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       213537,
+       200737,
+       5500
+      ],
+      [
+       213537,
+       200447,
+       5500
+      ],
+      [
+       213477,
+       200447,
+       5500
+      ],
+      [
+       213477,
+       200677,
+       5500
+      ],
+      [
+       213042,
+       200677,
+       5500
+      ],
+      [
+       213042,
+       200207,
+       5500
+      ],
+      [
+       213477,
+       200207,
+       5500
+      ],
+      [
+       213477,
+       200247,
+       5500
+      ],
+      [
+       213537,
+       200247,
+       5500
+      ],
+      [
+       213537,
+       200147,
+       5500
+      ],
+      [
+       212567,
+       200147,
+       5500
+      ],
+      [
+       212567,
+       200737,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "E3",
+   "name": "Pottery behind a shop",
+   "type": "open plot",
+   "model": "kiln2",
+   "title": "8b. Pottery behind a shop",
+   "when": "always",
+   "location_unreal_cm": [
+    219585.0,
+    203611.0,
+    5500.0
+   ],
+   "yaw_deg": -170.13,
+   "street_door_unreal_cm": [
+    219009,
+    203541,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       218215,
+       204489,
+       5500
+      ],
+      [
+       219397,
+       204695,
+       5500
+      ],
+      [
+       219585,
+       203611,
+       5500
+      ],
+      [
+       218403,
+       203405,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "W1",
+   "name": "Rope walk of Hippos",
+   "type": "open plot",
+   "model": "rope2",
+   "title": "40b. Rope walk of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    207840.0,
+    195601.0,
+    5500.0
+   ],
+   "yaw_deg": -30.0,
+   "street_door_unreal_cm": [
+    209436,
+    194520,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       207848,
+       195622,
+       5500
+      ],
+      [
+       209966,
+       194152,
+       5500
+      ],
+      [
+       209889,
+       193805,
+       5500
+      ],
+      [
+       209871,
+       193774,
+       5500
+      ],
+      [
+       209830,
+       193791,
+       5500
+      ],
+      [
+       207573,
+       195095,
+       5500
+      ],
+      [
+       207821,
+       195612,
+       5500
+      ],
+      [
+       207832,
+       195623,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "W2",
+   "name": "Village olive press",
+   "type": "building",
+   "model": "press2",
+   "title": "7b. Village olive press",
+   "when": "always",
+   "location_unreal_cm": [
+    208073.0,
+    198852.0,
+    5500.0
+   ],
+   "yaw_deg": -21.04,
+   "street_door_unreal_cm": [
+    208685,
+    198884,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       209027,
+       198463,
+       5500
+      ],
+      [
+       208771,
+       197854,
+       5500
+      ],
+      [
+       207836,
+       198237,
+       5500
+      ],
+      [
+       208083,
+       198849,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "W3",
+   "name": "Small bakery",
+   "type": "building",
+   "model": "bakery2",
+   "title": "36b. Small bakery",
+   "when": "always",
+   "location_unreal_cm": [
+    212209.0,
+    197359.0,
+    5500.0
+   ],
+   "yaw_deg": -167.17,
+   "street_door_unreal_cm": [
+    211785,
+    197150,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       211856,
+       197289,
+       5500
+      ],
+      [
+       211842,
+       197347,
+       5500
+      ],
+      [
+       212125,
+       197412,
+       5500
+      ],
+      [
+       212066,
+       197670,
+       5500
+      ],
+      [
+       211520,
+       197546,
+       5500
+      ],
+      [
+       211579,
+       197287,
+       5500
+      ],
+      [
+       211628,
+       197298,
+       5500
+      ],
+      [
+       211641,
+       197240,
+       5500
+      ],
+      [
+       211534,
+       197216,
+       5500
+      ],
+      [
+       211339,
+       198074,
+       5500
+      ],
+      [
+       212002,
+       198225,
+       5500
+      ],
+      [
+       212197,
+       197367,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "W4",
+   "name": "Laundry of Hippos",
+   "type": "building",
+   "model": "laundry2",
+   "title": "39b. Laundry of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    211214.0,
+    199713.0,
+    5500.0
+   ],
+   "yaw_deg": 21.8,
+   "street_door_unreal_cm": [
+    211847,
+    200096,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       211227,
+       199707,
+       5500
+      ],
+      [
+       212230,
+       200109,
+       5500
+      ],
+      [
+       212557,
+       199291,
+       5500
+      ],
+      [
+       211554,
+       198890,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "W5",
+   "name": "City grain store",
+   "type": "building",
+   "model": "grain2",
+   "title": "34b. City grain store",
+   "when": "always",
+   "location_unreal_cm": [
+    212022.0,
+    196162.0,
+    5500.0
+   ],
+   "yaw_deg": 12.83,
+   "street_door_unreal_cm": [
+    212406,
+    196413,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       212022,
+       196162,
+       5500
+      ],
+      [
+       212880,
+       196357,
+       5500
+      ],
+      [
+       213015,
+       195763,
+       5500
+      ],
+      [
+       212157,
+       195567,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "W6",
+   "name": "House cistern",
+   "type": "open plot",
+   "model": "cistern2",
+   "title": "16b. House cistern",
+   "when": "always",
+   "location_unreal_cm": [
+    210511.0,
+    195093.0,
+    5500.0
+   ],
+   "yaw_deg": 84.81,
+   "street_door_unreal_cm": [
+    210532,
+    195317,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       211489,
+       195907,
+       5500
+      ],
+      [
+       211407,
+       195011,
+       5500
+      ],
+      [
+       210511,
+       195093,
+       5500
+      ],
+      [
+       210593,
+       195989,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "E4",
+   "name": "House cistern",
+   "type": "open plot",
+   "model": "cistern2",
+   "title": "16b. House cistern",
+   "when": "always",
+   "location_unreal_cm": [
+    207776.0,
+    197336.0,
+    5500.0
+   ],
+   "yaw_deg": -145.3,
+   "street_door_unreal_cm": [
+    207221,
+    196952,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       206524,
+       197564,
+       5500
+      ],
+      [
+       207264,
+       198076,
+       5500
+      ],
+      [
+       207776,
+       197336,
+       5500
+      ],
+      [
+       207036,
+       196824,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "E5",
+   "name": "Public latrine",
+   "type": "building",
+   "model": "latrine",
+   "title": "88. Public latrine",
+   "when": "always",
+   "location_unreal_cm": [
+    215698.0,
+    202587.0,
+    5488.2
+   ],
+   "yaw_deg": -164.36,
+   "street_door_unreal_cm": [
+    215589,
+    202421,
+    5488
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       215698,
+       202587,
+       5488
+      ],
+      [
+       215062,
+       202409,
+       5488
+      ],
+      [
+       214917,
+       202929,
+       5488
+      ],
+      [
+       215552,
+       203107,
+       5488
+      ]
+     ],
+     "floor_z_cm": 5488
+    }
+   ]
+  },
+  {
+   "code": "S1",
+   "name": "Shrine by the stair",
+   "type": "small",
+   "model": "shrine1",
+   "title": "56a. Shrine by the stair",
+   "when": "always",
+   "location_unreal_cm": [
+    207317.0,
+    196092.0,
+    5500.0
+   ],
+   "yaw_deg": 46.62,
+   "street_door_unreal_cm": [
+    207402,
+    196109,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       207567,
+       196083,
+       5500
+      ],
+      [
+       207615,
+       196134,
+       5500
+      ],
+      [
+       207642,
+       196122,
+       5500
+      ],
+      [
+       207692,
+       196074,
+       5500
+      ],
+      [
+       207631,
+       196009,
+       5500
+      ],
+      [
+       207580,
+       196057,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "S2",
+   "name": "Altar at the gate",
+   "type": "small",
+   "model": "shrine2",
+   "title": "56b. Altar at the gate",
+   "when": "always",
+   "location_unreal_cm": [
+    223117.0,
+    200151.0,
+    5500.0
+   ],
+   "yaw_deg": 44.79,
+   "street_door_unreal_cm": [
+    223202,
+    200165,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       223347,
+       200125,
+       5500
+      ],
+      [
+       223425,
+       200203,
+       5500
+      ],
+      [
+       223495,
+       200132,
+       5500
+      ],
+      [
+       223417,
+       200054,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "J2",
+   "name": "Breakwater of Hippos",
+   "type": "shore",
+   "model": "mole2",
+   "title": "22b. Breakwater of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    191100.0,
+    203975.0,
+    95.0
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    187000,
+    205125,
+    95
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       187141,
+       205787,
+       95
+      ],
+      [
+       187171,
+       205841,
+       95
+      ],
+      [
+       187320,
+       206003,
+       95
+      ],
+      [
+       187350,
+       206024,
+       95
+      ],
+      [
+       187544,
+       205954,
+       95
+      ],
+      [
+       191125,
+       204361,
+       95
+      ],
+      [
+       191150,
+       204342,
+       95
+      ],
+      [
+       191172,
+       204283,
+       95
+      ],
+      [
+       191157,
+       204142,
+       95
+      ],
+      [
+       191114,
+       204019,
+       95
+      ],
+      [
+       191072,
+       203976,
+       95
+      ],
+      [
+       189552,
+       204168,
+       95
+      ],
+      [
+       188408,
+       204441,
+       95
+      ],
+      [
+       187535,
+       204968,
+       95
+      ],
+      [
+       187305,
+       205311,
+       95
+      ]
+     ],
+     "floor_z_cm": 95
+    }
+   ]
+  },
+  {
+   "code": "J1",
+   "name": "Harbor jetty of Hippos",
+   "type": "shore",
+   "model": "jetty6",
+   "title": "20c. Harbor jetty of Hippos",
+   "when": "always",
+   "location_unreal_cm": [
+    191100.0,
+    207120.0,
+    95.0
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    191398,
+    207470,
+    95
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       189159,
+       207533,
+       95
+      ],
+      [
+       189164,
+       208359,
+       95
+      ],
+      [
+       191186,
+       208521,
+       95
+      ],
+      [
+       191399,
+       208518,
+       95
+      ],
+      [
+       191398,
+       207121,
+       95
+      ],
+      [
+       191121,
+       207080,
+       95
+      ],
+      [
+       189165,
+       207421,
+       95
+      ]
+     ],
+     "floor_z_cm": 95
+    }
+   ]
+  },
+  {
+   "code": "H1",
+   "name": "Net yard",
+   "type": "open plot",
+   "model": "nets1",
+   "title": "23a. Net yard",
+   "when": "always",
+   "location_unreal_cm": [
+    191603.0,
+    204199.0,
+    77.9
+   ],
+   "yaw_deg": 85.0,
+   "street_door_unreal_cm": [
+    191589,
+    204127,
+    78
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       191567,
+       204199,
+       78
+      ],
+      [
+       191863,
+       205419,
+       78
+      ],
+      [
+       192715,
+       205477,
+       78
+      ],
+      [
+       192770,
+       205468,
+       78
+      ],
+      [
+       192672,
+       204131,
+       78
+      ],
+      [
+       192664,
+       204123,
+       78
+      ],
+      [
+       191612,
+       204125,
+       78
+      ],
+      [
+       191582,
+       204128,
+       78
+      ]
+     ],
+     "floor_z_cm": 78
+    }
+   ]
+  },
+  {
+   "code": "H2",
+   "name": "Net and rope store",
+   "type": "building",
+   "model": "netstore",
+   "title": "28. Net and rope store",
+   "when": "always",
+   "location_unreal_cm": [
+    191986.4,
+    206604.3,
+    47.1
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    191886,
+    207004,
+    47
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       192645,
+       206608,
+       47
+      ],
+      [
+       192010,
+       206615,
+       47
+      ],
+      [
+       191987,
+       207160,
+       47
+      ],
+      [
+       192622,
+       207183,
+       47
+      ]
+     ],
+     "floor_z_cm": 47
+    }
+   ]
+  },
+  {
+   "code": "S3",
+   "name": "Harbor shrine",
+   "type": "small",
+   "model": "shrine3",
+   "title": "56c. Harbor shrine",
+   "when": "always",
+   "location_unreal_cm": [
+    191500.0,
+    203400.0,
+    121.1
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    191550,
+    203470,
+    121
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       191710,
+       203535,
+       121
+      ],
+      [
+       191710,
+       203665,
+       121
+      ],
+      [
+       191810,
+       203665,
+       121
+      ],
+      [
+       191810,
+       203535,
+       121
+      ]
+     ],
+     "floor_z_cm": 121
+    }
+   ]
+  },
+  {
+   "code": "H3",
+   "name": "Salt shed, jars",
+   "type": "building",
+   "model": "shed1",
+   "title": "25b. Salt shed, jars",
+   "when": "always",
+   "location_unreal_cm": [
+    192771.3,
+    203275.8,
+    191.4
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    192691,
+    203546,
+    191
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       193421,
+       203276,
+       191
+      ],
+      [
+       192780,
+       203287,
+       191
+      ],
+      [
+       192771,
+       204786,
+       191
+      ],
+      [
+       193401,
+       204796,
+       191
+      ]
+     ],
+     "floor_z_cm": 191
+    }
+   ]
+  },
+  {
+   "code": "C1",
+   "name": "Cairn",
+   "type": "small",
+   "model": "cairn1",
+   "title": "87c. Cairn",
+   "when": "always",
+   "location_unreal_cm": [
+    192550.0,
+    201650.0,
+    221.6
+   ],
+   "yaw_deg": 0.0,
+   "street_door_unreal_cm": [
+    192585,
+    201615,
+    222
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       192700,
+       201563,
+       222
+      ],
+      [
+       192755,
+       201531,
+       222
+      ],
+      [
+       192756,
+       201500,
+       222
+      ],
+      [
+       192750,
+       201469,
+       222
+      ],
+      [
+       192700,
+       201435,
+       222
+      ],
+      [
+       192642,
+       201470,
+       222
+      ],
+      [
+       192635,
+       201500,
+       222
+      ],
+      [
+       192669,
+       201557,
+       222
+      ]
+     ],
+     "floor_z_cm": 222
+    }
+   ]
+  },
+  {
+   "code": "s1",
+   "name": "Long trough",
+   "type": "small",
+   "model": "trough2",
+   "title": "79b. Long trough",
+   "when": "always",
+   "location_unreal_cm": [
+    221236.0,
+    200185.0,
+    5500.0
+   ],
+   "yaw_deg": -165.63,
+   "street_door_unreal_cm": [
+    221193,
+    200210,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       221042,
+       200238,
+       5500
+      ],
+      [
+       220993,
+       200226,
+       5500
+      ],
+      [
+       220874,
+       200264,
+       5500
+      ],
+      [
+       220862,
+       200323,
+       5500
+      ],
+      [
+       221117,
+       200374,
+       5500
+      ],
+      [
+       221128,
+       200316,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s2",
+   "name": "Hitching rail",
+   "type": "small",
+   "model": "rail1",
+   "title": "81a. Hitching rail",
+   "when": "always",
+   "location_unreal_cm": [
+    220276.0,
+    199977.0,
+    5500.0
+   ],
+   "yaw_deg": -169.81,
+   "street_door_unreal_cm": [
+    220235,
+    200005,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       220147,
+       200130,
+       5500
+      ],
+      [
+       219852,
+       200077,
+       5500
+      ],
+      [
+       219844,
+       200082,
+       5500
+      ],
+      [
+       219849,
+       200090,
+       5500
+      ],
+      [
+       220144,
+       200143,
+       5500
+      ],
+      [
+       220153,
+       200138,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s3",
+   "name": "Built bench",
+   "type": "small",
+   "model": "bench2",
+   "title": "85b. Built bench",
+   "when": "always",
+   "location_unreal_cm": [
+    214640.0,
+    199400.0,
+    5500.0
+   ],
+   "yaw_deg": 90.0,
+   "street_door_unreal_cm": [
+    214675,
+    199435,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       214793,
+       199710,
+       5500
+      ],
+      [
+       214843,
+       199710,
+       5500
+      ],
+      [
+       214847,
+       199490,
+       5500
+      ],
+      [
+       214797,
+       199490,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s4",
+   "name": "Cloth awning",
+   "type": "small",
+   "model": "shade1",
+   "title": "80a. Cloth awning",
+   "when": "always",
+   "location_unreal_cm": [
+    215703.0,
+    199163.0,
+    5500.0
+   ],
+   "yaw_deg": -163.01,
+   "street_door_unreal_cm": [
+    215660,
+    199186,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       215580,
+       199224,
+       5500
+      ],
+      [
+       215288,
+       199136,
+       5500
+      ],
+      [
+       215216,
+       199374,
+       5500
+      ],
+      [
+       215511,
+       199464,
+       5500
+      ],
+      [
+       215584,
+       199231,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s5",
+   "name": "Awning from a wall",
+   "type": "small",
+   "model": "shade3",
+   "title": "80c. Awning from a wall",
+   "when": "always",
+   "location_unreal_cm": [
+    216714.0,
+    198891.0,
+    5500.0
+   ],
+   "yaw_deg": 9.65,
+   "street_door_unreal_cm": [
+    216754,
+    198862,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       216828,
+       198815,
+       5500
+      ],
+      [
+       217129,
+       198864,
+       5500
+      ],
+      [
+       217215,
+       198626,
+       5500
+      ],
+      [
+       217224,
+       198577,
+       5500
+      ],
+      [
+       216830,
+       198510,
+       5500
+      ],
+      [
+       216821,
+       198559,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s6",
+   "name": "Pot heap",
+   "type": "small",
+   "model": "rubbish2",
+   "title": "82b. Pot heap",
+   "when": "always",
+   "location_unreal_cm": [
+    207111.0,
+    199260.0,
+    5500.0
+   ],
+   "yaw_deg": -68.2,
+   "street_door_unreal_cm": [
+    207092,
+    199214,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       207105,
+       199005,
+       5500
+      ],
+      [
+       207075,
+       198921,
+       5500
+      ],
+      [
+       206997,
+       198894,
+       5500
+      ],
+      [
+       206956,
+       198903,
+       5500
+      ],
+      [
+       206904,
+       198962,
+       5500
+      ],
+      [
+       206911,
+       199040,
+       5500
+      ],
+      [
+       206929,
+       199072,
+       5500
+      ],
+      [
+       207005,
+       199097,
+       5500
+      ],
+      [
+       207033,
+       199094,
+       5500
+      ],
+      [
+       207064,
+       199070,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s7",
+   "name": "Rubbish heap",
+   "type": "small",
+   "model": "rubbish1",
+   "title": "82a. Rubbish heap",
+   "when": "always",
+   "location_unreal_cm": [
+    223231.0,
+    204137.0,
+    5500.0
+   ],
+   "yaw_deg": -170.13,
+   "street_door_unreal_cm": [
+    223191,
+    204166,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       223024,
+       204162,
+       5500
+      ],
+      [
+       222971,
+       204171,
+       5500
+      ],
+      [
+       222893,
+       204234,
+       5500
+      ],
+      [
+       222860,
+       204275,
+       5500
+      ],
+      [
+       222887,
+       204378,
+       5500
+      ],
+      [
+       222977,
+       204431,
+       5500
+      ],
+      [
+       223074,
+       204404,
+       5500
+      ],
+      [
+       223114,
+       204375,
+       5500
+      ],
+      [
+       223139,
+       204324,
+       5500
+      ],
+      [
+       223125,
+       204273,
+       5500
+      ],
+      [
+       223096,
+       204232,
+       5500
+      ],
+      [
+       223068,
+       204194,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s8",
+   "name": "Brushwood",
+   "type": "small",
+   "model": "wood2",
+   "title": "83b. Brushwood",
+   "when": "always",
+   "location_unreal_cm": [
+    216241.0,
+    202681.0,
+    5493.8
+   ],
+   "yaw_deg": -164.36,
+   "street_door_unreal_cm": [
+    216198,
+    202705,
+    5494
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       216094,
+       202792,
+       5494
+      ],
+      [
+       215919,
+       202750,
+       5494
+      ],
+      [
+       215895,
+       202847,
+       5494
+      ],
+      [
+       216070,
+       202889,
+       5494
+      ]
+     ],
+     "floor_z_cm": 5494
+    }
+   ]
+  },
+  {
+   "code": "s9",
+   "name": "Four steps",
+   "type": "small",
+   "model": "steps1",
+   "title": "86c. Four steps",
+   "when": "always",
+   "location_unreal_cm": [
+    213900.0,
+    196600.0,
+    5500.0
+   ],
+   "yaw_deg": -90.0,
+   "street_door_unreal_cm": [
+    213865,
+    196565,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       213780,
+       196480,
+       5500
+      ],
+      [
+       213780,
+       196320,
+       5500
+      ],
+      [
+       213652,
+       196320,
+       5500
+      ],
+      [
+       213652,
+       196480,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s10",
+   "name": "Covered drain",
+   "type": "small",
+   "model": "drain2",
+   "title": "86b. Covered drain",
+   "when": "always",
+   "location_unreal_cm": [
+    212890.0,
+    198315.0,
+    5500.0
+   ],
+   "yaw_deg": -162.19,
+   "street_door_unreal_cm": [
+    212846,
+    198337,
+    5500
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       212840,
+       198459,
+       5500
+      ],
+      [
+       212381,
+       198312,
+       5500
+      ],
+      [
+       212355,
+       198392,
+       5500
+      ],
+      [
+       212814,
+       198540,
+       5500
+      ]
+     ],
+     "floor_z_cm": 5500
+    }
+   ]
+  },
+  {
+   "code": "s11",
+   "name": "Slab bench",
+   "type": "small",
+   "model": "bench1",
+   "title": "85a. Slab bench",
+   "when": "always",
+   "location_unreal_cm": [
+    191800.0,
+    202760.0,
+    160.5
+   ],
+   "yaw_deg": 0.0,
+   "street_door_unreal_cm": [
+    191835,
+    202725,
+    161
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       191885,
+       202606,
+       161
+      ],
+      [
+       192115,
+       202602,
+       161
+      ],
+      [
+       192115,
+       202554,
+       161
+      ],
+      [
+       191885,
+       202558,
+       161
+      ]
+     ],
+     "floor_z_cm": 161
+    }
+   ]
+  }
+ ],
+ "lanes": [
+  {
+   "name": "West lane",
+   "width_m": 3,
+   "points_unreal_cm": [
+    [
+     209987,
+     196652,
+     5500
+    ],
+    [
+     209949,
+     196242,
+     5500
+    ],
+    [
+     209912,
+     195831,
+     5500
+    ],
+    [
+     209875,
+     195421,
+     5500
+    ],
+    [
+     209837,
+     195010,
+     5500
+    ],
+    [
+     209800,
+     194600,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "West lane south",
+   "width_m": 3,
+   "points_unreal_cm": [
+    [
+     210017,
+     196952,
+     5500
+    ],
+    [
+     210072,
+     197445,
+     5500
+    ],
+    [
+     210126,
+     197937,
+     5500
+    ],
+    [
+     210181,
+     198430,
+     5500
+    ],
+    [
+     210236,
+     198922,
+     5500
+    ],
+    [
+     210291,
+     199415,
+     5500
+    ],
+    [
+     210345,
+     199907,
+     5500
+    ],
+    [
+     210400,
+     200400,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "Temple street",
+   "width_m": 4,
+   "points_unreal_cm": [
+    [
+     214200,
+     197400,
+     5500
+    ],
+    [
+     214200,
+     196920,
+     5500
+    ],
+    [
+     214200,
+     196440,
+     5500
+    ],
+    [
+     214200,
+     195960,
+     5500
+    ],
+    [
+     214200,
+     195480,
+     5500
+    ],
+    [
+     214200,
+     195000,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "Agora street",
+   "width_m": 4,
+   "points_unreal_cm": [
+    [
+     214000,
+     197876,
+     5500
+    ],
+    [
+     214000,
+     198367,
+     5500
+    ],
+    [
+     214000,
+     198857,
+     5500
+    ],
+    [
+     214000,
+     199348,
+     5500
+    ],
+    [
+     214000,
+     199838,
+     5500
+    ],
+    [
+     214000,
+     200329,
+     5500
+    ],
+    [
+     214000,
+     200819,
+     5500
+    ],
+    [
+     214000,
+     201310,
+     5500
+    ],
+    [
+     214000,
+     201800,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "East lane",
+   "width_m": 3,
+   "points_unreal_cm": [
+    [
+     220302,
+     199153,
+     5500
+    ],
+    [
+     220318,
+     198661,
+     5500
+    ],
+    [
+     220334,
+     198169,
+     5500
+    ],
+    [
+     220351,
+     197676,
+     5500
+    ],
+    [
+     220367,
+     197184,
+     5499
+    ],
+    [
+     220384,
+     196692,
+     5480
+    ],
+    [
+     220400,
+     196200,
+     5379
+    ]
+   ]
+  },
+  {
+   "name": "South lane",
+   "width_m": 3,
+   "points_unreal_cm": [
+    [
+     209000,
+     199800,
+     5500
+    ],
+    [
+     209430,
+     199972,
+     5500
+    ],
+    [
+     209861,
+     200144,
+     5500
+    ],
+    [
+     210291,
+     200316,
+     5500
+    ],
+    [
+     210721,
+     200488,
+     5500
+    ],
+    [
+     211152,
+     200660,
+     5500
+    ],
+    [
+     211582,
+     200833,
+     5500
+    ],
+    [
+     212013,
+     201005,
+     5500
+    ],
+    [
+     212443,
+     201177,
+     5500
+    ],
+    [
+     212873,
+     201349,
+     5500
+    ],
+    [
+     213304,
+     201521,
+     5500
+    ],
+    [
+     213734,
+     201693,
+     5500
+    ],
+    [
+     214015,
+     201797,
+     5500
+    ],
+    [
+     214254,
+     201870,
+     5500
+    ],
+    [
+     214735,
+     202005,
+     5500
+    ],
+    [
+     215217,
+     202140,
+     5500
+    ],
+    [
+     215698,
+     202275,
+     5500
+    ],
+    [
+     216179,
+     202410,
+     5500
+    ],
+    [
+     216661,
+     202545,
+     5500
+    ],
+    [
+     217142,
+     202680,
+     5500
+    ],
+    [
+     217623,
+     202814,
+     5500
+    ],
+    [
+     218105,
+     202949,
+     5500
+    ],
+    [
+     218586,
+     203084,
+     5500
+    ],
+    [
+     218973,
+     203186,
+     5500
+    ],
+    [
+     219365,
+     203263,
+     5500
+    ],
+    [
+     219835,
+     203345,
+     5500
+    ],
+    [
+     220306,
+     203427,
+     5500
+    ],
+    [
+     220777,
+     203509,
+     5500
+    ],
+    [
+     221247,
+     203591,
+     5500
+    ],
+    [
+     221718,
+     203673,
+     5500
+    ],
+    [
+     222188,
+     203754,
+     5500
+    ],
+    [
+     222659,
+     203836,
+     5500
+    ],
+    [
+     223129,
+     203918,
+     5500
+    ],
+    [
+     223600,
+     204000,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "East lane south",
+   "width_m": 3,
+   "points_unreal_cm": [
+    [
+     218988,
+     199352,
+     5500
+    ],
+    [
+     218952,
+     199820,
+     5500
+    ],
+    [
+     218916,
+     200289,
+     5500
+    ],
+    [
+     218880,
+     200757,
+     5500
+    ],
+    [
+     218844,
+     201226,
+     5500
+    ],
+    [
+     218808,
+     201694,
+     5500
+    ],
+    [
+     218772,
+     202163,
+     5500
+    ],
+    [
+     218736,
+     202631,
+     5500
+    ],
+    [
+     218700,
+     203100,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "Greek temple of Hippos path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     218947,
+     196990,
+     5500
+    ],
+    [
+     219390,
+     196999,
+     5500
+    ],
+    [
+     219881,
+     197001,
+     5500
+    ],
+    [
+     220373,
+     197002,
+     5499
+    ]
+   ]
+  },
+  {
+   "name": "Gymnasium of Hippos path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     222296,
+     199133,
+     5500
+    ],
+    [
+     222243,
+     199267,
+     5500
+    ],
+    [
+     222170,
+     199392,
+     5500
+    ],
+    [
+     221870,
+     199768,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "Caravan inn path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     221348,
+     200518,
+     5500
+    ],
+    [
+     221413,
+     200337,
+     5500
+    ],
+    [
+     221503,
+     200168,
+     5500
+    ],
+    [
+     221612,
+     200009,
+     5500
+    ],
+    [
+     221823,
+     199747,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "Rope walk of Hippos path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     209436,
+     194520,
+     5500
+    ],
+    [
+     209518,
+     194569,
+     5500
+    ],
+    [
+     209609,
+     194597,
+     5500
+    ],
+    [
+     209800,
+     194600,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "Village olive press path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     208685,
+     198884,
+     5500
+    ],
+    [
+     208814,
+     199199,
+     5500
+    ],
+    [
+     208944,
+     199514,
+     5500
+    ],
+    [
+     208981,
+     199655,
+     5500
+    ],
+    [
+     209000,
+     199800,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "Laundry of Hippos path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     211847,
+     200096,
+     5500
+    ],
+    [
+     211816,
+     200242,
+     5500
+    ],
+    [
+     211772,
+     200588,
+     5500
+    ],
+    [
+     211730,
+     200731,
+     5500
+    ],
+    [
+     211672,
+     200869,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "City grain store path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     212406,
+     196413,
+     5500
+    ],
+    [
+     212326,
+     196735,
+     5500
+    ],
+    [
+     212284,
+     196969,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "House cistern path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     210532,
+     195317,
+     5500
+    ],
+    [
+     210198,
+     195310,
+     5500
+    ],
+    [
+     209864,
+     195303,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "House cistern path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     207221,
+     196952,
+     5500
+    ],
+    [
+     207453,
+     196750,
+     5500
+    ]
+   ]
+  },
+  {
+   "name": "Net yard path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     191589,
+     204127,
+     78
+    ],
+    [
+     191523,
+     203738,
+     87
+    ],
+    [
+     191508,
+     203591,
+     90
+    ],
+    [
+     191504,
+     203296,
+     98
+    ],
+    [
+     191500,
+     203000,
+     104
+    ]
+   ]
+  },
+  {
+   "name": "Harbor shrine path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     192691,
+     203546,
+     191
+    ],
+    [
+     192620,
+     203488,
+     191
+    ],
+    [
+     192601,
+     203446,
+     189
+    ],
+    [
+     192595,
+     203400,
+     187
+    ],
+    [
+     192602,
+     203308,
+     184
+    ],
+    [
+     192621,
+     203218,
+     181
+    ],
+    [
+     192700,
+     203001,
+     167
+    ]
+   ]
+  }
+ ],
+ "stairs": [],
+ "lane_walls_thick_m": 0.9,
+ "lane_walls": [
+  {
+   "lane": "below TE",
+   "holds_up": "the ground of the building",
+   "tallest_m": 2.2,
+   "bottom_unreal_cm": [
+    [
+     218968,
+     195851,
+     5397
+    ],
+    [
+     218788,
+     195630,
+     5282
+    ],
+    [
+     218630,
+     195626,
+     5284
+    ],
+    [
+     218480,
+     195620,
+     5321
+    ],
+    [
+     218330,
+     195614,
+     5361
+    ],
+    [
+     218180,
+     195605,
+     5394
+    ],
+    [
+     218030,
+     195595,
+     5421
+    ],
+    [
+     217879,
+     195586,
+     5445
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     218968,
+     195851,
+     5500
+    ],
+    [
+     218788,
+     195630,
+     5500
+    ],
+    [
+     218630,
+     195626,
+     5500
+    ],
+    [
+     218480,
+     195620,
+     5500
+    ],
+    [
+     218330,
+     195614,
+     5500
+    ],
+    [
+     218180,
+     195605,
+     5500
+    ],
+    [
+     218030,
+     195595,
+     5500
+    ],
+    [
+     217879,
+     195586,
+     5500
+    ]
+   ]
+  },
+  {
+   "lane": "below G2",
+   "holds_up": "the ground of the building",
+   "tallest_m": 2.2,
+   "bottom_unreal_cm": [
+    [
+     224124,
+     196918,
+     5390
+    ],
+    [
+     224164,
+     196734,
+     5285
+    ],
+    [
+     223940,
+     196564,
+     5280
+    ],
+    [
+     223790,
+     196546,
+     5283
+    ],
+    [
+     223639,
+     196537,
+     5291
+    ],
+    [
+     223489,
+     196523,
+     5300
+    ],
+    [
+     223342,
+     196486,
+     5297
+    ],
+    [
+     223196,
+     196452,
+     5289
+    ],
+    [
+     223047,
+     196429,
+     5291
+    ],
+    [
+     222900,
+     196396,
+     5290
+    ],
+    [
+     222754,
+     196356,
+     5281
+    ],
+    [
+     222605,
+     196336,
+     5283
+    ],
+    [
+     222455,
+     196323,
+     5293
+    ],
+    [
+     222307,
+     196293,
+     5291
+    ],
+    [
+     222160,
+     196259,
+     5286
+    ],
+    [
+     222010,
+     196242,
+     5288
+    ],
+    [
+     221859,
+     196234,
+     5298
+    ],
+    [
+     221711,
+     196208,
+     5301
+    ],
+    [
+     221558,
+     196161,
+     5291
+    ],
+    [
+     221354,
+     196339,
+     5322
+    ],
+    [
+     221345,
+     196440,
+     5388
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     224124,
+     196918,
+     5500
+    ],
+    [
+     224164,
+     196734,
+     5500
+    ],
+    [
+     223940,
+     196564,
+     5500
+    ],
+    [
+     223790,
+     196546,
+     5500
+    ],
+    [
+     223639,
+     196537,
+     5500
+    ],
+    [
+     223489,
+     196523,
+     5500
+    ],
+    [
+     223342,
+     196486,
+     5500
+    ],
+    [
+     223196,
+     196452,
+     5500
+    ],
+    [
+     223047,
+     196429,
+     5500
+    ],
+    [
+     222900,
+     196396,
+     5500
+    ],
+    [
+     222754,
+     196356,
+     5500
+    ],
+    [
+     222605,
+     196336,
+     5500
+    ],
+    [
+     222455,
+     196323,
+     5500
+    ],
+    [
+     222307,
+     196293,
+     5500
+    ],
+    [
+     222160,
+     196259,
+     5500
+    ],
+    [
+     222010,
+     196242,
+     5500
+    ],
+    [
+     221859,
+     196234,
+     5500
+    ],
+    [
+     221711,
+     196208,
+     5500
+    ],
+    [
+     221558,
+     196161,
+     5500
+    ],
+    [
+     221354,
+     196339,
+     5500
+    ],
+    [
+     221345,
+     196440,
+     5500
+    ]
+   ]
+  },
+  {
+   "lane": "below E3",
+   "holds_up": "the ground of the building",
+   "tallest_m": 2.0,
+   "bottom_unreal_cm": [
+    [
+     218146,
+     204590,
+     5301
+    ],
+    [
+     218327,
+     204648,
+     5396
+    ],
+    [
+     218425,
+     204668,
+     5444
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     218146,
+     204590,
+     5500
+    ],
+    [
+     218327,
+     204648,
+     5500
+    ],
+    [
+     218425,
+     204668,
+     5500
+    ]
+   ]
+  },
+  {
+   "lane": "below E3",
+   "holds_up": "the ground of the building",
+   "tallest_m": 0.7,
+   "bottom_unreal_cm": [
+    [
+     219162,
+     204806,
+     5449
+    ],
+    [
+     219308,
+     204844,
+     5428
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     219162,
+     204806,
+     5500
+    ],
+    [
+     219308,
+     204844,
+     5500
+    ]
+   ]
+  },
+  {
+   "lane": "below E3",
+   "holds_up": "the ground of the building",
+   "tallest_m": 2.0,
+   "bottom_unreal_cm": [
+    [
+     218190,
+     203774,
+     5446
+    ],
+    [
+     218156,
+     203920,
+     5378
+    ],
+    [
+     218139,
+     204070,
+     5313
+    ],
+    [
+     218138,
+     204222,
+     5300
+    ],
+    [
+     218129,
+     204372,
+     5312
+    ],
+    [
+     218120,
+     204422,
+     5316
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     218190,
+     203774,
+     5500
+    ],
+    [
+     218156,
+     203920,
+     5500
+    ],
+    [
+     218139,
+     204070,
+     5500
+    ],
+    [
+     218138,
+     204222,
+     5500
+    ],
+    [
+     218129,
+     204372,
+     5500
+    ],
+    [
+     218120,
+     204422,
+     5500
+    ]
+   ]
+  },
+  {
+   "lane": "below E5",
+   "holds_up": "the ground of the building",
+   "tallest_m": 2.2,
+   "bottom_unreal_cm": [
+    [
+     214845,
+     202727,
+     5385
+    ],
+    [
+     214813,
+     202879,
+     5303
+    ],
+    [
+     214944,
+     203062,
+     5289
+    ],
+    [
+     215084,
+     203118,
+     5285
+    ],
+    [
+     215225,
+     203173,
+     5275
+    ],
+    [
+     215367,
+     203220,
+     5273
+    ],
+    [
+     215551,
+     203264,
+     5272
+    ],
+    [
+     215711,
+     203112,
+     5351
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     214845,
+     202727,
+     5488
+    ],
+    [
+     214813,
+     202879,
+     5488
+    ],
+    [
+     214944,
+     203062,
+     5488
+    ],
+    [
+     215084,
+     203118,
+     5488
+    ],
+    [
+     215225,
+     203173,
+     5488
+    ],
+    [
+     215367,
+     203220,
+     5488
+    ],
+    [
+     215551,
+     203264,
+     5488
+    ],
+    [
+     215711,
+     203112,
+     5488
+    ]
+   ]
+  },
+  {
+   "lane": "above H1",
+   "holds_up": "the bank above the plot",
+   "tallest_m": 1.2,
+   "bottom_unreal_cm": [
+    [
+     192850,
+     205074,
+     78
+    ],
+    [
+     192829,
+     204925,
+     78
+    ],
+    [
+     192791,
+     204777,
+     78
+    ],
+    [
+     192769,
+     204629,
+     78
+    ],
+    [
+     192759,
+     204479,
+     78
+    ],
+    [
+     192755,
+     204329,
+     78
+    ],
+    [
+     192757,
+     204178,
+     78
+    ],
+    [
+     192636,
+     204043,
+     78
+    ],
+    [
+     192485,
+     204046,
+     78
+    ],
+    [
+     192335,
+     204046,
+     78
+    ],
+    [
+     192185,
+     204040,
+     78
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     192850,
+     205074,
+     149
+    ],
+    [
+     192829,
+     204925,
+     185
+    ],
+    [
+     192791,
+     204777,
+     191
+    ],
+    [
+     192769,
+     204629,
+     191
+    ],
+    [
+     192759,
+     204479,
+     191
+    ],
+    [
+     192755,
+     204329,
+     191
+    ],
+    [
+     192757,
+     204178,
+     191
+    ],
+    [
+     192636,
+     204043,
+     193
+    ],
+    [
+     192485,
+     204046,
+     187
+    ],
+    [
+     192335,
+     204046,
+     168
+    ],
+    [
+     192185,
+     204040,
+     151
+    ]
+   ]
+  },
+  {
+   "lane": "below H3",
+   "holds_up": "the ground of the building",
+   "tallest_m": 1.1,
+   "bottom_unreal_cm": [
+    [
+     192699,
+     204084,
+     98
+    ],
+    [
+     192714,
+     204235,
+     78
+    ],
+    [
+     192714,
+     204387,
+     78
+    ],
+    [
+     192713,
+     204538,
+     78
+    ],
+    [
+     192711,
+     204689,
+     78
+    ],
+    [
+     192709,
+     204740,
+     78
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     192699,
+     204084,
+     191
+    ],
+    [
+     192714,
+     204235,
+     191
+    ],
+    [
+     192714,
+     204387,
+     191
+    ],
+    [
+     192713,
+     204538,
+     191
+    ],
+    [
+     192711,
+     204689,
+     191
+    ],
+    [
+     192709,
+     204740,
+     191
+    ]
+   ]
+  },
+  {
+   "lane": "below H3",
+   "holds_up": "the ground of the building",
+   "tallest_m": 1.1,
+   "bottom_unreal_cm": [
+    [
+     192748,
+     204860,
+     78
+    ],
+    [
+     192863,
+     204901,
+     124
+    ]
+   ],
+   "top_unreal_cm": [
+    [
+     192748,
+     204860,
+     191
+    ],
+    [
+     192863,
+     204901,
+     191
+    ]
+   ]
+  }
+ ],
+ "earth": {
+  "file": "hippos_earth.glb",
+  "location_unreal_cm": [
+   210000,
+   200000,
+   0
+  ],
+  "meshes": [
+   "SM_Hippos_Earth_H2",
+   "SM_Hippos_Earth_W6",
+   "SM_Hippos_Earth_E4"
+  ]
+ }
+}

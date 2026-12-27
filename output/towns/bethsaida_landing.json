@@ -1,0 +1,961 @@
+{
+ "town": "Bethsaida landing",
+ "units": "Unreal centimetres unless a name says metres. X = east, Y = south, yaw 0 = +X, turning toward +Y",
+ "buildings": [
+  {
+   "code": "J1",
+   "name": "Wooden jetty",
+   "type": "shore",
+   "model": "jetty4",
+   "title": "20a. Wooden jetty",
+   "when": "always",
+   "location_unreal_cm": [
+    173869.0,
+    59788.0,
+    95.0
+   ],
+   "yaw_deg": 14.19,
+   "street_door_unreal_cm": [
+    174345,
+    59743,
+    95
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       174010,
+       61474,
+       95
+      ],
+      [
+       174060,
+       61441,
+       95
+      ],
+      [
+       174288,
+       60538,
+       95
+      ],
+      [
+       174446,
+       59876,
+       95
+      ],
+      [
+       174450,
+       59771,
+       95
+      ],
+      [
+       174239,
+       59716,
+       95
+      ],
+      [
+       173847,
+       59751,
+       95
+      ],
+      [
+       173835,
+       59758,
+       95
+      ],
+      [
+       173788,
+       61373,
+       95
+      ],
+      [
+       173797,
+       61420,
+       95
+      ]
+     ],
+     "floor_z_cm": 95
+    }
+   ]
+  },
+  {
+   "code": "F1",
+   "name": "Fish-drying yard",
+   "type": "open plot",
+   "model": "fishyard",
+   "title": "24. Fish-drying yard",
+   "when": "always",
+   "location_unreal_cm": [
+    173601.0,
+    57799.0,
+    63.9
+   ],
+   "yaw_deg": -14.74,
+   "street_door_unreal_cm": [
+    174258,
+    57584,
+    64
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       173691,
+       57809,
+       64
+      ],
+      [
+       174824,
+       57360,
+       64
+      ],
+      [
+       175095,
+       56992,
+       64
+      ],
+      [
+       175069,
+       56896,
+       64
+      ],
+      [
+       174907,
+       56598,
+       64
+      ],
+      [
+       174532,
+       56242,
+       64
+      ],
+      [
+       173547,
+       56509,
+       64
+      ],
+      [
+       173537,
+       56517,
+       64
+      ],
+      [
+       173511,
+       57791,
+       64
+      ],
+      [
+       173529,
+       57852,
+       64
+      ]
+     ],
+     "floor_z_cm": 64
+    }
+   ]
+  },
+  {
+   "code": "F2",
+   "name": "Net and rope store",
+   "type": "building",
+   "model": "netstore",
+   "title": "28. Net and rope store",
+   "when": "always",
+   "location_unreal_cm": [
+    175449.0,
+    58845.0,
+    39.3
+   ],
+   "yaw_deg": 165.26,
+   "street_door_unreal_cm": [
+    175037,
+    58850,
+    39
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       175613,
+       59483,
+       39
+      ],
+      [
+       175444,
+       58871,
+       39
+      ],
+      [
+       174911,
+       58988,
+       39
+      ],
+      [
+       175051,
+       59608,
+       39
+      ]
+     ],
+     "floor_z_cm": 39
+    }
+   ]
+  },
+  {
+   "code": "F3",
+   "name": "Net yard on the beach",
+   "type": "open plot",
+   "model": "nets2",
+   "title": "23b. Net yard on the beach",
+   "when": "always",
+   "location_unreal_cm": [
+    171072.0,
+    57113.0,
+    42.3
+   ],
+   "yaw_deg": 45.0,
+   "street_door_unreal_cm": [
+    172204,
+    57761,
+    42
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       171046,
+       57148,
+       42
+      ],
+      [
+       171842,
+       57682,
+       42
+      ],
+      [
+       172120,
+       57860,
+       42
+      ],
+      [
+       172456,
+       57464,
+       42
+      ],
+      [
+       172537,
+       57305,
+       42
+      ],
+      [
+       172355,
+       57054,
+       42
+      ],
+      [
+       172171,
+       56880,
+       42
+      ],
+      [
+       172012,
+       56750,
+       42
+      ],
+      [
+       171824,
+       56661,
+       42
+      ],
+      [
+       170991,
+       57029,
+       42
+      ]
+     ],
+     "floor_z_cm": 42
+    }
+   ]
+  },
+  {
+   "code": "F4",
+   "name": "Beach racks",
+   "type": "open plot",
+   "model": "nets3",
+   "title": "23c. Beach racks",
+   "when": "always",
+   "location_unreal_cm": [
+    170023.0,
+    55501.0,
+    44.4
+   ],
+   "yaw_deg": 50.0,
+   "street_door_unreal_cm": [
+    171081,
+    56179,
+    44
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       171177,
+       56099,
+       44
+      ],
+      [
+       170406,
+       55180,
+       44
+      ],
+      [
+       170023,
+       55501,
+       44
+      ],
+      [
+       170794,
+       56420,
+       44
+      ]
+     ],
+     "floor_z_cm": 44
+    }
+   ]
+  },
+  {
+   "code": "F5",
+   "name": "Hothir's boatyard",
+   "type": "shore",
+   "model": "boat3",
+   "title": "9c. Hothir's boatyard",
+   "when": "always",
+   "location_unreal_cm": [
+    176245.0,
+    60494.0,
+    42.0
+   ],
+   "yaw_deg": 45.0,
+   "street_door_unreal_cm": [
+    177890,
+    60441,
+    42
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       178155,
+       60706,
+       42
+      ],
+      [
+       177094,
+       59645,
+       42
+      ],
+      [
+       176245,
+       60494,
+       42
+      ],
+      [
+       177306,
+       61555,
+       42
+      ]
+     ],
+     "floor_z_cm": 42
+    }
+   ]
+  },
+  {
+   "code": "F6",
+   "name": "Salt shed, workroom",
+   "type": "building",
+   "model": "shed3",
+   "title": "25d. Salt shed, workroom",
+   "when": "always",
+   "location_unreal_cm": [
+    175858.0,
+    56771.0,
+    85.4
+   ],
+   "yaw_deg": -81.95,
+   "street_door_unreal_cm": [
+    175975,
+    56515,
+    85
+   ],
+   "mirrored": false,
+   "ground_is_level": true,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       175214,
+       56680,
+       85
+      ],
+      [
+       175850,
+       56759,
+       85
+      ],
+      [
+       176070,
+       55276,
+       85
+      ],
+      [
+       175448,
+       55177,
+       85
+      ]
+     ],
+     "floor_z_cm": 85
+    }
+   ]
+  },
+  {
+   "code": "s1",
+   "name": "Reed shade",
+   "type": "small",
+   "model": "shade2",
+   "title": "80b. Reed shade",
+   "when": "always",
+   "location_unreal_cm": [
+    174914.0,
+    58176.0,
+    64.3
+   ],
+   "yaw_deg": -14.74,
+   "street_door_unreal_cm": [
+    174939,
+    58134,
+    64
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       174987,
+       58060,
+       64
+      ],
+      [
+       175281,
+       57981,
+       64
+      ],
+      [
+       175217,
+       57740,
+       64
+      ],
+      [
+       174919,
+       57819,
+       64
+      ],
+      [
+       174979,
+       58055,
+       64
+      ]
+     ],
+     "floor_z_cm": 64
+    }
+   ]
+  },
+  {
+   "code": "s2",
+   "name": "Timber",
+   "type": "small",
+   "model": "wood3",
+   "title": "83c. Timber",
+   "when": "always",
+   "location_unreal_cm": [
+    176460.0,
+    59871.0,
+    31.4
+   ],
+   "yaw_deg": -122.74,
+   "street_door_unreal_cm": [
+    176411,
+    59860,
+    31
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       176308,
+       59920,
+       31
+      ],
+      [
+       176125,
+       59657,
+       31
+      ],
+      [
+       176060,
+       59702,
+       31
+      ],
+      [
+       176242,
+       59965,
+       31
+      ]
+     ],
+     "floor_z_cm": 31
+    }
+   ]
+  },
+  {
+   "code": "s3",
+   "name": "Hitching rail",
+   "type": "small",
+   "model": "rail1",
+   "title": "81a. Hitching rail",
+   "when": "always",
+   "location_unreal_cm": [
+    176047.0,
+    57464.0,
+    76.8
+   ],
+   "yaw_deg": -84.88,
+   "street_door_unreal_cm": [
+    176015,
+    57426,
+    77
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       175884,
+       57349,
+       77
+      ],
+      [
+       175910,
+       57050,
+       77
+      ],
+      [
+       175904,
+       57043,
+       77
+      ],
+      [
+       175896,
+       57049,
+       77
+      ],
+      [
+       175870,
+       57348,
+       77
+      ],
+      [
+       175876,
+       57355,
+       77
+      ]
+     ],
+     "floor_z_cm": 77
+    }
+   ]
+  },
+  {
+   "code": "s4",
+   "name": "Rubbish heap",
+   "type": "small",
+   "model": "rubbish1",
+   "title": "82a. Rubbish heap",
+   "when": "always",
+   "location_unreal_cm": [
+    172485.0,
+    55858.0,
+    68.2
+   ],
+   "yaw_deg": -21.04,
+   "street_door_unreal_cm": [
+    172505,
+    55813,
+    68
+   ],
+   "mirrored": false,
+   "ground_is_level": false,
+   "floors": [
+    {
+     "corners_unreal_cm": [
+      [
+       172650,
+       55730,
+       68
+      ],
+      [
+       172690,
+       55695,
+       68
+      ],
+      [
+       172725,
+       55601,
+       68
+      ],
+      [
+       172732,
+       55549,
+       68
+      ],
+      [
+       172657,
+       55474,
+       68
+      ],
+      [
+       172552,
+       55476,
+       68
+      ],
+      [
+       172483,
+       55548,
+       68
+      ],
+      [
+       172463,
+       55594,
+       68
+      ],
+      [
+       172468,
+       55650,
+       68
+      ],
+      [
+       172506,
+       55686,
+       68
+      ],
+      [
+       172552,
+       55707,
+       68
+      ],
+      [
+       172595,
+       55725,
+       68
+      ]
+     ],
+     "floor_z_cm": 68
+    }
+   ]
+  }
+ ],
+ "lanes": [
+  {
+   "name": "Landing path",
+   "width_m": 3,
+   "points_unreal_cm": [
+    [
+     176255,
+     58038,
+     65
+    ],
+    [
+     175826,
+     58153,
+     67
+    ],
+    [
+     175397,
+     58267,
+     60
+    ],
+    [
+     174968,
+     58381,
+     47
+    ],
+    [
+     174539,
+     58496,
+     39
+    ],
+    [
+     174259,
+     58593,
+     34
+    ],
+    [
+     173906,
+     58729,
+     27
+    ],
+    [
+     173553,
+     58864,
+     21
+    ],
+    [
+     173200,
+     59000,
+     19
+    ]
+   ]
+  },
+  {
+   "name": "Fish-drying yard path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     174258,
+     57584,
+     64
+    ],
+    [
+     174398,
+     57890,
+     55
+    ],
+    [
+     174539,
+     58195,
+     46
+    ],
+    [
+     174587,
+     58331,
+     43
+    ],
+    [
+     174621,
+     58471,
+     40
+    ]
+   ]
+  },
+  {
+   "name": "Net and rope store path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     175037,
+     58850,
+     39
+    ],
+    [
+     175011,
+     58659,
+     41
+    ],
+    [
+     174992,
+     58370,
+     47
+    ]
+   ]
+  },
+  {
+   "name": "Net yard on the beach path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     172204,
+     57761,
+     42
+    ],
+    [
+     172425,
+     57960,
+     38
+    ],
+    [
+     172711,
+     58302,
+     30
+    ],
+    [
+     172918,
+     58516,
+     25
+    ],
+    [
+     173125,
+     58730,
+     21
+    ],
+    [
+     173321,
+     58954,
+     19
+    ]
+   ]
+  },
+  {
+   "name": "Beach racks path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     171081,
+     56179,
+     44
+    ],
+    [
+     171268,
+     56339,
+     44
+    ],
+    [
+     171352,
+     56392,
+     44
+    ],
+    [
+     171441,
+     56436,
+     44
+    ],
+    [
+     171582,
+     56479,
+     44
+    ],
+    [
+     171874,
+     56530,
+     43
+    ],
+    [
+     171968,
+     56561,
+     42
+    ],
+    [
+     172056,
+     56605,
+     42
+    ],
+    [
+     172138,
+     56660,
+     42
+    ],
+    [
+     172251,
+     56756,
+     42
+    ],
+    [
+     172462,
+     56964,
+     42
+    ],
+    [
+     172560,
+     57075,
+     41
+    ],
+    [
+     172615,
+     57157,
+     42
+    ],
+    [
+     172652,
+     57249,
+     41
+    ],
+    [
+     172661,
+     57297,
+     41
+    ],
+    [
+     172656,
+     57396,
+     41
+    ],
+    [
+     172629,
+     57491,
+     42
+    ],
+    [
+     172587,
+     57580,
+     41
+    ],
+    [
+     172383,
+     57918,
+     39
+    ]
+   ]
+  },
+  {
+   "name": "Hothir's boatyard path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     177890,
+     60441,
+     42
+    ],
+    [
+     178244,
+     60261,
+     56
+    ]
+   ]
+  },
+  {
+   "name": "Salt shed, workroom path",
+   "width_m": 2,
+   "points_unreal_cm": [
+    [
+     175975,
+     56515,
+     85
+    ],
+    [
+     176162,
+     56517,
+     85
+    ],
+    [
+     176537,
+     56503,
+     86
+    ]
+   ]
+  }
+ ],
+ "stairs": [],
+ "lane_walls_thick_m": 0.9,
+ "lane_walls": []
+}
