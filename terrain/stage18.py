@@ -269,10 +269,9 @@ def house_walls(h, buildings, ways, down):
             open_ &= local(b, *p.T)[1] > 5
         drop = b["floor"] - low
         want = (drop > 0.5) & ((out @ down[b["code"]] > 0.5) | (drop > 1.0))    # a small drop at the side is a bank of earth
-        if "over" in b:                                                # beside the lower rooms the upper house's own footing does this
+        if "over" in b:                                                # beside the lower rooms the street-level model's own side walls do this
             lower = next(q for q in buildings if q["code"] == b["over"])["ground"]
             open_ &= shapely.distance(lower, shapely.points(p)) > SEAM_M
-            walls += footing(h, b, lower)
         want = ndimage.binary_closing(np.r_[False, want & open_, False], iterations=2)[1:-1] & open_
         marks = np.flatnonzero(np.diff(np.r_[False, want, False].astype(int)))
         for i, j in zip(marks[::2], marks[1::2]):
@@ -283,30 +282,6 @@ def house_walls(h, buildings, ways, down):
             walls.append({"lane": f"below {b['code'].removesuffix('-up')}", "holds_up": "the ground of the building", "tallest_m": round(float((b["floor"] - foot).max()), 1),
                           "points": p[i:j][keep], "bottom_z": foot[keep], "top_z": np.full(len(keep), b["floor"])})
     return walls
-
-
-def footing(h, b, lower):
-    """The upper rooms' side walls carried down to the ground, where the land slopes from one level to the other."""
-    ring = LineString(b["ground"].exterior.coords)
-    n = int(ring.length / 0.25)
-    p = np.array([ring.interpolate(i * ring.length / n).coords[0] for i in range(n)])
-    d = shapely.distance(lower, shapely.points(p))
-    want = (d < SEAM_M + 0.3) & (d > 0.05)
-    start = int(np.flatnonzero(~want & (d > 1))[0])
-    p, want = np.roll(p, -start, axis=0), np.roll(want, -start)
-    inside = b["ground"].buffer(-WALL_M / 2)
-    marks, out = np.flatnonzero(np.diff(np.r_[False, want, False].astype(int))), []
-    for i, j in zip(marks[::2], marks[1::2]):
-        if j - i < 3:
-            continue
-        q = np.array([nearest_points(inside, Point(v))[0].coords[0] for v in p[i:j:2]])
-        q = q[np.r_[True, np.hypot(*np.diff(q, axis=0).T) > 0.05]]
-        if len(q) < 2:
-            continue
-        foot = np.minimum(ndimage.minimum_filter1d(sample(h, q), 3), b["floor"]) - 0.6
-        out.append({"lane": f"under {b['over']}", "holds_up": "the side of the upper rooms", "tallest_m": round(float((b["floor"] - foot).max()), 1),
-                    "points": q, "bottom_z": foot, "top_z": np.full(len(q), b["floor"] - 0.22)})
-    return out
 
 
 def earth_banks(h, buildings, ways, cfg):
@@ -786,6 +761,11 @@ def run():
         ring = np.array(b["shape"].buffer(0.1).exterior.coords)
         if "over" in b:
             ring = ring[shapely.distance(code[b["over"]]["ground"], shapely.points(ring)) > SEAM_M]
+        if "over" in b:                                                # the street-level model's side walls must reach the ground along the whole house
+            side = np.array(unary_union([b["ground"], code[b["over"]]["ground"]]).buffer(0.1).exterior.segmentize(0.3).coords)
+            under = float((code[b["over"]]["floor"] - sample(h, side)).max())
+            if under > 0.14:
+                bare.append([b["over"], round(under, 2)])
         gap = float((b["floor"] - sample(h, ring)).max())
         if gap > 0.14:                                                 # the models' walls start 14 cm under the ground
             bare.append([b["code"], round(gap, 2)])

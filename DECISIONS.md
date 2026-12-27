@@ -545,6 +545,6 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **Earth mesh.** The grid has one point per metre, so the land cannot rise right at a wall. The last 1 to 3 metres are a mesh, `output/towns/capernaum_earth.glb`: one strip of earth per building, from the wall face to the land behind.
 - **How high.** At most 1.45 m up a house wall, 1.1 m on the other buildings and 2.4 m on the closed lower walls of the terraced homes. It stays at least 35 cm below every window and off every door. Where the hill is higher, it slopes up from there.
 - **Stone walls** stay on the downhill side, at side drops of more than 1 m, and along lanes that need one.
-- **Five terraced homes** (W4, U4, W5, U2, U5) stand on two levels 2.994 m apart. Beside the step, a footing carries the upper rooms' side walls down to the ground.
+- **Five terraced homes** (W4, U4, W5, U2, U5) stand on two levels 2.994 m apart. The street-level models have solid stone side walls along the whole depth of the house, from the lower floor to the upper one, so no wall of ours stands there. A check makes sure the ground never drops below them.
 - **Left alone:** the shelter over the well (P2), the camp (P7) and the threshing floor (F1) have no walls that could hold earth.
 - The heights are our choices. Not tested in Unreal.
