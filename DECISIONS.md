@@ -533,10 +533,18 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 
 **D100. Capernaum stands on level steps cut for its real buildings (Stage 18).** Matt asked for the finished buildings to be plotted and the ground fixed under them so it looks right (2026-12-26). The plan of who lives where comes from the design work and is kept in `layouts/capernaum.json`.
 - **Why level.** The finished models are built on flat ground: their walls start only about 14 cm below it. The town slopes about 3 m across a normal lot, so unlevelled houses would be buried at the back and hang in the air at the front.
-- **Floor heights** follow the lane at the street door, moved up to 1.2 m by doorsteps where that saves a cut deeper than 2.6 m. The deepest cut inside a lot is 5.1 m (U4); the highest fill is 4.3 m, at the storehouse W1b, which stands on a stone base above the harbour.
-- **Walls** stand where the ground makes its step, up to about 5 m tall. Where a lane and a house share a step there is one wall, not two. The grid has one point per metre, so soil lies in small heaps against the foot of a wall.
+- **Floor heights** follow the lane at the street door, moved up to 1.2 m by doorsteps where that saves a cut deeper than 2.6 m. The deepest cut inside a lot is 4.8 m; the highest fill is 4.3 m, at the storehouse W1b, which stands on a stone base above the harbour.
+- **Walls:** see D101.
 - **Main street added.** The plan's lanes end on a street from the Chorazin road down to the Shore road that no file held. It is now drawn, 4 m wide.
 - **Small moves:** the harbour (P1) 5 m toward the lake, so that its front stands in water; the lepers' camp (P7) 5 m, off the Shore road; the boatyard (P9) 1.5 m toward the lake, with its path coming in from the side.
 - **The clay pit** in the potter's yard: the ground dips 45 cm under it (see D99).
 - **The Centurion's lane** ends at the south door of the house (Matt chose the south side).
 - Wall heights, step sizes and floor heights are our choices, not from a dig. Not tested in Unreal.
+
+**D101. The buildings hold the hill themselves (Stage 18).** Matt, 2026-12-27: retaining walls on the front side only; at the back and sides the building's own wall is the retaining wall, with no separate wall and no space between.
+- **Earth mesh.** The grid has one point per metre, so the land cannot rise right at a wall. The last 1 to 3 metres are a mesh, `output/towns/capernaum_earth.glb`: one strip of earth per building, from the wall face to the land behind.
+- **How high.** At most 1.45 m up a house wall, 1.1 m on the other buildings and 2.4 m on the closed lower walls of the terraced homes. It stays at least 35 cm below every window and off every door. Where the hill is higher, it slopes up from there.
+- **Stone walls** stay on the downhill side, at side drops of more than 1 m, and along lanes that need one.
+- **Five terraced homes** (W4, U4, W5, U2, U5) stand on two levels 2.994 m apart. Beside the step, a footing carries the upper rooms' side walls down to the ground.
+- **Left alone:** the shelter over the well (P2), the camp (P7) and the threshing floor (F1) have no walls that could hold earth.
+- The heights are our choices. Not tested in Unreal.

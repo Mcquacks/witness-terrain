@@ -214,11 +214,11 @@ Run it last. It turns the field lanes into ways a person can walk, then walks ev
 
 Fits the land to the town plan in `layouts/capernaum.json`: 80 buildings and the lanes between them. It works on the finished files of Stage 17, so Stages 12 to 17 have to run again before it can run a second time.
 
-- **Floors:** one level floor per building, close to the lane at its street door. Steps climb to the door where that saves a deep cut. Neighbours that touch share a level.
-- **Ground:** level under every building and just beyond its walls. Between buildings the hillside stays, held by dry stone walls and short banks. The shoreline and the older roads keep their heights.
+- **Floors:** one level floor per building, two for the five terraced homes, close to the lane at its street door. Steps climb to the door where that saves a deep cut. Neighbours that touch share a level.
+- **Ground:** level under every building and just beyond its walls. Between buildings the hillside stays. Uphill, the earth rests against the building's own walls as a mesh; downhill, a dry stone wall holds the level ground (D101). The shoreline and the older roads keep their heights.
 - **Clearing:** field plots, field walls, trees and old field lanes make way for the lots and lanes.
-- **Outputs:** `output/towns/capernaum.json`, and new heights in every file that places things on the ground.
-- **Checks:** floors level, no wall base in the air, the lake unchanged, and every way in the region walked again as in Stage 17. Renders: `renders/stage18_*`.
+- **Outputs:** `output/towns/capernaum.json`, `output/towns/capernaum_earth.glb`, and new heights in every file that places things on the ground.
+- **Checks:** floors level, no wall base in the air, no earth over a window or door, the lake unchanged, and every way in the region walked again as in Stage 17. Renders: `renders/stage18_*`.
 
 ## Stage 19: Holes under the wells
 

@@ -29,7 +29,7 @@ README_SECTION = """## Holes under the wells
 1. Load the mask into the landscape's Visibility layer. We found no official page on importing that layer from a file. If your import tool does not offer it, use the Visibility tool in Sculpt mode and paint the four grid points in `grid_points`: it is one small hole per well.
 2. Put every part of the building at `building_location_unreal_cm` with the yaw in `building_yaw_deg`. The shaft is then in the middle of the hole, and the paving hides the hole's edge. Do not move one without the other.
 
-The land under the wells is not level yet, so Z is only the ground's height at the shaft. Not yet tested in Unreal.
+The land around the well is level. Not yet tested in Unreal.
 """
 
 

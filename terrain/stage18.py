@@ -7,20 +7,25 @@ ground fit them, on the finished files of Stage 17.
 1. Lanes: the planned lines are smoothed, kept off the walls and laid on even beds.
 2. Floors: every building gets one level, close to the lane at its street door,
    moved up or down a little where that saves a deep cut or a high bank.
-3. Ground: level under each building and a step beyond its walls. Between
-   buildings the hillside stays, held back by low walls and short banks.
+3. Ground: level under each building and a step beyond its walls. The five
+   terraced homes have two levels. Between buildings the hillside stays.
+   Uphill, earth lies right against the building, whose own wall holds it: the
+   1 m grid cannot do that, so the last metres are a mesh, capernaum_earth.glb.
+   Downhill, a dry stone wall holds the level ground up.
 4. Clearing: field plots, walls, trees and old field lanes make way.
 5. Checks: floors level, nothing standing in a street, and every way in the
    whole region walked again as in Stage 17.
 
 Outputs: changes heightmap.png and .r16, roads.json, plots/* and the heights in
-every file that places things on the ground; writes towns/capernaum.json.
+every file that places things on the ground; writes towns/capernaum.json and
+towns/capernaum_earth.glb.
 Checks: renders/stage18_report.json and renders/stage18_capernaum.png.
 """
 
 import csv
 import json
 import math
+import struct
 
 import numpy as np
 import rasterio.features as rio
@@ -31,6 +36,7 @@ from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, MultiPoint, Point, Polygon
+from shapely.geometry.polygon import orient
 from shapely.ops import nearest_points, unary_union
 
 from .common import OUTPUT, RENDERS, ROOT, load_params
@@ -41,6 +47,7 @@ from .stage17 import HILL_TOWNS, check, clear_walls, cm, heights, mend, push_off
 from .stage5 import decode, encode
 
 TOWN = "capernaum"
+SEAM_M = 3.2                                                           # how far the step between two house levels reaches past the lower rooms
 
 
 def flat(q):
@@ -67,9 +74,19 @@ def load_plan(cfg):
         by = np.array([x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)])
         face = math.radians(b["street_door_faces_compass_deg"])
         shape = Polygon(np.array(b["outline_game_m"]) + by).buffer(0)
+        openings = [{**q, "at": np.array(q["at"]) + by} for q in b.get("openings", [])]
+        b = {**b, "openings": [q for q in openings if q.get("level") != "upper"]}
         out.append({**b, "moved": by, "origin": np.array(b["origin_game_m"]) + by, "turn": turn, "shape": shape,
                     "door": np.array(b["street_door_game_m"]) + by, "out": np.array([math.sin(face), -math.cos(face)]),
                     "ground": shape.convex_hull if b["code"] in cfg["open_courts"] else shape})
+        out[-1]["land"] = out[-1]["ground"]
+        if "lower_level_game_m" in b:                                  # a terraced home: two levels, one behind the other
+            low, up = Polygon(b["lower_level_game_m"]).buffer(0), Polygon(b["upper_level_game_m"]).buffer(0)
+            out[-1].update(ground=low, shape=low, land=low.difference(up.buffer(0.3)))
+            up = up.difference(low)
+            up = max(getattr(up, "geoms", [up]), key=lambda g: g.area)
+            out.append({**out[-1], "code": b["code"] + "-up", "over": b["code"], "ground": up, "shape": up, "land": up, "door": np.array(up.centroid.coords[0]),
+                        "openings": [q for q in openings if q.get("level") == "upper"]})
     return out, plan["lanes"]
 
 
@@ -154,17 +171,21 @@ def lay_ground(h, buildings, lanes, links, fixed, cfg):
         w = window(b["ground"], reach)
         x, y = xx[w], yy[w]
         d = shapely.distance(b["ground"], shapely.points(x, y))
-        under = shapely.intersects(b["ground"].buffer(0.15), shapely.box(x - 1, y - 1, x + 1, y + 1))   # every grid point that carries ground at its walls
+        under = shapely.intersects(b["land"].buffer(0.15), shapely.box(x - 1, y - 1, x + 1, y + 1))   # every grid point that carries ground at its walls
         z = np.full(x.shape, b["floor"])
         kind = cfg["shore"].get(b["code"])
         if kind:                                                        # stands on the shore: its own model says how the land lies
             u, v = local(b, x, y)
             z = b["floor"] + (np.where(v > kind["level_from_y"], 0.0, np.maximum(kind["deepest"], (v - kind["level_from_y"]) * kind["slope"] - kind.get("step", 0))))
-        mine = (under | (d <= cfg["pad_m"])) & (d < nearest[w])
+        two = "lower_level_game_m" in b
+        if "over" in b:                                                # no ledge of earth outside the wall, right above the lower yard
+            lower_rooms = next(q["ground"] for q in buildings if q["code"] == b["over"])
+            under &= (d == 0) | (shapely.distance(lower_rooms, shapely.points(x, y)) > SEAM_M - 1.2)
+        mine = (under if two else under | (d <= cfg["pad_m"])) & (d < nearest[w])
         out[w] = np.where(mine, z, out[w])
         set_[w] |= mine
         pad[w] |= mine
-        nearest[w] = np.where(mine, d, nearest[w])
+        nearest[w] = np.where(mine, -1 if two and "over" not in b else d, nearest[w])      # nothing climbs into a lower room
         wall, bank = cfg["house_wall_m"], cfg["bank_slope"]
         give = wall + bank * np.maximum(d - cfg["pad_m"] - 1.4, 0)
         near = d < reach
@@ -208,8 +229,19 @@ def dip_pit(h, b, pit, depth):
 
 # --- Walls --------------------------------------------------------------------
 
-def house_walls(h, buildings, ways, pad):
-    """Dry stone walls round the level ground, wherever the land steps up or down from it."""
+def downhill(before, buildings):
+    """Which way the natural land falls at each building."""
+    gy, gx = np.gradient(ndimage.gaussian_filter(before, 4))
+    out = {}
+    for b in buildings:
+        cells = raster([b["ground"].buffer(3)], before.shape)
+        v = -np.array([gx[cells].mean(), gy[cells].mean()])
+        out[b["code"]] = v / max(np.hypot(*v), 1e-9)
+    return out
+
+
+def house_walls(h, buildings, ways, down):
+    """Dry stone walls below the level ground, on the downhill side. Uphill the building's own wall holds the earth."""
     closed = unary_union([LineString(g[:, :2]).buffer(half + 0.3) for g, half in ways])
     every = unary_union([b["ground"].buffer(-0.1) for b in buildings])
     walls = []
@@ -231,23 +263,173 @@ def house_walls(h, buildings, ways, pad):
         at = (np.abs(side - b["floor"]) > np.abs(far - b["floor"]) / 2).argmax(axis=0)
         r = ndimage.gaussian_filter1d(ndimage.median_filter(reach[at], 7, mode="wrap"), 2, mode="wrap")
         p = p + out * r[:, None]
-        z = np.max([sample(h, p + out * r) for r in (0.7, 1.2)], axis=0)
         low = np.min([sample(h, p + out * r) for r in (0.7, 1.2)], axis=0)
         open_ = ~shapely.contains_xy(closed, *p.T) & ~shapely.contains_xy(every, *p.T)
         if b["code"] == "P9":                                          # only at its back: the front is open to the water
             open_ &= local(b, *p.T)[1] > 5
-        for up, want in ((True, z - b["floor"] > 0.7), (False, b["floor"] - low > 0.5)):
-            want = ndimage.binary_closing(np.r_[False, want & open_, False], iterations=2)[1:-1] & open_
-            marks = np.flatnonzero(np.diff(np.r_[False, want, False].astype(int)))
-            for i, j in zip(marks[::2], marks[1::2]):
-                if j - i < 3:
-                    continue
-                top = np.clip(ndimage.median_filter(z[i:j], 5, mode="nearest"), b["floor"] + 0.4, None) if up else np.full(j - i, b["floor"])
-                foot = np.full(j - i, b["floor"]) if up else ndimage.median_filter(low[i:j], 5, mode="nearest")
-                keep = np.unique(np.r_[np.arange(0, j - i, 3), j - i - 1])
-                walls.append({"lane": f"round {b['code']}", "holds_up": "the bank beside the building" if up else "the ground of the building",
-                              "tallest_m": round(float((top - foot).max()), 1), "points": p[i:j][keep], "bottom_z": foot[keep], "top_z": top[keep]})
+        drop = b["floor"] - low
+        want = (drop > 0.5) & ((out @ down[b["code"]] > 0.5) | (drop > 1.0))    # a small drop at the side is a bank of earth
+        if "over" in b:                                                # beside the lower rooms the upper house's own footing does this
+            lower = next(q for q in buildings if q["code"] == b["over"])["ground"]
+            open_ &= shapely.distance(lower, shapely.points(p)) > SEAM_M
+            walls += footing(h, b, lower)
+        want = ndimage.binary_closing(np.r_[False, want & open_, False], iterations=2)[1:-1] & open_
+        marks = np.flatnonzero(np.diff(np.r_[False, want, False].astype(int)))
+        for i, j in zip(marks[::2], marks[1::2]):
+            if j - i < 3:
+                continue
+            foot = ndimage.median_filter(low[i:j], 5, mode="nearest")
+            keep = np.unique(np.r_[np.arange(0, j - i, 3), j - i - 1])
+            walls.append({"lane": f"below {b['code'].removesuffix('-up')}", "holds_up": "the ground of the building", "tallest_m": round(float((b["floor"] - foot).max()), 1),
+                          "points": p[i:j][keep], "bottom_z": foot[keep], "top_z": np.full(len(keep), b["floor"])})
     return walls
+
+
+def footing(h, b, lower):
+    """The upper rooms' side walls carried down to the ground, where the land slopes from one level to the other."""
+    ring = LineString(b["ground"].exterior.coords)
+    n = int(ring.length / 0.25)
+    p = np.array([ring.interpolate(i * ring.length / n).coords[0] for i in range(n)])
+    d = shapely.distance(lower, shapely.points(p))
+    want = (d < SEAM_M + 0.3) & (d > 0.05)
+    start = int(np.flatnonzero(~want & (d > 1))[0])
+    p, want = np.roll(p, -start, axis=0), np.roll(want, -start)
+    inside = b["ground"].buffer(-WALL_M / 2)
+    marks, out = np.flatnonzero(np.diff(np.r_[False, want, False].astype(int))), []
+    for i, j in zip(marks[::2], marks[1::2]):
+        if j - i < 3:
+            continue
+        q = np.array([nearest_points(inside, Point(v))[0].coords[0] for v in p[i:j:2]])
+        q = q[np.r_[True, np.hypot(*np.diff(q, axis=0).T) > 0.05]]
+        if len(q) < 2:
+            continue
+        foot = np.minimum(ndimage.minimum_filter1d(sample(h, q), 3), b["floor"]) - 0.6
+        out.append({"lane": f"under {b['over']}", "holds_up": "the side of the upper rooms", "tallest_m": round(float((b["floor"] - foot).max()), 1),
+                    "points": q, "bottom_z": foot, "top_z": np.full(len(q), b["floor"] - 0.22)})
+    return out
+
+
+def earth_banks(h, buildings, ways, cfg):
+    """Earth that lies against the uphill walls of each building and runs up to the land behind.
+
+    One strip of mesh per stretch: rows from the wall face outward. It stays
+    below windows, off doors and off the ways, and its outer edge dips into
+    the land."""
+    closed = unary_union([LineString(g[:, :2]).buffer(half + 0.35) for g, half in ways])
+    shapely.prepare(closed)
+    banks = []
+    for b in buildings:
+        if b["code"] in cfg["shore"] or b["code"] in cfg["no_earth"]:
+            continue
+        others = unary_union([q["ground"] for q in buildings if q is not b])
+        ring = LineString(orient(b["ground"].simplify(0.1)).exterior.coords)     # anticlockwise, so that "out" points outward
+        n = max(int(ring.length / 0.4), 8)
+        p = np.array([ring.interpolate(i * ring.length / n).coords[0] for i in range(n)])
+        d = np.roll(p, -1, axis=0) - np.roll(p, 1, axis=0)
+        d = ndimage.gaussian_filter1d(d, 1.2, axis=0, mode="wrap")
+        d /= np.maximum(np.hypot(*d.T), 1e-9)[:, None]
+        out = np.column_stack([d[:, 1], -d[:, 0]])
+        steps = np.arange(0.2, cfg["earth_reach_m"] + 0.01, 0.1)
+        shut = np.array([shapely.contains_xy(closed, *(p + out * r).T) | shapely.contains_xy(others, *(p + out * r).T) for r in steps])
+        room = np.where(shut.any(axis=0), steps[shut.argmax(axis=0)] - 0.1, steps[-1])
+        land = sample(h, p + out * room[:, None])
+        cap = np.full(n, cfg["earth_at_wall_m"] if b["release"] not in cfg["no_window_list"] else cfg["earth_at_unlisted_m"])
+        if "lower_level_game_m" in b and "over" not in b:
+            cap[:] = cfg["earth_at_lower_level_m"]
+        for q in b["openings"]:
+            near = np.hypot(*(p - q["at"]).T) < q["half_width_m"] + (0.8 if q["bottom_m"] > 0.3 else 1.2)
+            cap[near] = np.minimum(cap[near], q["bottom_m"] - 0.35 if q["bottom_m"] > 0.3 else 0)
+        cap = np.where(room < 0.35, 0, np.maximum(cap, 0))
+        if "over" not in b:
+            cap[np.hypot(*(p - b["door"]).T) < 1.8] = 0
+        up = np.clip(land - b["floor"] - 0.1 * room, 0, cap)
+        up = np.minimum(ndimage.gaussian_filter1d(up, 2, mode="wrap"), cap)
+        for _ in range(12):                                            # no step along the wall steeper than a bank
+            up = np.minimum(up, np.minimum(np.roll(up, 1), np.roll(up, -1)) + 0.3)
+        want = up > 0.1
+        want |= np.roll(want, 1) | np.roll(want, -1)
+        if not want.any():
+            continue
+        start = 0 if want.all() else int(np.flatnonzero(~want)[0])
+        order = np.roll(np.arange(n), -start)
+        marks = np.flatnonzero(np.diff(np.r_[False, want[order], False].astype(int)))
+        for i, j in zip(marks[::2], marks[1::2]):
+            k = order[i:j] if not want.all() else np.r_[order, order[0]]
+            if len(k) < 4:
+                continue
+            rows = []
+            top = b["floor"] + up[k]
+            end = np.minimum(land[k], top + cfg["earth_slope"] * room[k])
+            for t in np.linspace(0, 1, 6):
+                r = t * room[k]
+                rows.append(np.column_stack([p[k] + out[k] * np.where(t == 0, -0.12, r)[:, None], top + (end - top) * t]))
+            last = p[k] + out[k] * (room[k] + 0.15)[:, None]
+            rows.append(np.column_stack([last, np.minimum(end, sample(h, last)) - 0.2]))
+            banks.append({"code": b["code"], "rows": np.array(rows), "up": up[k]})
+    return banks
+
+
+def write_earth(path, banks, off, origin):
+    """The banks as one glTF file: metres, x east, y up, z south, from the town's own origin."""
+    blob, views, access, meshes, nodes = b"", [], [], [], []
+
+    def put(a, kind, target, **more):
+        nonlocal blob
+        blob += b"\0" * (-len(blob) % 4)
+        views.append({"buffer": 0, "byteOffset": len(blob), "byteLength": a.nbytes, "target": target})
+        blob += a.tobytes()
+        access.append({"bufferView": len(views) - 1, "componentType": 5126 if a.dtype == np.float32 else 5125, "count": len(a), "type": kind, **more})
+        return len(access) - 1
+
+    names = list(dict.fromkeys(q["code"] for q in banks))
+    for name in names:
+        V, F, at = [], [], 0
+        for q in (q for q in banks if q["code"] == name):
+            m, n = q["rows"].shape[:2]
+            v = q["rows"].reshape(-1, 3) + [*off, 0] - [*origin, 0]
+            a = (np.arange(m - 1)[:, None] * n + np.arange(n - 1)).ravel()
+            f = np.vstack([np.column_stack([a, a + 1, a + n]), np.column_stack([a + 1, a + n + 1, a + n])])
+            v = v[:, [0, 2, 1]]
+            side = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])[:, 1]
+            f = np.where((side < 0)[:, None], f[:, ::-1], f)           # faces look up
+            V.append(v)
+            F.append(f + at)
+            at += len(v)
+        V, F = np.vstack(V), np.vstack(F)
+        face = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+        N = np.zeros_like(V)
+        for c in range(3):
+            np.add.at(N, F[:, c], face)
+        N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]
+        v32 = V.astype(np.float32)
+        prim = {"attributes": {"POSITION": put(v32, "VEC3", 34962, min=v32.min(0).tolist(), max=v32.max(0).tolist()), "NORMAL": put(N.astype(np.float32), "VEC3", 34962),
+                               "TEXCOORD_0": put(V[:, [0, 2]].astype(np.float32), "VEC2", 34962)}, "indices": put(F.astype(np.uint32).ravel(), "SCALAR", 34963), "material": 0}
+        nodes.append({"mesh": len(meshes), "name": f"SM_Capernaum_Earth_{name}"})
+        meshes.append({"name": f"SM_Capernaum_Earth_{name}", "primitives": [prim]})
+    blob += b"\0" * (-len(blob) % 4)
+    head = json.dumps({"asset": {"version": "2.0", "generator": "witness-terrain stage 18"}, "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes,
+                       "materials": [{"name": "M_Landscape_Ground", "pbrMetallicRoughness": {"baseColorFactor": [0.42, 0.36, 0.24, 1], "metallicFactor": 0, "roughnessFactor": 1}}],
+                       "buffers": [{"byteLength": len(blob)}], "bufferViews": views, "accessors": access}, separators=(",", ":")).encode()
+    head += b" " * (-len(head) % 4)
+    path.write_bytes(struct.pack("<4sII", b"glTF", 2, 28 + len(head) + len(blob)) + struct.pack("<I4s", len(head), b"JSON") + head + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
+    return names
+
+
+def check_earth(banks, buildings, h, ways):
+    """Windows and doors stay free, and nothing of a bank stands in a street."""
+    code, bad = {b["code"]: b for b in buildings}, []
+    streets = unary_union([LineString(g[:, :2]).buffer(half) for g, half in ways])
+    for q in banks:
+        b, wall = code[q["code"]], q["rows"][0]
+        for o in b["openings"]:
+            near = np.hypot(*(wall[:, :2] - o["at"]).T) < o["half_width_m"] + 0.3
+            if near.any() and wall[near, 2].max() > b["floor"] + max(o["bottom_m"] - 0.3, 0.06):
+                bad.append([q["code"], "covers a " + o["kind"], [round(float(v)) for v in o["at"]]])
+        v = q["rows"][:-1].reshape(-1, 3)
+        over = shapely.contains_xy(streets, *v[:, :2].T) & (v[:, 2] > sample(h, v[:, :2]) + 0.1)
+        if over.any():
+            bad.append([q["code"], "stands in a street", [round(float(c)) for c in v[over][0, :2]]])
+    return bad
 
 
 def one_wall(street, houses, links):
@@ -399,7 +581,8 @@ def run():
         return [np.asarray(p.coords)[:, :2] - off for p in parts if p.length > 1]
 
     for b in buildings:
-        b.update(origin=b["origin"] - off, door=b["door"] - off, shape=shapely.transform(b["shape"], lambda q: q - off), ground=shapely.transform(b["ground"], lambda q: q - off))
+        b.update(origin=b["origin"] - off, door=b["door"] - off, **{k: shapely.transform(b[k], lambda q: q - off) for k in ("shape", "ground", "land")},
+                 openings=[{**q, "at": q["at"] - off} for q in b["openings"]])
     houses = shapely.transform(houses, lambda q: q - off)
     kinds = params["stage8"]["kinds"]
     road_ways = [(g, r["width_m"], r["kind"], r["name"]) for r in roads["roads"] for g in cropped(flat(r))]
@@ -445,9 +628,15 @@ def run():
 
     links = []
     for b in buildings:
+        if "over" in b:
+            continue
         level, start, at, lane_z, half = floor_level(before, b, road_lines + town_ways, cfg)
         b.update(floor=level, start=start, at=at, lane_z=lane_z, half=half)
-    share_steps(buildings, cfg)
+    share_steps([b for b in buildings if "over" not in b], cfg)
+    for b in buildings:
+        if "over" in b:
+            under = code[b["over"]]
+            b.update(floor=under["floor"] + b["upper_floor_above_lower_m"], start=under["start"], at=under["at"], half=under["half"], lane_z=under["lane_z"])
     for b in buildings:                                                # a path that ends at a door climbs evenly to its floor
         for g in shaped[:len(lane_lines)]:
             for end in (0, -1):
@@ -467,7 +656,7 @@ def run():
         b["lane_z"] = float(g[np.hypot(*(g[:, :2] - b["at"]).T).argmin(), 2])
     for b in buildings:
         far = np.hypot(*(b["at"] - b["start"]))
-        if b["code"] in cfg["no_doorsteps"] or far - b["half"] < 0.3 or far > 14:
+        if "over" in b or b["code"] in cfg["no_doorsteps"] or far - b["half"] < 0.3 or far > 14:
             continue
         s = np.linspace(0, 1, max(int(far / 0.25), 3))[:, None]
         edge = 1 - b["half"] / far
@@ -500,7 +689,8 @@ def run():
 
     # Walls and steps
     ways = [(g, half) for g, half in lanes] + [(g, w) for g, w, _ in links] + [(np.column_stack([g, np.zeros(len(g))]), w / 2) for g, w, _, _ in road_ways]
-    walls = house_walls(h, buildings, ways, pad)
+    walls = house_walls(h, buildings, ways, downhill(before, buildings))
+    banks = earth_banks(h, buildings, ways, cfg)
     street_walls = lane_walls(h, [{"corners": np.asarray(b["ground"].exterior.coords), "kind": "public"} for b in buildings],
                         [{"name": n, "width_m": w, "points": g[:, :2]} for g, (n, w) in zip(shaped, lane_info)], [],
                         [{"points_game_m": np.column_stack([g, np.zeros(len(g))]), "width_m": w} for g, w, _, _ in road_ways])
@@ -523,7 +713,7 @@ def run():
     pts = np.vstack([g[:, :2] for g in new_ways])
     room = np.concatenate([np.full(len(g), w) for g, (_, w) in zip(new_ways, lanes)])
     xy, hit = push_off(xy, cKDTree(pts), pts, room + cfg17["tree_gap_m"])
-    stand = shapely.distance(taken, shapely.points(xy)) > 0.6
+    stand = shapely.distance(taken, shapely.points(xy)) > 2
     count["trees_moved"], count["trees_gone"] = int((hit & stand).sum()), int((~stand).sum())
     for t, (x, y), z in zip(trees, xy, sample(whole, xy)):
         t["X"], t["Y"], t["Z"] = (round(x * 100), round(y * 100), round(float(z) * 100))
@@ -567,12 +757,16 @@ def run():
     write("farmland.json", shift(read("farmland.json"), dh))
     write("settings.json", shift(read("settings.json"), dh), 1)
 
+    earth = write_earth(OUTPUT / f"towns/{TOWN}_earth.glb", banks, off, cfg["earth_origin_game_m"])
     town = town_file(whole, buildings, shaped, lane_info, links, walls, off, cfg)
+    town["earth"] = {"file": f"{TOWN}_earth.glb", "location_unreal_cm": [100 * v for v in cfg["earth_origin_game_m"]] + [0], "meshes": [f"SM_Capernaum_Earth_{n}" for n in earth],
+                     "note": "earth that lies against the uphill walls: use the landscape's own ground material and block the player with the mesh itself"}
     write(f"towns/{TOWN}.json", town, 1)
     add_to_readme(OUTPUT / "README.md")
 
     # 6. Checks
-    report = {"buildings": len(buildings), "steps_at_doors": sum(k["name"].endswith("door steps") for k in town["stairs"]), "mending_rounds": turns, **count,
+    report = {"buildings": sum("over" not in b for b in buildings), "earth_banks": len(earth), "earth_highest_at_a_wall_m": round(float(max(q["up"].max() for q in banks)), 2),
+              "earth_in_the_way": check_earth(banks, buildings, h, ways), "stone_walls": len(walls), "stone_wall_m": round(sum(LineString(w["points"]).length for w in walls)), "steps_at_doors": sum(k["name"].endswith("door steps") for k in town["stairs"]), "mending_rounds": turns, **count,
               "ground_changed_m2": int((np.abs(dh) > 0.02).sum()), "most_cut_m": round(float(-dh.min()), 1), "most_filled_m": round(float(dh.max()), 1),
               "changed_lake": bool((np.abs(dh) > 0.001)[lake].any())}
     uneven, bare = [], []
@@ -580,12 +774,18 @@ def run():
         if b["code"] in cfg["shore"]:
             continue
         cells = raster([b["ground"].buffer(0.3)], h.shape)
+        if "over" in b:                                                # the step down lies hidden behind the lower rooms
+            cells = raster([b["ground"].difference(code[b["over"]]["ground"].buffer(1.7))], h.shape)
+        elif "lower_level_game_m" in b:
+            cells = raster([b["land"]], h.shape)
         if b["code"] == "X2":
             cells &= ~raster([b["ground"].buffer(1)], h.shape) | (np.abs(h - b["floor"]) < 0.2)
         off_by = np.abs(h[cells] - b["floor"]).max()
         if off_by > 0.1:
             uneven.append([b["code"], round(float(off_by), 2)])
         ring = np.array(b["shape"].buffer(0.1).exterior.coords)
+        if "over" in b:
+            ring = ring[shapely.distance(code[b["over"]]["ground"], shapely.points(ring)) > SEAM_M]
         gap = float((b["floor"] - sample(h, ring)).max())
         if gap > 0.14:                                                 # the models' walls start 14 cm under the ground
             bare.append([b["code"], round(gap, 2)])
@@ -593,11 +793,11 @@ def run():
     report["floors"] = {b["code"]: {"floor_m": round(b["floor"], 2), "above_the_lane_m": round(b["floor"] - b["lane_z"], 2),
                                     "deepest_cut_m": round(float((before[c := raster([b["ground"]], h.shape)] - b["floor"]).max()), 1), "highest_fill_m": round(float((b["floor"] - before[c]).max()), 1)} for b in buildings}
     report["walk"] = check(whole, lake | water, cfg17, params, HILL_TOWNS + (TOWN,))
-    report["ok"] = report["walk"]["ok"] and not uneven and not bare and not report["changed_lake"]
+    report["ok"] = report["walk"]["ok"] and not uneven and not bare and not report["earth_in_the_way"] and not report["changed_lake"]
     with open(RENDERS / "stage18_report.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=1)
     print(json.dumps({k: v for k, v in report.items() if k != "floors"}, indent=1))
-    render(h, wet, buildings, town, road_ways, off)
+    render(h, wet, buildings, town, road_ways, off, banks)
     if not report["ok"]:
         raise SystemExit("Stage 18 check failed: see renders/stage18_report.json")
 
@@ -612,13 +812,21 @@ def keep_old_flags(there, entries, kept, off):
 
 def town_file(whole, buildings, shaped, info, links, walls, off, cfg):
     out = []
+    upper = {b["over"]: b for b in buildings if "over" in b}
     for b in buildings:
+        if "over" in b:
+            continue
         ring = np.asarray(b["shape"].simplify(0.15).exterior.coords)[:-1] + off
         o = b["origin"] + off
         out.append({"code": b["code"], "name": b["who"], "type": "camp" if b["code"] == "P7" else "shore" if b["code"] in cfg["shore"] else "house" if b["code"][0] in "HSWEU" and b["code"] not in ("W1b", "W6s") else "building", "model": b["model"],
                     "release": b["release"], "size_m": b["size_m"], "location_unreal_cm": [round(float(o[0]) * 100, 1), round(float(o[1]) * 100, 1), round(b["floor"] * 100, 1)],
                     "yaw_deg": b["yaw_ue_deg"], "street_door_unreal_cm": [round(float(v) * 100) for v in b["door"] + off] + [round(b["floor"] * 100)],
                     "ground_is_level": b["code"] not in cfg["shore"], "floors": [{"corners_unreal_cm": cm(ring, np.full(len(ring), b["floor"])), "floor_z_cm": round(b["floor"] * 100)}]})
+        if b["code"] in upper:
+            u = upper[b["code"]]
+            ring = np.asarray(u["shape"].simplify(0.15).exterior.coords)[:-1] + off
+            out[-1]["model_upper"], out[-1]["upper_location_unreal_cm"] = b["model_upper"], [*out[-1]["location_unreal_cm"][:2], round(u["floor"] * 100, 1)]
+            out[-1]["floors"].append({"corners_unreal_cm": cm(ring, np.full(len(ring), u["floor"])), "floor_z_cm": round(u["floor"] * 100)})
     lanes, stairs = [], []
     for g, (n, w) in zip(shaped, info):
         q = simple(g[:, :2] + off)
@@ -638,7 +846,9 @@ def town_file(whole, buildings, shaped, info, links, walls, off, cfg):
 README_ROW = "| `towns/capernaum.json` | Where every building of Capernaum stands: model, location, turn and floor height, with the lanes, doorsteps and stone walls |"
 README_SECTION = """## Capernaum
 
-`towns/capernaum.json` places all 80 buildings. Put every part of a `model` at `location_unreal_cm`, turned by `yaw_deg`; that is the model's own origin, and its Z is the floor. The heightmap is already level under each one, so shape nothing by hand. `release` names the download the model is in. Build stone steps along every line in `stairs`, from the street door to the lane. `lane_walls` are dry stone walls that hold the ground between levels, each with a bottom line and a top line down its middle, `lane_walls_thick_m` thick. The quay, Zebedee's jetty and the boatyard stand on the shore, where the ground slopes under them as their models expect.
+`towns/capernaum.json` places all 80 buildings. Put every part of a `model` at `location_unreal_cm`, turned by `yaw_deg`; that is the model's own origin, and its Z is the floor. The heightmap is already level under each one, so shape nothing by hand. `release` names the download the model is in. Build stone steps along every line in `stairs`, from the street door to the lane. Five homes have two models: put `model_upper` at `upper_location_unreal_cm` with the same turn.
+
+`towns/capernaum_earth.glb` is the earth that lies against the uphill walls, one mesh per building. The land has one point per metre and cannot reach a wall by itself. Import the file at the location under `earth` (metres become centimetres, X east, Y south), give it the landscape's ground material, and use the mesh itself for collision. The building's own wall holds this earth, so build no other wall there. `lane_walls` are dry stone walls that hold the ground between levels, each with a bottom line and a top line down its middle, `lane_walls_thick_m` thick. The quay, Zebedee's jetty and the boatyard stand on the shore, where the ground slopes under them as their models expect.
 """
 
 
@@ -655,7 +865,7 @@ def add_to_readme(path):
     path.write_text(text, encoding="utf-8")
 
 
-def render(h, wet, buildings, town, road_ways, off):
+def render(h, wet, buildings, town, road_ways, off, banks):
     shade = LightSource(315, 40).hillshade(h, vert_exag=1.5)
     rgb = np.array([0.93, 0.89, 0.78]) * (0.4 + 0.6 * shade)[..., None]
     rgb[wet] = [0.62, 0.77, 0.87]
@@ -671,12 +881,15 @@ def render(h, wet, buildings, town, road_ways, off):
         ax.plot(*flat(k).T, color="#d81b60", lw=2.5)
     for w in town["lane_walls"]:
         ax.plot(*(np.array(w["bottom_unreal_cm"])[:, :2] / 100).T, color="#333333", lw=1.4)
+    for q in banks:
+        edge = np.vstack([q["rows"][0][:, :2], q["rows"][-1][::-1, :2]]) + off
+        ax.fill(*edge.T, color="#8d9a4a", alpha=0.8, lw=0)
     for b in buildings:
         ring = np.asarray(b["shape"].exterior.coords) + off
         ax.fill(*ring.T, color="#d9985f", alpha=0.6, lw=0)
         c = b["shape"].centroid
         ax.text(c.x + x0, c.y + y0, f"{b['code']}\n{b['floor']:.1f}", fontsize=6, ha="center", va="center")
-    ax.set(xlim=(930, 1470), ylim=(645, 335), title="Capernaum: floors (m above the lake), lanes, doorsteps (pink) and walls (black)", aspect="equal")
+    ax.set(xlim=(930, 1470), ylim=(645, 335), title="Capernaum: floors (m above the lake), lanes, doorsteps (pink), walls (black) and earth against the buildings (green)", aspect="equal")
     fig.tight_layout()
     fig.savefig(RENDERS / "stage18_capernaum.png")
     plt.close(fig)

@@ -151,7 +151,9 @@ Nothing invisible stops the player on the east side. Slopes over 35° can't be c
 
 ## Capernaum
 
-`towns/capernaum.json` places all 80 buildings. Put every part of a `model` at `location_unreal_cm`, turned by `yaw_deg`; that is the model's own origin, and its Z is the floor. The heightmap is already level under each one, so shape nothing by hand. `release` names the download the model is in. Build stone steps along every line in `stairs`, from the street door to the lane. `lane_walls` are dry stone walls that hold the ground between levels, each with a bottom line and a top line down its middle, `lane_walls_thick_m` thick. The quay, Zebedee's jetty and the boatyard stand on the shore, where the ground slopes under them as their models expect.
+`towns/capernaum.json` places all 80 buildings. Put every part of a `model` at `location_unreal_cm`, turned by `yaw_deg`; that is the model's own origin, and its Z is the floor. The heightmap is already level under each one, so shape nothing by hand. `release` names the download the model is in. Build stone steps along every line in `stairs`, from the street door to the lane. Five homes have two models: put `model_upper` at `upper_location_unreal_cm` with the same turn.
+
+`towns/capernaum_earth.glb` is the earth that lies against the uphill walls, one mesh per building. The land has one point per metre and cannot reach a wall by itself. Import the file at the location under `earth` (metres become centimetres, X east, Y south), give it the landscape's ground material, and use the mesh itself for collision. The building's own wall holds this earth, so build no other wall there. `lane_walls` are dry stone walls that hold the ground between levels, each with a bottom line and a top line down its middle, `lane_walls_thick_m` thick. The quay, Zebedee's jetty and the boatyard stand on the shore, where the ground slopes under them as their models expect.
 
 ## Holes under the wells
 
@@ -160,4 +162,4 @@ Nothing invisible stops the player on the east side. Slopes over 35° can't be c
 1. Load the mask into the landscape's Visibility layer. We found no official page on importing that layer from a file. If your import tool does not offer it, use the Visibility tool in Sculpt mode and paint the four grid points in `grid_points`: it is one small hole per well.
 2. Put every part of the building at `building_location_unreal_cm` with the yaw in `building_yaw_deg`. The shaft is then in the middle of the hole, and the paving hides the hole's edge. Do not move one without the other.
 
-The land under the wells is not level yet, so Z is only the ground's height at the shaft. Not yet tested in Unreal.
+The land around the well is level. Not yet tested in Unreal.

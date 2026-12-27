@@ -537,7 +537,59 @@
     "middle": 2.0,
     "high": 3.4,
     "at_door": 3.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1093.0,
+      598.51
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1088.68,
+      600.42
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1084.17,
+      601.44
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1079.09,
+      595.86
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1082.93,
+      582.91
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S1",
@@ -599,7 +651,49 @@
     "middle": 2.3,
     "high": 3.0,
     "at_door": 3.0
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1102.25,
+      582.16
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1104.48,
+      578.22
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1096.53,
+      584.63
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1095.06,
+      574.64
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S2",
@@ -677,7 +771,19 @@
     "middle": 2.0,
     "high": 2.6,
     "at_door": 2.4
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1120.37,
+      567.54
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H1",
@@ -1443,7 +1549,99 @@
     "middle": 1.8,
     "high": 2.5,
     "at_door": 2.1
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1149.76,
+      560.51
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1148.0,
+      562.79
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1148.63,
+      566.24
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1148.94,
+      567.81
+     ],
+     "half_width_m": 0.42,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1152.76,
+      583.24
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1148.1,
+      583.91
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1143.4,
+      584.16
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1135.8,
+      574.46
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1142.73,
+      570.48
+     ],
+     "half_width_m": 0.6,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H4",
@@ -1733,7 +1931,39 @@
     "middle": 1.6,
     "high": 2.7,
     "at_door": 2.7
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1206.91,
+      542.12
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1209.73,
+      535.82
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1196.84,
+      530.29
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H7",
@@ -1871,7 +2101,29 @@
     "middle": 2.1,
     "high": 2.7,
     "at_door": 2.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1163.4,
+      556.3
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1160.71,
+      557.83
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H14",
@@ -2077,7 +2329,39 @@
     "middle": 1.8,
     "high": 2.5,
     "at_door": 2.4
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1171.64,
+      558.09
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1176.45,
+      555.04
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1170.72,
+      551.69
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H15",
@@ -2203,7 +2487,29 @@
     "middle": 2.2,
     "high": 3.0,
     "at_door": 2.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1203.7,
+      523.79
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1206.0,
+      521.72
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W2",
@@ -2665,7 +2971,59 @@
     "middle": 16.2,
     "high": 17.5,
     "at_door": 13.7
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      952.11,
+      575.09
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      948.52,
+      577.83
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      945.72,
+      580.55
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      942.53,
+      583.89
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      964.04,
+      593.86
+     ],
+     "half_width_m": 0.6,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W3",
@@ -3211,7 +3569,59 @@
     "middle": 10.2,
     "high": 11.6,
     "at_door": 9.1
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      989.67,
+      583.59
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      985.42,
+      585.63
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      981.71,
+      588.4
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      982.66,
+      595.89
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      995.0,
+      601.38
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W1b",
@@ -3265,265 +3675,331 @@
     "middle": 4.9,
     "high": 6.8,
     "at_door": 6.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1008.34,
+      607.75
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1017.82,
+      621.02
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W4",
    "who": "Hilkiah",
-   "model": "a_3m",
-   "release": "export-2026-12-25",
-   "title": "The cloth trader, mirrored",
+   "model": "t_1",
+   "release": "export-2026-12-27-terraced",
+   "title": "Terraced home",
    "row": "1",
    "origin_game_m": [
-    1010.07,
-    597.45
+    1010.693,
+    596.831
    ],
    "yaw_ue_deg": -39.51,
    "size_m": [
-    18.4,
-    19.7
+    19.8,
+    20.4
    ],
    "center_game_m": [
-    1012.61,
-    582.96
+    1011.69,
+    582.9
    ],
    "outline_game_m": [
     [
-     1005.86,
-     590.1
-    ],
-    [
-     1010.91,
-     594.9
-    ],
-    [
-     1011.44,
-     595.29
-    ],
-    [
-     1012.64,
-     594.3
-    ],
-    [
-     1013.7,
-     593.07
-    ],
-    [
-     1017.43,
-     589.42
-    ],
-    [
-     1017.49,
-     589.37
-    ],
-    [
-     1017.98,
-     589.9
-    ],
-    [
-     1018.09,
-     589.91
-    ],
-    [
-     1019.04,
-     589.23
-    ],
-    [
-     1019.11,
-     589.33
-    ],
-    [
-     1019.24,
-     589.22
-    ],
-    [
-     1019.16,
-     589.13
-    ],
-    [
-     1020.04,
-     588.51
-    ],
-    [
-     1020.12,
-     588.6
-    ],
-    [
-     1020.35,
-     588.31
-    ],
-    [
-     1020.62,
-     588.14
-    ],
-    [
-     1020.7,
-     588.23
-    ],
-    [
-     1020.71,
-     588.06
-    ],
-    [
-     1021.11,
-     587.73
-    ],
-    [
-     1021.23,
-     587.74
-    ],
-    [
-     1021.51,
-     587.45
+     1021.8,
+     580.16
     ],
     [
      1021.61,
-     587.58
-    ],
-    [
-     1021.7,
-     587.5
+     579.89
     ],
     [
      1021.6,
-     587.38
+     579.9
     ],
     [
-     1022.21,
-     586.92
+     1019.66,
+     577.4
     ],
     [
-     1023.36,
-     585.67
+     1016.98,
+     574.0
     ],
     [
-     1023.59,
-     585.89
+     1012.89,
+     570.34
     ],
     [
-     1023.72,
-     585.73
+     1007.42,
+     573.5
     ],
     [
-     1023.49,
-     585.51
+     1002.95,
+     577.59
     ],
     [
-     1023.98,
-     585.11
+     999.19,
+     582.03
     ],
     [
-     1024.5,
-     584.47
+     1001.6,
+     585.77
     ],
     [
-     1022.45,
-     581.55
+     1004.46,
+     589.28
     ],
     [
-     1019.62,
-     577.81
+     1007.08,
+     592.28
     ],
     [
-     1018.66,
-     576.64
+     1007.08,
+     592.28
     ],
     [
-     1015.82,
-     573.95
+     1007.29,
+     592.52
     ],
     [
-     1012.71,
-     569.67
+     1007.45,
+     592.7
     ],
     [
-     1012.32,
-     569.89
+     1007.46,
+     592.7
     ],
     [
-     1011.89,
-     570.45
+     1010.35,
+     595.89
     ],
     [
-     1011.66,
-     570.22
+     1015.2,
+     592.57
     ],
     [
-     1011.57,
-     570.3
+     1017.01,
+     590.96
     ],
     [
-     1011.5,
-     570.41
+     1020.56,
+     588.02
     ],
     [
-     1011.71,
-     570.6
+     1024.39,
+     583.78
     ],
     [
-     1011.64,
-     570.71
+     1021.94,
+     580.36
     ],
     [
-     1009.21,
-     573.28
+     1021.95,
+     580.35
     ],
     [
-     1008.93,
-     573.77
-    ],
-    [
-     1006.98,
-     576.05
-    ],
-    [
-     1006.87,
-     576.3
-    ],
-    [
-     1006.49,
-     576.66
-    ],
-    [
-     1006.51,
-     576.75
-    ],
-    [
-     1006.05,
-     577.19
-    ],
-    [
-     1001.75,
-     582.54
-    ],
-    [
-     1004.64,
-     587.99
-    ],
-    [
-     1004.82,
-     588.15
-    ],
-    [
-     1005.12,
-     588.89
-    ],
-    [
-     1005.86,
-     590.1
+     1021.8,
+     580.16
     ]
    ],
    "street_door_game_m": [
-    1015.99,
-    590.47
+    1015.93,
+    591.55
    ],
-   "street_door_faces_compass_deg": 136,
-   "ground_now_m": {
-    "low": 5.8,
-    "middle": 7.7,
-    "high": 9.3,
-    "at_door": 6.8
-   }
+   "street_door_faces_compass_deg": 138,
+   "model_upper": "t_1u",
+   "lower_level_game_m": [
+    [
+     1007.08,
+     592.28
+    ],
+    [
+     1010.35,
+     595.89
+    ],
+    [
+     1015.2,
+     592.57
+    ],
+    [
+     1017.01,
+     590.96
+    ],
+    [
+     1020.56,
+     588.02
+    ],
+    [
+     1024.39,
+     583.78
+    ],
+    [
+     1021.61,
+     579.89
+    ],
+    [
+     1017.53,
+     584.09
+    ],
+    [
+     1014.08,
+     587.2
+    ],
+    [
+     1012.24,
+     588.71
+    ],
+    [
+     1007.08,
+     592.28
+    ]
+   ],
+   "upper_level_game_m": [
+    [
+     1021.95,
+     580.35
+    ],
+    [
+     1019.66,
+     577.4
+    ],
+    [
+     1016.98,
+     574.0
+    ],
+    [
+     1012.89,
+     570.34
+    ],
+    [
+     1007.42,
+     573.5
+    ],
+    [
+     1002.95,
+     577.59
+    ],
+    [
+     999.19,
+     582.03
+    ],
+    [
+     1001.6,
+     585.77
+    ],
+    [
+     1004.46,
+     589.28
+    ],
+    [
+     1007.45,
+     592.7
+    ],
+    [
+     1012.58,
+     589.15
+    ],
+    [
+     1014.44,
+     587.62
+    ],
+    [
+     1017.91,
+     584.49
+    ],
+    [
+     1021.95,
+     580.35
+    ]
+   ],
+   "upper_floor_above_lower_m": 2.994,
+   "openings": [
+    {
+     "at": [
+      1012.87,
+      593.83
+     ],
+     "half_width_m": 0.85,
+     "bottom_m": 0.9,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1018.6,
+      589.28
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1022.18,
+      585.81
+     ],
+     "half_width_m": 0.67,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1023.32,
+      584.55
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1015.93,
+      591.55
+     ],
+     "half_width_m": 0.52,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1001.35,
+      579.91
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      1005.36,
+      575.76
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    }
+   ]
   },
   {
    "code": "W6s",
@@ -3577,7 +4053,19 @@
     "middle": 4.4,
     "high": 4.9,
     "at_door": 3.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1041.87,
+      578.06
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W6",
@@ -3831,7 +4319,39 @@
     "middle": 4.2,
     "high": 4.7,
     "at_door": 3.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1042.72,
+      571.46
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1048.39,
+      570.87
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1045.96,
+      577.06
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W8",
@@ -4377,7 +4897,59 @@
     "middle": 5.1,
     "high": 7.1,
     "at_door": 3.9
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1061.54,
+      575.72
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1053.35,
+      556.58
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1057.89,
+      555.81
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1062.74,
+      555.07
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1067.6,
+      574.15
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S3",
@@ -4795,7 +5367,59 @@
     "middle": 5.5,
     "high": 7.6,
     "at_door": 4.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1068.79,
+      554.9
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1072.21,
+      551.96
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1075.46,
+      549.79
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1079.39,
+      547.36
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1084.66,
+      570.48
+     ],
+     "half_width_m": 0.6,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X20",
@@ -4849,7 +5473,19 @@
     "middle": 5.9,
     "high": 8.5,
     "at_door": 4.1
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1116.77,
+      550.13
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H3",
@@ -5095,7 +5731,39 @@
     "middle": 3.7,
     "high": 4.2,
     "at_door": 3.3
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1129.69,
+      545.33
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1128.3,
+      548.02
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1134.56,
+      551.28
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H5",
@@ -5289,7 +5957,29 @@
     "middle": 3.5,
     "high": 3.8,
     "at_door": 3.3
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1138.04,
+      545.12
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1142.55,
+      551.57
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H11",
@@ -5543,7 +6233,39 @@
     "middle": 3.6,
     "high": 4.0,
     "at_door": 3.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1148.02,
+      546.36
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1153.45,
+      544.63
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1152.33,
+      551.18
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H10",
@@ -6301,7 +7023,99 @@
     "middle": 4.5,
     "high": 5.4,
     "at_door": 4.1
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1173.16,
+      539.47
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1170.36,
+      538.8
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1167.93,
+      534.3
+     ],
+     "half_width_m": 0.42,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1168.68,
+      535.72
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1161.23,
+      519.9
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1157.18,
+      522.3
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1153.36,
+      525.05
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1153.53,
+      537.37
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1161.42,
+      536.12
+     ],
+     "half_width_m": 0.6,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H12",
@@ -6591,7 +7405,39 @@
     "middle": 4.2,
     "high": 4.9,
     "at_door": 3.9
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1172.82,
+      519.93
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1169.77,
+      526.12
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1182.45,
+      532.12
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H6",
@@ -6881,7 +7727,39 @@
     "middle": 4.1,
     "high": 5.1,
     "at_door": 3.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1182.83,
+      510.41
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1189.14,
+      507.63
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1194.59,
+      520.56
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H13",
@@ -7171,7 +8049,39 @@
     "middle": 4.9,
     "high": 5.8,
     "at_door": 3.9
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1194.8,
+      498.55
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1191.91,
+      504.81
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1204.74,
+      510.48
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H9",
@@ -7585,7 +8495,59 @@
     "middle": 5.4,
     "high": 6.8,
     "at_door": 4.3
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1212.18,
+      483.29
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1209.45,
+      485.1
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1205.85,
+      492.24
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1222.37,
+      494.19
+     ],
+     "half_width_m": 0.85,
+     "bottom_m": 0.9,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1218.91,
+      496.92
+     ],
+     "half_width_m": 0.52,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "H8",
@@ -8147,7 +9109,59 @@
     "middle": 6.6,
     "high": 9.2,
     "at_door": 4.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1236.65,
+      485.65
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1232.8,
+      465.18
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1228.6,
+      467.07
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1224.16,
+      469.16
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1230.74,
+      487.71
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W7",
@@ -8341,7 +9355,29 @@
     "middle": 13.2,
     "high": 13.8,
     "at_door": 12.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      979.79,
+      569.45
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      985.27,
+      575.09
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W9",
@@ -8519,365 +9555,297 @@
     "middle": 12.6,
     "high": 13.2,
     "at_door": 12.1
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      989.54,
+      564.9
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      992.87,
+      564.83
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      992.31,
+      571.14
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "W5",
    "who": "Merab",
-   "model": "d_3",
-   "release": "export-2026-12-25",
-   "title": "The craftsman",
+   "model": "t_3",
+   "release": "export-2026-12-27-terraced",
+   "title": "Terraced home",
    "row": "2",
    "origin_game_m": [
-    998.38,
-    568.99
+    997.672,
+    568.239
    ],
-   "yaw_ue_deg": -33.86,
+   "yaw_ue_deg": -29.86,
    "size_m": [
-    14.4,
+    14.6,
     16.6
    ],
    "center_game_m": [
-    999.21,
-    558.03
+    999.81,
+    557.42
    ],
    "outline_game_m": [
     [
-     992.3,
-     559.63
+     1006.47,
+     554.67
     ],
     [
-     992.41,
-     559.65
+     1006.33,
+     554.4
     ],
     [
-     993.05,
-     560.53
+     1006.32,
+     554.41
     ],
     [
-     996.28,
-     565.2
+     1005.29,
+     552.57
     ],
     [
-     996.39,
-     565.51
-    ],
-    [
-     998.0,
-     567.41
-    ],
-    [
-     998.64,
-     568.0
-    ],
-    [
-     1000.47,
-     567.06
-    ],
-    [
-     1000.69,
-     566.96
-    ],
-    [
-     1000.73,
-     567.03
-    ],
-    [
-     1001.01,
-     566.79
-    ],
-    [
-     1002.16,
-     566.21
-    ],
-    [
-     1002.08,
-     565.88
-    ],
-    [
-     1006.87,
-     562.18
-    ],
-    [
-     1006.46,
-     559.48
-    ],
-    [
-     1006.18,
-     558.84
-    ],
-    [
-     1006.01,
-     557.8
-    ],
-    [
-     1004.84,
-     553.91
-    ],
-    [
-     1004.87,
-     553.6
-    ],
-    [
-     1004.44,
-     552.88
-    ],
-    [
-     1004.56,
-     552.85
-    ],
-    [
-     1004.41,
-     552.76
-    ],
-    [
-     1003.93,
-     551.97
-    ],
-    [
-     1003.87,
-     551.67
-    ],
-    [
-     1003.76,
-     551.65
-    ],
-    [
-     1003.54,
-     551.32
-    ],
-    [
-     1003.48,
-     551.16
-    ],
-    [
-     1003.64,
-     551.11
-    ],
-    [
-     1003.57,
-     551.01
-    ],
-    [
-     1003.45,
-     551.04
-    ],
-    [
-     1003.19,
-     550.59
-    ],
-    [
-     1003.29,
-     550.52
-    ],
-    [
-     1003.2,
-     550.39
-    ],
-    [
-     1003.1,
-     550.46
-    ],
-    [
-     1002.32,
-     549.15
-    ],
-    [
-     1002.29,
-     549.03
-    ],
-    [
-     1002.42,
-     548.94
-    ],
-    [
-     1002.35,
-     548.84
-    ],
-    [
-     1002.22,
-     548.93
-    ],
-    [
-     1001.87,
-     548.34
-    ],
-    [
-     1001.1,
-     548.62
-    ],
-    [
-     999.8,
-     549.35
-    ],
-    [
-     999.66,
-     549.06
-    ],
-    [
-     999.46,
-     549.19
-    ],
-    [
-     999.61,
-     549.42
-    ],
-    [
-     999.28,
-     549.65
-    ],
-    [
-     998.09,
-     550.16
-    ],
-    [
-     997.08,
-     550.74
-    ],
-    [
-     996.88,
-     550.44
-    ],
-    [
-     996.62,
-     550.28
-    ],
-    [
-     995.98,
-     550.75
-    ],
-    [
-     995.82,
-     550.52
-    ],
-    [
-     995.62,
+     1004.17,
      550.66
     ],
     [
-     995.79,
-     550.83
+     1001.83,
+     547.04
     ],
     [
-     995.57,
-     551.08
+     998.61,
+     549.39
     ],
     [
-     994.35,
-     551.99
+     994.19,
+     551.35
     ],
     [
-     994.25,
-     551.91
+     990.36,
+     554.41
     ],
     [
-     994.31,
-     552.07
+     991.99,
+     558.1
     ],
     [
-     993.88,
-     552.36
+     993.48,
+     560.85
     ],
     [
-     993.83,
-     552.29
+     995.14,
+     563.59
     ],
     [
-     993.73,
-     552.36
+     997.5,
+     567.49
     ],
     [
-     993.8,
-     552.46
+     1000.96,
+     565.77
     ],
     [
-     992.96,
-     553.07
+     1003.58,
+     564.47
     ],
     [
-     992.76,
-     553.35
+     1009.45,
+     560.5
     ],
     [
-     992.55,
-     553.39
+     1006.59,
+     554.9
     ],
     [
-     992.61,
-     553.49
+     1006.59,
+     554.89
     ],
     [
-     992.43,
-     553.72
-    ],
-    [
-     992.33,
-     553.78
-    ],
-    [
-     992.24,
-     553.65
-    ],
-    [
-     992.17,
-     553.7
-    ],
-    [
-     992.28,
-     553.86
-    ],
-    [
-     992.01,
-     554.09
-    ],
-    [
-     991.96,
-     554.03
-    ],
-    [
-     991.86,
-     554.1
-    ],
-    [
-     991.93,
-     554.19
-    ],
-    [
-     991.28,
-     555.02
-    ],
-    [
-     990.89,
-     554.94
-    ],
-    [
-     990.81,
-     555.04
-    ],
-    [
-     991.02,
-     555.28
-    ],
-    [
-     990.38,
-     556.05
-    ],
-    [
-     992.3,
-     559.63
+     1006.47,
+     554.67
     ]
    ],
    "street_door_game_m": [
-    1003.78,
-    564.25
+    1004.94,
+    563.23
    ],
-   "street_door_faces_compass_deg": 143,
-   "ground_now_m": {
-    "low": 10.6,
-    "middle": 12.3,
-    "high": 13.7,
-    "at_door": 11.0
-   }
+   "street_door_faces_compass_deg": 146,
+   "model_upper": "t_3u",
+   "lower_level_game_m": [
+    [
+     995.0,
+     563.36
+    ],
+    [
+     997.5,
+     567.49
+    ],
+    [
+     1000.96,
+     565.77
+    ],
+    [
+     1003.58,
+     564.47
+    ],
+    [
+     1009.45,
+     560.5
+    ],
+    [
+     1006.33,
+     554.4
+    ],
+    [
+     1000.07,
+     558.36
+    ],
+    [
+     1000.77,
+     559.89
+    ],
+    [
+     998.41,
+     561.09
+    ],
+    [
+     995.0,
+     563.36
+    ]
+   ],
+   "upper_level_game_m": [
+    [
+     1006.59,
+     554.89
+    ],
+    [
+     1005.29,
+     552.57
+    ],
+    [
+     1004.17,
+     550.66
+    ],
+    [
+     1001.83,
+     547.04
+    ],
+    [
+     998.61,
+     549.39
+    ],
+    [
+     994.19,
+     551.35
+    ],
+    [
+     990.36,
+     554.41
+    ],
+    [
+     991.99,
+     558.1
+    ],
+    [
+     993.48,
+     560.85
+    ],
+    [
+     995.29,
+     563.83
+    ],
+    [
+     998.69,
+     561.57
+    ],
+    [
+     1001.51,
+     560.15
+    ],
+    [
+     1000.79,
+     558.58
+    ],
+    [
+     1006.59,
+     554.89
+    ]
+   ],
+   "upper_floor_above_lower_m": 2.994,
+   "openings": [
+    {
+     "at": [
+      999.27,
+      566.3
+     ],
+     "half_width_m": 0.85,
+     "bottom_m": 0.9,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1004.93,
+      563.23
+     ],
+     "half_width_m": 0.55,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      992.5,
+      553.05
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      996.72,
+      550.53
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      1000.37,
+      548.46
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    }
+   ]
   },
   {
    "code": "W1",
@@ -9539,7 +10507,99 @@
     "middle": 9.7,
     "high": 12.5,
     "at_door": 7.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1019.69,
+      554.77
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1023.45,
+      554.17
+     ],
+     "half_width_m": 0.75,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1027.96,
+      553.25
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1032.9,
+      552.01
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1037.45,
+      550.35
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1013.66,
+      527.59
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1018.18,
+      526.28
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1022.78,
+      525.31
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1027.37,
+      524.75
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S5",
@@ -9953,7 +11013,59 @@
     "middle": 8.9,
     "high": 9.9,
     "at_door": 7.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1054.17,
+      533.75
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1050.9,
+      533.95
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1044.22,
+      538.34
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1057.56,
+      548.27
+     ],
+     "half_width_m": 0.85,
+     "bottom_m": 0.9,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1053.21,
+      548.91
+     ],
+     "half_width_m": 0.52,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S7",
@@ -10319,7 +11431,59 @@
     "middle": 9.6,
     "high": 10.5,
     "at_door": 8.6
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1070.39,
+      526.37
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1067.02,
+      528.72
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1063.67,
+      530.53
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1059.13,
+      533.0
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1073.43,
+      541.88
+     ],
+     "half_width_m": 0.52,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S4",
@@ -10517,7 +11681,39 @@
     "middle": 5.8,
     "high": 6.1,
     "at_door": 5.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1129.87,
+      518.15
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1132.57,
+      519.52
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1129.42,
+      525.83
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S9",
@@ -10915,7 +12111,69 @@
     "middle": 6.4,
     "high": 7.4,
     "at_door": 5.7
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1146.64,
+      497.94
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1142.29,
+      499.99
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1134.46,
+      508.62
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1136.22,
+      512.1
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1138.41,
+      516.37
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1152.39,
+      516.38
+     ],
+     "half_width_m": 0.6,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E3",
@@ -11053,7 +12311,29 @@
     "middle": 6.5,
     "high": 6.8,
     "at_door": 6.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1161.29,
+      510.82
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1163.6,
+      508.75
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E9",
@@ -11247,7 +12527,29 @@
     "middle": 6.4,
     "high": 6.8,
     "at_door": 6.0
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1162.31,
+      501.51
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1169.55,
+      504.57
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E6",
@@ -11537,7 +12839,39 @@
     "middle": 7.1,
     "high": 8.0,
     "at_door": 7.0
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1167.62,
+      485.28
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1173.99,
+      482.66
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1179.13,
+      495.71
+     ],
+     "half_width_m": 0.8,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E1",
@@ -11727,7 +13061,49 @@
     "middle": 8.1,
     "high": 8.5,
     "at_door": 7.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1183.44,
+      481.24
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1182.41,
+      484.41
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1184.18,
+      485.17
+     ],
+     "half_width_m": 0.4,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1188.62,
+      485.7
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E4",
@@ -11893,7 +13269,29 @@
     "middle": 9.1,
     "high": 9.5,
     "at_door": 8.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1198.7,
+      468.38
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1200.15,
+      476.11
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E8",
@@ -12019,7 +13417,29 @@
     "middle": 9.6,
     "high": 9.9,
     "at_door": 9.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1207.99,
+      469.39
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1205.48,
+      471.21
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E11",
@@ -12265,18 +13685,50 @@
     "middle": 10.7,
     "high": 11.2,
     "at_door": 10.7
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1210.83,
+      456.89
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1210.63,
+      459.91
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1217.67,
+      460.41
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "U2",
    "who": "Uzziel",
-   "model": "d_1",
-   "release": "export-2026-12-25",
-   "title": "The farmer",
+   "model": "t_3m",
+   "release": "export-2026-12-27-terraced",
+   "title": "Terraced home",
    "row": "3",
    "origin_game_m": [
-    975.55,
-    548.48
+    975.857,
+    548.811
    ],
    "yaw_ue_deg": -32.09,
    "size_m": [
@@ -12284,592 +13736,504 @@
     16.6
    ],
    "center_game_m": [
-    977.38,
-    537.41
+    977.68,
+    537.86
    ],
    "outline_game_m": [
     [
-     972.46,
-     543.21
+     972.27,
+     542.65
     ],
     [
-     975.95,
-     547.2
+     975.86,
+     547.81
     ],
     [
-     976.2,
-     547.38
+     982.13,
+     544.5
     ],
     [
-     982.6,
-     543.41
+     984.5,
+     542.8
     ],
     [
-     984.21,
-     542.45
+     987.64,
+     540.55
     ],
     [
-     984.48,
-     542.42
+     985.31,
+     536.64
     ],
     [
-     985.73,
-     541.64
+     983.68,
+     533.87
     ],
     [
-     985.79,
-     541.51
+     981.96,
+     531.28
     ],
     [
-     986.93,
-     540.69
+     979.46,
+     528.09
     ],
     [
-     984.6,
-     535.17
-    ],
-    [
-     981.03,
-     531.51
-    ],
-    [
-     979.35,
-     527.55
-    ],
-    [
-     978.58,
-     527.75
-    ],
-    [
-     977.93,
-     528.07
-    ],
-    [
-     977.83,
-     527.99
-    ],
-    [
-     977.15,
-     528.32
-    ],
-    [
-     977.1,
-     528.17
-    ],
-    [
-     977.01,
-     528.18
-    ],
-    [
-     976.99,
-     528.37
-    ],
-    [
-     975.97,
-     528.78
-    ],
-    [
-     975.76,
-     528.82
-    ],
-    [
-     975.69,
-     528.72
-    ],
-    [
-     975.59,
-     528.78
-    ],
-    [
-     975.63,
-     528.85
-    ],
-    [
-     975.15,
-     529.06
-    ],
-    [
-     975.0,
-     528.96
-    ],
-    [
-     974.97,
-     529.07
-    ],
-    [
-     973.68,
-     529.88
-    ],
-    [
-     973.5,
-     529.66
-    ],
-    [
-     973.4,
-     529.73
-    ],
-    [
-     973.35,
-     529.8
-    ],
-    [
-     973.5,
+     974.96,
      530.04
     ],
     [
-     970.82,
-     532.01
+     971.15,
+     533.02
     ],
     [
-     970.3,
-     532.62
+     967.56,
+     534.76
     ],
     [
-     970.06,
-     532.68
+     969.67,
+     538.52
     ],
     [
-     970.11,
-     532.83
+     970.81,
+     540.41
     ],
     [
-     969.72,
-     533.12
+     971.95,
+     542.18
     ],
     [
-     969.75,
-     533.24
+     971.94,
+     542.19
     ],
     [
-     969.56,
-     533.46
+     972.12,
+     542.44
     ],
     [
-     969.34,
-     533.41
+     972.26,
+     542.65
     ],
     [
-     969.4,
-     533.66
-    ],
-    [
-     968.68,
-     534.48
-    ],
-    [
-     968.38,
-     534.29
-    ],
-    [
-     968.29,
-     534.45
-    ],
-    [
-     968.49,
-     534.7
-    ],
-    [
-     967.72,
-     535.51
-    ],
-    [
-     967.83,
-     535.82
-    ],
-    [
-     969.46,
-     537.44
-    ],
-    [
-     970.38,
-     538.47
-    ],
-    [
-     970.66,
-     538.91
-    ],
-    [
-     972.46,
-     543.21
+     972.27,
+     542.65
     ]
    ],
    "street_door_game_m": [
-    979.75,
-    544.88
+    980.39,
+    545.11
    ],
-   "street_door_faces_compass_deg": 148,
-   "ground_now_m": {
-    "low": 16.0,
-    "middle": 17.9,
-    "high": 20.3,
-    "at_door": 16.8
-   }
+   "street_door_faces_compass_deg": 152,
+   "model_upper": "t_3um",
+   "lower_level_game_m": [
+    [
+     985.17,
+     536.41
+    ],
+    [
+     981.57,
+     538.34
+    ],
+    [
+     979.4,
+     539.87
+    ],
+    [
+     978.38,
+     538.53
+    ],
+    [
+     971.94,
+     542.19
+    ],
+    [
+     975.86,
+     547.81
+    ],
+    [
+     982.13,
+     544.5
+    ],
+    [
+     984.5,
+     542.8
+    ],
+    [
+     987.64,
+     540.55
+    ],
+    [
+     985.17,
+     536.41
+    ]
+   ],
+   "upper_level_game_m": [
+    [
+     972.26,
+     542.65
+    ],
+    [
+     978.24,
+     539.25
+    ],
+    [
+     979.28,
+     540.63
+    ],
+    [
+     981.87,
+     538.82
+    ],
+    [
+     985.46,
+     536.89
+    ],
+    [
+     983.68,
+     533.87
+    ],
+    [
+     981.96,
+     531.28
+    ],
+    [
+     979.46,
+     528.09
+    ],
+    [
+     974.96,
+     530.04
+    ],
+    [
+     971.15,
+     533.02
+    ],
+    [
+     967.56,
+     534.76
+    ],
+    [
+     969.67,
+     538.52
+    ],
+    [
+     970.81,
+     540.41
+    ],
+    [
+     972.26,
+     542.65
+    ]
+   ],
+   "upper_floor_above_lower_m": 2.994,
+   "openings": [
+    {
+     "at": [
+      985.77,
+      541.55
+     ],
+     "half_width_m": 0.85,
+     "bottom_m": 0.9,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      980.39,
+      545.11
+     ],
+     "half_width_m": 0.55,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      977.26,
+      529.35
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      973.05,
+      531.89
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      969.5,
+      534.13
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    }
+   ]
   },
   {
    "code": "U5",
    "who": "Azgad",
-   "model": "d_4m",
-   "release": "export-2026-12-25",
-   "title": "The two brothers, mirrored",
+   "model": "t_3",
+   "release": "export-2026-12-27-terraced",
+   "title": "Terraced home",
    "row": "3",
    "origin_game_m": [
-    990.04,
-    538.8
+    990.9,
+    539.905
    ],
-   "yaw_ue_deg": -30.2,
+   "yaw_ue_deg": -36.2,
    "size_m": [
-    15.2,
-    16.7
+    14.6,
+    16.6
    ],
    "center_game_m": [
-    992.24,
-    527.47
+    991.84,
+    528.92
    ],
    "outline_game_m": [
     [
-     982.96,
-     527.05
+     998.14,
+     525.45
     ],
     [
-     983.22,
-     526.95
+     997.97,
+     525.2
     ],
     [
-     983.5,
-     527.43
-    ],
-    [
-     983.71,
-     527.54
-    ],
-    [
-     987.36,
-     531.43
-    ],
-    [
-     988.06,
-     532.88
-    ],
-    [
-     988.44,
-     534.0
-    ],
-    [
-     990.05,
-     537.09
-    ],
-    [
-     996.6,
-     534.75
-    ],
-    [
-     997.46,
-     533.84
-    ],
-    [
-     998.85,
-     532.66
-    ],
-    [
-     1000.98,
-     530.59
-    ],
-    [
-     1001.29,
-     530.41
-    ],
-    [
-     1001.79,
-     529.84
-    ],
-    [
-     998.62,
-     525.9
-    ],
-    [
-     998.5,
-     525.37
-    ],
-    [
-     996.96,
-     521.45
-    ],
-    [
-     996.7,
-     520.68
+     997.97,
+     525.21
     ],
     [
      996.74,
-     520.6
+     523.48
     ],
     [
-     995.42,
-     518.41
-    ],
-    [
-     994.47,
-     517.02
-    ],
-    [
-     994.36,
-     516.99
-    ],
-    [
-     993.53,
-     517.71
-    ],
-    [
-     993.23,
-     517.83
-    ],
-    [
-     993.27,
-     517.9
-    ],
-    [
-     992.76,
-     518.2
-    ],
-    [
-     992.61,
-     518.43
-    ],
-    [
-     992.44,
-     518.53
-    ],
-    [
-     992.38,
-     518.42
-    ],
-    [
-     992.27,
-     518.48
-    ],
-    [
-     992.35,
-     518.62
-    ],
-    [
-     992.05,
-     518.89
-    ],
-    [
-     991.84,
-     518.69
-    ],
-    [
-     991.73,
-     518.75
-    ],
-    [
-     991.68,
-     518.83
-    ],
-    [
-     991.86,
-     519.05
-    ],
-    [
-     991.25,
-     519.59
-    ],
-    [
-     991.11,
-     519.67
-    ],
-    [
-     990.94,
-     519.45
-    ],
-    [
-     990.76,
-     519.55
-    ],
-    [
-     990.92,
-     519.74
-    ],
-    [
-     990.84,
-     519.92
-    ],
-    [
-     990.41,
-     520.22
-    ],
-    [
-     990.3,
-     520.19
-    ],
-    [
-     990.33,
-     520.31
-    ],
-    [
-     989.84,
-     520.59
-    ],
-    [
-     989.63,
-     520.86
-    ],
-    [
-     989.32,
-     520.89
-    ],
-    [
-     989.38,
-     521.0
-    ],
-    [
-     989.27,
-     521.11
-    ],
-    [
-     988.46,
+     995.41,
      521.72
     ],
     [
-     988.46,
-     522.04
+     992.7,
+     518.37
     ],
     [
-     988.38,
-     521.9
+     989.75,
+     521.06
     ],
     [
-     988.28,
-     521.96
+     985.58,
+     523.5
     ],
     [
-     988.34,
-     522.07
+     982.1,
+     526.96
     ],
     [
-     988.01,
-     522.21
+     984.13,
+     530.46
     ],
     [
-     987.91,
-     522.04
+     985.91,
+     533.03
     ],
     [
-     987.83,
-     522.23
+     987.87,
+     535.56
     ],
     [
-     987.41,
-     522.38
+     990.64,
+     539.17
     ],
     [
-     987.31,
-     522.21
+     993.9,
+     537.09
     ],
     [
-     987.24,
-     522.25
+     996.36,
+     535.52
     ],
     [
-     987.32,
-     522.38
+     1001.76,
+     530.92
     ],
     [
-     986.85,
-     522.52
+     998.28,
+     525.67
     ],
     [
-     986.66,
-     522.35
+     998.29,
+     525.66
     ],
     [
-     986.67,
-     522.53
-    ],
-    [
-     986.25,
-     522.68
-    ],
-    [
-     986.05,
-     522.43
-    ],
-    [
-     985.89,
-     522.47
-    ],
-    [
-     985.82,
-     522.51
-    ],
-    [
-     985.9,
-     522.8
-    ],
-    [
-     981.8,
-     524.03
-    ],
-    [
-     981.74,
-     524.24
-    ],
-    [
-     982.28,
-     525.18
-    ],
-    [
-     982.2,
-     525.27
-    ],
-    [
-     982.36,
-     525.32
-    ],
-    [
-     982.57,
-     525.75
-    ],
-    [
-     982.47,
-     525.81
-    ],
-    [
-     982.53,
-     525.91
-    ],
-    [
-     982.63,
-     525.85
-    ],
-    [
-     983.01,
-     526.51
-    ],
-    [
-     983.1,
-     526.74
-    ],
-    [
-     982.86,
-     526.88
-    ],
-    [
-     982.96,
-     527.05
+     998.14,
+     525.45
     ]
    ],
    "street_door_game_m": [
-    997.72,
-    533.3
+    997.56,
+    534.12
    ],
-   "street_door_faces_compass_deg": 137,
-   "ground_now_m": {
-    "low": 14.1,
-    "middle": 16.1,
-    "high": 18.6,
-    "at_door": 14.5
-   }
+   "street_door_faces_compass_deg": 140,
+   "model_upper": "t_3u",
+   "lower_level_game_m": [
+    [
+     987.7,
+     535.35
+    ],
+    [
+     990.64,
+     539.17
+    ],
+    [
+     993.9,
+     537.09
+    ],
+    [
+     996.36,
+     535.52
+    ],
+    [
+     1001.76,
+     530.92
+    ],
+    [
+     997.97,
+     525.2
+    ],
+    [
+     992.19,
+     529.82
+    ],
+    [
+     993.06,
+     531.26
+    ],
+    [
+     990.84,
+     532.72
+    ],
+    [
+     987.7,
+     535.35
+    ]
+   ],
+   "upper_level_game_m": [
+    [
+     998.29,
+     525.66
+    ],
+    [
+     996.74,
+     523.48
+    ],
+    [
+     995.41,
+     521.72
+    ],
+    [
+     992.7,
+     518.37
+    ],
+    [
+     989.75,
+     521.06
+    ],
+    [
+     985.58,
+     523.5
+    ],
+    [
+     982.1,
+     526.96
+    ],
+    [
+     984.13,
+     530.46
+    ],
+    [
+     985.91,
+     533.03
+    ],
+    [
+     988.05,
+     535.79
+    ],
+    [
+     991.18,
+     533.18
+    ],
+    [
+     993.82,
+     531.44
+    ],
+    [
+     992.93,
+     529.96
+    ],
+    [
+     998.29,
+     525.66
+    ]
+   ],
+   "upper_floor_above_lower_m": 2.994,
+   "openings": [
+    {
+     "at": [
+      992.27,
+      537.8
+     ],
+     "half_width_m": 0.85,
+     "bottom_m": 0.9,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      997.56,
+      534.12
+     ],
+     "half_width_m": 0.55,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      984.08,
+      525.38
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      987.99,
+      522.41
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      991.39,
+      519.94
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    }
+   ]
   },
   {
    "code": "S6",
@@ -13399,7 +14763,49 @@
     "middle": 13.6,
     "high": 15.1,
     "at_door": 12.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1036.17,
+      520.71
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1043.96,
+      518.5
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1049.57,
+      514.43
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1040.84,
+      519.6
+     ],
+     "half_width_m": 0.6,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "U3",
@@ -13689,7 +15095,49 @@
     "middle": 13.1,
     "high": 14.4,
     "at_door": 12.0
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1058.65,
+      500.05
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1055.3,
+      501.1
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1050.19,
+      504.3
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1063.42,
+      514.32
+     ],
+     "half_width_m": 0.55,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S10",
@@ -14175,7 +15623,69 @@
     "middle": 13.1,
     "high": 15.3,
     "at_door": 11.9
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1067.18,
+      490.93
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1071.64,
+      489.15
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1083.3,
+      489.34
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1084.64,
+      493.01
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1086.26,
+      497.53
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1076.7,
+      507.73
+     ],
+     "half_width_m": 0.6,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "S8",
@@ -14409,7 +15919,39 @@
     "middle": 9.1,
     "high": 10.8,
     "at_door": 8.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1120.82,
+      497.93
+     ],
+     "half_width_m": 0.85,
+     "bottom_m": 0.9,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1111.8,
+      481.53
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1124.96,
+      495.79
+     ],
+     "half_width_m": 0.55,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E2",
@@ -14899,7 +16441,49 @@
     "middle": 9.2,
     "high": 10.4,
     "at_door": 8.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1147.29,
+      484.66
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1140.43,
+      488.98
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1133.66,
+      490.43
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1143.34,
+      487.4
+     ],
+     "half_width_m": 0.6,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E5",
@@ -15077,7 +16661,39 @@
     "middle": 8.9,
     "high": 9.3,
     "at_door": 8.6
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1151.28,
+      472.22
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1154.52,
+      471.48
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1155.25,
+      477.78
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E7",
@@ -15283,7 +16899,39 @@
     "middle": 9.6,
     "high": 10.1,
     "at_door": 9.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1161.43,
+      465.01
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1157.35,
+      468.99
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1163.66,
+      471.07
+     ],
+     "half_width_m": 0.47,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "E10",
@@ -15449,493 +17097,269 @@
     "middle": 10.4,
     "high": 10.9,
     "at_door": 9.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1167.49,
+      457.92
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1169.64,
+      465.49
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "U4",
    "who": "Amos",
-   "model": "a_1m",
-   "release": "export-2026-12-25",
-   "title": "The farmer with oxen, mirrored",
+   "model": "t_2",
+   "release": "export-2026-12-27-terraced",
+   "title": "Terraced home",
    "row": "4",
    "origin_game_m": [
-    995.04,
-    500.67
+    997.074,
+    502.275
    ],
-   "yaw_ue_deg": -9.12,
+   "yaw_ue_deg": -21.12,
    "size_m": [
-    19.5,
-    21.6
+    19.6,
+    21.2
    ],
    "center_game_m": [
-    1003.66,
-    488.54
+    1002.26,
+    489.02
    ],
    "outline_game_m": [
     [
-     994.06,
-     491.91
-    ],
-    [
-     996.03,
-     499.41
-    ],
-    [
-     998.56,
-     499.25
-    ],
-    [
-     999.54,
-     499.29
-    ],
-    [
-     1001.31,
-     499.01
-    ],
-    [
-     1004.56,
-     498.81
-    ],
-    [
-     1013.73,
-     496.89
-    ],
-    [
-     1013.63,
-     496.02
-    ],
-    [
-     1012.57,
-     491.41
-    ],
-    [
-     1012.58,
-     490.96
-    ],
-    [
-     1012.66,
-     490.95
-    ],
-    [
-     1012.55,
-     490.52
-    ],
-    [
-     1012.86,
-     490.43
-    ],
-    [
-     1012.83,
-     490.27
-    ],
-    [
-     1012.55,
-     490.28
-    ],
-    [
-     1012.5,
-     489.96
-    ],
-    [
-     1012.49,
-     489.68
-    ],
-    [
-     1012.66,
-     489.69
-    ],
-    [
-     1012.64,
-     489.57
-    ],
-    [
-     1012.52,
-     489.59
-    ],
-    [
-     1012.46,
-     489.24
-    ],
-    [
-     1012.53,
-     489.14
-    ],
-    [
-     1012.43,
-     488.03
-    ],
-    [
-     1012.55,
-     488.01
-    ],
-    [
-     1012.38,
-     487.71
-    ],
-    [
-     1012.37,
-     486.9
-    ],
-    [
-     1012.45,
-     486.89
-    ],
-    [
-     1012.43,
-     486.77
-    ],
-    [
-     1012.35,
-     486.78
-    ],
-    [
-     1012.27,
-     485.78
-    ],
-    [
-     1012.31,
-     485.49
-    ],
-    [
-     1012.59,
-     485.45
-    ],
-    [
-     1012.55,
-     485.25
-    ],
-    [
-     1012.31,
-     485.25
-    ],
-    [
-     1012.21,
-     484.13
-    ],
-    [
-     1012.41,
-     484.1
-    ],
-    [
-     1012.35,
-     483.99
-    ],
-    [
-     1012.23,
-     484.01
-    ],
-    [
-     1012.19,
-     483.73
-    ],
-    [
-     1012.19,
-     483.49
-    ],
-    [
-     1012.35,
-     483.46
-    ],
-    [
-     1012.29,
-     483.35
-    ],
-    [
-     1012.17,
-     483.37
-    ],
-    [
-     1012.14,
+     1010.42,
      483.17
     ],
     [
-     1012.16,
-     482.8
+     1009.18,
+     480.95
     ],
     [
-     1012.28,
-     482.78
+     1007.3,
+     476.95
     ],
     [
-     1012.26,
-     482.67
+     1001.56,
+     478.05
     ],
     [
-     1012.14,
-     482.68
+     996.29,
+     480.84
     ],
     [
-     1012.09,
-     482.13
+     989.98,
+     482.71
     ],
     [
-     1012.21,
-     482.11
+     991.43,
+     487.07
     ],
     [
-     1012.19,
-     481.99
-    ],
-    [
-     1012.11,
-     482.0
-    ],
-    [
-     1011.94,
-     480.65
-    ],
-    [
-     1011.25,
-     477.4
-    ],
-    [
-     1010.91,
-     477.29
-    ],
-    [
-     1009.98,
-     477.32
-    ],
-    [
-     1009.96,
-     477.16
-    ],
-    [
-     1009.84,
-     477.18
-    ],
-    [
-     1009.82,
-     477.3
-    ],
-    [
-     1009.37,
-     477.26
-    ],
-    [
-     1009.31,
-     477.14
-    ],
-    [
-     1009.08,
-     477.26
-    ],
-    [
-     1008.84,
-     477.26
-    ],
-    [
-     1008.78,
-     477.15
-    ],
-    [
-     1008.26,
-     477.19
-    ],
-    [
-     1008.26,
-     476.91
-    ],
-    [
-     1008.17,
-     476.88
-    ],
-    [
-     1008.05,
-     476.9
-    ],
-    [
-     1008.04,
-     477.1
-    ],
-    [
-     1007.85,
-     477.17
-    ],
-    [
-     1007.24,
-     477.11
-    ],
-    [
-     1006.68,
-     477.2
-    ],
-    [
-     1006.66,
-     477.04
-    ],
-    [
-     1006.54,
-     477.06
-    ],
-    [
-     1006.56,
-     477.18
-    ],
-    [
-     1005.41,
-     477.32
-    ],
-    [
-     1004.95,
-     477.28
-    ],
-    [
-     1004.33,
-     477.42
-    ],
-    [
-     1004.3,
-     477.22
-    ],
-    [
-     1004.18,
-     477.24
-    ],
-    [
-     1004.2,
-     477.4
-    ],
-    [
-     1003.2,
-     477.48
-    ],
-    [
-     1003.16,
-     477.2
-    ],
-    [
-     1002.96,
-     477.23
-    ],
-    [
-     1002.97,
-     477.51
-    ],
-    [
-     1001.74,
-     477.71
-    ],
-    [
-     1001.72,
-     477.55
-    ],
-    [
-     1001.64,
-     477.57
-    ],
-    [
-     1001.63,
-     477.77
-    ],
-    [
-     1001.48,
-     477.83
-    ],
-    [
-     1000.54,
-     478.03
-    ],
-    [
-     1000.55,
-     478.1
-    ],
-    [
-     999.7,
-     478.4
-    ],
-    [
-     999.59,
-     478.42
-    ],
-    [
-     999.56,
-     478.26
-    ],
-    [
-     999.44,
-     478.28
-    ],
-    [
-     999.47,
-     478.48
-    ],
-    [
-     998.92,
-     478.57
-    ],
-    [
-     998.35,
-     478.82
-    ],
-    [
-     998.28,
-     478.83
-    ],
-    [
-     998.19,
-     478.56
-    ],
-    [
-     998.03,
-     478.59
-    ],
-    [
-     998.08,
-     478.91
-    ],
-    [
-     997.83,
-     478.83
-    ],
-    [
-     997.85,
-     478.98
-    ],
-    [
-     997.19,
-     479.17
-    ],
-    [
-     997.28,
-     479.97
-    ],
-    [
-     998.06,
-     483.32
-    ],
-    [
-     994.03,
-     483.2
+     992.48,
+     490.33
     ],
     [
      993.84,
-     483.27
+     493.3
     ],
     [
-     993.51,
-     483.21
+     995.2,
+     497.11
     ],
     [
-     993.32,
-     483.32
+     997.22,
+     501.43
     ],
     [
-     994.06,
-     491.91
+     1005.86,
+     498.65
+    ],
+    [
+     1014.46,
+     494.66
+    ],
+    [
+     1012.66,
+     489.13
+    ],
+    [
+     1011.02,
+     485.43
+    ],
+    [
+     1010.42,
+     483.17
     ]
    ],
    "street_door_game_m": [
-    1007.17,
-    498.0
+    1008.39,
+    497.17
    ],
-   "street_door_faces_compass_deg": 168,
-   "ground_now_m": {
-    "low": 16.3,
-    "middle": 18.9,
-    "high": 22.1,
-    "at_door": 16.8
-   }
+   "street_door_faces_compass_deg": 155,
+   "model_upper": "t_2u",
+   "lower_level_game_m": [
+    [
+     993.75,
+     493.05
+    ],
+    [
+     995.2,
+     497.11
+    ],
+    [
+     997.22,
+     501.43
+    ],
+    [
+     1005.86,
+     498.65
+    ],
+    [
+     1014.46,
+     494.66
+    ],
+    [
+     1012.66,
+     489.13
+    ],
+    [
+     1010.9,
+     485.14
+    ],
+    [
+     1006.31,
+     487.48
+    ],
+    [
+     1001.52,
+     489.53
+    ],
+    [
+     996.5,
+     491.69
+    ],
+    [
+     993.75,
+     493.05
+    ]
+   ],
+   "upper_level_game_m": [
+    [
+     1011.09,
+     485.67
+    ],
+    [
+     1010.42,
+     483.17
+    ],
+    [
+     1009.18,
+     480.95
+    ],
+    [
+     1007.3,
+     476.95
+    ],
+    [
+     1001.56,
+     478.05
+    ],
+    [
+     996.29,
+     480.84
+    ],
+    [
+     989.98,
+     482.71
+    ],
+    [
+     991.43,
+     487.07
+    ],
+    [
+     992.48,
+     490.33
+    ],
+    [
+     993.97,
+     493.57
+    ],
+    [
+     996.74,
+     492.19
+    ],
+    [
+     1001.74,
+     490.05
+    ],
+    [
+     1006.55,
+     487.98
+    ],
+    [
+     1011.09,
+     485.67
+    ]
+   ],
+   "upper_floor_above_lower_m": 2.994,
+   "openings": [
+    {
+     "at": [
+      1008.39,
+      497.17
+     ],
+     "half_width_m": 0.65,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      993.22,
+      482.04
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      999.05,
+      479.69
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    },
+    {
+     "at": [
+      1004.5,
+      477.77
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "upper"
+    }
+   ]
   },
   {
    "code": "U7",
@@ -16173,7 +17597,49 @@
     "middle": 16.8,
     "high": 18.2,
     "at_door": 15.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1017.98,
+      481.39
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1021.23,
+      480.04
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1027.21,
+      479.23
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1023.46,
+      495.4
+     ],
+     "half_width_m": 0.55,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "U6",
@@ -16531,7 +17997,59 @@
     "middle": 17.4,
     "high": 18.4,
     "at_door": 16.4
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1031.39,
+      477.63
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1034.14,
+      475.85
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1042.12,
+      475.39
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1037.33,
+      491.32
+     ],
+     "half_width_m": 0.85,
+     "bottom_m": 0.9,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1041.21,
+      489.23
+     ],
+     "half_width_m": 0.52,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "U8",
@@ -17033,7 +18551,69 @@
     "middle": 19.1,
     "high": 20.4,
     "at_door": 17.7
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1057.42,
+      456.61
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1053.03,
+      458.03
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1048.74,
+      459.96
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1065.83,
+      477.72
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1061.74,
+      479.6
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1057.24,
+      481.03
+     ],
+     "half_width_m": 0.65,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X1",
@@ -17087,7 +18667,19 @@
     "middle": 21.8,
     "high": 22.3,
     "at_door": 21.4
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1055.28,
+      446.8
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X1h",
@@ -17377,7 +18969,49 @@
     "middle": 21.6,
     "high": 22.1,
     "at_door": 20.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1035.68,
+      438.82
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1032.47,
+      440.24
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1027.76,
+      444.01
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1042.06,
+      452.44
+     ],
+     "half_width_m": 0.55,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X2",
@@ -17431,7 +19065,19 @@
     "middle": 11.9,
     "high": 12.3,
     "at_door": 11.4
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1183.0,
+      449.06
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X2h",
@@ -17949,7 +19595,69 @@
     "middle": 12.4,
     "high": 13.3,
     "at_door": 11.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1195.02,
+      423.44
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1199.44,
+      422.13
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1204.07,
+      421.29
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1200.04,
+      445.6
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1204.48,
+      444.84
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1208.99,
+      443.46
+     ],
+     "half_width_m": 0.65,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X3",
@@ -18003,7 +19711,19 @@
     "middle": 3.6,
     "high": 4.5,
     "at_door": 2.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1374.86,
+      423.34
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X3h",
@@ -18181,7 +19901,39 @@
     "middle": 3.9,
     "high": 4.4,
     "at_door": 3.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1361.48,
+      413.31
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1364.41,
+      414.89
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1360.81,
+      420.11
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X4",
@@ -18679,7 +20431,69 @@
     "middle": 12.5,
     "high": 13.5,
     "at_door": 11.1
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1241.8,
+      429.63
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1245.54,
+      427.66
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1250.7,
+      426.02
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1242.52,
+      436.59
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1244.56,
+      440.75
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1253.48,
+      446.53
+     ],
+     "half_width_m": 0.65,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X5",
@@ -19061,7 +20875,59 @@
     "middle": 21.6,
     "high": 23.3,
     "at_door": 20.3
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1003.6,
+      456.39
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1007.27,
+      454.52
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1010.45,
+      452.42
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1014.76,
+      449.58
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1015.84,
+      466.38
+     ],
+     "half_width_m": 0.53,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X5p",
@@ -19115,7 +20981,19 @@
     "middle": 24.3,
     "high": 26.5,
     "at_door": 22.9
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      996.32,
+      473.76
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X6",
@@ -19409,7 +21287,119 @@
     "middle": 17.4,
     "high": 19.1,
     "at_door": 16.1
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1140.85,
+      419.14
+     ],
+     "half_width_m": 0.23,
+     "bottom_m": 1.5,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1145.48,
+      418.32
+     ],
+     "half_width_m": 0.23,
+     "bottom_m": 1.5,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1148.58,
+      417.77
+     ],
+     "half_width_m": 0.75,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1153.06,
+      416.98
+     ],
+     "half_width_m": 0.3,
+     "bottom_m": 1.2,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1160.19,
+      408.52
+     ],
+     "half_width_m": 0.3,
+     "bottom_m": 1.2,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1136.97,
+      401.34
+     ],
+     "half_width_m": 0.23,
+     "bottom_m": 1.5,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1141.31,
+      400.57
+     ],
+     "half_width_m": 0.23,
+     "bottom_m": 1.5,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1145.59,
+      399.82
+     ],
+     "half_width_m": 0.3,
+     "bottom_m": 1.2,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1149.14,
+      399.19
+     ],
+     "half_width_m": 0.3,
+     "bottom_m": 1.2,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1152.88,
+      398.53
+     ],
+     "half_width_m": 0.3,
+     "bottom_m": 1.2,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1156.62,
+      397.87
+     ],
+     "half_width_m": 0.3,
+     "bottom_m": 1.2,
+     "kind": "window",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X7",
@@ -19775,7 +21765,59 @@
     "middle": 24.8,
     "high": 26.1,
     "at_door": 24.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1049.06,
+      390.39
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1045.01,
+      391.04
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1041.2,
+      391.21
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1036.04,
+      391.44
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1045.04,
+      405.67
+     ],
+     "half_width_m": 0.52,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "X8",
@@ -19901,7 +21943,29 @@
     "middle": 14.1,
     "high": 14.9,
     "at_door": 13.6
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1099.7,
+      473.41
+     ],
+     "half_width_m": 0.15,
+     "bottom_m": 1.7,
+     "kind": "window",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1096.92,
+      474.78
+     ],
+     "half_width_m": 0.48,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "P2",
@@ -20009,7 +22073,19 @@
     "middle": 9.4,
     "high": 9.5,
     "at_door": 9.3
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1083.26,
+      536.13
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "P4",
@@ -20063,7 +22139,19 @@
     "middle": 14.1,
     "high": 15.0,
     "at_door": 13.9
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      942.16,
+      612.61
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "P5",
@@ -20117,7 +22205,19 @@
     "middle": 5.5,
     "high": 6.1,
     "at_door": 4.8
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1289.9,
+      466.26
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "P6",
@@ -20171,7 +22271,19 @@
     "middle": 3.0,
     "high": 4.4,
     "at_door": 3.4
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1297.15,
+      443.61
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "P7",
@@ -20225,7 +22337,19 @@
     "middle": 0.6,
     "high": 0.8,
     "at_door": 0.6
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1461.01,
+      422.09
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "P1",
@@ -20279,7 +22403,19 @@
     "middle": -0.3,
     "high": 2.3,
     "at_door": 1.6
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1028.97,
+      612.6
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "P8",
@@ -20333,7 +22469,19 @@
     "middle": -0.4,
     "high": 0.2,
     "at_door": 0.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1161.08,
+      582.55
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "P9",
@@ -20387,7 +22535,19 @@
     "middle": 1.5,
     "high": 2.7,
     "at_door": 2.3
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1235.13,
+      505.04
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "T1",
@@ -20441,7 +22601,29 @@
     "middle": 18.8,
     "high": 19.5,
     "at_door": 18.2
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1093.0,
+      415.96
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1090.1,
+      415.06
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "T2",
@@ -20495,7 +22677,19 @@
     "middle": 18.1,
     "high": 18.8,
     "at_door": 18.1
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1092.01,
+      428.41
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "T3",
@@ -20549,7 +22743,29 @@
     "middle": 20.8,
     "high": 21.8,
     "at_door": 20.3
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1080.4,
+      407.76
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    },
+    {
+     "at": [
+      1077.7,
+      407.26
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   },
   {
    "code": "F1",
@@ -20603,7 +22819,19 @@
     "middle": 23.6,
     "high": 23.9,
     "at_door": 23.5
-   }
+   },
+   "openings": [
+    {
+     "at": [
+      1146.94,
+      360.14
+     ],
+     "half_width_m": 0.5,
+     "bottom_m": 0.0,
+     "kind": "door",
+     "level": "lower"
+    }
+   ]
   }
  ],
  "lanes": [
@@ -20880,40 +23108,108 @@
      563.71
     ],
     [
-     1010.0,
-     559.0
+     1009.87,
+     562.79
     ],
     [
-     1004.0,
-     546.0
+     1010.51,
+     561.87
     ],
     [
-     1002.0,
-     545.0
+     1011.08,
+     560.86
     ],
     [
-     1001.0,
-     545.0
+     1010.94,
+     559.69
     ],
     [
-     1000.0,
-     545.0
+     1010.52,
+     558.67
     ],
     [
-     999.0,
-     545.0
+     1009.98,
+     557.72
     ],
     [
-     998.0,
-     545.0
+     1009.48,
+     556.76
     ],
     [
-     997.0,
-     545.0
+     1009.0,
+     555.79
     ],
     [
-     996.0,
-     545.0
+     1008.52,
+     554.83
+    ],
+    [
+     1008.04,
+     553.87
+    ],
+    [
+     1007.55,
+     552.93
+    ],
+    [
+     1007.03,
+     552.02
+    ],
+    [
+     1006.5,
+     551.11
+    ],
+    [
+     1005.97,
+     550.22
+    ],
+    [
+     1005.43,
+     549.32
+    ],
+    [
+     1004.9,
+     548.43
+    ],
+    [
+     1004.35,
+     547.55
+    ],
+    [
+     1003.77,
+     546.7
+    ],
+    [
+     1003.16,
+     545.86
+    ],
+    [
+     1002.21,
+     545.32
+    ],
+    [
+     1001.17,
+     545.3
+    ],
+    [
+     1000.14,
+     545.25
+    ],
+    [
+     999.11,
+     545.2
+    ],
+    [
+     998.08,
+     545.15
+    ],
+    [
+     997.06,
+     545.1
+    ],
+    [
+     996.03,
+     545.05
     ],
     [
      995.0,
@@ -21586,8 +23882,20 @@
    "width_m": 1.5,
    "points_game_m": [
     [
-     979.75,
-     544.88
+     980.39,
+     545.11
+    ],
+    [
+     980.99,
+     546.26
+    ],
+    [
+     985.81,
+     545.89
+    ],
+    [
+     990.41,
+     545.45
     ],
     [
      995.0,

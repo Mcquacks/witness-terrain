@@ -48,7 +48,7 @@ Run the stages in order. Each one reads `params.json`, can be re-run on its own,
 | 15 | Closes the gaps in the east edge and tests that nobody can walk out | `output/edge/`, `renders/stage15_*.png` |
 | 16 | Builds Gamla and Arbel village on the shaped ground | `output/towns/`, `renders/stage16_*.png` |
 | 17 | Walks every road, lane and path and mends them. Run Stages 12 to 16 again before running it a second time | `output/heightmap.png`, `output/plots/`, `renders/stage17_*.png` |
-| 18 | The ground under Capernaum: a level floor for each of its 80 buildings, lanes, doorsteps and stone walls. Run Stages 12 to 17 again before running it a second time | `output/heightmap.png`, `output/towns/capernaum.json`, `renders/stage18_*` |
+| 18 | The ground under Capernaum: a level floor for each of its 80 buildings, lanes, doorsteps and stone walls. Run Stages 12 to 17 again before running it a second time | `output/heightmap.png`, `output/towns/capernaum.json`, `output/towns/capernaum_earth.glb`, `renders/stage18_*` |
 | 19 | Holes in the land under the wells. Leaves the heightmap alone | `output/holes.json`, `output/holes_mask.png` |
 
 The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/`, and Stage 7 downloads three neighbouring tiles (106 MB) for the far terrain. Both are checked against the size and checksum in `params.json` on every run.
