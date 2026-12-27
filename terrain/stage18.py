@@ -163,6 +163,10 @@ def lay_ground(h, buildings, lanes, links, fixed, cfg):
     pad = np.zeros(h.shape, bool)
     yy, xx = np.mgrid[:h.shape[0], :h.shape[1]]
 
+    steep = np.full(h.shape, cfg["bank_slope"])
+    if cfg.get("bank_follows_hill"):                                   # on a steep hill a bank must be steeper still, or it never meets the land
+        steep = steep + np.hypot(*np.gradient(ndimage.gaussian_filter(h, 3)))
+
     def window(g, room):
         x0, y0, x1, y1 = g.bounds
         return np.s_[max(int(y0 - room), 0):int(y1 + room) + 2, max(int(x0 - room), 0):int(x1 + room) + 2]
@@ -188,7 +192,7 @@ def lay_ground(h, buildings, lanes, links, fixed, cfg):
         set_[w] |= mine
         pad[w] |= mine
         nearest[w] = np.where(mine, -1 if two and "over" not in b else d, nearest[w])      # nothing climbs into a lower room
-        wall, bank = b.get("buried_to_m", cfg["house_wall_m"]), cfg["bank_slope"]
+        wall, bank = b.get("buried_to_m", cfg["house_wall_m"]), steep[w]
         give = wall + bank * np.maximum(d - cfg["pad_m"] - 1.4, 0)
         near = d < reach
         upper[w] = np.where(near, np.minimum(upper[w], z + give), upper[w])
@@ -207,7 +211,7 @@ def lay_ground(h, buildings, lanes, links, fixed, cfg):
         out[w] = np.where(mine, z, out[w])
         set_[w] |= mine
         beds[w] = np.where(mine, d, beds[w])
-        give = cfg["lane_wall_m"] + cfg["bank_slope"] * np.maximum(e - 1.3, 0)
+        give = cfg["lane_wall_m"] + steep[w] * np.maximum(e - 1.3, 0)
         near = e < reach
         upper[w] = np.where(near, np.minimum(upper[w], z + give), upper[w])
         lower[w] = np.where(near, np.maximum(lower[w], z - give), lower[w])

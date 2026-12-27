@@ -10,6 +10,7 @@ Writes layouts/placed/<name>.json, everything in game metres.
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parent.parent
 ROOM = 0.75        # half the widest doorway: gaps up to 1.5 m are closed to find a building's outline
 INTO_THE_HILL = ("tomb", "oldtombs", "quarry", "limekiln", "theater", "philip", "caves", "armory", "flour")      # no windows at the back: the hill may cover it
+IN_ROCK = ("tomb", "oldtombs", "philip", "caves", "armory", "cupcave", "dove2", "cove")      # rooms cut in a block of rock that comes with the model: the hill stays over it
 SOFT = ("wood", "reed", "cloth", "goods")
 YARD_M2 = 40       # a plot this big is levelled as a whole; anything smaller is a single thing
 
@@ -97,9 +99,18 @@ def main(checkout, source, name, old_streets=False):
     plans = {p.key: p for p in drawn.every()}
     special = json.loads((ROOT / "layouts/placed/models.json").read_text(encoding="utf-8"))
     data = json.loads(Path(source).read_text(encoding="utf-8"))
+    turns = json.loads((ROOT / "layouts/placed/turned.json").read_text(encoding="utf-8")).get(name, {})
     out, seen = [], set()
     for b in data["buildings"]:
         plan, mirror = plan_of(plans, b["model"])
+        if b["code"] in turns:                                         # its door faced a wall: turned on the spot
+            a, (cx, cy) = math.radians(turns[b["code"]]), b["center_game_m"]
+
+            def turned(q):
+                return [cx + (q[0] - cx) * math.cos(a) - (q[1] - cy) * math.sin(a), cy + (q[0] - cx) * math.sin(a) + (q[1] - cy) * math.cos(a)]
+
+            b = {**b, "yaw_ue_deg": round((b["yaw_ue_deg"] + turns[b["code"]] + 180) % 360 - 180, 2), "outline_game_m": [turned(q) for q in b["outline_game_m"]],
+                 **{k: [round(v, 2) for v in turned(b[k])] for k in ("origin_game_m", "way_in_game_m")}}
         t = math.radians(b["yaw_ue_deg"])
         ox, oy = b["origin_game_m"]
         width = plan.box[0] + plan.box[2]
@@ -125,19 +136,38 @@ def main(checkout, source, name, old_streets=False):
         whole, walls = outline(plan.shapes, 1.9)
         solid = [Polygon(s["pts"]).buffer(0) for s in plan.shapes if s["z0"] < 0.4 and s["z1"] > 0.05 and s["col"] != "ground"]
         walled = whole is not None and whole.area > 5 and whole.area > 0.12 * plot.area
+        walled = walled and not plan.key.startswith("empty")           # a ruin's walls hold nothing up
         if b["when"] != "always" and "in place of" in b["when"]:
             kind = "none"
+        elif plan.key.startswith("gate_"):
+            kind = "gate"                                              # stands across a field path
         elif "lie" in more:
             kind = "shore" if more["water"] is not None else "slope"
         else:
-            kind = "walled" if walled else "small" if plot.area < YARD_M2 else "yard"
-        foot = whole if kind == "walled" else unary_union(solid).convex_hull if kind == "small" else plot
+            kind = "walled" if walled else "small" if plot.area < YARD_M2 and not more.get("holes") else "yard"
+        rock = None
+        if plan.key.startswith(IN_ROCK) and "already shaped for" not in (b.get("ground_note") or ""):
+            parts = [s for s in plan.shapes if s["col"] in ("rock", "white") and s["z0"] < 0.4 and s["z1"] > 1.9 and s["solid"]]
+            rock, rock_top = unary_union([Polygon(s["pts"]).buffer(0) for s in parts]).convex_hull, max(s["z1"] for s in parts)
+            kind = "cave" if kind == "walled" else kind
+        foot = rock if rock is not None else whole if kind == "walled" else unary_union(solid).convex_hull if kind in ("small", "gate") else plot
+        if kind == "yard" and "already shaped for" in (b.get("ground_note") or ""):      # tight between the houses of a hill town: only what is built
+            built = [Polygon(s["pts"]).buffer(0) for s in plan.shapes if s["col"] != "ground"]
+            foot = plot = unary_union(built).convex_hull.buffer(0.4, join_style="mitre").intersection(plot)
         tall = [s["z1"] for s in plan.shapes if s["z0"] < 0.4 and s["z1"] > 1.9 and s["solid"] and s["col"] not in SOFT]
         entry = {"code": code, **{k: b[k] for k in ("who", "model", "title", "when", "origin_game_m", "yaw_ue_deg", "way_in_game_m")}, "mirrored": mirror, "plan_width_m": round(float(width), 3), "kind": kind,
                  "plot_game_m": np.round(world(plot.exterior.coords)[:-1], 2).tolist(), "footprint_game_m": np.round(world(foot.simplify(0.05).exterior.coords)[:-1], 2).tolist()}
         t_out = lambda n: np.round(world(n)[0] - world((0, 0))[0], 3).tolist()  # noqa: E731
         if kind == "walled" and plan.key.startswith(INTO_THE_HILL):
             entry["buried_to_m"] = round(min(float(np.median(tall)) - 0.3, 5), 2)
+        if rock is not None:
+            entry["rock_game_m"], entry["rock_top_m"] = np.round(world(rock.simplify(0.05).exterior.coords)[:-1], 2).tolist(), rock_top
+        note = b.get("ground_note") or ""
+        ready = re.search(r"already shaped for (.+), floor ([-\d.]+) m", note)
+        if ready:
+            entry["stands_for"], entry["floor_m"] = ready[1], float(ready[2])
+        if "already marked in area" in note:
+            entry["marked_before"] = True
         way_in = plan.walk[0] if plan.walk else None
         if way_in and kind == "walled":
             doors = gaps(whole, walls)
@@ -147,6 +177,10 @@ def main(checkout, source, name, old_streets=False):
             n = np.array(way_in) - edge
             if whole.contains(Point(way_in)) or np.hypot(*n) < 0.1:
                 n = edge - np.array(whole.centroid.coords[0])
+            entry["gates"] = [{"at": np.round(world(way_in)[0], 2).tolist(), "out": t_out(n / np.hypot(*n))}]
+        elif way_in and kind == "cave":
+            at = np.array(rock.exterior.interpolate(rock.exterior.project(Point(way_in))).coords[0])
+            n = np.array(way_in) - at if not rock.contains(Point(way_in)) else at - np.array(way_in)
             entry["gates"] = [{"at": np.round(world(way_in)[0], 2).tolist(), "out": t_out(n / np.hypot(*n))}]
         elif way_in and kind in ("yard", "shore", "slope"):
             entry["gates"] = [{"at": np.round(world(p)[0], 2).tolist(), "out": t_out(n)} for p, n in gates(plan, plot, way_in)]
@@ -158,7 +192,7 @@ def main(checkout, source, name, old_streets=False):
               "paths": [{"name": p["name"].split(":")[0], "from": p["points_game_m"][0], "to": p["points_game_m"][-1], "width_m": p["width_m"]} for p in data["paths_wanted"]]}
     path = ROOT / f"layouts/placed/{name}.json"
     path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(name, {k: [b["code"] for b in out if b["kind"] == k] for k in ("walled", "yard", "shore", "slope", "small", "none")})
+    print(name, {k: [b["code"] for b in out if b["kind"] == k] for k in ("walled", "yard", "shore", "slope", "small", "gate", "cave", "none")})
 
 
 if __name__ == "__main__":

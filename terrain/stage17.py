@@ -713,7 +713,7 @@ def check(h, wet, cfg, params, towns=HILL_TOWNS):
     things += [(q["kind"], Point(np.array(q["at_unreal_cm"][:2]) / 100).buffer(q["radius_m"])) for q in read("plots/features.json")["features"] if q["kind"] != "terrace_steps"]
     things += [(w["kind"], LineString(np.array(w["points_unreal_cm"])[:, :2] / 100).buffer(0.35)) for w in read("plots/walls.json")["walls"]]
     for t in towns:
-        things += [("building " + b["code"] + " in " + t, Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100)) for b in read(f"towns/{t}.json")["buildings"] if b["type"] not in ("open square", "water", "shore", "camp") for f in b["floors"]]
+        things += [("building " + b["code"] + " in " + t, Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100)) for b in read(f"towns/{t}.json")["buildings"] if b["type"] not in ("open square", "water", "shore", "camp", "gate") for f in b["floors"]]
     doors = {"building " + b["code"] + " in " + t: Point(np.array(b["street_door_unreal_cm"][:2]) / 100) for t in towns for b in read(f"towns/{t}.json")["buildings"] if "street_door_unreal_cm" in b}
     a, b = tree.query([s for _, s in things], "dwithin", 3)
     blocked = {}
@@ -731,7 +731,8 @@ def check(h, wet, cfg, params, towns=HILL_TOWNS):
             blocked[things[i][0], ways[j][1]] = blocked.get((things[i][0], ways[j][1]), 0) + 1
             at = things[i][1].centroid
             faults.append(["blocked by " + things[i][0], ways[j][0], [round(at.x), round(at.y)], round(depth, 2)])
-    part = network([g for *_, g in ways], widths, 0.6)
+    yards = [np.array(f["corners_unreal_cm"] + f["corners_unreal_cm"][:1])[:, :2] / 100 for t in towns for b in read(f"towns/{t}.json")["buildings"] if b["type"] == "open plot" for f in b["floors"]]
+    part = network([g for *_, g in ways] + yards, widths + [2.0] * len(yards), 0.6)[:len(ways)]      # you can walk across a threshing floor
     apart = np.flatnonzero(part != part[0])
     faults += [["not joined to the rest", ways[i][0], [round(float(v)) for v in ways[i][3][0]], 0] for i in apart]
     return {"ways": {k: {a: round(float(b)) for a, b in v.items()} for k, v in total.items()}, "total_km": round(sum(v["length_m"] for v in total.values()) / 1000, 1),
