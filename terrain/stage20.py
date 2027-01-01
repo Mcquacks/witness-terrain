@@ -590,6 +590,8 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     keep_old, touched = clear_old_lanes(local_entries, [(np.column_stack([g, g[:, 0]]), w / 2) for g, w, *_ in new] or [(np.array([[-99., -99, 0], [-98, -99, 0]]), 1)], pads, unary_union([b["ground"] for b in solid_big] or [Point(-99, -99)]))
     walled = unary_union([b["ground"] for b in solid_big if b["kind"] == "walled"])
     touched = [(k, np.asarray(p.coords)) for k, g in touched for p in lines_of(LineString(g[:, :2]).difference(walled.buffer(1.2))) if p.length > 3]
+    dead = unary_union([Point(np.array(q) - off).buffer(2) for q in cfg["dead_ends"].get(name, [])] or [Point(-99, -99)])
+    touched = [(k, g) for k, g in touched if not LineString(g).intersects(dead)]       # a stub that now ends at a wall
     info = [(n, w) for _, w, n, _ in new] + [("old lane", 2.0) for _ in touched]
     every = [g for g, *_ in new] + [g for _, g in touched]
 
@@ -605,10 +607,12 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         for _, half, r in road_lines + [(None, 1.0, np.column_stack([q[:, :2], sample(h, q[:, :2])])) for q in (dense(np.column_stack([g, np.zeros(len(g))])) for g, _ in field_lanes if LineString(g).distance(pads) > 3)]:
             d, k = cKDTree(r[:, :2]).query(pts, distance_upper_bound=half + 0.3)
             fixed_z[np.isfinite(d)] = r[k[np.isfinite(d)], 2]
-        for x, y, z in cfg["street_height_m"].get(name, []):          # a street held level with the houses along it
-            d = np.hypot(*(pts - (np.array([x, y]) - off)).T)
-            if d.min() < 1:
-                fixed_z[d.argmin()] = z
+        for held in cfg["street_height_m"].get(name, []):              # a street held level with the houses along it
+            held = np.array(held, float)
+            line = LineString(held[:, :2] - off)
+            near = shapely.distance(line, shapely.points(pts)) < 0.5
+            at = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(held[:, :2], axis=0).T))])
+            fixed_z[near] = np.interp(shapely.line_locate_point(line, shapely.points(pts[near])), at, held[:, 2])
         shaped = heights(every, h, fixed_z, {**cfg17, "deepest_m": c18["lane_deepest_m"], "max_grade": c18["lane_grade"]})
     new_ways = [(LineString(g[:, :2]), w / 2, g) for g, (_, w) in zip(shaped, info)]
 
@@ -689,9 +693,10 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             into_the_hill(h, before, b, lanes)
     house_pads = raster([b["ground"].buffer(c18["pad_m"]) for b in solid_big], h.shape)
     kinds = params["stage8"]["kinds"]
-    around = [(g, w, kinds[k]["max_grade"]) for g, w, _, k in roads] + [(g[:, :2], w, 9) for g, (_, w) in zip(shaped, info)] + [(g, w, 9) for g, w in field_lanes if LineString(g).distance(pads) < 12 or any(LineString(g).distance(q[0]) < 4 for q in new_ways)]
+    around = [(g, w, kinds[k]["max_grade"]) for g, w, _, k in roads] + [(g[:, :2], w, 9) for g, (_, w) in zip(shaped, info)] + [(g, w, 9) for g, w in field_lanes if LineString(g).distance(pads) < 7 or any(LineString(g).distance(q[0]) < 1.5 for q in new_ways[:len(new)])]
+    held = raster([LineString(np.array(q, float)[:, :2] - off).buffer(0.9) for q in cfg["street_height_m"].get(name, [])], h.shape)
     if around:
-        mend(h, around, fixed | house_pads, house_pads.astype(float), cfg17)
+        mend(h, around, fixed | house_pads | held, house_pads.astype(float), cfg17)
     level_small = []
     for b in small:
         z = sample(h, np.array(b["shape"].segmentize(0.4).exterior.coords))
@@ -706,7 +711,14 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     h, _ = lay_ground(h, level_small, [], [], (fixed & ~spots) | raster([never] + [b["ground"].buffer(1) for b in solid_big] + [LineString(g).buffer(w / 2) for g, w, *_ in roads + old_town] + [LineString(g[:, :2]).buffer(w / 2) for g, (_, w) in zip(shaped, info)], h.shape), {**fit18, "pad_m": 0.4, "reach_m": 4, "house_wall_m": 0.5})
     if around:
         solid_spots = spots | house_pads
-        mend(h, around, fixed | solid_spots, solid_spots.astype(float), cfg17)
+        mend(h, around, fixed | solid_spots | held, solid_spots.astype(float), cfg17)
+    for q in cfg["street_height_m"].get(name, []):                     # the whole width of a held street is its own, up to the walls
+        q = np.array(q, float)
+        line = LineString(q[:, :2] - off)
+        at = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))])
+        cells = raster([line.buffer(1.2)], h.shape) & ~raster([b["shape"].buffer(0.3) for b in solid_big] + [g.buffer(0.8) for g in floors] + [LineString(g).buffer(w / 2 + 1.1) for g, w, *_ in roads + old_town], h.shape)
+        yy, xx = np.nonzero(cells)
+        h[yy, xx] = np.interp(shapely.line_locate_point(line, shapely.points(xx, yy)), at, q[:, 2])
     ny, nx = h.shape
     ease = np.minimum(np.minimum(np.arange(nx), nx - 1 - np.arange(nx))[None, :], np.minimum(np.arange(ny), ny - 1 - np.arange(ny))[:, None])
     h = np.where(ease < 3, before, h)
