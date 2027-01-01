@@ -4168,7 +4168,7 @@
     "roads_relaid": [],
     "shift_m": {
       "magdala_homes": {"home_N2": [0, -0.5], "home_L1": [0, -0.9], "home_Q6": [0, -0.9], "home_L5": [0, 0.9]},
-      "tiberias_homes": {"home_H2": [-0.8, 2.8], "home_C3": [0.6, 0.1], "home_D2": [0.1, 1.6], "home_X3": [0.3, -0.6], "home_H8": [-0.4, 0.4], "home_H7": [-0.3, -1.8]},
+      "tiberias_homes": {"home_H2": [-0.8, 2.8], "home_C3": [0.6, 0.1], "home_D2": [0.1, 1.6], "home_X3": [0.3, -0.6], "home_H8": [-0.4, 0.4], "home_D6": [-0.2, 0.5], "home_H7": [-0.3, -1.8]},
       "chorazin_homes": {"home_X1": [-2.2, -0.5], "home_L3": [-0.3, 0.6], "home_M3": [-0.8, -0.8]},
       "bethsaida_homes": {"home_H9": [0, -0.5], "home_H6": [0, -0.5], "home_H1": [-0.6, 0.7]},
       "hippos_homes": {"home_A1": [0, 1.75], "home_A2": [0, 1.1], "home_A6": [-1.3, 1.1], "home_E3": [-0.6, -0.6]}

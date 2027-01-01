@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LISTS = ("magdala", "tiberias", "hippos", "chorazin", "bethsaida", "farms")
 TERRACED = "export-2026-12-27-terraced"
 STOREY_M = 2.994
-INSTEAD = {("tiberias", "G2"): ("dsmall_4m", "The corner house, mirrored", 180)}      # e_4m is entered from above: below this road its floor would lie under the lake
+INSTEAD = {("tiberias", "G2"): ("dsmall_4m", "The corner house, mirrored", 0)}      # e_4m is entered from above: below this road its floor would lie under the lake
 TURN = {("tiberias", "D1"): (-1.2, "Dyers lane")}                       # its own court led through the dye yard: it fronts the lane like its neighbours
 LANES = {"Dyers court": None,                                          # not needed once D1 faces the lane
          "Ridge lane": [[2197.3, 2033], [2198, 2040], [2203, 2046.5], [2212, 2047.6], [2240, 2048], [2262, 2046]]}      # round the potter's yard, not through it
@@ -93,7 +93,8 @@ def main(checkout, folder):
                 h = {**h, "model": model, "title": title, "yaw_ue_deg": round((h["yaw_ue_deg"] + turn + 180) % 360 - 180, 2)}
                 middle = Polygon(to_game(h, known[model]["outline_game_m"])).centroid.coords[0]
                 h["origin_game_m"] = [round(o + c - q, 2) for o, c, q in zip(h["origin_game_m"], h["center_game_m"], middle)]
-                h["street_door_game_m"] = to_game(h, next(q["at"] for q in known[model]["openings"] if q["kind"] == "door"))[0].tolist()
+                same = next(q for q in d["homes"] if q["model"] == model)     # the street door of the same model elsewhere in this town
+                h.update({k: to_game(h, to_model(same, same[k])[0])[0].tolist() for k in ("street_door_game_m", "front_step_game_m")})
             if (name, h["code"]) in TURN:                              # turned on the spot
                 yaw, lane = TURN[name, h["code"]]
                 local = {k: to_model(h, h[k])[0] for k in ("street_door_game_m", "front_step_game_m", "center_game_m")}

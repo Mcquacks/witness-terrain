@@ -314,7 +314,7 @@
     -0.46
    ],
    "home_D6": [
-    0.0,
+    -0.2,
     0.5
    ],
    "home_D7": [
@@ -346,7 +346,6 @@
   "steps_too_steep": {},
   "very_near": [
    "home_D4",
-   "home_D6",
    "home_D7"
   ],
   "in_the_lake": [],
@@ -356,7 +355,7 @@
   "paths_m": {
    "Hill steps": 42
   },
-  "stone_walls": 34,
+  "stone_walls": 36,
   "tallest_wall_m": 4.5,
   "earth_banks": 33,
   "earth_in_the_way": [],
@@ -503,7 +502,7 @@
    ],
    "home_D6": [
     8.76,
-    1.3,
+    1.4,
     -0.3
    ],
    "home_D7": [
@@ -512,9 +511,9 @@
     -0.1
    ],
    "home_G2": [
-    2.4,
-    -0.5,
-    1.7
+    2.31,
+    -0.3,
+    1.4
    ],
    "home_X1": [
     2.21,
@@ -1147,7 +1146,7 @@
  "roads_relaid": [],
  "small_things_lifted": 4,
  "changed_lake": false,
- "ground_changed_m2": 34738,
+ "ground_changed_m2": 34733,
  "walk": {
   "ways": {
    "main": {
