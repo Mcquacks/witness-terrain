@@ -53,6 +53,9 @@
     "towns/bethsaida.json",
     "towns/bethsaida_landing.json",
     "towns/chorazin.json",
-    "towns/hippos.json"
+    "towns/hippos.json",
+    "towns/gamla_more.json",
+    "towns/arbel_more.json",
+    "towns/countryside.json"
   ]
 }

@@ -548,3 +548,14 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **Five terraced homes** (W4, U4, W5, U2, U5) stand on two levels 2.994 m apart. The street-level models have solid stone side walls along the whole depth of the house, from the lower floor to the upper one, so no wall of ours stands there. A check makes sure the ground never drops below them.
 - **Left alone:** the shelter over the well (P2), the camp (P7) and the threshing floor (F1) have no walls that could hold earth.
 - The heights are our choices. Not tested in Unreal.
+
+**D102. Every building that is not a home gets its place and its ground (Stage 20).** Matt, 2026-12-27: place them all over the map, Capernaum first, fix the ground, and fix or draw the paths. The positions come from the design work; this stage fits the land to them. 459 things in ten lists, in `layouts/placed/`.
+- **Moving aside.** What stood on a street, a house or in the water moved by up to 5 m (up to 14 m in the country). Rows of shops move as one.
+- **The two smugglers' coves** lay across the Shore road and the East shore road. They moved along the shore, to (549, 1556) and (1925, 1655), the nearest stretches with room between road and water.
+- **Caves keep their hill.** Where the hill is at least about 60% as high as the model's rock, only the ground in front is levelled. The land above stays, and opens only where the rock itself should show. Where the hill is lower (Philip's tomb, two tombs each at Chorazin and Magdala), earth is banked up against the rock.
+- **Ground:** as in D101: level under the building, earth against its back and sides, stone walls on the downhill side. A bank follows the slope of the hill it is cut into.
+- **Hill towns.** The public buildings of Gamla and Arbel village replace the plain stand-ins on the terraces made in Stage 16. Their terraces meet at steps of up to 8 m, closer than a 1 m grid can follow. Where the land would come up through a floor, it opens and a patch closes the edge. The street beside Arbel's synagogue is laid again.
+- **The climb to the palace** above Tiberias is a new road, never steeper than 24%. It takes a long loop, because the straight way is too steep for a litter.
+- **Roads through gates** at Tiberias are level inside the gate. No other road changed.
+- **Field works** that a building covers are gone, and lanes that ran through one end there or go round it.
+- Sizes of steps and walls are our choices. Not tested in Unreal.

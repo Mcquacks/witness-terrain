@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ROOM = 0.75        # half the widest doorway: gaps up to 1.5 m are closed to find a building's outline
 INTO_THE_HILL = ("tomb", "oldtombs", "quarry", "limekiln", "theater", "philip", "caves", "armory", "flour")      # no windows at the back: the hill may cover it
 IN_ROCK = ("tomb", "oldtombs", "philip", "caves", "armory", "cupcave", "dove2")      # rooms cut in a block of rock that comes with the model: the hill stays over it
+OPEN_GROUND = {"bethsaida": ["PH"], "chorazin": ["T1", "T2"], "magdala": ["T1", "T2"]}      # the hill is lower than the model's rock here, so earth is banked up against it instead
 SOFT = ("wood", "reed", "cloth", "goods")
 YARD_M2 = 40       # a plot this big is levelled as a whole; anything smaller is a single thing
 
@@ -153,7 +154,7 @@ def main(checkout, source, name, old_streets=False):
         else:
             kind = "walled" if walled else "small" if plot.area < YARD_M2 and not more.get("holes") else "yard"
         rock = None
-        if plan.key.startswith(IN_ROCK) and "already shaped for" not in (b.get("ground_note") or ""):
+        if plan.key.startswith(IN_ROCK) and code not in OPEN_GROUND.get(name, []) and "already shaped for" not in (b.get("ground_note") or ""):
             parts = [s for s in plan.shapes if s["col"] in ("rock", "white") and s["z0"] < 0.4 and s["z1"] > 1.9 and s["solid"]]
             rock, rock_top = unary_union([Polygon(s["pts"]).buffer(0) for s in parts]).convex_hull, max(s["z1"] for s in parts)
             kind = "cave" if kind == "walled" else kind

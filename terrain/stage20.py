@@ -872,7 +872,15 @@ def put_together(name, layout, parts):
 README_ROW = "| `towns/*_more.json`, `towns/<area>.json` | The other buildings and small things, area by area: model, location, turn, with their paths and walls |"
 README_SECTION = """## Buildings placed after the towns
 
-Each file in `towns/` listed under `placed_after` in `import_settings.json` covers one part of the map. Put every part of a `model` at `location_unreal_cm`, turned by `yaw_deg`. `when` says if a building only stands for part of the story. The land is already shaped for each one. An `earth` file goes in as described under Capernaum. `type` `small` is a single thing such as a bench or a trough.
+Each file in `towns/` listed under `placed_after` in `import_settings.json` covers one part of the map. Put every part of a `model` at `location_unreal_cm`, turned by `yaw_deg`. The land is already shaped for each one, so shape nothing by hand.
+
+- `when` says if a building only stands for part of the story.
+- `type` `small` is a single thing, such as a bench or a trough. `gate` stands across a road or lane.
+- `mirrored` true means the mirrored model. `leans_along_its_length_deg` is the slope of a street drain: tilt the model by it.
+- `foundation_bottom_z_cm`, in the hill towns, is how far down the stone base under the walls has to reach.
+- An `earth` file goes in as described under Capernaum. It also holds the patches of ground that close the edges round every opening.
+- Openings for wells, pools and rooms cut in the rock are in `holes_mask.png` and, one by one, in `holes.json`. Where the hill is high enough it stays over a cave; the model's own rock shows in front.
+- In Gamla and Arbel village the public buildings are now in `towns/gamla_more.json` and `towns/arbel_more.json`, with their real models. The older files keep the homes.
 """
 
 

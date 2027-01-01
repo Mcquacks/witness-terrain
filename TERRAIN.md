@@ -228,6 +228,16 @@ Opens the land under a well so its shaft shows. It reads the heightmap but never
 - **Outputs:** `output/holes.json` (spot, turn and hole for each well) and `output/holes_mask.png`.
 - **Checks:** the whole shaft shows, the edge of the hole stays under the well's paving, and the hole is clear of ways and water.
 
+## Stage 20: The other buildings
+
+Places every building that is not a home, from the lists in `layouts/placed/`, and fits the land to them (D102). It works on the finished files of Stages 18 and 19 and runs once on them: to run it again, restore `output/` from before it first.
+
+- **Lists:** `tools/placed_layout.py` turns the design work's lists and the building plans into `layouts/placed/*.json`. `layouts/placed/turned.json` holds what we turned or moved by hand.
+- **Ground, walls, earth, openings:** as in Stages 18 and 19. Rooms cut in the rock keep the hill above them.
+- **Paths:** one from every building that needs it to the nearest way, with steps where it is steep.
+- **Outputs:** one file per area in `output/towns/`, some with an earth mesh, and new heights, holes, field files and trees.
+- **Checks:** floors level, nothing on a road, nothing without a way in, older buildings and roads undisturbed, the lake unchanged, and every way in the region walked again as in Stage 17. Renders: `renders/stage20_*`.
+
 ## World rules: joining future regions
 
 Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:
