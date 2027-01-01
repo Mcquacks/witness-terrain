@@ -1,8 +1,28 @@
 {
  "gamla_more": {
-  "PRESS": 180
+  "PRESS": {
+   "turn": 180
+  }
  },
  "arbel_more": {
-  "OVEN": 90
+  "OVEN": {
+   "turn": 90
+  }
+ },
+ "countryside": {
+  "C1": {
+   "origin": [
+    1925.84,
+    1648.03
+   ],
+   "yaw": 100.97
+  },
+  "C2": {
+   "origin": [
+    554.79,
+    1559.96
+   ],
+   "yaw": -141.52
+  }
  }
 }

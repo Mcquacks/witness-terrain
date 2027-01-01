@@ -21,7 +21,7 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parent.parent
 ROOM = 0.75        # half the widest doorway: gaps up to 1.5 m are closed to find a building's outline
 INTO_THE_HILL = ("tomb", "oldtombs", "quarry", "limekiln", "theater", "philip", "caves", "armory", "flour")      # no windows at the back: the hill may cover it
-IN_ROCK = ("tomb", "oldtombs", "philip", "caves", "armory", "cupcave", "dove2", "cove")      # rooms cut in a block of rock that comes with the model: the hill stays over it
+IN_ROCK = ("tomb", "oldtombs", "philip", "caves", "armory", "cupcave", "dove2")      # rooms cut in a block of rock that comes with the model: the hill stays over it
 SOFT = ("wood", "reed", "cloth", "goods")
 YARD_M2 = 40       # a plot this big is levelled as a whole; anything smaller is a single thing
 
@@ -103,13 +103,20 @@ def main(checkout, source, name, old_streets=False):
     out, seen = [], set()
     for b in data["buildings"]:
         plan, mirror = plan_of(plans, b["model"])
-        if b["code"] in turns:                                         # its door faced a wall: turned on the spot
-            a, (cx, cy) = math.radians(turns[b["code"]]), b["center_game_m"]
+        if b["code"] in turns:                                         # its door faced a wall: turned on the spot. Or it stood on a road: put down elsewhere
+            to = turns[b["code"]]
+            turn = to["turn"] if "turn" in to else to["yaw"] - b["yaw_ue_deg"]
+            a, (cx, cy) = math.radians(turn), b["center_game_m"]
+            if "origin" in to:                                         # turning about the centre carries the origin along
+                qx, qy = b["origin_game_m"][0] - cx, b["origin_game_m"][1] - cy
+                go = (to["origin"][0] - cx - qx * math.cos(a) + qy * math.sin(a), to["origin"][1] - cy - qx * math.sin(a) - qy * math.cos(a))
+            else:
+                go = (0, 0)
 
             def turned(q):
-                return [cx + (q[0] - cx) * math.cos(a) - (q[1] - cy) * math.sin(a), cy + (q[0] - cx) * math.sin(a) + (q[1] - cy) * math.cos(a)]
+                return [go[0] + cx + (q[0] - cx) * math.cos(a) - (q[1] - cy) * math.sin(a), go[1] + cy + (q[0] - cx) * math.sin(a) + (q[1] - cy) * math.cos(a)]
 
-            b = {**b, "yaw_ue_deg": round((b["yaw_ue_deg"] + turns[b["code"]] + 180) % 360 - 180, 2), "outline_game_m": [turned(q) for q in b["outline_game_m"]],
+            b = {**b, "yaw_ue_deg": round((b["yaw_ue_deg"] + turn + 180) % 360 - 180, 2), "outline_game_m": [turned(q) for q in b["outline_game_m"]],
                  **{k: [round(v, 2) for v in turned(b[k])] for k in ("origin_game_m", "way_in_game_m")}}
         t = math.radians(b["yaw_ue_deg"])
         ox, oy = b["origin_game_m"]

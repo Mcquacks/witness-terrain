@@ -721,6 +721,8 @@ def check(h, wet, cfg, params, towns=HILL_TOWNS):
         if ways[j][0] == "Gorge road" and things[i][0] == "boulder or thorn":
             continue                                                   # the rockslide is meant to be there
         way = shapes[j]
+        if things[i][0].startswith("building ") and ways[j][0].endswith(f": {things[i][0].split()[1]} steps"):
+            continue                                                   # its own steps go up on to it
         if things[i][0] in doors:                                      # a path may run up to the door it leads to
             last = [doors[things[i][0]].distance(Point(way.coords[end])) < 4 for end in (0, -1)]
             if way.length <= 1.2 + last[0] + last[1] and any(last):

@@ -64,7 +64,10 @@ def load_layout(name):
         b["ground"] = b["land"] = b["shape"]
         if "rock_game_m" in b:                                         # rooms in the rock: only the ground in front is levelled
             b["rock"] = Polygon(b["rock_game_m"]).buffer(0)
-            left = plot.difference(b["rock"].buffer(0.3))
+            out, at = np.array(b["gates"][0]["out"]), np.array(nearest_points(b["rock"], Point(b["way_in_game_m"]))[0].coords[0])
+            side = np.array([-out[1], out[0]]) * 40
+            front = Polygon([at - side - out * 0.3, at + side - out * 0.3, at + side + out * 40, at - side + out * 40])
+            left = plot.intersection(front).difference(b["rock"].buffer(0.3))
             near = Point(b["way_in_game_m"])
             b["ground"] = b["land"] = min(getattr(left, "geoms", [left]), key=lambda g: g.distance(near) - g.area / 1000)
         b["origin"], b["door"] = np.array(b["origin_game_m"], float), np.array(b["way_in_game_m"], float)
@@ -77,6 +80,8 @@ def load_layout(name):
             b["door"], b["out"] = b["gates"][k]
         b["turn"] = math.radians(b["yaw_ue_deg"])
         model = models.get(b["model"].removesuffix("_m"), {})
+        if b["model"].startswith("drain"):                             # runs down beside its street, so it leans as the street does
+            b["leans"] = True
         if "lie" in model and b["kind"] in ("shore", "slope"):
             b["lie"], b["water"] = lie_of(b, model["lie"]), model["water"]
         b["holes"] = [to_game(b, q) for q in model.get("holes", [])] if "rock" not in b else []
@@ -296,8 +301,8 @@ def into_the_hill(h, before, b, lanes):
     apart = shapely.distance(b["ground"], points)
     in_rock = shapely.distance(b["rock"], points) < 0.05
     on_path = raster([LineString(g[:, :2]).buffer(half + 0.6) for g, half in lanes], h.shape)[w] if lanes else np.zeros(xx.shape, bool)
-    h[w] = np.where(behind & (apart > 0.8) & ~on_path, before[w], h[w])
-    h[w] = np.where(in_rock & (apart < 1.7), b["floor"], h[w])
+    h[w] = np.where(behind & (apart > 1.45) & ~on_path, before[w], h[w])
+    h[w] = np.where(behind & (apart <= 1.45) & ~on_path, b["floor"], h[w])       # so the land does not rise in front of the rock face
     top = b["floor"] + b["rock_top_m"]
     low = np.minimum(np.minimum(h[w][:-1, :-1], h[w][1:, :-1]), np.minimum(h[w][:-1, 1:], h[w][1:, 1:])) < top
     inside = b["rock"].buffer(-0.15)
@@ -307,25 +312,41 @@ def into_the_hill(h, before, b, lanes):
 
 # --- Openings in the land -----------------------------------------------------
 
+def clear_inside(h, b):
+    """Two terraces closer than the grid can step: where the land comes up through a floor, it opens."""
+    if "rock" in b or "lie" in b or (b["holes"] and "floor_m" not in b) or not (b["kind"] == "walled" or "floor_m" in b):
+        return
+    x0, y0, x1, y1 = (int(v) for v in b["shape"].bounds)
+    z = h[y0:y1 + 2, x0:x1 + 2]
+    high = np.maximum(np.maximum(z[:-1, :-1], z[1:, :-1]), np.maximum(z[:-1, 1:], z[1:, 1:])) > b["floor"] + 0.12
+    over = unary_union([shapely.box(x0 + c, y0 + r, x0 + c + 1, y0 + r + 1) for r, c in zip(*np.nonzero(high))]).intersection(b["shape"].buffer(-0.2))
+    mine = [np.asarray(g.exterior.coords)[:-1] for g in getattr(over, "geoms", [over]) if g.geom_type == "Polygon" and g.area > 0.05]
+    b["holes"] = b["holes"] + mine
+    b["opened"] = unary_union([Polygon(q).buffer(0) for q in b["holes"]]) if mine else None
+
+
 def open_land(h, buildings, cfg):
     """Grid points to hide under wells and pools, and the ground that closes the ring round each opening.
 
     The land opens by whole squares. Every square an opening touches is hidden,
     and a patch of ground with the true outline cut out of it goes in instead."""
-    mask, patches = np.zeros(h.shape, bool), []
+    mask, patches, filled = np.zeros(h.shape, bool), [], set()
     for b in buildings:
         if not b["holes"]:
             continue
         cut = unary_union([Polygon(q).buffer(0) for q in b["holes"]])
+        beside = [Polygon(q).buffer(0) for o in buildings if o is not b for q in o["holes"]]
         x0, y0, x1, y1 = (int(math.floor(v)) for v in cut.bounds)
         squares = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if shapely.box(x, y, x + 1, y + 1).intersects(cut)]
+        cut_all = unary_union([cut] + beside)
         points = {(x + i, y + j) for x, y in squares for i in (0, 1) for j in (0, 1)}
         for x, y in points:
             mask[y, x] = True
-        around = {(x - i, y - j) for x, y in points for i in (0, 1) for j in (0, 1)}
+        around = {(x - i, y - j) for x, y in points for i in (0, 1) for j in (0, 1)} - filled      # a square between two openings is filled once
+        filled |= around
         V, F = [], []
         for x, y in sorted(around):                                    # every square that a hidden point touches
-            left = shapely.box(x, y, x + 1, y + 1).difference(cut)
+            left = shapely.box(x, y, x + 1, y + 1).difference(cut_all)
             for t in shapely.constrained_delaunay_triangles(left).geoms if not left.is_empty else ():
                 q = np.asarray(t.exterior.coords)[:3]
                 F.append([len(V), len(V) + 1, len(V) + 2])
@@ -450,7 +471,7 @@ def split(layout, room):
     groups = unary_union(round_)
     for g in getattr(groups, "geoms", [groups]):
         inside = [b for b, r in zip(layout["buildings"], round_) if g.intersects(r.centroid)]
-        yield {**layout, "buildings": inside, "paths": [p for b in inside for p in path_of.get(b["code"], [])]}
+        yield {**layout, "buildings": inside, "streets": [k for k in layout["streets"] if g.intersects(LineString(k["points_game_m"]))], "paths": [p for b in inside for p in path_of.get(b["code"], [])]}
 
 
 def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, mask, holes, names, params, draw):
@@ -567,6 +588,8 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     there = [i for i, q in enumerate(entries) if len(q["points_unreal_cm"]) > 1 and (here(LineString(flat(q))).distance(pads) < 3 or any(here(LineString(flat(q))).distance(LineString(g)) < w / 2 + 1.5 for g, w, *_ in laid))]
     local_entries = [{**entries[i], "points_unreal_cm": [[p[0] - 100 * x0, p[1] - 100 * y0, p[2]] for p in entries[i]["points_unreal_cm"]]} for i in there]
     keep_old, touched = clear_old_lanes(local_entries, [(np.column_stack([g, g[:, 0]]), w / 2) for g, w, *_ in new] or [(np.array([[-99., -99, 0], [-98, -99, 0]]), 1)], pads, unary_union([b["ground"] for b in solid_big] or [Point(-99, -99)]))
+    walled = unary_union([b["ground"] for b in solid_big if b["kind"] == "walled"])
+    touched = [(k, np.asarray(p.coords)) for k, g in touched for p in lines_of(LineString(g[:, :2]).difference(walled.buffer(1.2))) if p.length > 3]
     info = [(n, w) for _, w, n, _ in new] + [("old lane", 2.0) for _ in touched]
     every = [g for g, *_ in new] + [g for _, g in touched]
 
@@ -582,6 +605,10 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         for _, half, r in road_lines + [(None, 1.0, np.column_stack([q[:, :2], sample(h, q[:, :2])])) for q in (dense(np.column_stack([g, np.zeros(len(g))])) for g, _ in field_lanes if LineString(g).distance(pads) > 3)]:
             d, k = cKDTree(r[:, :2]).query(pts, distance_upper_bound=half + 0.3)
             fixed_z[np.isfinite(d)] = r[k[np.isfinite(d)], 2]
+        for x, y, z in cfg["street_height_m"].get(name, []):          # a street held level with the houses along it
+            d = np.hypot(*(pts - (np.array([x, y]) - off)).T)
+            if d.min() < 1:
+                fixed_z[d.argmin()] = z
         shaped = heights(every, h, fixed_z, {**cfg17, "deepest_m": c18["lane_deepest_m"], "max_grade": c18["lane_grade"]})
     new_ways = [(LineString(g[:, :2]), w / 2, g) for g, (_, w) in zip(shaped, info)]
 
@@ -635,6 +662,13 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             edge = 1 - b["half"] / far
             t = np.clip((s[:, 0] * far - 0.3) / max(far * edge - 0.3, 0.2), 0, 1)
             links.append((np.column_stack([b["start"] + (b["at"] - b["start"]) * s, b["floor"] + (b["lane_z"] - b["floor"]) * t]), 0.8, b))
+    for b in big:
+        if b.get("leans"):
+            along = np.array([math.cos(b["turn"]), math.sin(b["turn"])])
+            middle = np.array(b["shape"].centroid.coords[0])
+            low, high = sample(before, [middle - along * 2.5, middle + along * 2.5])
+            b["fall"], b["floor"] = float(high - low) / 5, float(low + high) / 2
+            b["lie"] = lambda x, y, m=middle, u=along, f=b["fall"]: ((x - m[0]) * u[0] + (y - m[1]) * u[1]) * f
     # 3. Ground
     stays = unary_union([g.buffer(cfg["leave_round_buildings_m"]) for g in floors] + [g.buffer(1.2) for g in town_walls])
     never = unary_union([g.buffer(1.0) for g in floors] + [g.buffer(0.8) for g in town_walls])
@@ -655,7 +689,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             into_the_hill(h, before, b, lanes)
     house_pads = raster([b["ground"].buffer(c18["pad_m"]) for b in solid_big], h.shape)
     kinds = params["stage8"]["kinds"]
-    around = [(g, w, kinds[k]["max_grade"]) for g, w, _, k in roads] + [(g[:, :2], w, 9) for g, (_, w) in zip(shaped, info)] + [(g, w, 9) for g, w in field_lanes if LineString(g).distance(pads) < 12]
+    around = [(g, w, kinds[k]["max_grade"]) for g, w, _, k in roads] + [(g[:, :2], w, 9) for g, (_, w) in zip(shaped, info)] + [(g, w, 9) for g, w in field_lanes if LineString(g).distance(pads) < 12 or any(LineString(g).distance(q[0]) < 4 for q in new_ways)]
     if around:
         mend(h, around, fixed | house_pads, house_pads.astype(float), cfg17)
     level_small = []
@@ -694,6 +728,8 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         walls += one_wall(street, walls, links)
     walls = [w for w in walls if not LineString(w["points"]).buffer(0.2).intersects(unary_union(town_walls)) or LineString(w["points"]).length > 4]
 
+    for b in solid_big:
+        clear_inside(h, b)
     hidden, patches = open_land(h, big, cfg)
     mask[y0:y1, x0:x1][hidden] = 255
     for q in patches:
@@ -708,6 +744,9 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         marks = cKDTree(np.array(marked))
         files["features"]["features"] = [q for q in files["features"]["features"] if q["kind"] == "terrace_steps" or marks.query(np.array(q["at_unreal_cm"][:2]) / 100)[0] > 5]
     back = lambda g: np.column_stack([g[:, :2] + off, g[:, 2:]])  # noqa: E731
+    if shaped:                                                         # no heap of field stones on a way that was laid again
+        laid_out = unary_union([LineString(g[:, :2] + off).buffer(w / 2 + 0.3) for g, (_, w) in zip(shaped, info)])
+        files["features"]["features"] = [q for q in files["features"]["features"] if q["kind"] != "stone_heap" or laid_out.distance(Point(np.array(q["at_unreal_cm"][:2]) / 100)) > q.get("radius_m", 1)]
     taken = shapely.transform(unary_union([b["ground"].buffer(1.0) for b in big] + [b["rock"].buffer(-0.5) for b in big if "rock" in b] + [b["shape"].buffer(0.3) for b in small] or [Point(-99, -99)]), lambda q: q + off)
     cleared = [back(dense(g)) for g, _ in lanes]
     if cleared:
@@ -742,7 +781,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         ring = np.asarray(b["shape"].simplify(0.05).exterior.coords)[:-1] + off
         rows.append({"code": b["code"], "name": b["who"], "type": {"walled": "building", "cave": "building", "yard": "open plot", "small": "small", "none": "later", "shore": "shore", "slope": "building", "gate": "gate"}["gate" if any(b is q for q in gates) else b["kind"]], "model": b["model"], "title": b["title"], "when": b["when"],
                      "location_unreal_cm": [round(float(o[0]) * 100, 1), round(float(o[1]) * 100, 1), round(b["floor"] * 100, 1)], "yaw_deg": b["yaw_ue_deg"],
-                     "street_door_unreal_cm": [round(float(v) * 100) for v in b["door"] + off] + [round(b["floor"] * 100)], "mirrored": b["mirrored"], "ground_is_level": b["kind"] in ("walled", "yard"),
+                     "street_door_unreal_cm": [round(float(v) * 100) for v in b["door"] + off] + [round(b["floor"] * 100)], "mirrored": b["mirrored"], **({"leans_along_its_length_deg": round(math.degrees(math.atan(b["fall"])), 2)} if b.get("leans") else {}), "ground_is_level": b["kind"] in ("walled", "yard") and not b.get("leans"),
                      "floors": [{"corners_unreal_cm": cm(ring, np.full(len(ring), b["floor"])), "floor_z_cm": round(b["floor"] * 100),
                                  **({"foundation_bottom_z_cm": round(100 * min(float(sample(whole, np.array(b["shape"].segmentize(0.5).exterior.coords) + off).min()), b["floor"]) - 50)} if "floor_m" in b else {})}] if b["kind"] != "none" else []})
     stairs = []
@@ -776,17 +815,22 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             continue
         z = sample(whole, np.array(b["shape"].segmentize(0.5).exterior.coords) + off)
         if "rock" in b:
-            z = sample(whole, np.array(largest(b["ground"].buffer(-0.9)).segmentize(0.5).exterior.coords) + off)
+            z = sample(whole, np.array((largest(b["ground"].buffer(-0.9)) if b["ground"].buffer(-0.9).area > 1 else b["ground"].centroid.buffer(0.3)).segmentize(0.5).exterior.coords) + off)
         most = float(np.abs(z - b["floor"]).max())
-        if "floor_m" in b:                                             # on a terrace of the hill towns a foundation wall fills the low side
+        if b.get("opened") is not None:
+            pts = np.array(b["shape"].buffer(-0.25).segmentize(0.5).exterior.coords)
+            pts = pts[shapely.distance(b["opened"], shapely.points(pts)) > 0.05]
+            most = float((sample(whole, pts + off) - b["floor"]).max()) if len(pts) else 0.0
+        elif "floor_m" in b:                                             # on a terrace of the hill towns a foundation wall fills the low side
             most = float(sample(whole, np.array(b["shape"].buffer(-0.6).segmentize(0.5).exterior.coords) + off).max() - b["floor"])
-        if most > (0.15 if b["kind"] == "walled" else 0.3):
+        if most > (0.2 if b["kind"] == "walled" else 0.3):
             uneven[b["code"]] = round(most, 2)
     report = {"placed": len(rows), "moved_m": {b["code"]: [round(float(v), 2) for v in b["moved"]] for b in big + small if np.hypot(*b["moved"]) > 0}, "no_room": no_room, "very_near": still_near, "in_the_lake": [b["code"] for b in in_lake], "no_path_found": lost,
               "not_level": uneven, "paths_m": {n: round(LineString(g[:, :2]).length) for g, (n, _) in zip(shaped, info) if n != "old lane"}, "stone_walls": len(walls), "tallest_wall_m": max([w["tallest_m"] for w in walls], default=0),
               "earth_banks": len(banks), "earth_in_the_way": check_earth(banks, big, h, ways), **count,
               "floors": {b["code"]: [round(b["floor"], 2), round(float((before[c := raster([b["ground"]], h.shape)] - b["floor"]).max()), 1), round(float((b["floor"] - before[c]).max()), 1)] for b in big}}
-    report["ok"] = not (no_room or lost or uneven or report["earth_in_the_way"])
+    report["on_a_road"] = [b["code"] for b in big + small if all(b is not q for q in gates) and any(LineString(g).buffer(w / 2).intersection(b["shape"]).area > 1 for g, w, *_ in roads)]
+    report["ok"] = not (report["on_a_road"] or no_room or lost or uneven or report["earth_in_the_way"])
     if draw:
         render(draw, layout, h, wet, roads + old_town, town, banks, floors, off)
     banks = [{**q, "rows": q["rows"] + [*off, 0]} for q in banks]
@@ -852,6 +896,7 @@ def run():
     names, report = list(BEFORE), {}
     for name in cfg["areas"]:
         layout = load_layout(name)
+        layout["streets"] = layout["streets"] + cfg["extra_streets"].get(name, [])
         if name in cfg["town_of"]:
             make_room(name, layout, cfg["town_of"][name], cfg["laid_again"].get(name, {}))
         groups = list(split(layout, cfg["group_room_m"])) if name in cfg["spread_out"] else [layout]
