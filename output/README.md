@@ -18,6 +18,7 @@ Built by `python build_terrain.py --stage 5` (landscape, lake), `--stage 7` (bou
 | `edge/gaps.json` | Each closed gap, and the ways out of ground that can be slid into but not walked out of |
 | `towns/gamla.json`, `towns/arbel_village.json` | Every house, public building, lane and stair of the two hill towns, with corners and floor heights |
 | `towns/capernaum.json` | Where every building of Capernaum stands: model, location, turn and floor height, with the lanes, doorsteps and stone walls |
+| `towns/<area>_homes.json` | The homes of Magdala, Tiberias, Hippos, Chorazin, Bethsaida and the farms round them |
 | `towns/*_more.json`, `towns/<area>.json` | The other buildings and small things, area by area: model, location, turn, with their paths and walls |
 | `cliff_mask_arbel.png` | 8-bit, same size as the heightmap. White = Arbel's cliff face, where rock cliff meshes go |
 | `far_terrain.png` / `.r16` | Low-detail land round the map, for distant scenery only (never walkable) |
@@ -176,3 +177,10 @@ Each file in `towns/` listed under `placed_after` in `import_settings.json` cove
 - An `earth` file goes in as described under Capernaum. It also holds the patches of ground that close the edges round every opening.
 - Openings for wells, pools and rooms cut in the rock are in `holes_mask.png` and, one by one, in `holes.json`. Where the hill is high enough it stays over a cave; the model's own rock shows in front.
 - In Gamla and Arbel village the public buildings are now in `towns/gamla_more.json` and `towns/arbel_more.json`, with their real models. The older files keep the homes.
+
+## Homes outside Capernaum
+
+The `towns/*_homes.json` files have the same fields as the other lists above. `release` names the download that holds the model.
+
+- Codes start with `home_`, because some letters and numbers are also used by other buildings in the same town.
+- A home with `model_upper` is a terraced home of two models. Put the second one at `upper_location_unreal_cm` with the same turn.

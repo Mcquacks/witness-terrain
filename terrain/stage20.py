@@ -59,6 +59,7 @@ def load_layout(name):
         d = json.load(f)
     with open(ROOT / "layouts/placed/models.json", encoding="utf-8") as f:
         models = json.load(f)
+    upper = []
     for b in d["buildings"]:
         plot = Polygon(b["plot_game_m"]).buffer(0)
         b["plot"] = plot
@@ -77,8 +78,8 @@ def load_layout(name):
             b["ground"] = b["land"] = min(getattr(left, "geoms", [left]), key=lambda g: g.distance(near) - g.area / 1000)
         b["origin"], b["door"] = np.array(b["origin_game_m"], float), np.array(b["way_in_game_m"], float)
         b["moved"] = np.zeros(2)
-        b["release"] = ""
-        b["openings"] = [{"at": np.array(q["at"], float), "half_width_m": q["half_width_m"], "bottom_m": 0, "kind": "door"} for q in b.get("openings", [])]
+        b["release"] = b.get("release") or ""
+        b["openings"] = [{"bottom_m": 0, "kind": "door", **q, "at": np.array(q["at"], float)} for q in b.get("openings", [])]
         b["gates"] = [(np.array(q["at"], float), np.array(q["out"], float)) for q in b.get("gates", [])]
         if b["gates"]:
             k = int(np.argmin([math.dist(q, b["door"]) for q, _ in b["gates"]]))
@@ -90,6 +91,14 @@ def load_layout(name):
         if "lie" in model and b["kind"] in ("shore", "slope"):
             b["lie"], b["water"] = lie_of(b, model["lie"]), model["water"]
         b["holes"] = [to_game(b, q) for q in model.get("holes", [])] if "rock" not in b else []
+        if "lower_level_game_m" in b:                                  # a terraced home: two levels, one behind the other
+            low, up = Polygon(b["lower_level_game_m"]).buffer(0), Polygon(b["upper_level_game_m"]).buffer(0)
+            up = largest(up.difference(low))
+            doors = b["openings"]
+            b.update(ground=low, shape=low, land=low.difference(up.buffer(0.3)), openings=[q for q in doors if q.get("level") != "upper"])
+            upper.append({**b, "code": b["code"] + "-up", "over": b["code"], "ground": up, "shape": up, "land": up, "plot": up, "door": np.array(up.centroid.coords[0]),
+                          "moved": np.zeros(2), "gates": [], "openings": [{**q} for q in doors if q.get("level") == "upper"], "holes": []})
+    d["buildings"] += upper
     return d
 
 
@@ -329,7 +338,7 @@ def into_the_hill(h, before, b, lanes):
 
 # --- Openings in the land -----------------------------------------------------
 
-def clear_inside(h, b):
+def clear_inside(h, b, home=False):
     """Two terraces closer than the grid can step: where the land comes up through a floor, it opens."""
     if "rock" in b or "lie" in b or (b["holes"] and "floor_m" not in b) or not (b["kind"] == "walled" or "floor_m" in b):
         return
@@ -338,6 +347,12 @@ def clear_inside(h, b):
     high = np.maximum(np.maximum(z[:-1, :-1], z[1:, :-1]), np.maximum(z[:-1, 1:], z[1:, 1:])) > b["floor"] + 0.12
     over = unary_union([shapely.box(x0 + c, y0 + r, x0 + c + 1, y0 + r + 1) for r, c in zip(*np.nonzero(high))]).intersection(b["shape"].buffer(-0.2))
     mine = [np.asarray(g.exterior.coords)[:-1] for g in getattr(over, "geoms", [over]) if g.geom_type == "Polygon" and g.area > 0.05]
+    if home and mine:                                                  # only where it would show inside the walls, which are half a metre thick
+        room = largest(b["shape"].buffer(-0.5))
+        x, y = np.arange(x0, x1 + 1, 0.25), np.arange(y0, y1 + 1, 0.25)
+        q = np.column_stack([v.ravel() for v in np.meshgrid(x, y)])
+        q = q[shapely.contains_xy(room, *q.T)]
+        mine = mine if (sample(h, q) > b["floor"] + 0.06).any() else []
     b["holes"] = b["holes"] + mine
     b["opened"] = unary_union([Polygon(q).buffer(0) for q in b["holes"]]) if mine else None
 
@@ -596,14 +611,16 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     # Big ones first. A row of shops steps aside as one.
     rows = [[b for b in big if b["code"] in codes] for codes in cfg["rows"].get(name, [])]
     in_row = [id(b) for r in rows for b in r]
-    singles = [[b] for b in (sorted(big, key=lambda b: -b["shape"].area) if any("floor_m" in b for b in big) else big) + small if id(b) not in in_row]
+    upstairs = {b["over"]: b for b in big if "over" in b}
+    singles = [[b] + [upstairs[c] for c in [b["code"]] if c in upstairs] for b in (sorted(big, key=lambda b: -b["shape"].area) if any("floor_m" in b for b in big) else big) + small if id(b) not in in_row and "over" not in b]
     done = []
     for group in rows + singles:
         b = group[0]
         shape = unary_union([room_of(q) for q in group])
         if b["code"] in cfg["shift_m"].get(name, {}):
-            move(b, np.array(cfg["shift_m"][name][b["code"]], float))
-            done.append(b)
+            for q in group:
+                move(q, np.array(cfg["shift_m"][name][b["code"]], float))
+                done.append(q)
             continue
         if b["kind"] in ("shore", "slope") or b["code"] in cfg["stay_put"].get(name, []):
             continue
@@ -615,6 +632,11 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         set_ = "floor_m" in b
         # A plot may touch the edge of a street if it must. A field lane gives way before a building has no room
         tries = [(0.0, main_ways)] if set_ else [(r, main_ways) for r in rooms] if b.get("marked_before") else [(r, streets) for r in rooms[:-1]] + [(r, main_ways) for r in rooms]
+        if cfg.get("homes"):                                           # plotted to fit: they only make way where something is really touched
+            tries = [(r, k) for r in (1.5, 0.4) for k in (streets, main_ways)] + [(0.0, main_ways)]
+            if all(not unary_union([around_all[0.4], main_ways.buffer(-0.05)] + others).intersects(room_of(q).buffer(0.05)) for q in group):
+                tries = []
+                by = np.zeros(2)
         for r, keep_off in tries:
             by = step_aside(shape, unary_union([around_all[r], keep_off if r > 0.5 or b["kind"] == "small" else keep_off.buffer(-0.6)] + ([] if set_ else [banks_of_lake]) + others), cfg["step_aside_far_m"].get(name, cfg["step_aside_m"]), touching)
             if by is not None:
@@ -624,7 +646,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             continue
         for q in group:
             move(q, by)
-            if r < 1.5 and not set_:
+            if tries and r < 1.5 and not set_:
                 still_near.append(q["code"])
     stands = hard(0.15)
     ready = [b for b in big if "floor_m" in b]
@@ -711,10 +733,14 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     for b in in_lake:
         b.update(floor=-b["water"], lane_z=-b["water"])
     for b in big:
+        if "over" in b:
+            continue
         if b.get("water") is not None:                                 # made for a waterline: the lake sets its floor
             b.update(floor=-b["water"], start=b["door"], at=b["door"], lane_z=-b["water"], half=1.0)
             continue
         ways = [q for q in road_lines + new_ways if q[0].distance(b["ground"]) < 14]
+        if cfg.get("homes") and not ways:                              # a farm opens on its field lane
+            ways = [(LineString(g), 1.0, np.column_stack([g, sample(h, g)])) for g in (dense(np.column_stack([g, np.zeros(len(g))]))[:, :2] for g, _ in field_lanes) if LineString(g).distance(b["ground"]) < 14]
         if b["code"] in cfg["set_floor_m"] or ways:
             level, start, at, lane_z, half = floor_level(before, b, ways or [(LineString([b["door"], b["door"] + b["out"]]), 1.0, np.column_stack([[b["door"], b["door"] + b["out"]], sample(h, [b["door"]] * 2)]))], {**c18, "set_floor_m": cfg["set_floor_m"], "open_courts": []})
         else:
@@ -726,8 +752,12 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         for b in big:
             if b["code"] in group:
                 b["floor"] = level
-    share_steps([b for b in big if b.get("water") is None and b["code"] not in cfg["set_floor_m"]], c18)
+    share_steps([b for b in big if "over" not in b and b.get("water") is None and b["code"] not in cfg["set_floor_m"]], c18)
     for b in big:
+        if "over" in b:                                                # the rooms above stand a storey higher
+            low = next(q for q in big if q["code"] == b["over"])
+            b.update(floor=low["floor"] + b["upper_floor_above_lower_m"], start=b["door"], at=b["door"], lane_z=low["floor"] + b["upper_floor_above_lower_m"], half=1.0)
+            continue
         if b["code"] in path_of:                                       # its own path climbs evenly to its level
             g = path_of[b["code"]]
             s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(g[:, :2], axis=0).T))])
@@ -737,7 +767,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             b["lane_z"] = float(g[np.hypot(*(g[:, :2] - b["at"]).T).argmin(), 2])
         far = np.hypot(*(b["at"] - b["start"]))
         through = LineString([b["start"], b["at"]]) if far > 0.1 else Point(b["at"])
-        if any(through.intersection(q["shape"]).length > 0.8 for q in big if q["kind"] == "walled"):
+        if any(through.intersection(q["shape"]).length > 0.8 for q in big if q["kind"] == "walled" and not (cfg.get("homes") and q is b)):
             continue                                                   # its door opens on a square, not on that way
         if b.get("water") is None and not b["model"].startswith("empty") and far - b["half"] >= 0.3 and far <= 14 and b["code"] not in path_of:
             s = np.linspace(0, 1, max(int(far / 0.25), 3))[:, None]
@@ -771,7 +801,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             into_the_hill(h, before, b, lanes)
     house_pads = raster([b["ground"].buffer(c18["pad_m"]) for b in solid_big], h.shape)
     kinds = params["stage8"]["kinds"]
-    around = [(g, w, kinds[k]["max_grade"]) for g, w, _, k in roads] + [(g[:, :2], w, 9) for g, (_, w) in zip(shaped, info)] + [(g, w, 9) for g, w in field_lanes if LineString(g).distance(pads) < 7 or any(LineString(g).distance(q[0]) < 1.5 for q in new_ways[:len(new)])]
+    around = [(g, w, kinds[k]["max_grade"]) for g, w, _, k in roads] + [(g[:, :2], w, 9) for g, (_, w) in zip(shaped, info)] + [(g, w, 9) for g, w in field_lanes if LineString(g).distance(pads) < 7 or any(LineString(g).distance(q[0]) < 1.5 for q in new_ways[:len(new)]) if not (cfg.get("homes") and LineString(g).intersects(dead))]
     held = raster([LineString(np.array(q, float)[:, :2] - off).buffer(0.9) for q in cfg["street_height_m"].get(name, [])], h.shape)
     if around:
         mend(h, around, fixed | house_pads | held, house_pads.astype(float), cfg17)
@@ -819,7 +849,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     walls = [w for w in walls if not LineString(w["points"]).buffer(0.2).intersects(unary_union(town_walls)) or LineString(w["points"]).length > 4]
 
     for b in solid_big:
-        clear_inside(h, b)
+        clear_inside(h, b, cfg.get("homes", False))
     hidden, patches = open_land(h, big, cfg)
     mask[y0:y1, x0:x1][hidden] = 255
     for q in patches:
@@ -854,7 +884,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     for t, (x, y) in zip(trees, xy):
         t["X"], t["Y"] = round(x * 100), round(y * 100)
     trees[:] = [t for t, k in zip(trees, keep) if k]
-    kept = {i for i, q in zip(there, keep_old_flags(there, entries, keep_old, off)) if q}
+    kept = {i for i, q in zip(there, keep_old_flags(there, entries, keep_old, off)) if q and not (cfg.get("homes") and here(LineString(flat(entries[i]))).intersects(dead))}
     fresh = [{"kind": k, "length_m": round(LineString(g[:, :2]).length, 1), "points_unreal_cm": cm(simple(back(g)), sample(whole, simple(back(g))))}
              for (k, _), g in zip(touched, shaped[len(new):])]
     files["lanes"]["lanes"] = [q for i, q in enumerate(entries) if i not in there or i in kept] + fresh
@@ -864,7 +894,10 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
 
     # The file for this part of the map
     rows = []
+    above = {b["over"]: b for b in layout["buildings"] if "over" in b}
     for b in layout["buildings"]:
+        if "over" in b:
+            continue
         o = b["origin"] + off
         if b["kind"] == "none":                                        # stands on ground that is ready
             b["floor"] = float(sample(whole, [Point(b["plot"].centroid).coords[0] + off])[0])
@@ -874,6 +907,13 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
                      "street_door_unreal_cm": [round(float(v) * 100) for v in b["door"] + off] + [round(b["floor"] * 100)], "mirrored": b["mirrored"], **({"leans_along_its_length_deg": round(math.degrees(math.atan(b["fall"])), 2)} if b.get("leans") else {}), "ground_is_level": b["kind"] in ("walled", "yard") and not b.get("leans"),
                      "floors": [{"corners_unreal_cm": cm(ring, np.full(len(ring), b["floor"])), "floor_z_cm": round(b["floor"] * 100),
                                  **({"foundation_bottom_z_cm": round(100 * min(float(sample(whole, np.array(b["shape"].segmentize(0.5).exterior.coords) + off).min()), b["floor"]) - 50)} if "floor_m" in b else {})}] if b["kind"] != "none" else []})
+        if b["release"]:
+            rows[-1]["release"] = b["release"]
+        if b["code"] in above:
+            up = above[b["code"]]
+            ring = np.asarray(up["shape"].simplify(0.05).exterior.coords)[:-1] + off
+            rows[-1]["floors"].append({"corners_unreal_cm": cm(ring, np.full(len(ring), up["floor"])), "floor_z_cm": round(up["floor"] * 100)})
+            rows[-1].update(model_upper=b["model_upper"], upper_location_unreal_cm=[*rows[-1]["location_unreal_cm"][:2], round(up["floor"] * 100, 1)])
     stairs = []
     for g, w, b in links:
         far = np.hypot(*(g[-1, :2] - g[0, :2]))
@@ -905,7 +945,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             "lane_walls": [{"lane": w["lane"], "holds_up": w["holds_up"], "tallest_m": w["tallest_m"], "bottom_unreal_cm": cm(w["points"] + off, w["bottom_z"]), "top_unreal_cm": cm(w["points"] + off, w["top_z"])} for w in walls]}
 
     # 5. Checks
-    uneven = {}
+    uneven, bare = {}, {}
     for b in big + small:
         if "lie" in b:
             continue
@@ -913,6 +953,14 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         if "rock" in b:
             z = sample(whole, np.array((largest(b["ground"].buffer(-0.9)) if b["ground"].buffer(-0.9).area > 1 else b["ground"].centroid.buffer(0.3)).segmentize(0.5).exterior.coords) + off)
         most = float(np.abs(z - b["floor"]).max())
+        if cfg.get("homes") and "lower_level_game_m" not in b:         # earth may lie against a wall, where no door is
+            q = np.array(room_of(b).segmentize(0.5).exterior.coords)
+            doors = [d["at"] for d in b["openings"] if d["bottom_m"] < 0.3 and d["kind"] == "door"] + [b["door"]]
+            at_door = np.min([np.hypot(*(q - d).T) for d in doors], axis=0) < 1.2
+            most = float(np.where(at_door, np.abs(z - b["floor"]), b["floor"] - z).max())
+        if "lower_level_game_m" in b:                                  # the step between its levels lies hidden behind the lower rooms
+            mine = b["ground"].difference(next(q for q in big if q["code"] == b["over"])["ground"].buffer(1.7)) if "over" in b else b["land"]
+            most = float(np.abs(h[raster([mine], h.shape)] - b["floor"]).max())
         if b.get("opened") is not None:
             pts = np.array(b["shape"].buffer(-0.25).segmentize(0.5).exterior.coords)
             pts = pts[shapely.distance(b["opened"], shapely.points(pts)) > 0.05]
@@ -921,17 +969,78 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             most = float(sample(whole, np.array(b["shape"].buffer(-0.6).segmentize(0.5).exterior.coords) + off).max() - b["floor"])
         if most > (0.2 if b["kind"] == "walled" else 0.3):
             uneven[b["code"]] = round(most, 2)
+        if "over" in b:                                                # the street-level model's side walls reach the ground along the whole house
+            low = next(q for q in big if q["code"] == b["over"])
+            under = float((low["floor"] - sample(h, np.array(unary_union([b["ground"], low["ground"]]).buffer(0.1).exterior.segmentize(0.3).coords))).max())
+            if under > 0.14:
+                bare[b["over"]] = round(under, 2)
     report = {"placed": len(rows), "moved_m": {b["code"]: [round(float(v), 2) for v in b["moved"]] for b in big + small if np.hypot(*b["moved"]) > 0}, "no_room": no_room, "steps_too_steep": too_steep, "very_near": still_near, "in_the_lake": [b["code"] for b in in_lake], "no_path_found": lost,
-              "not_level": uneven, "paths_m": {n: round(LineString(g[:, :2]).length) for g, (n, _) in zip(shaped, info) if n != "old lane"}, "stone_walls": len(walls), "tallest_wall_m": max([w["tallest_m"] for w in walls], default=0),
+              "not_level": uneven, "side_walls_in_the_air": bare, "paths_m": {n: round(LineString(g[:, :2]).length) for g, (n, _) in zip(shaped, info) if n != "old lane"}, "stone_walls": len(walls), "tallest_wall_m": max([w["tallest_m"] for w in walls], default=0),
               "earth_banks": len(banks), "earth_in_the_way": check_earth(banks, big, h, ways), **count,
               "floors": {b["code"]: [round(b["floor"], 2), round(float((before[c := raster([b["ground"]], h.shape)] - b["floor"]).max()), 1), round(float((b["floor"] - before[c]).max()), 1)] for b in big}}
     report["on_a_road"] = [b["code"] for b in big + small if all(b is not q for q in gates) and any(LineString(g).buffer(w / 2).intersection(room_of(b)).area > 1 for g, w, *_ in roads)]
-    report["ok"] = not report["steps_too_steep"] and not (report["on_a_road"] or no_room or lost or uneven or report["earth_in_the_way"])
+    report["ok"] = not report["steps_too_steep"] and not (report["on_a_road"] or no_room or lost or uneven or bare or report["earth_in_the_way"])
     if draw:
         render(draw, layout, h, wet, roads + old_town, town, banks, floors, off)
     banks = [{**q, "rows": q["rows"] + [*off, 0]} for q in banks]
     patches = [{**q, "points": q["points"] + [*off, 0]} for q in patches]
     return report, town, banks, patches
+
+
+def cut_line(points, away, more):
+    """What is left of a wall once `away` is taken out, as (points, more): `more` are values along it, like the height of its top."""
+    line = np.array(points, float) / 100
+    g = LineString(line[:, :2])
+    if g.length < 0.1 or not g.intersects(away):
+        return None
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(line[:, :2], axis=0).T))])
+    out = []
+    for part in lines_of(g.difference(away)):
+        if part.length > 1:
+            q = np.asarray(part.coords)[:, :2]
+            u = [g.project(Point(v)) for v in q]
+            out.append((cm(q, np.interp(u, s, line[:, 2])), np.interp(u, s, more)))
+    return out
+
+
+def open_walls(names, towns, files):
+    """Earlier walls, along a street or round a field, open where a new home stands or has its way in."""
+    ways = [LineString(flat(k)) for n in towns + names for k in read(f"towns/{n}.json")["lanes"] if len(k["points_unreal_cm"]) > 1]
+    ways += [LineString(flat(r)) for r in read("roads.json")["roads"]] + [LineString(flat(k)) for k in files["lanes"]["lanes"] if len(k["points_unreal_cm"]) > 1]
+    away = []
+    for n in names:
+        for b in read(f"towns/{n}.json")["buildings"]:
+            door = Point(np.array(b["street_door_unreal_cm"][:2]) / 100)
+            near = min(ways, key=lambda g: g.distance(door))
+            away += [LineString([door, near.interpolate(near.project(door))]).buffer(1.1, cap_style="flat")]
+            away += [Polygon(np.array(f["corners_unreal_cm"])[:, :2] / 100).buffer(0.2) for f in b["floors"]]
+    away = unary_union(away)
+    shapely.prepare(away)
+    count = 0
+    for n in towns:
+        d, kept = read(f"towns/{n}.json"), []
+        was = count
+        for w in d["lane_walls"]:
+            left = cut_line(w["bottom_unreal_cm"], away, np.array(w["top_unreal_cm"], float)[:, 2] / 100) if len(w["bottom_unreal_cm"]) > 1 else None
+            if left is None:
+                kept.append(w)
+                continue
+            count += 1
+            kept += [{**w, "bottom_unreal_cm": q, "top_unreal_cm": cm(np.array(q)[:, :2] / 100, top)} for q, top in left]
+        if count > was:
+            d["lane_walls"] = kept
+            write(f"towns/{n}.json", d, 1)
+    kept = []
+    for w in files["walls"]["walls"]:
+        top = w.get("top_unreal_z_cm")
+        left = cut_line(w["points_unreal_cm"], away, top if top else np.zeros(len(w["points_unreal_cm"]))) if len(w["points_unreal_cm"]) > 1 else None
+        if left is None:
+            kept.append(w)
+            continue
+        count += 1
+        kept += [{**{k: v for k, v in w.items() if k != "_box"}, "points_unreal_cm": q, **({"length_m": round(LineString(np.array(q)[:, :2] / 100).length, 1)} if "length_m" in w else {}), **({"top_unreal_z_cm": [round(float(v)) for v in z]} if top else {})} for q, z in left]
+    files["walls"]["walls"] = kept
+    return count
 
 
 def put_together(name, layout, parts):
@@ -968,7 +1077,17 @@ Each file in `towns/` listed under `placed_after` in `import_settings.json` cove
 """
 
 
-def add_to_readme(path):
+HOMES_ROW = "| `towns/<area>_homes.json` | The homes of Magdala, Tiberias, Hippos, Chorazin, Bethsaida and the farms round them |"
+HOMES_SECTION = """## Homes outside Capernaum
+
+The `towns/*_homes.json` files have the same fields as the other lists above. `release` names the download that holds the model.
+
+- Codes start with `home_`, because some letters and numbers are also used by other buildings in the same town.
+- A home with `model_upper` is a terraced home of two models. Put the second one at `upper_location_unreal_cm` with the same turn.
+"""
+
+
+def add_to_readme(path, README_ROW=README_ROW, README_SECTION=README_SECTION):
     text = path.read_text(encoding="utf-8")
     if README_ROW in text:
         return
@@ -978,9 +1097,14 @@ def add_to_readme(path):
     path.write_text("\n".join(lines).rstrip("\n") + "\n\n" + README_SECTION, encoding="utf-8")
 
 
-def run():
+def run(stage=20):
     params = load_params()
+    if stage > 20:                                                     # a later list on the same rules, with its own settings
+        params["earlier"] = params["stage20"]["areas"]
+        params["stage20"] = {**params["stage20"], **{k: {} for k in ("stay_put", "across_a_road", "one_level", "set_floor_m", "town_of", "rows", "shift_m", "laid_again", "slivers", "extra_streets", "street_height_m", "dead_ends", "step_aside_far_m")}, **params[f"stage{stage}"]}
     cfg = params["stage20"]
+    before_ = BEFORE + tuple(params.get("earlier", []))
+    flag = "placed" if stage == 20 else f"placed_{stage}"
     imp = read("import_settings.json")
     scale, loc = imp["scale"]["z"], imp["location_cm"]["z"]
     png = np.asarray(Image.open(OUTPUT / "heightmap.png"))
@@ -989,7 +1113,7 @@ def run():
     lake = np.asarray(Image.open(OUTPUT / "lake_mask.png")) > 127
     water = np.asarray(Image.open(OUTPUT / "river_mask.png")) > 127
     files = {n: read(f"plots/{n}.json") for n in ("plots", "walls", "lanes", "features")}
-    if files["lanes"].get("placed"):
+    if files["lanes"].get(flag):
         raise SystemExit("These buildings are already placed. Run Stage 18 and 19 on a fresh output folder first")
     ids = np.asarray(Image.open(OUTPUT / "plots/plots_mask.png")).copy()
     farm = np.asarray(Image.open(OUTPUT / "farmland_mask.png")).copy()
@@ -997,7 +1121,7 @@ def run():
         trees = list(csv.DictReader(f))
     mask = np.asarray(Image.open(OUTPUT / "holes_mask.png")).copy()
     wells = read("holes.json")
-    names, report = list(BEFORE), {}
+    names, report = list(before_), {}
     by_quay = np.zeros(whole.shape, bool)
     for name in cfg["areas"]:
         layout = load_layout(name)
@@ -1005,11 +1129,14 @@ def run():
         if name in cfg["town_of"]:
             make_room(name, layout, cfg["town_of"][name], cfg["laid_again"].get(name, {}))
         groups = list(split(layout, cfg["group_room_m"])) if name in cfg["spread_out"] else [layout]
-        parts = [shape_area(name, g, whole, lake, water, files, ids, farm, trees, mask, wells["holes"], names, params, draw=f"{name}_{i}" if len(groups) > 1 and "STAGE20_DRAW" in os.environ and any(b["kind"] in ("walled", "shore", "slope", "cave") and not b["model"].startswith("tower") for b in g["buildings"]) else name if len(groups) == 1 else None) for i, g in enumerate(groups)]
+        parts = [shape_area(name, g, whole, lake, water, files, ids, farm, trees, mask, wells["holes"], names, params, draw=None if stage > 20 and len(groups) > 1 else f"{name}_{i}" if len(groups) > 1 and "STAGE20_DRAW" in os.environ and any(b["kind"] in ("walled", "shore", "slope", "cave") and not b["model"].startswith("tower") for b in g["buildings"]) else name if len(groups) == 1 else None) for i, g in enumerate(groups)]
         report[name] = put_together(name, load_layout(name), parts)
         names.append(name)
         by_quay |= quay_side(load_layout(name)["buildings"], start, whole, lake, trees)
         print(name, json.dumps(report[name]))
+
+    if stage > 20:
+        report["walls_opened_for_homes"] = open_walls(list(cfg["areas"]), list(before_), files)
 
     values = encode(whole, scale, loc)
     values = np.where(np.abs(whole - start) < 0.002, png, values).astype(png.dtype)
@@ -1040,7 +1167,7 @@ def run():
     for w in files["walls"]["walls"]:
         if "top_unreal_z_cm" in w:
             w["top_unreal_z_cm"] = [round(max(t + 100 * float(dh[round(p[1] / 100), round(p[0] / 100)]), p[2] + 20)) for t, p in zip(w["top_unreal_z_cm"], w["points_unreal_cm"])]
-    files["lanes"] = {**files["lanes"], "lanes": [{**q, "points_unreal_cm": cm(flat(q), sample(whole, flat(q)))} for q in files["lanes"]["lanes"]], "placed": True}
+    files["lanes"] = {**files["lanes"], "lanes": [{**q, "points_unreal_cm": cm(flat(q), sample(whole, flat(q)))} for q in files["lanes"]["lanes"]], flag: True}
     for n, d in files.items():
         for q in d[n]:
             q.pop("_box", None)
@@ -1061,14 +1188,35 @@ def run():
     write("locations.json", d, 2)
     write("farmland.json", shift(read("farmland.json"), dh))
     write("settings.json", shift(read("settings.json"), dh), 1)
-    write("import_settings.json", {**imp, "placed_after": [f"towns/{n}.json" for n in cfg["areas"]]}, 2)
-    add_to_readme(OUTPUT / "README.md")
+    write("import_settings.json", {**imp, "placed_after": imp.get("placed_after", []) * (stage > 20) + [f"towns/{n}.json" for n in cfg["areas"]]}, 2)
+    add_to_readme(OUTPUT / "README.md", *([HOMES_ROW, HOMES_SECTION] if stage > 20 else [README_ROW, README_SECTION]))
 
     # What already stood keeps its ground
-    disturbed, relevelled = [], []
-    for n in BEFORE:
+    disturbed, relevelled, lifted = [], [], 0
+    for n in before_:
         town, deeper = read(f"towns/{n}.json"), False
         for b in town["buildings"]:
+            if b["code"] in cfg.get("aside", {}).get(n, {}):           # a heap that stood where a bank now rises is put down beside it
+                by = [100 * v for v in cfg["aside"][n][b["code"]]]
+                spot = Polygon(np.array(b["floors"][0]["corners_unreal_cm"])[:, :2] / 100 + np.array(by) / 100)
+                z = round(100 * float(sample(whole, np.array(spot.exterior.coords)).mean()))
+                for k in ("location_unreal_cm", "street_door_unreal_cm"):
+                    b[k] = [b[k][0] + by[0], b[k][1] + by[1], z]
+                b["floors"] = [{"corners_unreal_cm": cm(np.array(spot.exterior.coords)[:-1], [z / 100] * (len(spot.exterior.coords) - 1)), "floor_z_cm": z}]
+                deeper = True
+                continue
+            if stage > 20 and b["type"] in ("small", "gate"):          # a bench or a heap of wood goes up or down with its ground
+                at = Polygon(np.array(b["floors"][0]["corners_unreal_cm"])[:, :2] / 100) if b.get("floors") else None
+                lift = sample(dh, np.array(at.exterior.coords)) if at is not None else np.zeros(1)
+                if 0.02 < np.abs(lift).max() and np.ptp(lift) < 0.1:
+                    up = round(100 * float(lift.mean()), 1)
+                    b["location_unreal_cm"][2] = round(b["location_unreal_cm"][2] + up, 1)
+                    b["street_door_unreal_cm"][2] = round(b["street_door_unreal_cm"][2] + up)
+                    for f in b["floors"]:
+                        f["floor_z_cm"] = round(f["floor_z_cm"] + up)
+                        f["corners_unreal_cm"] = [[*q[:2], round(q[2] + up)] for q in f["corners_unreal_cm"]]
+                    lifted, deeper = lifted + 1, True
+                    continue
             for f in b.get("floors", []):
                 ring = np.array(f["corners_unreal_cm"])[:, :2] / 100
                 if "foundation_bottom_z_cm" in f:                      # its stone base goes down with the ground at its foot
@@ -1088,16 +1236,16 @@ def run():
         most = float(np.abs(sample(dh, flat(r))).max())
         if most > 0.02:
             (relevelled if r["name"] in cfg["roads_relaid"] else disturbed).append(["road", r["name"], round(most, 2)])
-    report["disturbed"], report["roads_relaid"] = disturbed, relevelled
+    report["disturbed"], report["roads_relaid"], report["small_things_lifted"] = disturbed, relevelled, lifted
     report["changed_lake"] = bool((np.abs(dh) > 0.001)[lake_kept].any())
     report["ground_changed_m2"] = int((np.abs(dh) > 0.02).sum())
-    report["walk"] = check(whole, lake | water, params["stage17"], params, BEFORE + tuple(cfg["areas"]))
+    report["walk"] = check(whole, lake | water, params["stage17"], params, before_ + tuple(cfg["areas"]))
     report["ok"] = report["walk"]["ok"] and not disturbed and not report["changed_lake"] and all(report[n]["ok"] for n in cfg["areas"])
-    with open(RENDERS / "stage20_report.json", "w", encoding="utf-8", newline="\n") as f:
+    with open(RENDERS / f"stage{stage}_report.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=1)
     print(json.dumps({k: v for k, v in report.items() if k not in cfg["areas"]}, indent=1))
     if not report["ok"]:
-        raise SystemExit("Stage 20 check failed: see renders/stage20_report.json")
+        raise SystemExit(f"Stage {stage} check failed: see renders/stage{stage}_report.json")
 
 
 def render(name, layout, h, wet, ways, town, banks, floors, off):
@@ -1126,5 +1274,5 @@ def render(name, layout, h, wet, ways, town, banks, floors, off):
         ax.text(c.x + x0, c.y + y0, b["code"], fontsize=7, ha="center", va="center")
     ax.set(title=f"{layout['area']}: buildings (orange), open plots (yellow), small things (blue), new paths (purple), walls (black)", aspect="equal")
     fig.tight_layout()
-    fig.savefig(RENDERS / f"stage20_{name}.png")
+    fig.savefig(RENDERS / f"stage{21 if name.endswith('_homes') else 20}_{name}.png")
     plt.close(fig)

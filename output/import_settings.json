@@ -56,6 +56,12 @@
     "towns/hippos.json",
     "towns/gamla_more.json",
     "towns/arbel_more.json",
-    "towns/countryside.json"
+    "towns/countryside.json",
+    "towns/magdala_homes.json",
+    "towns/tiberias_homes.json",
+    "towns/hippos_homes.json",
+    "towns/chorazin_homes.json",
+    "towns/bethsaida_homes.json",
+    "towns/farms_homes.json"
   ]
 }

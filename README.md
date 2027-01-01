@@ -50,6 +50,8 @@ Run the stages in order. Each one reads `params.json`, can be re-run on its own,
 | 17 | Walks every road, lane and path and mends them. Run Stages 12 to 16 again before running it a second time | `output/heightmap.png`, `output/plots/`, `renders/stage17_*.png` |
 | 18 | The ground under Capernaum: a level floor for each of its 80 buildings, lanes, doorsteps and stone walls. Run Stages 12 to 17 again before running it a second time | `output/heightmap.png`, `output/towns/capernaum.json`, `output/towns/capernaum_earth.glb`, `renders/stage18_*` |
 | 19 | Holes in the land under the wells. Leaves the heightmap alone | `output/holes.json`, `output/holes_mask.png` |
+| 20 | The ground, paths and holes for every building that is not a home. Restore `output/` from before it first if you run it again | `output/heightmap.png`, `output/towns/`, `renders/stage20_*` |
+| 21 | The ground and lanes for the homes outside Capernaum. Restore `output/` from before it first if you run it again | `output/heightmap.png`, `output/towns/*_homes.json`, `renders/stage21_*` |
 
 The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/`, and Stage 7 downloads three neighbouring tiles (106 MB) for the far terrain. Both are checked against the size and checksum in `params.json` on every run.
 
@@ -65,7 +67,7 @@ The first time it runs, Stage 1 downloads its elevation tile (44 MB) into `data/
 
 ## Status
 
-Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stages 11 (soft blends), 12 (plots) and 13 (shaped land) and the course of the Jordan are approved. Stages 14 (terraces) and 15 (east edge) are approved and merged. Stage 16 (the hill towns, Gamla and Arbel village) is merged. Stage 17 walks every road, lane and path and mends them, which Matt asked for. Stage 18 levels the ground under Capernaum and Stage 19 opens the land under its well; both are approved and merged. Stage 20 places every other building on the map, and is approved and merged. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
+Stages 1–7 are done and approved, and the Stage 8 roads are merged. Stages 9 (farmland) and 10 (settings) are approved. Stages 11 (soft blends), 12 (plots) and 13 (shaped land) and the course of the Jordan are approved. Stages 14 (terraces) and 15 (east edge) are approved and merged. Stage 16 (the hill towns, Gamla and Arbel village) is merged. Stage 17 walks every road, lane and path and mends them, which Matt asked for. Stage 18 levels the ground under Capernaum and Stage 19 opens the land under its well; both are approved and merged. Stage 20 places every other building on the map, and is approved and merged. Stage 21 does the same for the homes outside Capernaum, and is waiting for approval. Later regions (Samaria, Judea) will join this map using the same scales, origin and height zero. See "World rules" in [TERRAIN.md](TERRAIN.md).
 
 ## Credit
 

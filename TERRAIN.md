@@ -238,6 +238,15 @@ Places every building that is not a home, from the lists in `layouts/placed/`, a
 - **Outputs:** one file per area in `output/towns/`, some with an earth mesh, and new heights, holes, field files and trees.
 - **Checks:** floors level, nothing on a road, nothing without a way in, older buildings and roads undisturbed, the lake unchanged except along the front of the quay at Magdala, and every way in the region walked again as in Stage 17. Renders: `renders/stage20_*`.
 
+## Stage 21: The homes outside Capernaum
+
+Places the homes of Magdala, Tiberias, Hippos, Chorazin, Bethsaida and the farms, and fits the land to them (D103). It uses the code of Stage 20 on Stage 20's finished files and runs once on them: to run it again, restore `output/` from commit 15b7f9b first, and remove the `*_homes` files.
+
+- **Lists:** `tools/home_layout.py` turns the design work's lists and the house models into `layouts/placed/*_homes.json`.
+- **Ground:** as in Stage 20. Terraced homes get two levels.
+- **Outputs:** `output/towns/<area>_homes.json` and `output/towns/<area>_homes_earth.glb`, and new heights, field files and trees.
+- **Checks:** those of Stage 20. Renders: `renders/stage21_*`.
+
 ## World rules: joining future regions
 
 Later regions (Samaria, Judea) will be built with copies of this spec and joined to this map into one world. So:

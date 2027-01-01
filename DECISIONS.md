@@ -562,3 +562,13 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **Steps** are never steeper than 48°. A path to a high door climbs all along instead of in one leap, and five tombs, baths and presses in the hill towns stand 1 to 4 m lower so that people can reach them. Gamla's synagogue has its own flight of steps down from the upper lane.
 - **Field works** that a building covers are gone, and lanes that ran through one end there or go round it.
 - Sizes of steps and walls are our choices. Not tested in Unreal.
+
+**D103. The homes outside Capernaum get their ground (Stage 21).** 164 homes in six lists: Magdala (47), Tiberias (33), Hippos (30), Chorazin (21), Bethsaida with the landing (25) and the farms (8). Matt, 2027-01-01, said yes to plotting them. Which family lives where comes from the design work; this stage fits the land to the homes, by the rules of D101 and D102.
+- **Codes** start with `home_`, because other buildings in the same town use the same letters and numbers.
+- **Moving aside.** 28 homes stand up to 4 m from their planned spot, to clear a street, a neighbour or steep ground. None is within 3.5 m of the water.
+- **Two changes at Tiberias.** Theudas's home (G2) is the mirrored corner house instead of the hillside house: that model is entered from its upper side, and beside the lake its floor would have been under the water. The next home, D1, turns to face Dyers lane.
+- **Two lanes.** "Dyers court" is not needed any more. The Ridge lane at Hippos goes round the potter's yard instead of through it.
+- **Terraced homes** stand on two levels, as in D101.
+- **Ways in.** A farm home opens on its field lane. Earlier walls, along a street or round a field, now open where a new door needs the way (10 places).
+- Where a home has its own wall in front and the street already had one, two walls stand side by side, for example on Hill street at Tiberias.
+- Wall heights, steps and floor heights are our choices. Not tested in Unreal.
