@@ -210,7 +210,7 @@
   },
   "stone_walls": 9,
   "tallest_wall_m": 1.3,
-  "earth_banks": 6,
+  "earth_banks": 8,
   "earth_in_the_way": [],
   "walls_cut": 0,
   "plots_trimmed": 1,
@@ -235,7 +235,7 @@
    ],
    "A3": [
     1.81,
-    -0.1,
+    -0.2,
     0.2
    ],
    "A4": [
@@ -281,7 +281,7 @@
    "B2": [
     1.81,
     0.1,
-    -0.0
+    -0.1
    ],
    "B3": [
     1.81,
@@ -311,11 +311,11 @@
    "B8": [
     1.81,
     0.3,
-    -0.0
+    -0.1
    ],
    "C1": [
     1.81,
-    -0.5,
+    -0.4,
     0.5
    ],
    "C2": [
@@ -335,7 +335,7 @@
    ],
    "C5": [
     1.81,
-    -0.3,
+    -0.4,
     0.4
    ],
    "C6": [
@@ -355,8 +355,8 @@
    ],
    "C9": [
     1.81,
-    0.1,
-    0.1
+    0.2,
+    0.0
    ],
    "C10": [
     1.81,
@@ -528,6 +528,21 @@
     0.5,
     0.0
    ],
+   "B1-2": [
+    2.21,
+    0.1,
+    0.1
+   ],
+   "B2-2": [
+    1.46,
+    0.3,
+    0.1
+   ],
+   "B3-2": [
+    3.34,
+    1.2,
+    -0.0
+   ],
    "s12": [
     1.57,
     0.1,
@@ -605,13 +620,13 @@
    "House cistern path": 14,
    "Theater of Tiberias path": 15,
    "Village well path": 6,
-   "Old graves of Tiberias path": 39,
+   "Old graves of Tiberias path": 42,
    "Limestone quarry path": 19,
    "Lime kiln path": 27
   },
-  "stone_walls": 69,
+  "stone_walls": 72,
   "tallest_wall_m": 3.7,
-  "earth_banks": 51,
+  "earth_banks": 53,
   "earth_in_the_way": [],
   "walls_cut": 7,
   "plots_trimmed": 5,
@@ -640,14 +655,14 @@
     0.7
    ],
    "MK": [
-    3.77,
+    3.74,
     1.4,
-    1.1
+    1.7
    ],
    "L1": [
     3.82,
     3.6,
-    0.3
+    0.4
    ],
    "L2": [
     6.42,
@@ -695,18 +710,18 @@
     -1.0
    ],
    "A2": [
-    2.64,
+    2.67,
     2.3,
     -1.0
    ],
    "A3": [
-    2.52,
+    2.57,
     2.3,
     -1.1
    ],
    "A4": [
-    2.52,
-    2.2,
+    2.57,
+    2.1,
     -1.1
    ],
    "A5": [
@@ -720,22 +735,22 @@
     -0.6
    ],
    "A7": [
-    1.83,
+    1.86,
     1.2,
-    -0.5
+    -0.4
    ],
    "A8": [
-    1.83,
-    1.0,
+    1.86,
+    0.9,
     -0.3
    ],
    "B1": [
-    2.27,
+    2.28,
     1.3,
     -0.6
    ],
    "B2": [
-    2.26,
+    2.27,
     1.7,
     -0.7
    ],
@@ -765,38 +780,38 @@
     -1.3
    ],
    "ST1": [
-    10.47,
-    4.4,
-    -1.9
+    10.42,
+    4.5,
+    -0.7
    ],
    "ST2": [
-    10.47,
-    4.4,
-    1.3
+    10.42,
+    4.5,
+    1.2
    ],
    "ST3": [
-    10.47,
+    10.42,
     3.3,
-    1.7
+    1.6
    ],
    "ST4": [
-    10.47,
+    10.42,
     3.3,
-    0.9
+    0.8
    ],
    "ST5": [
-    10.47,
-    2.4,
-    0.4
+    10.42,
+    2.5,
+    0.3
    ],
    "ST6": [
-    10.47,
-    1.4,
+    10.42,
+    1.5,
     0.5
    ],
    "ST7": [
-    10.47,
-    -0.2,
+    10.42,
+    -0.1,
     2.7
    ],
    "D1": [
@@ -835,14 +850,14 @@
     0.0
    ],
    "T1": [
-    26.96,
+    26.91,
     4.7,
     -0.7
    ],
    "T2": [
-    15.3,
-    1.8,
-    1.0
+    15.22,
+    2.2,
+    0.5
    ],
    "T3": [
     22.24,
@@ -850,29 +865,29 @@
     1.3
    ],
    "T4": [
-    14.33,
-    2.6,
-    0.2
+    14.25,
+    2.3,
+    0.1
    ],
    "T5": [
-    22.15,
+    21.67,
     5.0,
-    0.4
+    0.2
    ],
    "T6": [
-    29.47,
-    3.4,
-    0.1
+    30.37,
+    2.2,
+    0.7
    ],
    "Q1": [
     30.37,
     7.2,
-    -1.9
+    -1.4
    ],
    "Q2": [
-    29.46,
+    29.44,
     5.1,
-    -2.2
+    -0.3
    ]
   },
   "on_a_road": [],
@@ -891,18 +906,18 @@
    "West lane": 73,
    "North lane": 83,
    "Press lane": 43,
-   "Old gate of Bethsaida path": 28,
+   "Old gate of Bethsaida path": 27,
    "Temple to the emperor's family, being built path": 8,
-   "Philip's tomb path": 46,
+   "Philip's tomb path": 47,
    "Village wine shop path": 6,
    "Oven hut path": 10,
    "Shaded winepress path": 6,
    "Village well path": 3,
    "Woven pen path": 7
   },
-  "stone_walls": 9,
-  "tallest_wall_m": 2.3,
-  "earth_banks": 6,
+  "stone_walls": 11,
+  "tallest_wall_m": 2.6,
+  "earth_banks": 4,
   "earth_in_the_way": [],
   "walls_cut": 0,
   "plots_trimmed": 2,
@@ -911,19 +926,19 @@
   "trees_gone": 0,
   "floors": {
    "G1": [
-    11.61,
-    0.1,
-    3.1
+    11.74,
+    0.2,
+    3.4
    ],
    "TE": [
     9.72,
-    0.4,
-    0.4
+    0.6,
+    0.8
    ],
    "PH": [
     6.2,
     2.1,
-    -0.6
+    -0.3
    ],
    "S1": [
     8.27,
@@ -1067,7 +1082,7 @@
   },
   "stone_walls": 17,
   "tallest_wall_m": 2.7,
-  "earth_banks": 4,
+  "earth_banks": 5,
   "earth_in_the_way": [],
   "walls_cut": 2,
   "plots_trimmed": 6,
@@ -1478,7 +1493,7 @@
    "TOWER": [
     88.2,
     -0.0,
-    2.2
+    1.9
    ],
    "BATH": [
     75.39,
@@ -1685,7 +1700,7 @@
    "Stone cup workshop path": 24,
    "Rebel caves path": 19,
    "Bandit camp path": 3,
-   "Sheepfold path": 162,
+   "Sheepfold path": 168,
    "Old round winepress path": 17,
    "Spring basin path": 3,
    "Ruin mound path": 33,
@@ -1696,7 +1711,7 @@
    "Winepress path": 4,
    "Hill of the crucified path": 21,
    "Threshing floor path": 6,
-   "Toll post path": 9,
+   "Toll post path": 7,
    "Farm dam path": 17,
    "Dovecote tower path": 14,
    "Great ruin mound path": 6,
@@ -1757,8 +1772,8 @@
     0.7
    ],
    "R8": [
-    37.23,
-    0.7,
+    37.2,
+    1.2,
     0.3
    ],
    "H3": [
@@ -1912,9 +1927,9 @@
     0.1
    ],
    "R3": [
-    0.7,
-    0.2,
-    0.0
+    0.69,
+    0.3,
+    -0.0
    ],
    "R6": [
     20.89,
@@ -2049,7 +2064,7 @@
   ]
  ],
  "changed_lake": false,
- "ground_changed_m2": 66600,
+ "ground_changed_m2": 67953,
  "walk": {
   "ways": {
    "main": {
@@ -2077,16 +2092,16 @@
     "in water_m": 0
    },
    "town path": {
-    "ways": 223,
-    "length_m": 7362,
+    "ways": 224,
+    "length_m": 7360,
     "too steep_m": 0,
     "bump_m": 16,
-    "leans_m": 6,
+    "leans_m": 7,
     "in water_m": 1
    },
    "steps": {
-    "ways": 85,
-    "length_m": 519,
+    "ways": 87,
+    "length_m": 525,
     "too steep_m": 0,
     "bump_m": 0,
     "leans_m": 0,
@@ -2094,14 +2109,14 @@
    },
    "lane": {
     "ways": 1020,
-    "length_m": 59052,
+    "length_m": 59060,
     "too steep_m": 2,
-    "bump_m": 15,
+    "bump_m": 16,
     "leans_m": 5,
     "in water_m": 0
    }
   },
-  "total_km": 80.8,
+  "total_km": 80.9,
   "faults": [],
   "fault_count": 0,
   "ok": true

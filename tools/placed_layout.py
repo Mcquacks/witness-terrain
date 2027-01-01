@@ -24,6 +24,7 @@ INTO_THE_HILL = ("tomb", "oldtombs", "quarry", "limekiln", "theater", "philip", 
 IN_ROCK = ("tomb", "oldtombs", "philip", "caves", "armory", "cupcave", "dove2")      # rooms cut in a block of rock that comes with the model: the hill stays over it
 OPEN_GROUND = {"bethsaida": ["PH"], "chorazin": ["T1", "T2"], "magdala": ["T1", "T2"]}      # the hill is lower than the model's rock here, so earth is banked up against it instead
 SOFT = ("wood", "reed", "cloth", "goods")
+REDRAWN = ("cupcave",)      # the plan grew after the lists were made
 YARD_M2 = 40       # a plot this big is levelled as a whole; anything smaller is a single thing
 
 
@@ -101,8 +102,13 @@ def main(checkout, source, name, old_streets=False):
     special = json.loads((ROOT / "layouts/placed/models.json").read_text(encoding="utf-8"))
     data = json.loads(Path(source).read_text(encoding="utf-8"))
     turns = json.loads((ROOT / "layouts/placed/turned.json").read_text(encoding="utf-8")).get(name, {})
+    swaps = Path(source).parent / "mirrors.json"                       # pieces that repeat side by side are mirrored: same origin and turn
+    swaps = {q["code"]: q for q in json.loads(swaps.read_text(encoding="utf-8"))["swaps"] if q["town"] == Path(source).stem} if swaps.exists() else {}
     out, seen = [], set()
     for b in data["buildings"]:
+        listed_mirrored = plan_of(plans, b["model"])[1]
+        if b["code"] in swaps:
+            b = {**b, **{k: swaps[b["code"]][k] for k in ("model", "way_in_game_m")}}
         plan, mirror = plan_of(plans, b["model"])
         if b["code"] in turns:                                         # its door faced a wall: turned on the spot. Or it stood on a road: put down elsewhere
             to = turns[b["code"]]
@@ -137,9 +143,11 @@ def main(checkout, source, name, old_streets=False):
         def drawn_at(q):
             d = np.asarray(q, float) - (ox, oy)
             x, y = d[:, 0] * math.cos(t) + d[:, 1] * math.sin(t), d[:, 0] * math.sin(t) - d[:, 1] * math.cos(t)
-            return np.column_stack([width - x if mirror else x, y])
+            return np.column_stack([width - x if listed_mirrored else x, y])
 
         plot = Polygon(drawn_at(b["outline_game_m"])).buffer(0)
+        if plan.key in REDRAWN:
+            plot = box(*plan.box)
         more = special.get(plan.key, {})
         whole, walls = outline(plan.shapes, 1.9)
         solid = [Polygon(s["pts"]).buffer(0) for s in plan.shapes if s["z0"] < 0.4 and s["z1"] > 0.05 and s["col"] != "ground"]
@@ -165,6 +173,12 @@ def main(checkout, source, name, old_streets=False):
         tall = [s["z1"] for s in plan.shapes if s["z0"] < 0.4 and s["z1"] > 1.9 and s["solid"] and s["col"] not in SOFT]
         entry = {"code": code, **{k: b[k] for k in ("who", "model", "title", "when", "origin_game_m", "yaw_ue_deg", "way_in_game_m")}, "mirrored": mirror, "plan_width_m": round(float(width), 3), "kind": kind,
                  "plot_game_m": np.round(world(plot.exterior.coords)[:-1], 2).tolist(), "footprint_game_m": np.round(world(foot.simplify(0.05).exterior.coords)[:-1], 2).tolist()}
+        apron = None
+        if kind == "walled" and not plan.key.startswith(("gate", "fold")):       # paving and work yards in front of the walls are level too; a sheepfold lies with the hill
+            floor = unary_union([Polygon(s["pts"]).buffer(0) for s in plan.shapes if s["col"] not in ("ground", "land", "lake", "hole") and s["z0"] < 0.5 and s["z1"] > -0.03])
+            if floor.difference(whole.buffer(0.3)).area > 4:
+                apron = Polygon(largest(unary_union([whole, floor]).buffer(1.5, join_style="mitre").buffer(-1.5, join_style="mitre")).exterior)
+                entry["level_game_m"] = np.round(world(apron.simplify(0.1).exterior.coords)[:-1], 2).tolist()
         t_out = lambda n: np.round(world(n)[0] - world((0, 0))[0], 3).tolist()  # noqa: E731
         if kind == "walled" and plan.key.startswith(INTO_THE_HILL):
             entry["buried_to_m"] = round(min(float(np.median(tall)) - 0.3, 5), 2)
@@ -185,6 +199,8 @@ def main(checkout, source, name, old_streets=False):
             n = np.array(way_in) - edge
             if whole.contains(Point(way_in)) or np.hypot(*n) < 0.1:
                 n = edge - np.array(whole.centroid.coords[0])
+            while apron is not None and apron.buffer(0.2).contains(Point(way_in)):      # the path comes as far as the paving
+                way_in = tuple(np.array(way_in) + 0.25 * n / np.hypot(*n))
             entry["gates"] = [{"at": np.round(world(way_in)[0], 2).tolist(), "out": t_out(n / np.hypot(*n))}]
         elif way_in and kind == "cave":
             at = np.array(rock.exterior.interpolate(rock.exterior.project(Point(way_in))).coords[0])

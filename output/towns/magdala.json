@@ -12,7 +12,7 @@
    "location_unreal_cm": [
     42200.0,
     126800.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
@@ -60,7 +60,7 @@
    "location_unreal_cm": [
     42400.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
@@ -108,7 +108,7 @@
    "location_unreal_cm": [
     42750.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
@@ -150,43 +150,43 @@
    "code": "A3",
    "name": "Cloth shop",
    "type": "building",
-   "model": "shop1",
+   "model": "shop1_m",
    "title": "45a. Cloth shop",
    "when": "always",
    "location_unreal_cm": [
     43100.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
-    43390,
+    43210,
     123200,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       43100,
+       123065,
+       181
+      ],
       [
        43500,
        123065,
        181
       ],
       [
-       43496,
+       43502,
        122553,
        181
       ],
       [
-       43098,
+       43104,
        122553,
-       181
-      ],
-      [
-       43100,
-       123065,
        181
       ]
      ],
@@ -204,7 +204,7 @@
    "location_unreal_cm": [
     43450.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
@@ -246,43 +246,43 @@
    "code": "A5",
    "name": "Pot shop",
    "type": "building",
-   "model": "shop2",
+   "model": "shop2_m",
    "title": "45b. Pot shop",
    "when": "always",
    "location_unreal_cm": [
     43800.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
-    44090,
+    43910,
     123200,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       43800,
+       123065,
+       181
+      ],
       [
        44200,
        123065,
        181
       ],
       [
-       44202,
-       122555,
-       181
-      ],
-      [
-       43807,
+       44193,
        122559,
        181
       ],
       [
-       43800,
-       123065,
+       43798,
+       122555,
        181
       ]
      ],
@@ -300,7 +300,7 @@
    "location_unreal_cm": [
     44150.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
@@ -348,7 +348,7 @@
    "location_unreal_cm": [
     44500.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
@@ -390,43 +390,43 @@
    "code": "A8",
    "name": "Cloth shop",
    "type": "building",
-   "model": "shop1",
+   "model": "shop1_m",
    "title": "45a. Cloth shop",
    "when": "always",
    "location_unreal_cm": [
     44850.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
-    45140,
+    44960,
     123200,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       44850,
+       123065,
+       181
+      ],
       [
        45250,
        123065,
        181
       ],
       [
-       45246,
+       45252,
        122553,
        181
       ],
       [
-       44848,
+       44854,
        122553,
-       181
-      ],
-      [
-       44850,
-       123065,
        181
       ]
      ],
@@ -438,43 +438,43 @@
    "code": "A9",
    "name": "Shut shop",
    "type": "building",
-   "model": "shop5",
+   "model": "shop5_m",
    "title": "45e. Shut shop",
    "when": "always",
    "location_unreal_cm": [
     45200.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
-    45490,
+    45310,
     123200,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       45200,
+       123065,
+       181
+      ],
       [
        45600,
        123065,
        181
       ],
       [
-       45605,
-       122558,
-       181
-      ],
-      [
-       45197,
+       45603,
        122557,
        181
       ],
       [
-       45200,
-       123065,
+       45195,
+       122558,
        181
       ]
      ],
@@ -486,43 +486,43 @@
    "code": "A10",
    "name": "Pot shop",
    "type": "building",
-   "model": "shop2",
+   "model": "shop2_m",
    "title": "45b. Pot shop",
    "when": "always",
    "location_unreal_cm": [
     45550.0,
     123070.0,
-    181.2
+    180.8
    ],
    "yaw_deg": 0.0,
    "street_door_unreal_cm": [
-    45840,
+    45660,
     123200,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       45550,
+       123065,
+       181
+      ],
       [
        45950,
        123065,
        181
       ],
       [
-       45952,
-       122555,
-       181
-      ],
-      [
-       45557,
+       45943,
        122559,
        181
       ],
       [
-       45550,
-       123065,
+       45548,
+       122555,
        181
       ]
      ],
@@ -534,43 +534,43 @@
    "code": "B1",
    "name": "Pot shop",
    "type": "building",
-   "model": "shop2",
+   "model": "shop2_m",
    "title": "45b. Pot shop",
    "when": "always",
    "location_unreal_cm": [
     41960.0,
     126450.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -90.0,
    "street_door_unreal_cm": [
     42090,
-    126160,
+    126340,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
        41955,
-       126050,
-       181
-      ],
-      [
-       41445,
-       126048,
-       181
-      ],
-      [
-       41449,
-       126443,
+       126450,
        181
       ],
       [
        41955,
-       126450,
+       126050,
+       181
+      ],
+      [
+       41449,
+       126057,
+       181
+      ],
+      [
+       41445,
+       126452,
        181
       ]
      ],
@@ -582,25 +582,30 @@
    "code": "B2",
    "name": "Cloth shop",
    "type": "building",
-   "model": "shop1",
+   "model": "shop1_m",
    "title": "45a. Cloth shop",
    "when": "always",
    "location_unreal_cm": [
     41960.0,
     126100.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -90.0,
    "street_door_unreal_cm": [
     42090,
-    125810,
+    125990,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       41955,
+       126100,
+       181
+      ],
       [
        41955,
        125700,
@@ -608,17 +613,12 @@
       ],
       [
        41443,
-       125704,
+       125698,
        181
       ],
       [
        41443,
-       126102,
-       181
-      ],
-      [
-       41955,
-       126100,
+       126096,
        181
       ]
      ],
@@ -630,43 +630,43 @@
    "code": "B3",
    "name": "Shut shop",
    "type": "building",
-   "model": "shop5",
+   "model": "shop5_m",
    "title": "45e. Shut shop",
    "when": "always",
    "location_unreal_cm": [
     41960.0,
     125750.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -90.0,
    "street_door_unreal_cm": [
     42090,
-    125460,
+    125640,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
        41955,
-       125350,
-       181
-      ],
-      [
-       41448,
-       125345,
-       181
-      ],
-      [
-       41447,
-       125753,
+       125750,
        181
       ],
       [
        41955,
-       125750,
+       125350,
+       181
+      ],
+      [
+       41447,
+       125347,
+       181
+      ],
+      [
+       41448,
+       125755,
        181
       ]
      ],
@@ -684,7 +684,7 @@
    "location_unreal_cm": [
     41960.0,
     125400.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -90.0,
    "street_door_unreal_cm": [
@@ -732,7 +732,7 @@
    "location_unreal_cm": [
     41960.0,
     125050.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -90.0,
    "street_door_unreal_cm": [
@@ -774,25 +774,30 @@
    "code": "B6",
    "name": "Cloth shop",
    "type": "building",
-   "model": "shop1",
+   "model": "shop1_m",
    "title": "45a. Cloth shop",
    "when": "always",
    "location_unreal_cm": [
     41960.0,
     124700.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -90.0,
    "street_door_unreal_cm": [
     42090,
-    124410,
+    124590,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       41955,
+       124700,
+       181
+      ],
       [
        41955,
        124300,
@@ -800,17 +805,12 @@
       ],
       [
        41443,
-       124304,
+       124298,
        181
       ],
       [
        41443,
-       124702,
-       181
-      ],
-      [
-       41955,
-       124700,
+       124696,
        181
       ]
      ],
@@ -828,7 +828,7 @@
    "location_unreal_cm": [
     41960.0,
     124350.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -90.0,
    "street_door_unreal_cm": [
@@ -876,7 +876,7 @@
    "location_unreal_cm": [
     41960.0,
     124000.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -90.0,
    "street_door_unreal_cm": [
@@ -924,7 +924,7 @@
    "location_unreal_cm": [
     46000.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
@@ -972,7 +972,7 @@
    "location_unreal_cm": [
     45650.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
@@ -1020,7 +1020,7 @@
    "location_unreal_cm": [
     45300.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
@@ -1062,43 +1062,43 @@
    "code": "C4",
    "name": "Cloth shop",
    "type": "building",
-   "model": "shop1",
+   "model": "shop1_m",
    "title": "45a. Cloth shop",
    "when": "always",
    "location_unreal_cm": [
     44950.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
-    44660,
+    44840,
     126900,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       44950,
+       127035,
+       181
+      ],
       [
        44550,
        127035,
        181
       ],
       [
-       44554,
+       44548,
        127547,
        181
       ],
       [
-       44952,
+       44946,
        127547,
-       181
-      ],
-      [
-       44950,
-       127035,
        181
       ]
      ],
@@ -1110,43 +1110,43 @@
    "code": "C5",
    "name": "Pot shop",
    "type": "building",
-   "model": "shop2",
+   "model": "shop2_m",
    "title": "45b. Pot shop",
    "when": "always",
    "location_unreal_cm": [
     44600.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
-    44310,
+    44490,
     126900,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       44600,
+       127035,
+       181
+      ],
       [
        44200,
        127035,
        181
       ],
       [
-       44198,
-       127545,
-       181
-      ],
-      [
-       44593,
+       44207,
        127541,
        181
       ],
       [
-       44600,
-       127035,
+       44602,
+       127545,
        181
       ]
      ],
@@ -1164,7 +1164,7 @@
    "location_unreal_cm": [
     44250.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
@@ -1206,43 +1206,43 @@
    "code": "C7",
    "name": "Shut shop",
    "type": "building",
-   "model": "shop5",
+   "model": "shop5_m",
    "title": "45e. Shut shop",
    "when": "always",
    "location_unreal_cm": [
     43900.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
-    43610,
+    43790,
     126900,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       43900,
+       127035,
+       181
+      ],
       [
        43500,
        127035,
        181
       ],
       [
-       43495,
-       127542,
-       181
-      ],
-      [
-       43903,
+       43497,
        127543,
        181
       ],
       [
-       43900,
-       127035,
+       43905,
+       127542,
        181
       ]
      ],
@@ -1260,7 +1260,7 @@
    "location_unreal_cm": [
     43550.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
@@ -1302,43 +1302,43 @@
    "code": "C9",
    "name": "Cloth shop",
    "type": "building",
-   "model": "shop1",
+   "model": "shop1_m",
    "title": "45a. Cloth shop",
    "when": "always",
    "location_unreal_cm": [
     43200.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
-    42910,
+    43090,
     126900,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       43200,
+       127035,
+       181
+      ],
       [
        42800,
        127035,
        181
       ],
       [
-       42804,
+       42798,
        127547,
        181
       ],
       [
-       43202,
+       43196,
        127547,
-       181
-      ],
-      [
-       43200,
-       127035,
        181
       ]
      ],
@@ -1350,43 +1350,43 @@
    "code": "C10",
    "name": "Pot shop",
    "type": "building",
-   "model": "shop2",
+   "model": "shop2_m",
    "title": "45b. Pot shop",
    "when": "always",
    "location_unreal_cm": [
     42850.0,
     127030.0,
-    181.2
+    180.8
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
-    42560,
+    42740,
     126900,
     181
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
+      [
+       42850,
+       127035,
+       181
+      ],
       [
        42450,
        127035,
        181
       ],
       [
-       42448,
-       127545,
-       181
-      ],
-      [
-       42843,
+       42457,
        127541,
        181
       ],
       [
-       42850,
-       127035,
+       42852,
+       127545,
        181
       ]
      ],
@@ -3635,194 +3635,144 @@
   {
    "code": "B1-2",
    "name": "Boundary stone",
-   "type": "small",
-   "model": "mark1",
+   "type": "building",
+   "model": "shop2_m",
    "title": "87a. Boundary stone",
    "when": "always",
    "location_unreal_cm": [
     52708.0,
     106383.0,
-    217.8
+    220.6
    ],
    "yaw_deg": -75.63,
    "street_door_unreal_cm": [
-    52683,
-    106340,
-    218
+    52861,
+    106309,
+    221
    ],
-   "mirrored": false,
-   "ground_is_level": false,
+   "mirrored": true,
+   "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
-       52630,
-       106254,
-       218
+       52703,
+       106382,
+       221
       ],
       [
-       52610,
-       106134,
-       218
+       52802,
+       105994,
+       221
       ],
       [
-       52590,
-       106121,
-       218
+       52311,
+       105875,
+       221
       ],
       [
-       52580,
-       106135,
-       218
-      ],
-      [
-       52586,
-       106216,
-       218
-      ],
-      [
-       52610,
-       106269,
-       218
-      ],
-      [
-       52625,
-       106268,
-       218
+       52209,
+       106257,
+       221
       ]
      ],
-     "floor_z_cm": 218
+     "floor_z_cm": 221
     }
    ]
   },
   {
    "code": "B2-2",
    "name": "Boundary stone",
-   "type": "small",
-   "model": "mark1",
+   "type": "building",
+   "model": "shop1_m",
    "title": "87a. Boundary stone",
    "when": "always",
    "location_unreal_cm": [
     42815.0,
     134134.0,
-    149.2
+    145.6
    ],
    "yaw_deg": -95.96,
    "street_door_unreal_cm": [
-    42776,
-    134102,
-    149
+    42933,
+    134011,
+    146
    ],
-   "mirrored": false,
-   "ground_is_level": false,
+   "mirrored": true,
+   "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
-       42697,
-       134040,
-       149
+       42810,
+       134135,
+       146
       ],
       [
-       42637,
-       133935,
-       149
+       42768,
+       133737,
+       146
       ],
       [
-       42614,
-       133930,
-       149
+       42259,
+       133788,
+       146
       ],
       [
-       42609,
-       133946,
-       149
-      ],
-      [
-       42642,
-       134020,
-       149
-      ],
-      [
-       42683,
-       134061,
-       149
-      ],
-      [
-       42697,
-       134055,
-       149
+       42301,
+       134184,
+       146
       ]
      ],
-     "floor_z_cm": 149
+     "floor_z_cm": 146
     }
    ]
   },
   {
    "code": "B3-2",
    "name": "Cairn",
-   "type": "small",
-   "model": "cairn1",
+   "type": "building",
+   "model": "shop5_m",
    "title": "87c. Cairn",
    "when": "always",
    "location_unreal_cm": [
     38977.0,
     134532.0,
-    357.3
+    334.0
    ],
    "yaw_deg": -168.66,
    "street_door_unreal_cm": [
-    38935,
-    134560,
-    357
+    38895,
+    134383,
+    334
    ],
-   "mirrored": false,
-   "ground_is_level": false,
+   "mirrored": true,
+   "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
-       38813,
-       134587,
-       357
+       38976,
+       134537,
+       334
       ],
       [
-       38752,
-       134609,
-       357
+       38584,
+       134458,
+       334
       ],
       [
-       38745,
-       134639,
-       357
+       38481,
+       134956,
+       334
       ],
       [
-       38745,
-       134670,
-       357
-      ],
-      [
-       38788,
-       134713,
-       357
-      ],
-      [
-       38852,
-       134690,
-       357
-      ],
-      [
-       38864,
-       134662,
-       357
-      ],
-      [
-       38842,
-       134600,
-       357
+       38881,
+       135035,
+       334
       ]
      ],
-     "floor_z_cm": 357
+     "floor_z_cm": 334
     }
    ]
   },
@@ -7444,6 +7394,8 @@
    "SM_Magdala_Earth_M1",
    "SM_Magdala_Earth_T1",
    "SM_Magdala_Earth_T2",
+   "SM_Magdala_Earth_B2-2",
+   "SM_Magdala_Earth_B3-2",
    "SM_Magdala_Earth_N2",
    "SM_Magdala_Earth_N3",
    "SM_Magdala_Earth_L5",

@@ -26,8 +26,8 @@
     {
      "corners_unreal_cm": [
       [
-       223876,
-       202296,
+       223874,
+       202294,
        5508
       ],
       [
@@ -51,28 +51,28 @@
        5508
       ],
       [
-       223333,
-       202324,
+       223336,
+       202320,
        5508
       ],
       [
        223437,
-       202382,
+       202381,
        5508
       ],
       [
-       223611,
-       202415,
+       223551,
+       202409,
+       5508
+      ],
+      [
+       223669,
+       202403,
        5508
       ],
       [
        223780,
-       202365,
-       5508
-      ],
-      [
-       223831,
-       202335,
+       202364,
        5508
       ]
      ],
@@ -142,8 +142,8 @@
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
-    217495,
-    199738,
+    217523,
+    199616,
     5500
    ],
    "mirrored": false,
@@ -296,7 +296,7 @@
    "code": "A3",
    "name": "Craft shop",
    "type": "building",
-   "model": "shop4",
+   "model": "shop4_m",
    "title": "45d. Craft shop",
    "when": "always",
    "location_unreal_cm": [
@@ -306,21 +306,16 @@
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
-    216574,
+    216754,
     201108,
     5500
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
-       216864,
-       201243,
-       5500
-      ],
-      [
        216464,
        201243,
        5500
@@ -333,6 +328,11 @@
       [
        216864,
        201753,
+       5500
+      ],
+      [
+       216864,
+       201243,
        5500
       ]
      ],
@@ -392,7 +392,7 @@
    "code": "A5",
    "name": "Food shop",
    "type": "building",
-   "model": "shop3",
+   "model": "shop3_m",
    "title": "45c. Food shop",
    "when": "always",
    "location_unreal_cm": [
@@ -402,21 +402,16 @@
    ],
    "yaw_deg": -180.0,
    "street_door_unreal_cm": [
-    215874,
+    216054,
     201108,
     5500
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
-       216164,
-       201243,
-       5500
-      ],
-      [
        215764,
        201243,
        5500
@@ -429,6 +424,11 @@
       [
        216164,
        201753,
+       5500
+      ],
+      [
+       216164,
+       201243,
        5500
       ]
      ],
@@ -536,7 +536,7 @@
    "code": "B1",
    "name": "Craft shop",
    "type": "building",
-   "model": "shop4",
+   "model": "shop4_m",
    "title": "45d. Craft shop",
    "when": "always",
    "location_unreal_cm": [
@@ -547,31 +547,31 @@
    "yaw_deg": 90.0,
    "street_door_unreal_cm": [
     217775,
-    199973,
+    199793,
     5500
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
        217910,
+       200083,
+       5500
+      ],
+      [
+       218420,
+       200083,
+       5500
+      ],
+      [
+       218420,
        199683,
        5500
       ],
       [
        217910,
-       200083,
-       5500
-      ],
-      [
-       218420,
-       200083,
-       5500
-      ],
-      [
-       218420,
        199683,
        5500
       ]
@@ -584,7 +584,7 @@
    "code": "B2",
    "name": "Food shop",
    "type": "building",
-   "model": "shop3",
+   "model": "shop3_m",
    "title": "45c. Food shop",
    "when": "always",
    "location_unreal_cm": [
@@ -595,31 +595,31 @@
    "yaw_deg": 90.0,
    "street_door_unreal_cm": [
     217775,
-    200323,
+    200143,
     5500
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
        217910,
+       200433,
+       5500
+      ],
+      [
+       218420,
+       200433,
+       5500
+      ],
+      [
+       218420,
        200033,
        5500
       ],
       [
        217910,
-       200433,
-       5500
-      ],
-      [
-       218420,
-       200433,
-       5500
-      ],
-      [
-       218420,
        200033,
        5500
       ]
@@ -632,7 +632,7 @@
    "code": "B3",
    "name": "Shut shop",
    "type": "building",
-   "model": "shop5",
+   "model": "shop5_m",
    "title": "45e. Shut shop",
    "when": "always",
    "location_unreal_cm": [
@@ -643,32 +643,32 @@
    "yaw_deg": 90.0,
    "street_door_unreal_cm": [
     217775,
-    200673,
+    200493,
     5500
    ],
-   "mirrored": false,
+   "mirrored": true,
    "ground_is_level": true,
    "floors": [
     {
      "corners_unreal_cm": [
       [
        217910,
-       200783,
-       5500
-      ],
-      [
-       218417,
-       200788,
-       5500
-      ],
-      [
-       218418,
-       200380,
+       200383,
        5500
       ],
       [
        217910,
-       200383,
+       200783,
+       5500
+      ],
+      [
+       218418,
+       200786,
+       5500
+      ],
+      [
+       218417,
+       200378,
        5500
       ]
      ],

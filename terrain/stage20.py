@@ -62,6 +62,9 @@ def load_layout(name):
         b["plot"] = plot
         b["shape"] = Polygon(b["footprint_game_m"]).buffer(0)
         b["ground"] = b["land"] = b["shape"]
+        b["wide"] = "level_game_m" in b                                # paved ground in front of its walls
+        if b["wide"]:
+            b["ground"] = b["land"] = Polygon(b["level_game_m"]).buffer(0).union(b["shape"])
         if "rock_game_m" in b:                                         # rooms in the rock: only the ground in front is levelled
             b["rock"] = Polygon(b["rock_game_m"]).buffer(0)
             out, at = np.array(b["gates"][0]["out"]), np.array(nearest_points(b["rock"], Point(b["way_in_game_m"]))[0].coords[0])
@@ -390,6 +393,10 @@ def make_room(name, layout, town, laid_again):
     return gone
 
 
+def room_of(b):
+    return b["ground"] if b.get("wide") else b["shape"]
+
+
 def largest(g):
     return max(getattr(g, "geoms", [g]), key=lambda q: q.area)
 
@@ -525,7 +532,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     done = []
     for group in rows + singles:
         b = group[0]
-        shape = unary_union([q["shape"] for q in group])
+        shape = unary_union([room_of(q) for q in group])
         if b["code"] in cfg["shift_m"].get(name, {}):
             move(b, np.array(cfg["shift_m"][name][b["code"]], float))
             done.append(b)
@@ -533,9 +540,9 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         if b["kind"] in ("shore", "slope") or b["code"] in cfg["stay_put"].get(name, []):
             continue
         near = big if b["kind"] == "small" else done
-        touches = lambda q: b["kind"] != "small" and q["shape"].distance(shape) <= 0.6 and q["shape"].intersection(shape).buffer(-0.3).is_empty  # noqa: E731
-        others = [q["shape"].buffer(0.3) for q in near if not touches(q)]
-        touching = [q["shape"].buffer(-0.2) for q in near if touches(q)]
+        touches = lambda q: b["kind"] != "small" and room_of(q).distance(shape) <= 0.6 and room_of(q).intersection(shape).buffer(-0.3).is_empty  # noqa: E731
+        others = [room_of(q).buffer(0.3) for q in near if not touches(q)]
+        touching = [room_of(q).buffer(-0.2) for q in near if touches(q)]
         done += group
         set_ = "floor_m" in b
         # A plot may touch the edge of a street if it must. A field lane gives way before a building has no room
@@ -730,7 +737,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     down = downhill(before, solid_big)
     open_plots = [b["code"] for b in big if b["kind"] == "yard"]
     walls = house_walls(h, solid_big, ways, down, [b["code"] for b in solid_big if b["kind"] == "slope"], (), open_plots)
-    banks = earth_banks(h, [b for b in big if b["kind"] == "walled"], ways, {**fit18, "no_earth": [], "earth_at_wall_m": c18["earth_at_unlisted_m"]})
+    banks = earth_banks(h, [{**b, "ground": b["shape"]} if b["wide"] else b for b in big if b["kind"] == "walled"], ways, {**fit18, "no_earth": [], "earth_at_wall_m": c18["earth_at_unlisted_m"]})
     if new:
         street = lane_walls(h, [{"corners": np.asarray(b["ground"].exterior.coords), "kind": "public"} for b in solid_big] + [{"corners": np.asarray(g.exterior.coords), "kind": "public"} for g in floors],
                             [{"name": n, "width_m": w, "points": g[:, :2]} for g, (n, w) in zip(shaped, info) if n != "old lane"], [],
@@ -825,7 +832,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     for b in big + small:
         if "lie" in b:
             continue
-        z = sample(whole, np.array(b["shape"].segmentize(0.5).exterior.coords) + off)
+        z = sample(whole, np.array(room_of(b).segmentize(0.5).exterior.coords) + off)
         if "rock" in b:
             z = sample(whole, np.array((largest(b["ground"].buffer(-0.9)) if b["ground"].buffer(-0.9).area > 1 else b["ground"].centroid.buffer(0.3)).segmentize(0.5).exterior.coords) + off)
         most = float(np.abs(z - b["floor"]).max())
@@ -841,7 +848,7 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
               "not_level": uneven, "paths_m": {n: round(LineString(g[:, :2]).length) for g, (n, _) in zip(shaped, info) if n != "old lane"}, "stone_walls": len(walls), "tallest_wall_m": max([w["tallest_m"] for w in walls], default=0),
               "earth_banks": len(banks), "earth_in_the_way": check_earth(banks, big, h, ways), **count,
               "floors": {b["code"]: [round(b["floor"], 2), round(float((before[c := raster([b["ground"]], h.shape)] - b["floor"]).max()), 1), round(float((b["floor"] - before[c]).max()), 1)] for b in big}}
-    report["on_a_road"] = [b["code"] for b in big + small if all(b is not q for q in gates) and any(LineString(g).buffer(w / 2).intersection(b["shape"]).area > 1 for g, w, *_ in roads)]
+    report["on_a_road"] = [b["code"] for b in big + small if all(b is not q for q in gates) and any(LineString(g).buffer(w / 2).intersection(room_of(b)).area > 1 for g, w, *_ in roads)]
     report["ok"] = not (report["on_a_road"] or no_room or lost or uneven or report["earth_in_the_way"])
     if draw:
         render(draw, layout, h, wet, roads + old_town, town, banks, floors, off)
