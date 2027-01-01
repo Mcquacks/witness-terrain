@@ -236,7 +236,7 @@ Places every building that is not a home, from the lists in `layouts/placed/`, a
 - **Ground, walls, earth, openings:** as in Stages 18 and 19. Rooms cut in the rock keep the hill above them.
 - **Paths:** one from every building that needs it to the nearest way, with steps where it is steep.
 - **Outputs:** one file per area in `output/towns/`, some with an earth mesh, and new heights, holes, field files and trees.
-- **Checks:** floors level, nothing on a road, nothing without a way in, older buildings and roads undisturbed, the lake unchanged, and every way in the region walked again as in Stage 17. Renders: `renders/stage20_*`.
+- **Checks:** floors level, nothing on a road, nothing without a way in, older buildings and roads undisturbed, the lake unchanged except along the front of the quay at Magdala, and every way in the region walked again as in Stage 17. Renders: `renders/stage20_*`.
 
 ## World rules: joining future regions
 

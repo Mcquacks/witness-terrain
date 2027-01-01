@@ -557,5 +557,7 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **Hill towns.** The public buildings of Gamla and Arbel village replace the plain stand-ins on the terraces made in Stage 16. Their terraces meet at steps of up to 8 m, closer than a 1 m grid can follow. Where the land would come up through a floor, it opens and a patch closes the edge. The street beside Arbel's synagogue is laid again.
 - **The climb to the palace** above Tiberias is a new road, never steeper than 24%. It takes a long loop, because the straight way is too steep for a litter.
 - **Roads through gates** at Tiberias are level inside the gate. No other road changed.
+- **Magdala's quay** has open water along its whole front. The old shoreline wandered in front of it, which left strips of land in the water. About 3,000 m² beside the quay changed, and `lake_mask.png` and `shoreline.geojson` changed with it. This is the only place where the shoreline moved.
+- **Paving in front of a building** (gates, markets, the temple, the stadium) is as level as the building itself.
 - **Field works** that a building covers are gone, and lanes that ran through one end there or go round it.
 - Sizes of steps and walls are our choices. Not tested in Unreal.

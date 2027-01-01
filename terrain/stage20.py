@@ -39,6 +39,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import nearest_points, unary_union
 
 from .common import OUTPUT, RENDERS, ROOT, load_params
+from .stage3 import shoreline
 from .stage12 import lines_of
 from .stage13 import dense, read, sample, write
 from .stage16 import WALL_M, lane_walls
@@ -47,6 +48,7 @@ from .stage18 import (check_earth, clear_fields, clear_old_lanes, downhill, eart
                       house_walls, keep_old_flags, lay_ground, one_wall, raster, share_steps, smooth_lane, write_earth)
 from .stage5 import decode, encode
 
+QUAY_TOP_M, QUAY_BED_M = 0.95, -0.6                # the quay pieces reach from 0.95 m above the lake to 0.65 m below it
 BEFORE = HILL_TOWNS + ("capernaum",)
 STEPS = [(a, b) for a in range(-2, 3) for b in range(-2, 3) if math.gcd(a, b) == 1]      # 16 directions
 
@@ -391,6 +393,57 @@ def make_room(name, layout, town, laid_again):
     d["more_buildings"] = f"towns/{name}.json"
     write(f"towns/{town}.json", d, 1)
     return gone
+
+
+def quay_side(buildings, start, whole, lake, trees):
+    """The town quay stands solid on the shore with open water along its front.
+
+    The old shoreline wanders in front of and behind the quay. In front, land is
+    taken down to the lake bed at the quay's foot; under the paving, land is made
+    up to just below it, so that no pit shows where two pieces meet at an angle.
+    """
+    quays = [b for b in buildings if b["model"].startswith("quay")]
+    if not quays:
+        return np.zeros(whole.shape, bool)
+    for b in quays:
+        b["origin"], b["turn"] = np.array(b["origin_game_m"], float), math.radians(b["yaw_ue_deg"])
+    piece = lambda b, near, far, more=0: Polygon(to_game(b, [[-more, near], [b["plan_width_m"] + more, near], [b["plan_width_m"] + more, far], [-more, far]]))  # noqa: E731
+    join = lambda g: unary_union(g).buffer(3, join_style="mitre").buffer(-3, join_style="mitre")  # noqa: E731
+    paving = join([piece(b, 0, 8) for b in quays])
+    water = join([piece(b, -25, 0.5) for b in quays]).difference(paving)
+    top = QUAY_TOP_M
+    x0, y0, x1, y1 = (int(v) for v in unary_union([paving, water]).buffer(8).bounds)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    old, new = start[y0:y1, x0:x1], whole[y0:y1, x0:x1].copy()
+    at = shapely.points(xx, yy)
+    off = shapely.distance(water, at)
+    in_paving, edge = shapely.distance(paving, at) < 1e-6, shapely.distance(water, at)
+    beside = ~in_paving & (off < 6)
+    behind = shapely.distance(join([piece(b, 8, 20, 1) for b in quays]), at) < 0.5
+    pit = (new < 0.5) & (new < old) & (shapely.distance(paving, at) < 6)      # left by laying the pieces one by one
+    new = np.where((off < 1e-6) | pit, old, new)
+    new = np.where(in_paving, np.where(edge >= 1.2, top - 0.25, QUAY_BED_M), new)
+    cut = np.minimum(new, QUAY_BED_M + 0.6 * off)
+    new = np.where(beside & ~behind, cut, new)
+    foot = ~in_paving & (shapely.distance(paving, at) < 1.5) & (off < 1e-6)
+    new = np.where(foot, QUAY_BED_M, new)
+    changed = np.zeros(whole.shape, bool)
+    changed[y0:y1, x0:x1] = in_paving | (np.abs(new - whole[y0:y1, x0:x1]) > 1e-6)
+    whole[y0:y1, x0:x1] = new
+    lake[changed] = whole[changed] < 0
+    gone = [t for t in trees if changed[min(round(float(t["Y"]) / 100), whole.shape[0] - 1), min(round(float(t["X"]) / 100), whole.shape[1] - 1)]]
+    trees[:] = [t for t in trees if t not in gone]
+    print("quay side:", int(changed.sum()), "m2 shaped,", len(gone), "trees gone")
+    return changed
+
+
+def new_shoreline(lake, p3):
+    line = read("shoreline.geojson")
+    _, simple, _ = shoreline(lake, p3)
+    f = line["features"][0]
+    f["geometry"]["coordinates"] = np.round(simple, 2).tolist()
+    f["properties"]["points"] = len(simple) - 1
+    write("shoreline.geojson", line)
 
 
 def room_of(b):
@@ -921,6 +974,7 @@ def run():
     mask = np.asarray(Image.open(OUTPUT / "holes_mask.png")).copy()
     wells = read("holes.json")
     names, report = list(BEFORE), {}
+    by_quay = np.zeros(whole.shape, bool)
     for name in cfg["areas"]:
         layout = load_layout(name)
         layout["streets"] = layout["streets"] + cfg["extra_streets"].get(name, [])
@@ -930,6 +984,7 @@ def run():
         parts = [shape_area(name, g, whole, lake, water, files, ids, farm, trees, mask, wells["holes"], names, params, draw=f"{name}_{i}" if len(groups) > 1 and "STAGE20_DRAW" in os.environ and any(b["kind"] in ("walled", "shore", "slope", "cave") and not b["model"].startswith("tower") for b in g["buildings"]) else name if len(groups) == 1 else None) for i, g in enumerate(groups)]
         report[name] = put_together(name, load_layout(name), parts)
         names.append(name)
+        by_quay |= quay_side(load_layout(name)["buildings"], start, whole, lake, trees)
         print(name, json.dumps(report[name]))
 
     values = encode(whole, scale, loc)
@@ -938,6 +993,13 @@ def run():
     values.astype("<u2").tofile(OUTPUT / "heightmap.r16")
     whole = decode(values, scale, loc).astype(float)
     dh = whole - start
+    if by_quay.any():
+        was = np.asarray(Image.open(OUTPUT / "lake_mask.png")) > 127
+        Image.fromarray(lake.astype(np.uint8) * 255).save(OUTPUT / "lake_mask.png")
+        new_shoreline(lake, params["stage3"])
+        lake_kept = was & ~by_quay
+    else:
+        lake_kept = lake
     Image.fromarray(mask).save(OUTPUT / "holes_mask.png")
     write("holes.json", wells, 1)
     Image.fromarray(ids).save(OUTPUT / "plots/plots_mask.png")
@@ -991,7 +1053,7 @@ def run():
         if most > 0.02:
             (relevelled if r["name"] in cfg["roads_relaid"] else disturbed).append(["road", r["name"], round(most, 2)])
     report["disturbed"], report["roads_relaid"] = disturbed, relevelled
-    report["changed_lake"] = bool((np.abs(dh) > 0.001)[lake].any())
+    report["changed_lake"] = bool((np.abs(dh) > 0.001)[lake_kept].any())
     report["ground_changed_m2"] = int((np.abs(dh) > 0.02).sum())
     report["walk"] = check(whole, lake | water, params["stage17"], params, BEFORE + tuple(cfg["areas"]))
     report["ok"] = report["walk"]["ok"] and not disturbed and not report["changed_lake"] and all(report[n]["ok"] for n in cfg["areas"])
