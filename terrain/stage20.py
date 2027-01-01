@@ -144,8 +144,11 @@ def move(b, by):
 
 # --- 2. Paths -----------------------------------------------------------------
 
-def easiest_way(h, goal, starts, blocked, dear, cfg):
-    """The way over the land that climbs least, from the best of `starts` to the nearest `goal` cell."""
+def easiest_way(h, goal, starts, blocked, dear, cfg, limit=None):
+    """The way over the land that climbs least, from the best of `starts` to the nearest `goal` cell.
+
+    With a `limit` it never goes where even a flight of steps would be too steep."""
+    low = ndimage.gaussian_filter(h, 0.8)
     ny, nx = h.shape
     number = np.arange(ny * nx).reshape(ny, nx)
     src, dst, cost = [], [], []
@@ -156,6 +159,8 @@ def easiest_way(h, goal, starts, blocked, dear, cfg):
         far = math.hypot(dy, dx)
         climb = np.abs(h[b] - h[a]) / far
         free = ~(blocked[a] | blocked[b])
+        if limit:
+            free &= np.abs(low[b] - low[a]) / far <= limit
         if far > 1.5:                                                  # a long step does not jump a corner
             for t in (0.34, 0.66):
                 my, mx = round(dy * t), round(dx * t)
@@ -261,15 +266,22 @@ def draw_paths(h, layout, ways, solid, floors, wet, off, cfg):
             continue
         gate = unary_union([LineString([q - n * 0.5, q + n * 3.2]).buffer(1.0) for q, n in b["gates"]])
         blocked = base & ~(raster([gate], h.shape) & ~raster([solid.buffer(0.6)] + [q["ground"].buffer(0.6) for q in standing_ if q is not b], h.shape))
-        for more in (wide, none, None) if not any("floor_m" in b for b in standing_) else (none, None):                                        # keeps well off the other buildings if it can
+        tries = {}
+        for i, more in enumerate((wide, none, None) if not any("floor_m" in b for b in standing_) else (none, None)):                                        # keeps well off the other buildings if it can
             if more is None:                                           # a narrow alley between two houses
                 shut = tight & ~(raster([gate], h.shape) & ~bare)
             else:
                 shut = blocked | (more & ~raster([gate.buffer(1)], h.shape))
             goal = raster([LineString(g).buffer(0.75) for g, _ in ways], h.shape) & ~shut
-            k, g = easiest_way(h, goal, [q + n for q, n in b["gates"]], shut, dear, cfg)
+            tries[i] = (shut, goal)
+            k, g = easiest_way(h, goal, [q + n for q, n in b["gates"]], shut, dear, cfg, cfg["steepest_steps"])
             if g is not None:
                 break
+        if g is None:                                                  # no gentle way at all
+            for shut, goal in tries.values():
+                k, g = easiest_way(h, goal, [q + n for q, n in b["gates"]], shut, dear, cfg)
+                if g is not None:
+                    break
         if g is None:
             lost.append(b["code"])
             continue
@@ -537,7 +549,7 @@ def split(layout, room):
 def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, mask, holes, names, params, draw):
     """Fit the land to one list. Changes `whole` and the field files, returns the town file and a report."""
     cfg, cfg17 = params["stage20"], params["stage17"]
-    cfg = {**cfg, "set_floor_m": dict(cfg["set_floor_m"].get(name, {})) | {b["code"]: b["floor_m"] for b in layout["buildings"] if "floor_m" in b}}
+    cfg = {**cfg, "set_floor_m": {b["code"]: b["floor_m"] for b in layout["buildings"] if "floor_m" in b} | cfg["set_floor_m"].get(name, {})}
     c18 = {**params["stage18"], **cfg["ground"]}
     title = title_of(name)
     buildings = [b for b in layout["buildings"] if b["kind"] != "none"]
@@ -552,6 +564,9 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     off, box = np.array([x0, y0]), shapely.box(x0 + 3, y0 + 3, x1 - 3, y1 - 3)
     here = lambda g: shapely.transform(g, lambda q: q - off)  # noqa: E731
     h = whole[y0:y1, x0:x1].copy()
+    for q in cfg["slivers"].get(name, []):                             # thin leftovers of hillside between two cuts come away
+        cells = raster([shapely.transform(Polygon(q["outline_game_m"]), lambda p: p - off)], h.shape)
+        h[cells] = np.minimum(h[cells], q["to_m"])
     before, wet = h.copy(), (lake | water)[y0:y1, x0:x1]
     for b in layout["buildings"]:
         move(b, -off)
@@ -635,6 +650,8 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
     for g, w, n in wanted:
         others = [LineString(q) for q, *_ in fixed_ways] + [LineString(q) for q, _, m in wanted if m != n]
         for end, inner in ((0, 1), (-1, -2)):
+            if end == -1 and n in cfg["ends_at_a_door"]:
+                continue
             near = min(others, key=lambda q: q.distance(Point(g[end])), default=None)
             if near is not None and 0.3 < near.distance(Point(g[end])) < cfg["street_reach_m"]:
                 to = np.array(near.interpolate(near.project(Point(g[end]))).coords[0])
@@ -714,7 +731,8 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         if b["code"] in path_of:                                       # its own path climbs evenly to its level
             g = path_of[b["code"]]
             s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(g[:, :2], axis=0).T))])
-            give = c18["lane_grade"] * np.maximum(s - 1.6, 0)
+            needed = abs(b["floor"] - g[-1, 2]) / max(s[-1] - 2.2, 1)          # a short path to a high door climbs all along, not in one leap at its foot
+            give = max(c18["lane_grade"], min(needed, cfg["steepest_steps"])) * np.maximum(s - 1.6, 0)
             g[:, 2] = np.clip(g[:, 2], b["floor"] - give, b["floor"] + give)
             b["lane_z"] = float(g[np.hypot(*(g[:, :2] - b["at"]).T).argmin(), 2])
         far = np.hypot(*(b["at"] - b["start"]))
@@ -876,6 +894,12 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
         for a, b in zip(cuts[::2], cuts[1::2]):
             if b - a >= 2:
                 lanes_out.append({"name": n, "width_m": w, "points_unreal_cm": cm(simple(q[a:b + 1] + off), sample(whole, simple(q[a:b + 1] + off)))})
+    too_steep = {}
+    for q in stairs:
+        g = np.array(q["points_unreal_cm"], float) / 100
+        rise, run = np.ptp(g[:, 2]), np.hypot(*np.diff(g[:, :2], axis=0).T).sum()
+        if rise > 1 and rise > cfg["steepest_steps"] * 1.05 * run:
+            too_steep[q["name"]] = [round(float(rise), 1), round(float(run), 1)]
     town = {"town": layout["area"], "units": "Unreal centimetres unless a name says metres. X = east, Y = south, yaw 0 = +X, turning toward +Y", "buildings": rows,
             "lanes": lanes_out, "stairs": stairs, "lane_walls_thick_m": WALL_M,
             "lane_walls": [{"lane": w["lane"], "holds_up": w["holds_up"], "tallest_m": w["tallest_m"], "bottom_unreal_cm": cm(w["points"] + off, w["bottom_z"]), "top_unreal_cm": cm(w["points"] + off, w["top_z"])} for w in walls]}
@@ -897,12 +921,12 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             most = float(sample(whole, np.array(b["shape"].buffer(-0.6).segmentize(0.5).exterior.coords) + off).max() - b["floor"])
         if most > (0.2 if b["kind"] == "walled" else 0.3):
             uneven[b["code"]] = round(most, 2)
-    report = {"placed": len(rows), "moved_m": {b["code"]: [round(float(v), 2) for v in b["moved"]] for b in big + small if np.hypot(*b["moved"]) > 0}, "no_room": no_room, "very_near": still_near, "in_the_lake": [b["code"] for b in in_lake], "no_path_found": lost,
+    report = {"placed": len(rows), "moved_m": {b["code"]: [round(float(v), 2) for v in b["moved"]] for b in big + small if np.hypot(*b["moved"]) > 0}, "no_room": no_room, "steps_too_steep": too_steep, "very_near": still_near, "in_the_lake": [b["code"] for b in in_lake], "no_path_found": lost,
               "not_level": uneven, "paths_m": {n: round(LineString(g[:, :2]).length) for g, (n, _) in zip(shaped, info) if n != "old lane"}, "stone_walls": len(walls), "tallest_wall_m": max([w["tallest_m"] for w in walls], default=0),
               "earth_banks": len(banks), "earth_in_the_way": check_earth(banks, big, h, ways), **count,
               "floors": {b["code"]: [round(b["floor"], 2), round(float((before[c := raster([b["ground"]], h.shape)] - b["floor"]).max()), 1), round(float((b["floor"] - before[c]).max()), 1)] for b in big}}
     report["on_a_road"] = [b["code"] for b in big + small if all(b is not q for q in gates) and any(LineString(g).buffer(w / 2).intersection(room_of(b)).area > 1 for g, w, *_ in roads)]
-    report["ok"] = not (report["on_a_road"] or no_room or lost or uneven or report["earth_in_the_way"])
+    report["ok"] = not report["steps_too_steep"] and not (report["on_a_road"] or no_room or lost or uneven or report["earth_in_the_way"])
     if draw:
         render(draw, layout, h, wet, roads + old_town, town, banks, floors, off)
     banks = [{**q, "rows": q["rows"] + [*off, 0]} for q in banks]
@@ -1043,11 +1067,23 @@ def run():
     # What already stood keeps its ground
     disturbed, relevelled = [], []
     for n in BEFORE:
-        for b in read(f"towns/{n}.json")["buildings"]:
+        town, deeper = read(f"towns/{n}.json"), False
+        for b in town["buildings"]:
             for f in b.get("floors", []):
-                most = float(np.abs(sample(dh, np.array(f["corners_unreal_cm"])[:, :2] / 100)).max())
+                ring = np.array(f["corners_unreal_cm"])[:, :2] / 100
+                if "foundation_bottom_z_cm" in f:                      # its stone base goes down with the ground at its foot
+                    edge = Polygon(ring)
+                    base = round(100 * float(sample(whole, np.array(edge.exterior.segmentize(0.5).coords)).min())) - 50
+                    if base < f["foundation_bottom_z_cm"] and np.abs(sample(dh, np.array(edge.exterior.segmentize(0.5).coords))).max() > 0.03:
+                        f["foundation_bottom_z_cm"], deeper = base, True
+                    inside = edge.buffer(-0.8)
+                    most = max(float(sample(dh, ring).max()), float(np.abs(sample(dh, np.array(inside.exterior.segmentize(0.5).coords))).max()) if inside.area > 1 else 0.0)
+                else:
+                    most = float(np.abs(sample(dh, ring)).max())
                 if most > 0.03:
                     disturbed.append([n, b["code"], round(most, 2)])
+        if deeper:
+            write(f"towns/{n}.json", town, 1)
     for r in read("roads.json")["roads"]:
         most = float(np.abs(sample(dh, flat(r))).max())
         if most > 0.02:

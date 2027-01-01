@@ -559,5 +559,6 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **Roads through gates** at Tiberias are level inside the gate. No other road changed.
 - **Magdala's quay** has open water along its whole front. The old shoreline wandered in front of it, which left strips of land in the water. About 3,000 m² beside the quay changed, and `lake_mask.png` and `shoreline.geojson` changed with it. This is the only place where the shoreline moved.
 - **Paving in front of a building** (gates, markets, the temple, the stadium) is as level as the building itself.
+- **Steps** are never steeper than 48°. A path to a high door climbs all along instead of in one leap, and five tombs, baths and presses in the hill towns stand 1 to 4 m lower so that people can reach them. Gamla's synagogue has its own flight of steps down from the upper lane.
 - **Field works** that a building covers are gone, and lanes that ran through one end there or go round it.
 - Sizes of steps and walls are our choices. Not tested in Unreal.

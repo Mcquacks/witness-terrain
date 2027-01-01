@@ -72,6 +72,7 @@
    ]
   },
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [],
   "no_path_found": [],
@@ -85,7 +86,7 @@
    "Racks for nets and fish path": 14
   },
   "stone_walls": 25,
-  "tallest_wall_m": 4.4,
+  "tallest_wall_m": 4.8,
   "earth_banks": 2,
   "earth_in_the_way": [],
   "walls_cut": 3,
@@ -95,9 +96,9 @@
   "trees_gone": 6,
   "floors": {
    "MK1": [
-    12.5,
-    1.5,
-    2.3
+    13.0,
+    1.0,
+    2.8
    ],
    "N1": [
     2.61,
@@ -172,6 +173,7 @@
   "placed": 80,
   "moved_m": {},
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [
    "MO"
@@ -593,6 +595,7 @@
    ]
   },
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [
    "J1",
@@ -897,6 +900,7 @@
   "placed": 20,
   "moved_m": {},
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [],
   "no_path_found": [],
@@ -993,6 +997,7 @@
   "placed": 11,
   "moved_m": {},
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [
    "J1"
@@ -1061,6 +1066,7 @@
    ]
   },
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [],
   "no_path_found": [],
@@ -1187,6 +1193,7 @@
    ]
   },
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [
    "J2",
@@ -1418,16 +1425,17 @@
    ]
   },
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [],
   "no_path_found": [],
   "not_level": {},
   "paths_m": {
+   "Synagogue steps": 18,
    "Way to the graves": 12,
    "Public hall path": 5,
    "Square path": 3,
    "Press workers' ritual bath path": 4,
-   "Synagogue path": 18,
    "Sheepfold path": 6,
    "Goat pen path": 70,
    "Rock-cut tomb path": 23,
@@ -1435,9 +1443,9 @@
    "Spring path": 2,
    "Field tower path": 24
   },
-  "stone_walls": 51,
-  "tallest_wall_m": 8.4,
-  "earth_banks": 12,
+  "stone_walls": 44,
+  "tallest_wall_m": 8.6,
+  "earth_banks": 13,
   "earth_in_the_way": [],
   "walls_cut": 0,
   "plots_trimmed": 0,
@@ -1466,9 +1474,9 @@
     6.0
    ],
    "BATH2": [
-    70.33,
-    -0.0,
-    4.8
+    67.4,
+    2.9,
+    1.9
    ],
    "R1": [
     78.36,
@@ -1497,7 +1505,7 @@
    ],
    "BATH": [
     75.39,
-    5.4,
+    4.8,
     0.4
    ],
    "SYNAGOGUE": [
@@ -1521,9 +1529,9 @@
     0.1
    ],
    "TOMB1": [
-    75.32,
-    2.9,
-    3.8
+    69.4,
+    8.8,
+    -2.1
    ],
    "TOMB2": [
     80.97,
@@ -1531,9 +1539,9 @@
     3.5
    ],
    "TOMB3": [
-    86.83,
-    3.3,
-    3.7
+    82.6,
+    7.6,
+    -0.5
    ],
    "GRAVES": [
     89.92,
@@ -1551,9 +1559,9 @@
     3.0
    ],
    "FIELD TOWER": [
-    97.07,
-    2.2,
-    2.5
+    95.0,
+    4.3,
+    0.5
    ],
    "DEADPRESS": [
     78.8,
@@ -1581,6 +1589,7 @@
    ]
   },
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [],
   "no_path_found": [],
@@ -1599,8 +1608,8 @@
    "Flax yard, with two soaking pools path": 17,
    "Rock-cut tomb path": 16
   },
-  "stone_walls": 27,
-  "tallest_wall_m": 7.9,
+  "stone_walls": 26,
+  "tallest_wall_m": 5.8,
   "earth_banks": 7,
   "earth_in_the_way": [],
   "walls_cut": 0,
@@ -1620,9 +1629,9 @@
     0.4
    ],
    "PRESS": [
-    31.14,
-    7.0,
-    3.9
+    30.2,
+    8.0,
+    2.9
    ],
    "PRESS2": [
     21.12,
@@ -1655,9 +1664,9 @@
     1.7
    ],
    "TOMB2": [
-    21.64,
-    1.9,
-    3.4
+    18.6,
+    4.9,
+    0.3
    ],
    "TOMB3": [
     24.39,
@@ -1689,6 +1698,7 @@
    ]
   },
   "no_room": [],
+  "steps_too_steep": {},
   "very_near": [],
   "in_the_lake": [],
   "no_path_found": [],
@@ -1721,8 +1731,8 @@
    "Dovecote cave path": 75,
    "Fish tank path": 18
   },
-  "stone_walls": 70,
-  "tallest_wall_m": 4.0,
+  "stone_walls": 71,
+  "tallest_wall_m": 3.5,
   "earth_banks": 10,
   "earth_in_the_way": [],
   "walls_cut": 50,
@@ -2064,7 +2074,7 @@
   ]
  ],
  "changed_lake": false,
- "ground_changed_m2": 69946,
+ "ground_changed_m2": 69848,
  "walk": {
   "ways": {
    "main": {
@@ -2092,16 +2102,16 @@
     "in water_m": 0
    },
    "town path": {
-    "ways": 224,
-    "length_m": 7360,
+    "ways": 226,
+    "length_m": 7330,
     "too steep_m": 0,
-    "bump_m": 16,
-    "leans_m": 7,
+    "bump_m": 12,
+    "leans_m": 6,
     "in water_m": 1
    },
    "steps": {
-    "ways": 87,
-    "length_m": 525,
+    "ways": 89,
+    "length_m": 551,
     "too steep_m": 0,
     "bump_m": 0,
     "leans_m": 0,
