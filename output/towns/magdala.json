@@ -3635,144 +3635,194 @@
   {
    "code": "B1-2",
    "name": "Boundary stone",
-   "type": "building",
-   "model": "shop2_m",
+   "type": "small",
+   "model": "mark1",
    "title": "87a. Boundary stone",
    "when": "always",
    "location_unreal_cm": [
     52708.0,
     106383.0,
-    220.6
+    217.8
    ],
    "yaw_deg": -75.63,
    "street_door_unreal_cm": [
-    52861,
-    106309,
-    221
+    52683,
+    106340,
+    218
    ],
-   "mirrored": true,
-   "ground_is_level": true,
+   "mirrored": false,
+   "ground_is_level": false,
    "floors": [
     {
      "corners_unreal_cm": [
       [
-       52703,
-       106382,
-       221
+       52630,
+       106254,
+       218
       ],
       [
-       52802,
-       105994,
-       221
+       52610,
+       106134,
+       218
       ],
       [
-       52311,
-       105875,
-       221
+       52590,
+       106121,
+       218
       ],
       [
-       52209,
-       106257,
-       221
+       52580,
+       106135,
+       218
+      ],
+      [
+       52586,
+       106216,
+       218
+      ],
+      [
+       52610,
+       106269,
+       218
+      ],
+      [
+       52625,
+       106268,
+       218
       ]
      ],
-     "floor_z_cm": 221
+     "floor_z_cm": 218
     }
    ]
   },
   {
    "code": "B2-2",
    "name": "Boundary stone",
-   "type": "building",
-   "model": "shop1_m",
+   "type": "small",
+   "model": "mark1",
    "title": "87a. Boundary stone",
    "when": "always",
    "location_unreal_cm": [
     42815.0,
     134134.0,
-    145.6
+    149.2
    ],
    "yaw_deg": -95.96,
    "street_door_unreal_cm": [
-    42933,
-    134011,
-    146
+    42776,
+    134102,
+    149
    ],
-   "mirrored": true,
-   "ground_is_level": true,
+   "mirrored": false,
+   "ground_is_level": false,
    "floors": [
     {
      "corners_unreal_cm": [
       [
-       42810,
-       134135,
-       146
+       42697,
+       134040,
+       149
       ],
       [
-       42768,
-       133737,
-       146
+       42637,
+       133935,
+       149
       ],
       [
-       42259,
-       133788,
-       146
+       42614,
+       133930,
+       149
       ],
       [
-       42301,
-       134184,
-       146
+       42609,
+       133946,
+       149
+      ],
+      [
+       42642,
+       134020,
+       149
+      ],
+      [
+       42683,
+       134061,
+       149
+      ],
+      [
+       42697,
+       134055,
+       149
       ]
      ],
-     "floor_z_cm": 146
+     "floor_z_cm": 149
     }
    ]
   },
   {
    "code": "B3-2",
    "name": "Cairn",
-   "type": "building",
-   "model": "shop5_m",
+   "type": "small",
+   "model": "cairn1",
    "title": "87c. Cairn",
    "when": "always",
    "location_unreal_cm": [
     38977.0,
     134532.0,
-    334.0
+    357.3
    ],
    "yaw_deg": -168.66,
    "street_door_unreal_cm": [
-    38895,
-    134383,
-    334
+    38935,
+    134560,
+    357
    ],
-   "mirrored": true,
-   "ground_is_level": true,
+   "mirrored": false,
+   "ground_is_level": false,
    "floors": [
     {
      "corners_unreal_cm": [
       [
-       38976,
-       134537,
-       334
+       38813,
+       134587,
+       357
       ],
       [
-       38584,
-       134458,
-       334
+       38752,
+       134609,
+       357
       ],
       [
-       38481,
-       134956,
-       334
+       38745,
+       134639,
+       357
       ],
       [
-       38881,
-       135035,
-       334
+       38745,
+       134670,
+       357
+      ],
+      [
+       38788,
+       134713,
+       357
+      ],
+      [
+       38852,
+       134690,
+       357
+      ],
+      [
+       38864,
+       134662,
+       357
+      ],
+      [
+       38842,
+       134600,
+       357
       ]
      ],
-     "floor_z_cm": 334
+     "floor_z_cm": 357
     }
    ]
   },
@@ -7394,8 +7444,6 @@
    "SM_Magdala_Earth_M1",
    "SM_Magdala_Earth_T1",
    "SM_Magdala_Earth_T2",
-   "SM_Magdala_Earth_B2-2",
-   "SM_Magdala_Earth_B3-2",
    "SM_Magdala_Earth_N2",
    "SM_Magdala_Earth_N3",
    "SM_Magdala_Earth_L5",

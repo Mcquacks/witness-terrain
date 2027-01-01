@@ -107,7 +107,7 @@ def main(checkout, source, name, old_streets=False):
     out, seen = [], set()
     for b in data["buildings"]:
         listed_mirrored = plan_of(plans, b["model"])[1]
-        if b["code"] in swaps:
+        if b["code"] in swaps and math.dist(b["origin_game_m"], swaps[b["code"]]["origin_game_m"]) < 0.5:      # some codes are used twice
             b = {**b, **{k: swaps[b["code"]][k] for k in ("model", "way_in_game_m")}}
         plan, mirror = plan_of(plans, b["model"])
         if b["code"] in turns:                                         # its door faced a wall: turned on the spot. Or it stood on a road: put down elsewhere
