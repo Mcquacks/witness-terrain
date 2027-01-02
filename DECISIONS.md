@@ -572,3 +572,12 @@ The game's slopes are a third steeper than the real ones (1:8 across, 1:6 up), s
 - **Ways in.** A farm home opens on its field lane. Earlier walls, along a street or round a field, now open where a new door needs the way (10 places).
 - Where a home has its own wall in front and the street already had one, two walls stand side by side, for example on Hill street at Tiberias.
 - Wall heights, steps and floor heights are our choices. Not tested in Unreal.
+
+**D104. The finished Greek homes and large town houses replace their stand-ins (2027-01-02).** 25 homes: 16 at Hippos, 7 at Tiberias, 2 at Magdala. They went into the lists of Stage 21, which was run again from the start.
+- **Outlines, windows and doors** come from the models' own files. Their whole front stays free of earth.
+- **Earth still rests on blank parts of the back and side walls,** by the rule of D101 (the house's own wall holds the hill). It stays at least 35 cm under every window.
+- **Moved to fit:** at Hippos A1 by 2.7 m, A2 by 3 m and A3 by 1.5 m; at Tiberias H8 by 1 m and C7 by 1.5 m. The other 20 stand where they were planned.
+- **Hegesias's home (A2, Hippos)** has 1.5 m of level ground along its sides and back, because the hill is cut up to 7 m high beside its windows.
+- **Extra doors.** Shop, store and work doors, and shop counters, now get steps to the street too, where the street is higher or lower than the floor.
+- **Ritual bath.** Shealtiel's house (N3, Magdala) has an opening in the land under it.
+- Not tested in Unreal.

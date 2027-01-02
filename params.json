@@ -4167,13 +4167,14 @@
     "spread_out": ["farms_homes"],
     "roads_relaid": [],
     "shift_m": {
-      "magdala_homes": {"home_N2": [0, -0.5], "home_L1": [0, -0.9], "home_Q6": [0, -0.9], "home_L5": [0, 0.9]},
-      "tiberias_homes": {"home_H2": [-0.8, 2.8], "home_C3": [0.6, 0.1], "home_D2": [0.1, 1.6], "home_X3": [0.3, -0.6], "home_H8": [-0.4, 0.4], "home_D6": [-0.2, 0.5], "home_H7": [-0.3, -1.8]},
+      "magdala_homes": {"home_N2": [0, 0], "home_L1": [0, -0.9], "home_Q6": [0, -0.9], "home_L5": [0, 0.9], "home_N3": [0, 0]},
+      "tiberias_homes": {"home_H2": [0, 0], "home_C3": [0, 0], "home_D2": [0.1, 1.6], "home_X3": [0.3, -0.6], "home_H8": [0.93, -0.36], "home_D6": [-0.2, 0.5], "home_H7": [-0.3, -1.8], "home_H4": [0, 0], "home_H6": [0, 0], "home_C7": [0, 1.5], "home_L8": [0, 0]},
       "chorazin_homes": {"home_X1": [-2.2, -0.5], "home_L3": [-0.3, 0.6], "home_M3": [-0.8, -0.8]},
       "bethsaida_homes": {"home_H9": [0, -0.5], "home_H6": [0, -0.5], "home_H1": [-0.6, 0.7]},
-      "hippos_homes": {"home_A1": [0, 1.75], "home_A2": [0, 1.1], "home_A6": [-1.3, 1.1], "home_E3": [-0.6, -0.6]}
+      "hippos_homes": {"home_A1": [1.5, 2.3], "home_A2": [0, 3], "home_A6": [0, 0], "home_E3": [0, 0], "home_A3": [0.06, 1.5], "home_A9": [0, 0], "home_A4": [0, 0], "home_A5": [0, 0], "home_A7": [0, 0], "home_A8": [0, 0], "home_E4": [0, 0], "home_E5": [0, 0], "home_E6": [0, 0], "home_E7": [0, 0], "home_E8": [0, 0], "home_W3": [0, 0]}
     },
     "aside": {"hippos": {"s6": [4, 1]}},
+    "set_floor_m": {"tiberias_homes": {"home_H8": 17.85}},
     "dead_ends": {"tiberias_homes": [[714, 1992], [719, 1995]], "chorazin_homes": [[1087, 44], [1103, 82]]}
   }
 }

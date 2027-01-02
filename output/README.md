@@ -183,4 +183,6 @@ Each file in `towns/` listed under `placed_after` in `import_settings.json` cove
 The `towns/*_homes.json` files have the same fields as the other lists above. `release` names the download that holds the model.
 
 - Codes start with `home_`, because some letters and numbers are also used by other buildings in the same town.
-- A home with `model_upper` is a terraced home of two models. Put the second one at `upper_location_unreal_cm` with the same turn.
+- A home with `model_upper` has an upper floor as a second model. Put the second one at `upper_location_unreal_cm` with the same turn.
+- Cut the opening in `holes_mask.png` under Shealtiel's house at Magdala (`home_N3`) for the ritual bath.
+- Shop, store and work doors have their own lines in `stairs`, named after the same home.

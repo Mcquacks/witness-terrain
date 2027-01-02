@@ -80,6 +80,7 @@ def load_layout(name):
         b["moved"] = np.zeros(2)
         b["release"] = b.get("release") or ""
         b["openings"] = [{"bottom_m": 0, "kind": "door", **q, "at": np.array(q["at"], float)} for q in b.get("openings", [])]
+        b["more_ways_in"] = [{**q, "at": np.array(q["at"], float), "out": np.array(q["out"], float)} for q in b.get("more_ways_in", [])]
         b["gates"] = [(np.array(q["at"], float), np.array(q["out"], float)) for q in b.get("gates", [])]
         if b["gates"]:
             k = int(np.argmin([math.dist(q, b["door"]) for q, _ in b["gates"]]))
@@ -91,13 +92,14 @@ def load_layout(name):
         if "lie" in model and b["kind"] in ("shore", "slope"):
             b["lie"], b["water"] = lie_of(b, model["lie"]), model["water"]
         b["holes"] = [to_game(b, q) for q in model.get("holes", [])] if "rock" not in b else []
+        b["holes"] += [np.array(q, float) for q in b.get("holes_game_m", [])]
         if "lower_level_game_m" in b:                                  # a terraced home: two levels, one behind the other
             low, up = Polygon(b["lower_level_game_m"]).buffer(0), Polygon(b["upper_level_game_m"]).buffer(0)
             up = largest(up.difference(low))
             doors = b["openings"]
             b.update(ground=low, shape=low, land=low.difference(up.buffer(0.3)), openings=[q for q in doors if q.get("level") != "upper"])
             upper.append({**b, "code": b["code"] + "-up", "over": b["code"], "ground": up, "shape": up, "land": up, "plot": up, "door": np.array(up.centroid.coords[0]),
-                          "moved": np.zeros(2), "gates": [], "openings": [{**q} for q in doors if q.get("level") == "upper"], "holes": []})
+                          "moved": np.zeros(2), "gates": [], "more_ways_in": [], "openings": [{**q} for q in doors if q.get("level") == "upper"], "holes": []})
     d["buildings"] += upper
     return d
 
@@ -148,7 +150,8 @@ def move(b, by):
     b["origin"], b["door"], b["moved"] = b["origin"] + by, b["door"] + by, b["moved"] + by
     b["gates"] = [(q + by, n) for q, n in b["gates"]]
     b["holes"] = [q + by for q in b["holes"]]
-    b["openings"] = [{**q, "at": q["at"] + by} for q in b["openings"]]
+    for k in ("openings", "more_ways_in"):
+        b[k] = [{**q, "at": q["at"] + by} for q in b[k]]
 
 
 # --- 2. Paths -----------------------------------------------------------------
@@ -774,6 +777,22 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
             edge = 1 - b["half"] / far
             t = np.clip((s[:, 0] * far - 0.3) / max(far * edge - 0.3, 0.2), 0, 1)
             links.append((np.column_stack([b["start"] + (b["at"] - b["start"]) * s, b["floor"] + (b["lane_z"] - b["floor"]) * t]), 0.8, b))
+    for b in big:                                                      # its shop, store and work doors reach the same street
+        for q in b["more_ways_in"]:
+            start = q["at"]
+            ahead = LineString([start, start + q["out"] * 7])
+            met = [(g.intersection(ahead), half, line) for g, half, line in road_lines + new_ways if g.intersects(ahead)]
+            if not met:
+                continue
+            cut, half, line = min(met, key=lambda k: k[0].distance(Point(start)))
+            at = np.array(min(getattr(cut, "geoms", [cut]), key=lambda k: k.distance(Point(start))).coords[0])
+            far = float(np.hypot(*(at - start)))
+            lane_z = float(line[np.hypot(*(line[:, :2] - at).T).argmin(), 2])
+            if far - half < 0.3 or abs(lane_z - b["floor"]) < 0.15 or any(LineString([start + q["out"] * 0.5, at]).intersects(k["shape"]) for k in big):
+                continue
+            s = np.linspace(0, 1, max(int(far / 0.25), 3))[:, None]
+            t = np.clip((s[:, 0] * far - 0.5) / max(far - half - 0.5, 0.2), 0, 1)
+            links.append((np.column_stack([start + (at - start) * s, b["floor"] + (lane_z - b["floor"]) * t]), max(0.8, q["width_m"] / 2 + 0.2), {**b, "lane_z": lane_z, "half": half}))
     for b in big:
         if b.get("leans"):
             along = np.array([math.cos(b["turn"]), math.sin(b["turn"])])
@@ -909,6 +928,8 @@ def shape_area(name, layout, whole, lake, water, all_files, ids, farm, trees, ma
                                  **({"foundation_bottom_z_cm": round(100 * min(float(sample(whole, np.array(b["shape"].segmentize(0.5).exterior.coords) + off).min()), b["floor"]) - 50)} if "floor_m" in b else {})}] if b["kind"] != "none" else []})
         if b["release"]:
             rows[-1]["release"] = b["release"]
+        if "model_upper" in b and b["code"] not in above:              # only a room upstairs
+            rows[-1].update(model_upper=b["model_upper"], upper_location_unreal_cm=[*rows[-1]["location_unreal_cm"][:2], round((b["floor"] + b["upper_floor_above_lower_m"]) * 100, 1)])
         if b["code"] in above:
             up = above[b["code"]]
             ring = np.asarray(up["shape"].simplify(0.05).exterior.coords)[:-1] + off
@@ -1083,7 +1104,9 @@ HOMES_SECTION = """## Homes outside Capernaum
 The `towns/*_homes.json` files have the same fields as the other lists above. `release` names the download that holds the model.
 
 - Codes start with `home_`, because some letters and numbers are also used by other buildings in the same town.
-- A home with `model_upper` is a terraced home of two models. Put the second one at `upper_location_unreal_cm` with the same turn.
+- A home with `model_upper` has an upper floor as a second model. Put the second one at `upper_location_unreal_cm` with the same turn.
+- Cut the opening in `holes_mask.png` under Shealtiel's house at Magdala (`home_N3`) for the ritual bath.
+- Shop, store and work doors have their own lines in `stairs`, named after the same home.
 """
 
 

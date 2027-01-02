@@ -243,7 +243,7 @@ Places every building that is not a home, from the lists in `layouts/placed/`, a
 Places the homes of Magdala, Tiberias, Hippos, Chorazin, Bethsaida and the farms, and fits the land to them (D103). It uses the code of Stage 20 on Stage 20's finished files and runs once on them: to run it again, restore `output/` from commit 15b7f9b first, and remove the `*_homes` files.
 
 - **Lists:** `tools/home_layout.py` turns the design work's lists and the house models into `layouts/placed/*_homes.json`.
-- **Ground:** as in Stage 20. Terraced homes get two levels.
+- **Ground:** as in Stage 20. Terraced homes get two levels. Shop, store and work doors get steps of their own (D104).
 - **Outputs:** `output/towns/<area>_homes.json` and `output/towns/<area>_homes_earth.glb`, and new heights, field files and trees.
 - **Checks:** those of Stage 20. Renders: `renders/stage21_*`.
 
